@@ -8572,10 +8572,9 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261127",
+    "run_id": "daily_20261129",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-11-27 10:45 +08:00",
     "latest_observed_id": "7711584660527009251",
     "pending_ids": [
       "7711584660527009251"
@@ -8584,6 +8583,6 @@
     "excluded_ids": [],
     "exceptions": [],
     "merged_new": 0,
-    "failed": 1
+    "failed": 0
   }
 }

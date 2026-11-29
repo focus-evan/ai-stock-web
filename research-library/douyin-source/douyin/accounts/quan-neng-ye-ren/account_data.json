@@ -37236,10 +37236,9 @@
     "methodology_note": "准确率只统计含明确方向和可核验期限的观点；条件策略、复盘陈述、长期观点和观察期不足项目不强行计分。行业判断使用公开ETF作宽口径代理。"
   },
   "sync": {
-    "run_id": "daily_20261127",
+    "run_id": "daily_20261129",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-11-27 10:45 +08:00",
     "latest_observed_id": "7712383012449555811",
     "pending_ids": [
       "7703527907523658088",
@@ -37283,7 +37282,7 @@
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 3,
-    "failed": 1
+    "merged_new": 0,
+    "failed": 0
   }
 }

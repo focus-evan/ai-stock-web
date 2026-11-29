@@ -1,7 +1,7 @@
 {
-  "run_id": "daily_20261127",
-  "started": "2026-11-27 10:45:00",
-  "finished": "2026-11-27 11:04:04",
+  "run_id": "daily_20261129",
+  "started": "2026-11-29 10:50:00",
+  "finished": "2026-11-29 11:10:58",
   "sources": [
     {
       "name": "李一恩",
@@ -15,10 +15,9 @@
       "pending": 1,
       "blocked": 0,
       "excluded": 0,
-      "failed": 1,
+      "failed": 0,
       "status": "processing_pending",
-      "scan_status": "complete",
-      "scanned_at": "2026-11-27 10:45 +08:00"
+      "scan_status": "complete"
     },
     {
       "name": "立伟",
@@ -34,13 +33,12 @@
       "excluded": 0,
       "failed": 0,
       "status": "partial",
-      "scan_status": "partial",
-      "scanned_at": "2026-11-27 10:45 +08:00"
+      "scan_status": "partial"
     },
     {
       "name": "交易魔法师（马总）",
       "slug": "ma-zong",
-      "selected_new": 3,
+      "selected_new": 0,
       "downloaded": 0,
       "transcribed": 0,
       "text_extracted": 0,
@@ -49,27 +47,25 @@
       "pending": 35,
       "blocked": 0,
       "excluded": 0,
-      "failed": 3,
+      "failed": 0,
       "status": "processing_pending",
-      "scan_status": "complete",
-      "scanned_at": "2026-11-27 10:45 +08:00"
+      "scan_status": "complete"
     },
     {
       "name": "全能的野人",
       "slug": "quan-neng-ye-ren",
-      "selected_new": 4,
-      "downloaded": 2,
-      "transcribed": 2,
-      "text_extracted": 1,
-      "merged_new": 3,
-      "added_this_invocation": 3,
+      "selected_new": 0,
+      "downloaded": 0,
+      "transcribed": 0,
+      "text_extracted": 0,
+      "merged_new": 0,
+      "added_this_invocation": 0,
       "pending": 37,
       "blocked": 0,
       "excluded": 0,
-      "failed": 1,
+      "failed": 0,
       "status": "processing_pending",
-      "scan_status": "complete",
-      "scanned_at": "2026-11-27 10:45 +08:00"
+      "scan_status": "complete"
     },
     {
       "name": "宇菠萝",
@@ -85,24 +81,23 @@
       "excluded": 0,
       "failed": 0,
       "status": "processing_pending",
-      "scan_status": "complete",
-      "scanned_at": "2026-11-27 10:45 +08:00"
+      "scan_status": "complete"
     }
   ],
   "pipeline_version": 2,
-  "log": "D:\\evan\\codes\\.codex-automation-runtime\\douyin-corpus\\logs\\daily_20261127.json",
+  "log": "D:\\evan\\codes\\.codex-automation-runtime\\douyin-corpus\\logs\\daily_20261129.json",
   "site": {
     "account_count": 5,
     "account_records": 1351,
-    "favorites_records": 297
+    "favorites_records": 298
   },
   "favorites": {
     "status": "processing_pending",
-    "run_id": "favorites_20261127",
-    "scanned_at": "2026-11-27 10:55 +08:00",
-    "merged_new": 0,
+    "run_id": "favorites_20261129",
+    "scanned_at": "2026-11-29 10:50 +08:00",
+    "merged_new": 1,
     "pending": 2,
-    "failed": 2,
-    "total_records": 297
+    "failed": 4,
+    "total_records": 298
   }
 }
