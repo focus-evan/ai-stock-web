@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {extractedTextResult,hasCompletedAudio} from './corpus.mjs';
+import {extractedTextResult,hasCompletedAudio,mediaCacheAction,mergePendingIds} from './corpus.mjs';
 
 const audio={download_status:'ok',transcription_status:'ok',transcript:'原始口播文字',media_bytes:4096,media_sha256:'a'.repeat(64),duration_seconds:52};
 const item={source_type:'image_ocr',extraction_kind:'video_frames',source_text:'【口播】原始口播文字\n【视频画面字幕OCR】突破后回踩确认',audio_asr_evidence:audio};
@@ -23,4 +23,18 @@ test('captions, image-only text and incomplete media cannot become completed spe
   assert.throws(()=>extractedTextResult({...item,audio_asr_evidence:{...audio,media_sha256:'not-a-hash'}},{}),/Completed audio evidence/);
   assert.throws(()=>extractedTextResult({...item,audio_asr_evidence:{...audio,media_sha256:'z'.repeat(64)}},{}),/Completed audio evidence/);
   assert.throws(()=>extractedTextResult({...item,source_type:'published_caption'},{}),/Completed audio evidence/);
+});
+
+test('favorite pending IDs survive subsequent scans until a reviewed record is stored',()=>{
+  assert.deepEqual(
+    mergePendingIds(['old-pending','already-stored'],['older-carryover'],['new-pending','old-pending'],['already-stored']),
+    ['old-pending','older-carryover','new-pending'],
+  );
+});
+
+test('a page-observed local MP4 can be transcribed without persisting a signed media URL',()=>{
+  assert.equal(mediaCacheAction({media_source:'cua_repl.downloadMedia'},true,4096,true),'use-cache');
+  assert.equal(mediaCacheAction({media_url:'https://v26-web.douyinvod.com/example'},false,0,false),'download');
+  assert.throws(()=>mediaCacheAction({},false,0,false),/No playable media/);
+  assert.equal(mediaCacheAction({media_url:'https://v26-web.douyinvod.com/example'},true,4096,false),'download');
 });

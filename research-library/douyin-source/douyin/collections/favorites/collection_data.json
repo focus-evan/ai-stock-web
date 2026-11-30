@@ -13832,17 +13832,22 @@
     }
   ],
   "sync": {
-    "run_id": "favorites_20261129",
+    "run_id": "favorites_20261130",
     "status": "processing_pending",
     "scan_status": "complete",
     "previous_ai_count": 196,
-    "scanned_at": "2026-11-29 10:50 +08:00",
+    "scanned_at": "2026-11-30 10:55 +08:00",
     "selected_new": 3,
-    "merged_new": 1,
-    "failed": 4,
+    "merged_new": 0,
+    "failed": 5,
     "pending_ids": [
       "7712838370792374682",
-      "7710655657833155881"
+      "7710655657833155881",
+      "7711605398964824787",
+      "7709393943436196187",
+      "7713433567828692260",
+      "7713513960226300594",
+      "7690181737237761315"
     ]
   }
 }

@@ -359,6 +359,37 @@
   },
   "items": [
     {
+      "aweme_id": "7713504533553101007",
+      "display_title": "李一恩：回顾光模块与算力系列内容",
+      "title": "李一恩：回顾光模块与算力系列内容",
+      "published_at": "2026-11-29 16:17",
+      "create_time": 1795940220,
+      "duration_seconds": 35.573,
+      "author": "李一恩",
+      "share_url": "https://www.douyin.com/video/7713504533553101007",
+      "raw_transcript": "我做个合集啊 给大家分享一下\n其实也是有点感慨的\n就是时间会证明光模块和算力\n到现在为止是551天\n一共是313个视频\n累计是4.1亿的播放掉\n如果从25年的5月27号到现在为止的话\n光模块第二个70%居然还有300%的涨幅\n只不过结局挺递能兮兮的\n给大家分享一下吧\n工具易效",
+      "transcript": "我做个合集啊，给大家分享一下。其实也是有点感慨的，就是时间会证明光模块和算力。到现在为止是551天〔数字待核对〕，一共是313个视频，累计4.1亿播放〔数字待核对〕。如果从25年5月27日算起，光模块“第二个70%”〔待听辨〕还有300%的涨幅〔口径待核对〕。只不过结局〔待听辨〕。给大家分享一下吧。〔待听辨：工具易效〕",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": true
+      },
+      "points": [
+        "李一恩回顾这一系列发布约551天、累计313个视频、播放约4.1亿；数字是作者口述，尚未独立核对。",
+        "他提到从2025年5月27日起的光模块表现，识别文本含“第二个70%”及约300%涨幅，比较口径和关键词不清楚。",
+        "结尾“结局挺递能兮兮”“工具易效”等识别不可靠，保留待听辨。"
+      ],
+      "category": "市场与交易",
+      "ai_related": false,
+      "html_file": "videos/new_7713504533553101007.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-11-30 11:24:50",
+      "sync_run_id": "daily_20261130"
+    },
+    {
       "aweme_id": "7711217283662195520",
       "display_title": "李一恩：对阶段性底部与空头回补的看法",
       "title": "李一恩公开视频 7711217283662195520",
@@ -8572,17 +8603,18 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261129",
+    "run_id": "daily_20261130",
     "status": "processing_pending",
     "scan_status": "complete",
-    "latest_observed_id": "7711584660527009251",
+    "scanned_at": "2026-11-30 10:55 +08:00",
+    "latest_observed_id": "7713504533553101007",
     "pending_ids": [
       "7711584660527009251"
     ],
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 0,
+    "merged_new": 1,
     "failed": 0
   }
 }

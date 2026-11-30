@@ -36,6 +36,17 @@ export function hasCompletedAudio(result){
   return result.transcription_status==='ok'&&Boolean((!result.transcript_source||result.transcript_source==='audio_asr')?result.transcript?.trim():result.audio_asr_evidence?.transcription_status==='ok'&&result.audio_asr_evidence.transcript?.trim());
 }
 
+export function mergePendingIds(previousIds=[],carriedIds=[],selectedIds=[],storedIds=[]){
+  const stored=new Set(storedIds);
+  return [...new Set([...previousIds,...carriedIds,...selectedIds])].filter(id=>!stored.has(id));
+}
+
+export function mediaCacheAction(item,cacheExists,cacheSize,hasMp4Header){
+  if(cacheExists&&cacheSize>=1024&&hasMp4Header)return 'use-cache';
+  if(item.media_url)return 'download';
+  throw Error('No playable media file observed on the video page');
+}
+
 function initialize() {
   if(fs.existsSync(registryFile)){console.log(JSON.stringify({status:'registry_exists',accounts:registry().accounts.length}));return;}
   const accounts = fs.readdirSync(path.join(site,'accounts')).filter(slug => fs.existsSync(path.join(site,'accounts',slug,'account_data.json'))).map(slug => {
@@ -90,8 +101,10 @@ async function processBatch(id, limit=Infinity) {
         write(rf,extractedTextResult(item,out));
         console.log(JSON.stringify({slug:item.slug,aweme_id:item.aweme_id,status:'text_extracted',source:item.source_type}));continue;
       }
-      if(!item.media_url)throw Error('No playable media file observed on the video page');
-      if(!fs.existsSync(media) || fs.statSync(media).size<1024) {
+      const cacheExists=fs.existsSync(media),cacheSize=cacheExists?fs.statSync(media).size:0;
+      const cacheHeader=cacheExists&&cacheSize>=1024&&fs.readFileSync(media).subarray(0,64).includes(Buffer.from('ftyp'));
+      const mediaAction=mediaCacheAction(item,cacheExists,cacheSize,cacheHeader);
+      if(mediaAction==='download') {
         fs.mkdirSync(path.dirname(media),{recursive:true});
         let failure;
         for(let attempt=0;attempt<3;attempt++) {
@@ -105,6 +118,9 @@ async function processBatch(id, limit=Infinity) {
         }
         if(failure)throw failure;
       }
+      const verifiedBytes=fs.readFileSync(media);
+      if(verifiedBytes.length<1024||!verifiedBytes.subarray(0,64).includes(Buffer.from('ftyp')))throw Error('Media is empty or is not an MP4 audio container');
+      out.media_source=item.media_source||(item.media_url?'douyin_cdn':'observed_browser_download');
       out.download_status='ok';out.media_bytes=fs.statSync(media).size;out.media_sha256=createHash('sha256').update(fs.readFileSync(media)).digest('hex');write(rf,out);
       const r=spawnSync(python,['-X','utf8',path.join(root,'transcribe.py'),media,rf,String(item.duration_seconds||0)],{encoding:'utf8',windowsHide:true,timeout:1200000,maxBuffer:2*1024*1024});
       if(r.status!==0)throw Error(`ASR failed: ${(r.stderr||r.error?.message||r.stdout||'unknown').slice(-1600)}`);
@@ -223,7 +239,7 @@ function publishFavoritesLocal(id) {
   const latest=data.items.map(i=>i.published_at).filter(Boolean).sort().at(-1)||'未知';
   const aiBase=previousAi,aiNew=fresh.filter(i=>i.category?.startsWith('AI')||/\bAI\b|人工智能|智能体|Codex/i.test(`${i.title} ${i.display_title}`)).length;
   data.collection.range=`文案更新至 ${latest.slice(0,10)}，按收藏顺序展示`;
-  const pendingIds=(b.scans?.[0]?.new_ids||[]).filter(vid=>!data.items.some(i=>i.aweme_id===vid));
+  const scan=b.scans?.[0]||{},pendingIds=mergePendingIds(data.sync?.pending_ids||[],scan.carryover_pending_ids||[],scan.new_ids||[],data.items.map(i=>i.aweme_id));
   const results=b.items.filter(i=>fs.existsSync(resultFile(i))).map(i=>read(resultFile(i))),failed=results.filter(r=>r.error).length;
   const scanStatus=b.scans?.[0]?.status||'not_scanned',status=scanStatus==='complete'&&!pendingIds.length&&!failed?'ok':scanStatus==='complete'?'processing_pending':scanStatus;
   data.sync={run_id:id,status,scan_status:scanStatus,previous_ai_count:previousAi,scanned_at:b.scans?.[0]?.scanned_at,selected_new:(b.scans?.[0]?.new_ids||[]).length,merged_new:fresh.length,failed,pending_ids:pendingIds};
