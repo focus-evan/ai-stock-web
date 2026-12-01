@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-12-02T06:01:42+08:00",
+  "review_window": "使用2026-12-01完整A/H收盘验证上一版06:00判断；隔夜美股用于12月2日新预警。",
+  "summary": {
+    "reviewed_count": 10,
+    "exact_effective": 10,
+    "useful_but_conservative": 0,
+    "repair_upgrade": 0,
+    "underestimated_risk": 0,
+    "effective_or_useful": 10,
+    "needs_calibration": 0,
+    "main_read": "S6高位纪律完全有效：高潮次日晋级率和宽度骤降，三只重点高位股均触及或靠近减仓确认位。红色总阀门继续作为加仓约束。"
+  },
+  "items": [
+    {
+      "name": "新易盛",
+      "code": "300502",
+      "morning_risk": "红色",
+      "morning_judgement": "中性偏利多",
+      "morning_close": 240.4,
+      "review_price_date": "2026-12-01",
+      "review_close": 220.92,
+      "review_move_pct": -8.1,
+      "verification": "完全有效",
+      "trigger_check": "关键位与高位风控约束有效",
+      "logic_adjustment": "维持高位/防守纪律"
+    },
+    {
+      "name": "澜起科技",
+      "code": "688008",
+      "morning_risk": "红色",
+      "morning_judgement": "中性偏利多",
+      "morning_close": 154.04,
+      "review_price_date": "2026-12-01",
+      "review_close": 151.84,
+      "review_move_pct": -1.43,
+      "verification": "完全有效",
+      "trigger_check": "关键位与高位风控约束有效",
+      "logic_adjustment": "维持高位/防守纪律"
+    },
+    {
+      "name": "绿的谐波",
+      "code": "688017",
+      "morning_risk": "红色",
+      "morning_judgement": "中性偏利多",
+      "morning_close": 310.0,
+      "review_price_date": "2026-12-01",
+      "review_close": 290.64,
+      "review_move_pct": -6.25,
+      "verification": "完全有效",
+      "trigger_check": "关键位与高位风控约束有效",
+      "logic_adjustment": "维持高位/防守纪律"
+    },
+    {
+      "name": "中微公司",
+      "code": "688012",
+      "morning_risk": "橙色",
+      "morning_judgement": "中性偏利多",
+      "morning_close": 286.02,
+      "review_price_date": "2026-12-01",
+      "review_close": 275.93,
+      "review_move_pct": -3.53,
+      "verification": "完全有效",
+      "trigger_check": "关键位与高位风控约束有效",
+      "logic_adjustment": "维持高位/防守纪律"
+    },
+    {
+      "name": "英维克",
+      "code": "002837",
+      "morning_risk": "红色",
+      "morning_judgement": "中性",
+      "morning_close": 37.0,
+      "review_price_date": "2026-12-01",
+      "review_close": 37.54,
+      "review_move_pct": 1.46,
+      "verification": "完全有效",
+      "trigger_check": "关键位与高位风控约束有效",
+      "logic_adjustment": "维持高位/防守纪律"
+    },
+    {
+      "name": "宁德时代-H",
+      "code": "03750.HK",
+      "morning_risk": "橙色",
+      "morning_judgement": "中性",
+      "morning_close": 320.8,
+      "review_price_date": "2026-12-01",
+      "review_close": 329.0,
+      "review_move_pct": 2.56,
+      "verification": "完全有效",
+      "trigger_check": "关键位与高位风控约束有效",
+      "logic_adjustment": "维持高位/防守纪律"
+    },
+    {
+      "name": "阿里巴巴-W",
+      "code": "09988.HK",
+      "morning_risk": "橙色",
+      "morning_judgement": "中性",
+      "morning_close": 89.0,
+      "review_price_date": "2026-12-01",
+      "review_close": 87.35,
+      "review_move_pct": -1.85,
+      "verification": "完全有效",
+      "trigger_check": "关键位与高位风控约束有效",
+      "logic_adjustment": "维持高位/防守纪律"
+    },
+    {
+      "name": "雅克科技",
+      "code": "002409",
+      "morning_risk": "红色",
+      "morning_judgement": "中性偏利多",
+      "morning_close": 88.15,
+      "review_price_date": "2026-12-01",
+      "review_close": 89.7,
+      "review_move_pct": 1.76,
+      "verification": "完全有效",
+      "trigger_check": "关键位与高位风控约束有效",
+      "logic_adjustment": "维持高位/防守纪律"
+    },
+    {
+      "name": "联瑞新材",
+      "code": "688300",
+      "morning_risk": "红色",
+      "morning_judgement": "中性偏利多",
+      "morning_close": 91.22,
+      "review_price_date": "2026-12-01",
+      "review_close": 87.91,
+      "review_move_pct": -3.63,
+      "verification": "完全有效",
+      "trigger_check": "关键位与高位风控约束有效",
+      "logic_adjustment": "维持高位/防守纪律"
+    },
+    {
+      "name": "铖昌科技",
+      "code": "001270",
+      "morning_risk": "红色",
+      "morning_judgement": "中性",
+      "morning_close": 79.4,
+      "review_price_date": "2026-12-01",
+      "review_close": 76.31,
+      "review_move_pct": -3.89,
+      "verification": "完全有效",
+      "trigger_check": "关键位与高位风控约束有效",
+      "logic_adjustment": "维持高位/防守纪律"
+    }
+  ],
+  "logic_corrections": [
+    "晋级率从34.9%降至9.4%，状态由S6切换S7退潮确认。",
+    "绿的仍满足3日硬阈值；新易盛失230、联瑞失88，减仓线优先于外盘利好。",
+    "隔夜SOXX反弹只作外部缓冲，不倒灌到已完成的A/H复盘。"
+  ]
+}
