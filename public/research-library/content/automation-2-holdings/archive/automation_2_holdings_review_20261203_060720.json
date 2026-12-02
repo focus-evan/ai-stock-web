@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-12-03T06:07:20+08:00",
+  "review_window": "使用2026-12-02完整A/H收盘验证上一版06:00判断；隔夜美股用于12月3日新预警。",
+  "summary": {
+    "reviewed_count": 10,
+    "exact_effective": 9,
+    "useful_but_conservative": 0,
+    "repair_upgrade": 1,
+    "underestimated_risk": 0,
+    "effective_or_useful": 10,
+    "needs_calibration": 1,
+    "main_read": "九只关键位与防守纪律完全有效；联瑞重新收回88，只升级修复观察。宏观为退潮后首日修复，组合红色门控不降低。"
+  },
+  "items": [
+    {
+      "name": "新易盛",
+      "code": "300502",
+      "morning_risk": "红色",
+      "morning_judgement": "利空",
+      "morning_close": 220.92,
+      "review_price_date": "2026-12-02",
+      "review_close": 221.98,
+      "review_move_pct": 0.48,
+      "verification": "完全有效",
+      "trigger_check": "关键位与红色/橙色纪律有效",
+      "logic_adjustment": "维持原约束"
+    },
+    {
+      "name": "澜起科技",
+      "code": "688008",
+      "morning_risk": "红色",
+      "morning_judgement": "中性偏利空",
+      "morning_close": 151.84,
+      "review_price_date": "2026-12-02",
+      "review_close": 155.16,
+      "review_move_pct": 2.19,
+      "verification": "完全有效",
+      "trigger_check": "关键位与红色/橙色纪律有效",
+      "logic_adjustment": "维持原约束"
+    },
+    {
+      "name": "绿的谐波",
+      "code": "688017",
+      "morning_risk": "红色",
+      "morning_judgement": "利空",
+      "morning_close": 290.64,
+      "review_price_date": "2026-12-02",
+      "review_close": 295.72,
+      "review_move_pct": 1.75,
+      "verification": "完全有效",
+      "trigger_check": "关键位与红色/橙色纪律有效",
+      "logic_adjustment": "维持原约束"
+    },
+    {
+      "name": "中微公司",
+      "code": "688012",
+      "morning_risk": "橙色",
+      "morning_judgement": "中性偏利空",
+      "morning_close": 275.93,
+      "review_price_date": "2026-12-02",
+      "review_close": 279.88,
+      "review_move_pct": 1.43,
+      "verification": "完全有效",
+      "trigger_check": "关键位与红色/橙色纪律有效",
+      "logic_adjustment": "维持原约束"
+    },
+    {
+      "name": "英维克",
+      "code": "002837",
+      "morning_risk": "红色",
+      "morning_judgement": "中性偏利空",
+      "morning_close": 37.54,
+      "review_price_date": "2026-12-02",
+      "review_close": 39.12,
+      "review_move_pct": 4.21,
+      "verification": "完全有效",
+      "trigger_check": "关键位与红色/橙色纪律有效",
+      "logic_adjustment": "维持原约束"
+    },
+    {
+      "name": "宁德时代-H",
+      "code": "03750.HK",
+      "morning_risk": "橙色",
+      "morning_judgement": "中性",
+      "morning_close": 329.0,
+      "review_price_date": "2026-12-02",
+      "review_close": 323.2,
+      "review_move_pct": -1.76,
+      "verification": "完全有效",
+      "trigger_check": "关键位与红色/橙色纪律有效",
+      "logic_adjustment": "维持原约束"
+    },
+    {
+      "name": "阿里巴巴-W",
+      "code": "09988.HK",
+      "morning_risk": "橙色",
+      "morning_judgement": "中性偏利空",
+      "morning_close": 87.35,
+      "review_price_date": "2026-12-02",
+      "review_close": 86.7,
+      "review_move_pct": -0.74,
+      "verification": "完全有效",
+      "trigger_check": "关键位与红色/橙色纪律有效",
+      "logic_adjustment": "维持原约束"
+    },
+    {
+      "name": "雅克科技",
+      "code": "002409",
+      "morning_risk": "红色",
+      "morning_judgement": "中性偏利空",
+      "morning_close": 89.7,
+      "review_price_date": "2026-12-02",
+      "review_close": 93.1,
+      "review_move_pct": 3.79,
+      "verification": "完全有效",
+      "trigger_check": "关键位与红色/橙色纪律有效",
+      "logic_adjustment": "维持原约束"
+    },
+    {
+      "name": "联瑞新材",
+      "code": "688300",
+      "morning_risk": "红色",
+      "morning_judgement": "利空",
+      "morning_close": 87.91,
+      "review_price_date": "2026-12-02",
+      "review_close": 90.88,
+      "review_move_pct": 3.38,
+      "verification": "修复有效需上调观察",
+      "trigger_check": "重新收回88",
+      "logic_adjustment": "只升级修复观察，至少等待下一完整交易日守位"
+    },
+    {
+      "name": "铖昌科技",
+      "code": "001270",
+      "morning_risk": "红色",
+      "morning_judgement": "中性偏利空",
+      "morning_close": 76.31,
+      "review_price_date": "2026-12-02",
+      "review_close": 80.89,
+      "review_move_pct": 6.0,
+      "verification": "完全有效",
+      "trigger_check": "关键位与红色/橙色纪律有效",
+      "logic_adjustment": "维持原约束"
+    }
+  ],
+  "logic_corrections": [
+    "宽度和封板率修复，但晋级率18.5%仍低，状态升至S3而非进攻。",
+    "联瑞收回88仅属首日修复，转债异常与关联集中风险不变。",
+    "宁德注销回购强于激励回购，但H股仓位仍需价格确认。"
+  ]
+}
