@@ -13832,12 +13832,12 @@
     }
   ],
   "sync": {
-    "run_id": "favorites_20261201",
+    "run_id": "favorites_20261202",
     "status": "processing_pending",
     "scan_status": "complete",
     "previous_ai_count": 196,
-    "scanned_at": "2026-12-01 11:10 +08:00",
-    "selected_new": 0,
+    "scanned_at": "2026-12-02 11:26 +08:00",
+    "selected_new": 1,
     "merged_new": 0,
     "failed": 1,
     "pending_ids": [
@@ -13847,7 +13847,8 @@
       "7709393943436196187",
       "7713433567828692260",
       "7713513960226300594",
-      "7690181737237761315"
+      "7690181737237761315",
+      "7714371319617326355"
     ]
   }
 }

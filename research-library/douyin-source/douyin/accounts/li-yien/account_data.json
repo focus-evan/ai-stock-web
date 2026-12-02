@@ -8603,14 +8603,15 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261201",
+    "run_id": "daily_20261202",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-01 11:01 +08:00",
-    "latest_observed_id": "7713814468967675752",
+    "scanned_at": "2026-12-02 11:04 +08:00",
+    "latest_observed_id": "7714194877806620003",
     "pending_ids": [
       "7711584660527009251",
-      "7713814468967675752"
+      "7713814468967675752",
+      "7714194877806620003"
     ],
     "blocked_ids": [],
     "excluded_ids": [],

@@ -9088,10 +9088,10 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261201",
+    "run_id": "daily_20261202",
     "status": "partial",
     "scan_status": "partial",
-    "scanned_at": "2026-12-01 11:01 +08:00",
+    "scanned_at": "2026-12-02 11:04 +08:00",
     "latest_observed_id": "7712838370792374682",
     "pending_ids": [
       "7693818935444036809",
