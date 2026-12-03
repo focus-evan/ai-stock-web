@@ -8,7 +8,7 @@ vi.mock("#src/api/portfolio/operations", () => ({ fetchStrategyOperations: vi.fn
 	end_date: "2026-10-23",
 	is_intraday: false,
 	totals: { book_pnl: -100, ledger_trade_count: 4, accounting_repair_count: 2 },
-	accounts: [{ portfolio_id: 36, name: "连板接力旧账户", new_account_in_period: false, operation: { status: "not_scheduled", label: "旧策略未接入调度", last_scan_at: null, blocking_reasons: [], last_rejections: [] }, book: { return_pct: 0, stale: false }, ledger: { accounting_repair_count: 2 }, model: { closed_cycle_count: 0, excluded_closed_cycle_count: 1, net_pnl: null, win_rate_pct: null, note: "修复记录不计战绩" } }],
+	accounts: [{ portfolio_id: 36, name: "连板接力旧账户", new_account_in_period: false, operation: { status: "not_scheduled", label: "旧策略未接入调度", last_scan_at: null, blocking_reasons: [], last_rejections: [] }, book: { return_pct: 0, stale: false }, ledger: { accounting_repair_count: 2, verified_execution_count: 0 }, model: { closed_cycle_count: 0, excluded_closed_cycle_count: 1, net_pnl: null, win_rate_pct: null, note: "修复记录不计战绩" } }],
 } }) }));
 
 describe("operation and performance separation", () => {
@@ -23,5 +23,7 @@ describe("operation and performance separation", () => {
 		expect(screen.getByText("0 轮 / 排除 1 轮")).toBeInTheDocument();
 		expect(screen.getAllByText("暂无有效样本")).toHaveLength(2);
 		expect(screen.getByText(/其中修复记录 2 条/)).toBeInTheDocument();
+		expect(screen.getByText("暂无扫描")).toBeInTheDocument();
+		expect(screen.getByText("0 笔")).toBeInTheDocument();
 	});
 });

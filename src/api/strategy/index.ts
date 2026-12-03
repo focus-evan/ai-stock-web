@@ -1698,6 +1698,17 @@ export interface StrategyFollowPerformance {
 	latest_snapshot_date?: string | null
 }
 
+export interface FollowPriceTrial {
+	start_date: string
+	signals: number
+	evaluated: number
+	days: number
+	skipped: number
+	baseline_pct: number | null
+	capped_pct: number | null
+	delta_pp: number | null
+}
+
 export interface StrategyPerformanceMetric {
 	cluster_evidence?: {
 		policy_version: string
@@ -1709,7 +1720,7 @@ export interface StrategyPerformanceMetric {
 		regime_coverage: string[]
 	}
 	score_calibration?: { score_monotonic: boolean, reason?: string }
-	shadow_progress?: { available: boolean, observations?: number, observed_days?: number, minimum_observation_days?: number }
+	shadow_progress?: { available: boolean, observations?: number, observed_days?: number, minimum_observation_days?: number, follow_price_trial?: FollowPriceTrial }
 	forward_sample_count?: number
 	origin_counts?: Record<string, number>
 	win_rate_ci95_pct?: [number, number] | null

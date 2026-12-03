@@ -10,12 +10,7 @@ import type {
 import type { ColumnsType } from "antd/es/table";
 import {
 	createPortfolio,
-	fetchFollowList,
-	fetchPortfolioDetail,
 	fetchPortfolioList,
-	fetchPortfolioPerformance,
-	fetchPortfolioTrades,
-	fetchStockPnl,
 	settlePortfolio,
 	toggleAutoTrade,
 	triggerFollowRecommendation,
@@ -71,6 +66,7 @@ import {
 	Typography,
 } from "antd";
 import { useCallback, useEffect, useState } from "react";
+import usePortfolioAccount from "./use-portfolio-account";
 import "#src/pages/short-term-strategy/strategy-visuals.css";
 
 const { Title, Text } = Typography;
@@ -178,7 +174,7 @@ function FollowStockCard({ stock }: { stock: FollowStock }) {
 			>
 				<Row gutter={8} style={{ marginBottom: 8 }}>
 					<Col span={8}>
-						<Statistic title="现价" value={stock.current_price} precision={2} valueStyle={{ fontSize: 14 }} />
+						<Statistic title="生成时参考价" value={stock.current_price} precision={2} valueStyle={{ fontSize: 14 }} />
 					</Col>
 					<Col span={8}>
 						<Statistic
@@ -274,10 +270,11 @@ function FollowSection({ followList, followLoading, onTrigger }: {
 										</Col>
 										<Col span={8}>
 											<div style={{ textAlign: "center" }}>
-												<Text type="secondary">信心评分</Text>
+												<Text type="secondary">模型信心评分</Text>
 												<Progress
 													type="circle"
 													percent={follow.confidence_score}
+													format={() => `${follow.confidence_score} 分`}
 													size={80}
 													strokeColor={confidenceColor(follow.confidence_score)}
 												/>
@@ -381,13 +378,6 @@ export default function PortfolioDashboard() {
 	const [loading, setLoading] = useState(false);
 	const [portfolios, setPortfolios] = useState<PortfolioConfig[]>([]);
 	const [selectedId, setSelectedId] = useState<number | null>(null);
-	const [detail, setDetail] = useState<{
-		quality_audit?: { data_quality_passed: boolean, data_quality_issues: string[] }
-		portfolio: PortfolioConfig
-		positions: PortfolioPosition[]
-		recent_trades: PortfolioTrade[]
-	} | null>(null);
-	const [performance, setPerformance] = useState<DailySummary[]>([]);
 	const [createModalOpen, setCreateModalOpen] = useState(false);
 	const [creating, setCreating] = useState(false);
 	const [triggering, setTriggering] = useState(false);
@@ -395,17 +385,11 @@ export default function PortfolioDashboard() {
 	const [error, setError] = useState<string | null>(null);
 
 	// 交易记录分页状态
-	const [trades, setTrades] = useState<PortfolioTrade[]>([]);
-	const [tradesTotal, setTradesTotal] = useState(0);
 	const [tradesPage, setTradesPage] = useState(1);
 	const [tradesPageSize, setTradesPageSize] = useState(20);
-
-	// 个股盈亏汇总状态
-	const [stockPnl, setStockPnl] = useState<StockPnlItem[]>([]);
-
-	// 跟投建议状态
-	const [followList, setFollowList] = useState<FollowRecommendation[]>([]);
-	const [followLoading, setFollowLoading] = useState(false);
+	const [generatingFollow, setGeneratingFollow] = useState(false);
+	const account = usePortfolioAccount(selectedId, tradesPage, tradesPageSize);
+	const { detail, performance, trades, tradesTotal, stockPnl, followList } = account;
 
 	// ==================== 数据加载 ====================
 
@@ -416,10 +400,7 @@ export default function PortfolioDashboard() {
 			const res = await fetchPortfolioList();
 			if (res.status === "success") {
 				setPortfolios(res.data.portfolios);
-				// 默认选中第一个
-				if (res.data.portfolios.length > 0 && !selectedId) {
-					setSelectedId(res.data.portfolios[0]!.id);
-				}
+				setSelectedId(current => res.data.portfolios.some(p => p.id === current) ? current : res.data.portfolios[0]?.id ?? null);
 			}
 		}
 		catch (err: any) {
@@ -428,81 +409,16 @@ export default function PortfolioDashboard() {
 		finally {
 			setLoading(false);
 		}
-	}, [selectedId]);
-
-	const loadDetail = useCallback(async (id: number) => {
-		try {
-			const [detailRes, perfRes] = await Promise.all([
-				fetchPortfolioDetail(id),
-				fetchPortfolioPerformance(id, 60),
-			]);
-			if (detailRes.status === "success") {
-				setDetail(detailRes.data);
-			}
-			if (perfRes.status === "success") {
-				setPerformance(perfRes.data.performance);
-			}
-		}
-		catch (err: any) {
-			message.error(err?.message || "获取组合详情失败");
-		}
-	}, []);
-
-	const loadTrades = useCallback(async (id: number, page: number = 1, pageSize: number = 20) => {
-		try {
-			const res = await fetchPortfolioTrades(id, page, pageSize);
-			if (res.status === "success") {
-				setTrades(res.data.trades);
-				setTradesTotal(res.data.total);
-				setTradesPage(res.data.page);
-			}
-		}
-		catch (err: any) {
-			console.error("Load trades error:", err);
-		}
-	}, []);
-
-	const loadStockPnl = useCallback(async (id: number) => {
-		try {
-			const res = await fetchStockPnl(id);
-			if (res.status === "success") {
-				setStockPnl(res.data.stock_pnl);
-			}
-		}
-		catch (err: any) {
-			console.error("Load stock PnL error:", err);
-		}
-	}, []);
-
-	const loadFollowList = useCallback(async (id: number) => {
-		setFollowLoading(true);
-		try {
-			const res = await fetchFollowList({ portfolio_id: id, limit: 10 });
-			if (res.status === "success") {
-				setFollowList(res.data.recommendations);
-			}
-		}
-		catch (err: any) {
-			console.error("Load follow list error:", err);
-		}
-		finally {
-			setFollowLoading(false);
-		}
 	}, []);
 
 	useEffect(() => {
 		loadPortfolios();
 	}, [loadPortfolios]);
 
-	useEffect(() => {
-		if (selectedId) {
-			loadDetail(selectedId);
-			setTradesPage(1);
-			loadTrades(selectedId, 1, tradesPageSize);
-			loadStockPnl(selectedId);
-			loadFollowList(selectedId);
-		}
-	}, [selectedId, loadDetail, loadTrades, loadStockPnl, loadFollowList, tradesPageSize]);
+	const selectAccount = (id: number) => {
+		setSelectedId(id);
+		setTradesPage(1);
+	};
 
 	// ==================== 操作回调 ====================
 
@@ -519,7 +435,7 @@ export default function PortfolioDashboard() {
 				setCreateModalOpen(false);
 				await loadPortfolios();
 				if (res.portfolio_id) {
-					setSelectedId(res.portfolio_id);
+					selectAccount(res.portfolio_id);
 				}
 			}
 			else {
@@ -542,7 +458,7 @@ export default function PortfolioDashboard() {
 			const res = await triggerRebalance(selectedId);
 			if (res.status === "success") {
 				message.success(`调仓完成，交易${res.trade_count || 0}笔`);
-				await loadDetail(selectedId);
+				await account.refresh();
 			}
 			else {
 				message.warning(res.message || "调仓跳过");
@@ -566,7 +482,7 @@ export default function PortfolioDashboard() {
 				message.success(
 					`结算完成！总资产: ${res.total_asset?.toLocaleString()}元，累计收益: ${res.total_profit_pct?.toFixed(2)}%`,
 				);
-				await loadDetail(selectedId);
+				await account.refresh();
 				await loadPortfolios();
 			}
 			else {
@@ -588,7 +504,7 @@ export default function PortfolioDashboard() {
 		try {
 			await toggleAutoTrade(detail.portfolio.id, newState);
 			message.success(newState ? "自动交易已开启" : "自动交易已暂停");
-			await loadDetail(detail.portfolio.id);
+			await account.refresh();
 		}
 		catch (err: any) {
 			message.error(err?.message || "操作失败");
@@ -921,7 +837,7 @@ export default function PortfolioDashboard() {
 					{portfolios.length > 0 && (
 						<Select
 							value={selectedId}
-							onChange={val => setSelectedId(val)}
+							onChange={selectAccount}
 							style={{ width: 220 }}
 							options={portfolios.map(p => ({
 								value: p.id,
@@ -940,8 +856,7 @@ export default function PortfolioDashboard() {
 						icon={<ReloadOutlined />}
 						onClick={() => {
 							loadPortfolios();
-							if (selectedId)
-								loadDetail(selectedId);
+							void account.refresh();
 						}}
 						loading={loading}
 					>
@@ -951,6 +866,7 @@ export default function PortfolioDashboard() {
 			</div>
 
 			<StrategyOperationsPanel />
+			{account.failed && <Alert type="error" showIcon message={`本组合资料读取失败：${account.failed}`} action={<Button onClick={() => void account.refresh()}>重新读取</Button>} />}
 			<PortfolioAuditPanel />
 			<Collapse
 				style={{ marginBottom: 20 }}
@@ -1301,6 +1217,7 @@ export default function PortfolioDashboard() {
 								>
 									<Table<PortfolioTrade>
 										columns={tradeColumns}
+										loading={account.tradesLoading}
 										dataSource={trades}
 										rowKey={r => `${r.trade_date}-${r.stock_code}-${r.direction}-${r.created_at}`}
 										size="small"
@@ -1314,8 +1231,6 @@ export default function PortfolioDashboard() {
 											onChange: (p, ps) => {
 												setTradesPage(p);
 												setTradesPageSize(ps);
-												if (selectedId)
-													loadTrades(selectedId, p, ps);
 											},
 										}}
 										scroll={{ x: 1000 }}
@@ -1325,21 +1240,26 @@ export default function PortfolioDashboard() {
 								{/* ==================== 跟投建议 ==================== */}
 								<FollowSection
 									followList={followList}
-									followLoading={followLoading}
+									followLoading={account.followLoading || generatingFollow}
 									onTrigger={async () => {
 										if (!selectedId)
 											return;
-										setFollowLoading(true);
+										setGeneratingFollow(true);
 										try {
-											await triggerFollowRecommendation(selectedId);
-											message.success("跟投建议已生成");
-											await loadFollowList(selectedId);
+											const response = await triggerFollowRecommendation(selectedId);
+											if (response.status === "success") {
+												message.success("跟投建议已生成");
+												await account.refreshFollow();
+											}
+											else {
+												message.warning(response.message || "本次未生成跟投建议");
+											}
 										}
 										catch (e: any) {
 											message.error(e?.message || "生成失败");
 										}
 										finally {
-											setFollowLoading(false);
+											setGeneratingFollow(false);
 										}
 									}}
 								/>

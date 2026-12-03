@@ -45,6 +45,7 @@ import {
 	Typography,
 } from "antd";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import FollowPriceTrialPanel from "./follow-price-trial";
 import "#src/pages/short-term-strategy/strategy-visuals.css";
 
 const { Paragraph, Text, Title } = Typography;
@@ -213,6 +214,9 @@ function SkillTacticsPerformancePanel({ strategyType }: { strategyType: SkillTac
 				<Col xs={12} md={6}><Card size="small"><Statistic title="信号平均收益" value={item.trade.avg_return_pct ?? "未验证"} suffix={item.trade.avg_return_pct == null ? undefined : "%"} precision={2} /></Card></Col>
 				<Col xs={12} md={6}><Card size="small"><Statistic title="最近10笔平均" value={item.trade.recent_avg_return_pct ?? "未验证"} suffix={item.trade.recent_avg_return_pct == null ? undefined : "%"} precision={2} /></Card></Col>
 			</Row>
+			{item.strategy_type === "a_share_leader_tactics" && item.trade.shadow_progress?.follow_price_trial && (
+				<FollowPriceTrialPanel trial={item.trade.shadow_progress.follow_price_trial} />
+			)}
 			<Card
 				size="small"
 				title={(

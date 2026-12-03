@@ -46,7 +46,7 @@ export default function StrategyOperationsPanel() {
 					loading={loading}
 					dataSource={data?.accounts || []}
 					size="small"
-					scroll={{ x: 1180 }}
+					scroll={{ x: 1480 }}
 					pagination={{ pageSize: 8 }}
 					expandable={{ expandedRowRender: row => (
 						<Space direction="vertical">
@@ -80,6 +80,8 @@ export default function StrategyOperationsPanel() {
 							</>
 						) },
 						{ title: "运行状态", width: 230, render: (_, row) => <Tag color={row.operation.status === "waiting_trigger" ? "blue" : "orange"} style={{ whiteSpace: "normal" }}>{row.operation.label}</Tag> },
+						{ title: "最近扫描 · 入围 / 候选", render: (_, row) => row.operation.last_scan_at ? `${row.operation.executable_candidate_count} / ${row.operation.candidate_count}` : "暂无扫描" },
+						{ title: "本期有盘口证据的成交", render: (_, row) => `${row.ledger.verified_execution_count} 笔` },
 						{ title: "本期账面收益", render: (_, row) => row.book.return_pct == null ? "缺少净值基点" : `${metric(row.book.return_pct, "%")}${row.book.stale ? "（记录未齐）" : ""}` },
 						{ title: "核验后完整轮次", render: (_, row) => `${row.model.closed_cycle_count} 轮 / 排除 ${row.model.excluded_closed_cycle_count} 轮` },
 						{ title: "完整轮次净损益", render: (_, row) => metric(row.model.net_pnl, "元") },
