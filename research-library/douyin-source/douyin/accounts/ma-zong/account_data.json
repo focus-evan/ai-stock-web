@@ -44868,10 +44868,10 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261202",
+    "run_id": "daily_20261203",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-02 11:04 +08:00",
+    "scanned_at": "2026-12-03 11:04 +08:00",
     "latest_observed_id": "7714537124927106746",
     "pending_ids": [
       "7704330918665047781",
@@ -44924,7 +44924,7 @@
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 3,
-    "failed": 2
+    "merged_new": 0,
+    "failed": 1
   }
 }

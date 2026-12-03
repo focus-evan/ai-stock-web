@@ -8603,10 +8603,10 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261202",
+    "run_id": "daily_20261203",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-02 11:04 +08:00",
+    "scanned_at": "2026-12-03 11:04 +08:00",
     "latest_observed_id": "7714194877806620003",
     "pending_ids": [
       "7711584660527009251",
