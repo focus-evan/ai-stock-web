@@ -8,9 +8,7 @@ export default function ResearchCenter() {
 	return (
 		<section className="research-center" aria-label="研究与知识库">
 			<PageHeading
-				eyebrow="KNOWLEDGE / RESEARCH LIBRARY"
 				title="研究与知识库"
-				description="每日雷达、个股研究、策略复盘与方法沉淀"
 				actions={<Button icon={<ExportOutlined />} href={researchCatalogUrl()} target="_blank" rel="noopener">独立窗口阅读</Button>}
 			/>
 			<iframe

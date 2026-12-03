@@ -69,7 +69,7 @@ describe("strategy executed trade journal", () => {
 		expect(screen.getByText("+23.18%")).toBeInTheDocument();
 		fireEvent.click(screen.getByRole("button", { name: /expand row|展开行/i }));
 		expect(await screen.findByText("剩余持仓：0 股")).toBeInTheDocument();
-		expect(screen.getAllByText("承接转弱止盈")).toHaveLength(2);
+		expect(screen.getByText("承接转弱止盈")).toBeInTheDocument();
 	});
 
 	it("keeps absent sell fields empty for an open holding", async () => {
@@ -93,7 +93,9 @@ describe("strategy executed trade journal", () => {
 		expect(screen.getByText("价格异常 1")).toBeInTheDocument();
 		expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 		expect(screen.getByText("¥2.0000")).toBeInTheDocument();
-		expect(screen.getByText("硬性止盈：盈利245.5%")).toBeInTheDocument();
+		expect(screen.queryByText("硬性止盈：盈利245.5%")).not.toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: "卖出详情" }));
+		expect(await screen.findByText("硬性止盈：盈利245.5%")).toBeInTheDocument();
 		expect(screen.getAllByText("50,000 股")).toHaveLength(2);
 		expect(screen.getByText("盈亏待核验")).toBeInTheDocument();
 		expect(screen.queryByText("+¥117,500.00")).not.toBeInTheDocument();

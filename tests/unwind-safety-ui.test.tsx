@@ -17,7 +17,7 @@ describe("unwind safety presentation", () => {
 		expect(screen.queryByText("已登记账本整体回本")).toBeNull();
 		expect(screen.getByText(/破位观察/)).toBeTruthy();
 	});
-	it("keeps a newly triggered review visibly pending", () => {
+	it("keeps a newly triggered review visibly pending", async () => {
 		const analysis: any = {
 			diagnosis: { class: "B", label: "下行", why: "趋势" },
 			review: { triggered: true, pending: true, completed: false, reasons: ["到达复盘线"] },
@@ -25,16 +25,20 @@ describe("unwind safety presentation", () => {
 		};
 		render(<StrategyOverview plan={{} as any} analysis={analysis} />);
 		expect(screen.getByText("自动基本面评估暂不可用，稍后重试")).toBeTruthy();
-		expect(screen.getByText(/系统自动基本面评估暂时失败/)).toBeTruthy();
+		expect(screen.queryByText(/系统自动基本面评估暂时失败/)).not.toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: "查看详情" }));
+		expect(await screen.findByText(/系统自动基本面评估暂时失败/)).toBeInTheDocument();
 	});
-	it("shows the automatic daily emotion gate", () => {
+	it("shows the automatic daily emotion gate", async () => {
 		const analysis: any = {
 			diagnosis: { class: "C", label: "震荡错杀", why: "结构稳定" },
 			market_emotion: { allowed: true, status: "READY", label: "当日情绪适合解套", reason: "当天情绪中性、风险中" },
 		};
 		render(<StrategyOverview plan={{} as any} analysis={analysis} />);
 		expect(screen.getByText("当日情绪适合解套")).toBeTruthy();
-		expect(screen.getByText(/当天情绪中性/)).toBeTruthy();
+		expect(screen.queryByText(/当天情绪中性/)).not.toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: "评估依据" }));
+		expect(await screen.findByText(/当天情绪中性/)).toBeInTheDocument();
 	});
 	it("opens explicit portfolio funding controls with cash-source limitations", async () => {
 		vi.mocked(fetchUnwindPortfolioRisk).mockResolvedValue({ status: "success", data: {

@@ -4,7 +4,6 @@ import { MobileStrategyPage } from "#src/components/MobileStrategy/MobileStrateg
 const config = {
 	icon: "📊",
 	title: "量价关系",
-	subtitle: "量能验证 · 趋势共振",
 	strategyType: "volume_price",
 	fetchData: (limit = 13) => fetchVolumePriceRecommendations(limit),
 	refreshData: (limit = 13) => refreshVolumePriceRecommendations(limit),

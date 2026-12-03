@@ -3,6 +3,7 @@ import type { ColumnsType } from "antd/es/table";
 import { fetchCombinedRecommendations, refreshCombinedRecommendations } from "#src/api/strategy";
 import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import RecommendationHistory from "#src/components/RecommendationHistory";
+import { StatusNotice } from "#src/components/status-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import WatchlistModal from "#src/components/WatchlistModal";
 import WatchlistPanel from "#src/components/WatchlistPanel";
@@ -477,7 +478,7 @@ const CombinedPage: React.FC = () => {
 	if (error) {
 		return (
 			<div className="strategy-workspace" style={{ padding: 24 }}>
-				<Alert
+				<StatusNotice
 					message="加载失败"
 					description={error}
 					type="error"

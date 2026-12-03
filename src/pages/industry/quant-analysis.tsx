@@ -1,3 +1,4 @@
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { Alert, Card, Select, Space, Table, Tag, Typography } from "antd";
 import { useState } from "react";
 import { QuarterTrendChart } from "./industry-charts";
@@ -58,7 +59,7 @@ function showMetric(row: Quarter, key: typeof metrics[number][0]) {
 export default function QuantAnalysis({ analysis }: { analysis?: IndustryAnalysisBatch | null }) {
 	const [selected, setSelected] = useState<string>();
 	if (!analysis)
-		return <Alert type="info" showIcon message="该产业尚无S量化完整批次" description="产业映射和静态实力分不能替代季度财务验证。" style={{ marginBottom: 24 }} />;
+		return <Alert type="info" showIcon message="暂无完整的 S 量化批次" style={{ marginBottom: 24 }} />;
 	const company = analysis.companies.find(row => row.stock_code === selected) || analysis.companies[0];
 	return (
 		<Space className="industry-analysis-stack" direction="vertical" style={{ width: "100%", minWidth: 0, display: "flex", marginBottom: 24 }} size="middle">
@@ -78,7 +79,7 @@ export default function QuantAnalysis({ analysis }: { analysis?: IndustryAnalysi
 				)}
 			/>
 			{analysis.companies.length === 0
-				? <Alert type="warning" showIcon message="公司池尚未建立，当前产业数分未完成" description="需要先建立有来源的产业链公司映射，再拉取财务并做同行PK。" />
+				? <StatusNotice type="warning" showIcon message="公司池待建立" description="建立有来源的公司映射后，可进行财务对比。" />
 				: (
 					<>
 						<Card title="公司五维PK · 最新单季度">
@@ -129,7 +130,7 @@ export default function QuantAnalysis({ analysis }: { analysis?: IndustryAnalysi
 						</Card>
 					</>
 				)}
-			<Alert type="warning" showIcon message="数据与证据边界" description={analysis.limitations.join(" ")} />
+			{analysis.limitations.length > 0 && <DetailsButton label="数据口径">{analysis.limitations.join("\n")}</DetailsButton>}
 		</Space>
 	);
 }

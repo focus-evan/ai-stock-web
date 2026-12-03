@@ -2,8 +2,9 @@ import type { AdaptiveCandidate, AdaptiveData } from "#src/api/adaptive-confluen
 import { analyzeAdaptiveEvolution, fetchAdaptiveConfluence, freezeAdaptiveEvolution, refreshAdaptiveConfluence } from "#src/api/adaptive-confluence";
 import { BasicContent } from "#src/components/basic-content";
 import RecommendationHistory from "#src/components/RecommendationHistory";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
-import { Alert, Button, Card, Col, Descriptions, Empty, message, Row, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
+import { Button, Card, Col, Descriptions, Empty, message, Row, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
 import "#src/pages/short-term-strategy/strategy-visuals.css";
@@ -71,12 +72,12 @@ export default function AdaptiveConfluence() {
 						</Space>
 					</Col>
 				</Row>
-				<Alert type="info" showIcon message="独立模拟战法 · 正在前向验证" description="目标是提高扣费后的交易胜率与收益质量。评分用于筛选，不能当作预测胜率；样本不足时保留固定基线。未成交的上涨不计交易成功。" />
-				<Space>
+				<Space wrap>
+					<Tag color="blue">前向验证中</Tag>
 					<Tag color={data.runtime?.strategy_loop_running ? "green" : "default"}>{data.runtime?.strategy_loop_running ? "自动流程运行中" : "自动流程尚未运行"}</Tag>
-					<Text type="secondary">买入窗口 10:05—11:00 / 13:35—14:15；盘后统一复盘、自进化</Text>
+					<DetailsButton label="执行与统计规则">买入窗口 10:05—11:00、13:35—14:15。评分用于筛选，成交验证核对费用。样本不足时保留基线。</DetailsButton>
 				</Space>
-				{data.source_status?.status === "unavailable" && <Alert type="warning" showIcon message="当前数据不可用，暂停新买" description={data.source_status.reason} />}
+				{data.source_status?.status === "unavailable" && <StatusNotice type="warning" showIcon message="数据不可用，暂停买入" description={data.source_status.reason} />}
 				<Row gutter={[16, 16]}>
 					<Col xs={12} lg={6}>
 						<Card>
@@ -115,7 +116,7 @@ export default function AdaptiveConfluence() {
 						</Card>
 					</Col>
 				</Row>
-				{market?.failures?.length ? <Alert type="warning" message={market.failures.join("；")} /> : null}
+				{market?.failures?.length ? <StatusNotice type="warning" message="市场数据待核验" description={market.failures.join("\n")} /> : null}
 				<Text type="secondary">
 					推荐时间：
 					{data.generated_at || "尚未生成"}

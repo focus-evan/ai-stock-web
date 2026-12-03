@@ -16,7 +16,6 @@ import React, { useCallback, useEffect, useState } from "react";
 export interface MobileStrategyConfig {
 	icon: string
 	title: string
-	subtitle: string
 	strategyType: string
 	fetchData: (limit?: number) => Promise<any>
 	refreshData: (limit?: number) => Promise<any>
@@ -99,7 +98,6 @@ export function MobileStrategyPage({ config }: Props) {
 			<MobilePageHeader
 				icon={config.icon}
 				title={config.title}
-				subtitle={config.subtitle}
 				date={data?.trading_date}
 				count={stocks.length}
 				refreshing={refreshing}

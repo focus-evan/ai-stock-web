@@ -2,6 +2,7 @@ import type { AggCompany, AggShadowStock, AggTrack, ShadowStockAggregateResponse
 import type { ShadowDimensionItem } from "./data";
 import { fetchShadowStockAggregate } from "#src/api/shadow-stock";
 import { BasicContent } from "#src/components/basic-content";
+import { StatusNotice } from "#src/components/status-notice";
 import {
 	BankOutlined,
 	FireOutlined,
@@ -12,7 +13,6 @@ import {
 	TrophyFilled,
 } from "@ant-design/icons";
 import {
-	Alert,
 	Badge,
 	Button,
 	Card,
@@ -364,12 +364,7 @@ export default function ShadowStockAggregate() {
 							<TrophyFilled style={{ marginRight: 8, color: "#faad14" }} />
 							影子股历史聚合
 						</Title>
-						<Text type="secondary">
-							跨
-							{data.total_reports}
-							{" "}
-							次报告去重，多维度分析
-						</Text>
+						<Text type="secondary">{`${data.total_reports} 份报告`}</Text>
 					</div>
 					<Row gutter={24}>
 						<Col><Statistic title="赛道" value={data.total_tracks} valueStyle={{ color: "#fff", fontSize: 24, fontWeight: 700 }} suffix="个" /></Col>
@@ -378,10 +373,10 @@ export default function ShadowStockAggregate() {
 					</Row>
 				</div>
 
-				<Alert
+				<StatusNotice
 					type={data.listing_review?.status === "cached_or_seed_only" ? "warning" : "info"}
 					showIcon
-					message="已上市发行人已退出本页、仪表盘和每日推荐；公司别名合并后只保留最近完整快照。"
+					message={data.listing_review?.status === "cached_or_seed_only" ? "上市名录待更新" : "持股和估值为历史快照"}
 					description={data.listing_review
 						? `上市核验：${data.listing_review.checked_at ? new Date(data.listing_review.checked_at).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false }) : "名录待更新"}。已剔除 ${data.listing_review.excluded_listed_count} 条已上市记录、${data.listing_review.excluded_unidentified_count} 条主体不明记录，归并 ${data.listing_review.merged_alias_count} 条别名。其余审核进度、持股及估值仍为历史快照，估值占比不代表预期收益。`
 						: "审核进度、持股与估值仍为历史快照，估值占比不代表预期收益。"}

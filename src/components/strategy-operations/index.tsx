@@ -1,5 +1,6 @@
 import type { StrategyOperationAccount, StrategyOperations } from "#src/api/portfolio/operations";
 import { fetchStrategyOperations } from "#src/api/portfolio/operations";
+import { DetailsButton } from "#src/components/status-notice";
 import { Alert, Button, Card, Space, Table, Tag, Typography } from "antd";
 import { useCallback, useEffect, useState } from "react";
 
@@ -19,7 +20,7 @@ export default function StrategyOperationsPanel() {
 			setError("");
 		}
 		catch {
-			setError("运行诊断暂不可用，请稍后刷新。缺少数据不代表收益为零。");
+			setError("运行诊断暂不可用");
 		}
 		finally {
 			setLoading(false);
@@ -32,14 +33,14 @@ export default function StrategyOperationsPanel() {
 		<Card title="近月运行与收益" style={{ marginBottom: 20 }} extra={<Button loading={loading} onClick={() => void load()}>刷新诊断</Button>}>
 			<Space direction="vertical" style={{ width: "100%" }}>
 				{error && <Alert type="error" showIcon message={error} />}
-				<Alert
-					type="info"
-					showIcon
-					message={data ? `${data.start_date} 至 ${data.end_date}${data.is_intraday ? "（盘中）" : "（完整交易日）"}` : "正在读取统计区间"}
-					description="账面资产变化与已核验交易分开统计。历史修复流水保留对账，整轮含修复或证据不全时不计模型战绩；没有有效样本不显示0%胜率。"
-				/>
 				{data && (
-					<Typography.Text>{`在用账户账面损益：${metric(data.totals.book_pnl, "元")}；账务流水 ${data.totals.ledger_trade_count} 条，其中修复记录 ${data.totals.accounting_repair_count} 条。`}</Typography.Text>
+					<Space wrap>
+						<Typography.Text>{`${data.start_date} 至 ${data.end_date}${data.is_intraday ? "（盘中）" : ""}`}</Typography.Text>
+						<Tag>{`账面损益 ${metric(data.totals.book_pnl, "元")}`}</Tag>
+						<Tag>{`流水 ${data.totals.ledger_trade_count} 条`}</Tag>
+						<Tag>{`修复 ${data.totals.accounting_repair_count} 条`}</Tag>
+						<DetailsButton label="统计口径">账面资产变化与已核验净盈亏分别统计。修复流水保留对账，含修复或证据不全的轮次不计有效战绩。无有效样本时胜率留空。</DetailsButton>
+					</Space>
 				)}
 				<Table<StrategyOperationAccount>
 					rowKey="portfolio_id"

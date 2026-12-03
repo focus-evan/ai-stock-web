@@ -1,6 +1,6 @@
 import type { VolumeObservation, VolumeOverview } from "../src/api/market-intelligence";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { App } from "antd";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fetchVolume, refreshVolume } from "../src/api/market-intelligence";
@@ -52,13 +52,16 @@ describe("a-share turnover observations", () => {
 		mount();
 		expect(await screen.findByText("可比基准待确认")).toBeInTheDocument();
 		expect(screen.getByText("待确认")).toBeInTheDocument();
-		expect(screen.getByText("全天预估：1,400 亿元（估算）")).toBeInTheDocument();
+		expect(screen.getByText("全天预估 1,400 亿元")).toBeInTheDocument();
 		expect(screen.queryByText("相差 -50.0%")).not.toBeInTheDocument();
 	});
 	it("keeps stale results visible with an explicit update error", async () => {
 		mount({ ...base, stale: true, last_attempt: { slot: "test", status: "failed", updated_at: observation.observed_at, error: "行情延迟" } });
+		expect(await screen.findByText("量能待更新，显示上次记录")).toBeInTheDocument();
+		expect(screen.queryByText("行情延迟")).not.toBeInTheDocument();
+		const alert = screen.getByText("最近一次量能更新未完成").closest("[role=alert]")!;
+		fireEvent.click(within(alert as HTMLElement).getByRole("button", { name: "查看详情" }));
 		expect(await screen.findByText("行情延迟")).toBeInTheDocument();
-		expect(screen.getByText("当前显示的是上次量能记录，本检查点数据尚未更新")).toBeInTheDocument();
 	});
 	it("refreshes volume independently of news collection", async () => {
 		vi.mocked(refreshVolume).mockResolvedValue({ status: "completed" });

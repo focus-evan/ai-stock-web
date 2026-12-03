@@ -5,6 +5,7 @@ import type {
 } from "#src/api/strategy";
 import type { ColumnsType } from "antd/es/table";
 import { fetchStrategyPerformanceDashboard } from "#src/api/strategy";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import {
 	ArrowDownOutlined,
 	ArrowUpOutlined,
@@ -774,37 +775,30 @@ export default function StrategyPerformanceDashboard() {
 
 				{data && (
 					<Card title="简单分析报告" size="small">
-						<Alert
+						<StatusNotice
 							type={best && (best.trade.avg_return_pct ?? 0) >= 0 ? "success" : "warning"}
 							showIcon
 							message={data.analysis_report.headline}
-							description={data.analysis_report.summary}
+							description={(
+								<Space direction="vertical">
+									<Text>{data.analysis_report.summary}</Text>
+									<ul style={{ margin: 0, paddingLeft: 20 }}>
+										{[...new Set([...data.analysis_report.key_findings, ...data.analysis_report.cautions])].map(item => <li key={item}>{item}</li>)}
+									</ul>
+								</Space>
+							)}
 						/>
-						<Row gutter={[24, 12]} style={{ marginTop: 16 }}>
-							<Col xs={24} lg={12}>
-								<Text strong>怎么看</Text>
-								<ul style={{ margin: "8px 0 0", paddingLeft: 20 }}>
-									{data.analysis_report.key_findings.map(item => <li key={item}><Text>{item}</Text></li>)}
-								</ul>
-							</Col>
-							<Col xs={24} lg={12}>
-								<Text strong type="warning">需要注意</Text>
-								<ul style={{ margin: "8px 0 0", paddingLeft: 20 }}>
-									{data.analysis_report.cautions.map(item => <li key={item}><Text type="secondary">{item}</Text></li>)}
-								</ul>
-							</Col>
-						</Row>
 					</Card>
 				)}
 
 				{data && !best && (
-					<Alert
+					<StatusNotice
 						type="warning"
 						showIcon
-						message="当前无可放心跟投战法"
+						message="暂无可跟投战法 · 保持现金"
 						description={statisticalBest
-							? `统计第一是${statisticalBest.strategy_name}，但仍未同时通过净收益、模拟账户、回撤和数据质量硬门槛；本轮建议保持现金。`
-							: "所有战法仍在积累可信样本，本轮建议保持现金。"}
+							? `${statisticalBest.strategy_name}统计排名第一，仍有净收益、账户、回撤或数据质量条件待通过。`
+							: "当前仍在积累可核验的成交样本。"}
 					/>
 				)}
 
@@ -859,11 +853,14 @@ export default function StrategyPerformanceDashboard() {
 							<Col xs={12} lg={6}><Card className="app-metric-card" size="small"><Statistic title="禁用跟投" value={data.disabled_strategy_count} suffix="个战法" prefix={<WarningOutlined />} valueStyle={{ color: data.disabled_strategy_count > 0 ? "#cf1322" : undefined }} /></Card></Col>
 							<Col xs={12} lg={6}><Card className="app-metric-card" size="small"><Statistic title="验证不足 · 观察中" value={data.observe_strategy_count ?? data.strategies.filter(item => item.trust_status === "observe").length} suffix="个战法" prefix={<ClockCircleOutlined />} /></Card></Col>
 						</Row>
-						<Alert type="info" showIcon message={`成熟推荐样本 ${data.total_trade_samples} 个，其中前向留存 ${data.total_forward_samples ?? 0} 个。其余为历史研究样本；推荐收益不等于实际成交收益，跟投仍需独立账户验证。`} />
+						<Space wrap>
+							<Tag>{`成熟推荐样本 ${data.total_trade_samples} 个`}</Tag>
+							<Tag>{`前向留存 ${data.total_forward_samples ?? 0} 个`}</Tag>
+						</Space>
 
 						<Row gutter={[16, 16]}>
 							<Col xs={24} xl={14}>
-								<Card title="统计排名（不等于可跟投）" extra={<Tag color="gold">金色为统计第一</Tag>}>
+								<Card title="统计排名" extra={<DetailsButton label="排名口径">金色为统计第一。推荐收益采用信号结算口径，跟投资格另核验模拟成交和账户数据。</DetailsButton>}>
 									<ReactECharts option={rankingOption} style={{ height: 390 }} />
 								</Card>
 							</Col>
@@ -878,20 +875,8 @@ export default function StrategyPerformanceDashboard() {
 
 						<Card
 							title="每周自我进化轨迹"
-							extra={(
-								<Space wrap>
-									<Tag icon={<ClockCircleOutlined />}>分析日志按周聚合</Tag>
-									<Tag color="blue">格内数字为到期/分析新增样本</Tag>
-									<Tag icon={<WarningOutlined />} color="gold">“已分析”不等于参数已更新</Tag>
-								</Space>
-							)}
+							extra={<DetailsButton label="图例">格内数字为到期或新增分析样本。灰色表示该周无新到期样本。实际应用参数或回滚时标记为“已进化”。</DetailsButton>}
 						>
-							<Alert
-								type="info"
-								showIcon
-								message="灰色只表示该自然周没有新到期样本，不代表该战法累计样本为 0；累计数量请看下方“成熟样本”列。"
-								style={{ marginBottom: 12 }}
-							/>
 							<ReactECharts
 								option={evolutionHeatmapOption}
 								style={{ height: Math.max(460, data.strategies.length * 32 + 120) }}
@@ -918,29 +903,24 @@ export default function StrategyPerformanceDashboard() {
 							/>
 						</Card>
 
-						<Alert
-							type="info"
-							showIcon
-							message="判定口径"
-							description={(
-								<Space direction="vertical" size={2}>
-									<Text>{data.methodology.ranking}</Text>
-									{data.methodology.trust_admission && <Text>{data.methodology.trust_admission}</Text>}
-									<Text>{data.methodology.drawdown_basis}</Text>
-									<Text>{data.methodology.recent_basis}</Text>
-									<Text>
-										{data.methodology.weekly_basis}
-										；只有实际应用新参数或回滚才标记为“已进化”。
-									</Text>
-									<Text type="secondary">
-										原始收益是历史结算结果；跟投资格已额外扣除
-										{" "}
-										{data.methodology.estimated_round_trip_cost_pct ?? 0.25}
-										%估算往返成本，并核验模拟账户和异常成交。
-									</Text>
-								</Space>
-							)}
-						/>
+						<DetailsButton label="判定口径">
+							<Space direction="vertical" size={2}>
+								<Text>{data.methodology.ranking}</Text>
+								{data.methodology.trust_admission && <Text>{data.methodology.trust_admission}</Text>}
+								<Text>{data.methodology.drawdown_basis}</Text>
+								<Text>{data.methodology.recent_basis}</Text>
+								<Text>
+									{data.methodology.weekly_basis}
+									；只有实际应用新参数或回滚才标记为“已进化”。
+								</Text>
+								<Text type="secondary">
+									原始收益是历史结算结果；跟投资格已额外扣除
+									{" "}
+									{data.methodology.estimated_round_trip_cost_pct ?? 0.25}
+									%估算往返成本，并核验模拟账户和异常成交。
+								</Text>
+							</Space>
+						</DetailsButton>
 					</>
 				)}
 			</Space>

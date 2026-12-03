@@ -1,7 +1,8 @@
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { useUserStore } from "#src/store/user";
 import { ReloadOutlined } from "@ant-design/icons";
 import { useQueries } from "@tanstack/react-query";
-import { Alert, Button, Space, Tag, theme, Typography } from "antd";
+import { Button, Space, Tag, theme, Typography } from "antd";
 import { useEffect, useState } from "react";
 import StrategyBuyAlerts from "../strategy-buy-alerts";
 import { beijingTradeDate, loadTacticTradeCycles, SHORT_TERM_TACTICS, showTradeAlertsOnPath, todayTradeAlerts } from "./data";
@@ -54,7 +55,7 @@ function LiveTradeAlerts({ userId }: { userId: string }) {
 					<Button size="small" icon={<ReloadOutlined />} loading={fetching} onClick={() => results.forEach(result => void result.refetch())}>刷新成交</Button>
 				</Space>
 			</Space>
-			{failed.length > 0 && <Alert type="warning" showIcon style={{ marginTop: 8, marginBottom: 12 }} message={`${failed.join("、")}更新失败`} description="该战法暂时保留上次成功读取的当天记录，可能有新成交未显示，请重试。" />}
+			{failed.length > 0 && <StatusNotice type="warning" showIcon style={{ marginTop: 8, marginBottom: 12 }} message={`${failed.join("、")}更新失败`} description="显示上次读取的成交记录。" />}
 			<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 460px), 1fr))", gap: 12 }} aria-live="polite" aria-relevant="additions text">
 				{events.map(({ id, tactic, cycle, execution }) => (
 					<article key={id} style={{ padding: "12px 16px", background: token.colorBgContainer, border: `1px solid ${token.colorErrorBorder}`, borderRadius: 8 }}>
@@ -108,7 +109,7 @@ function LiveTradeAlerts({ userId }: { userId: string }) {
 						{(execution.verification_status !== "verified" || cycle.verification_status !== "verified") && (
 							<div style={{ marginTop: 6 }}>
 								<Tag color="orange">{cycle.verification_status === "repaired" ? "账目已修复，不计战绩" : "成交数据待核验"}</Tag>
-								<Text type="secondary">{execution.verification_issue || cycle.verification_issues.join("；") || "成交记录缺少完整证据"}</Text>
+								<DetailsButton label="核验详情">{execution.verification_issue || cycle.verification_issues.join("\n") || "成交记录缺少完整证据"}</DetailsButton>
 							</div>
 						)}
 					</article>

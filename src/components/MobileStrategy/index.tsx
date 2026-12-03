@@ -1,4 +1,5 @@
 import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
+import { DetailsButton } from "#src/components/status-notice";
 import { ReloadOutlined } from "@ant-design/icons";
 import {
 	Badge,
@@ -66,7 +67,6 @@ export function MobilePageSkeleton() {
 interface MobilePageHeaderProps {
 	icon: React.ReactNode
 	title: string
-	subtitle?: string
 	date?: string
 	count?: number
 	refreshing: boolean
@@ -77,7 +77,6 @@ interface MobilePageHeaderProps {
 export function MobilePageHeader({
 	icon,
 	title,
-	subtitle,
 	date,
 	count,
 	refreshing,
@@ -106,11 +105,6 @@ export function MobilePageHeader({
 							/>
 						)}
 					</Space>
-					{subtitle && (
-						<Text style={{ fontSize: 12, color: "rgba(255,255,255,0.76)", display: "block", marginTop: 4, marginLeft: 30 }}>
-							{subtitle}
-						</Text>
-					)}
 					{date && (
 						<Tag
 							style={{ marginTop: 8, marginLeft: 30, fontSize: 12, background: "rgba(255,255,255,0.12)", color: "#fff", borderColor: "rgba(255,255,255,0.2)" }}
@@ -393,12 +387,10 @@ export function MobileAlertBanner({ type, message, description }: MobileAlertBan
 			borderRadius: 10,
 		}}
 		>
-			<Text strong style={{ color: c.text, display: "block", fontSize: 13 }}>{message}</Text>
-			{description && (
-				<Text style={{ color: c.text, fontSize: 12, marginTop: 4, display: "block", opacity: 0.8 }}>
-					{description}
-				</Text>
-			)}
+			<Space wrap>
+				<Text strong style={{ color: c.text, fontSize: 13 }}>{message}</Text>
+				{description && <DetailsButton>{description}</DetailsButton>}
+			</Space>
 		</div>
 	);
 }

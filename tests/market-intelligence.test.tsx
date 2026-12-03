@@ -44,8 +44,8 @@ describe("daily intelligence reader", () => {
 	});
 	it("shows coverage failures instead of pretending the report is complete", async () => {
 		mount();
-		expect(await screen.findByText(/1 个来源抓取失败/)).toBeInTheDocument();
-		fireEvent.click(screen.getByRole("tab", { name: "信息源与抓取状态" }));
+		expect(await screen.findByText(/1 个来源失败/)).toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: "查看来源" }));
 		expect(await screen.findByRole("switch", { name: "启用央行" })).toBeDisabled();
 	});
 	it("keeps original articles readable when AI fails", async () => {

@@ -7,8 +7,8 @@ import {
 } from "#src/api/strategy";
 
 import RecommendationHistory from "#src/components/RecommendationHistory";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import {
-	AlertOutlined,
 	CheckCircleOutlined,
 	ClockCircleOutlined,
 	CrownOutlined,
@@ -22,7 +22,6 @@ import {
 	ThunderboltOutlined,
 } from "@ant-design/icons";
 import {
-	Alert,
 	Badge,
 	Button,
 	Card,
@@ -662,7 +661,7 @@ export function FollowPanel({
 			</div>
 
 			{latest.risk_warning && (
-				<Alert style={{ marginBottom: 16 }} type="warning" showIcon message={<Text strong>风险提示</Text>} description={latest.risk_warning} />
+				<StatusNotice style={{ marginBottom: 16 }} type="warning" showIcon message="风险待核验" description={latest.risk_warning} />
 			)}
 
 			<Card
@@ -738,7 +737,7 @@ export function FollowPanel({
 					),
 					children: (
 						<Space direction="vertical" size={16} style={{ width: "100%" }}>
-							{latest.market_overview ? <Alert type="info" showIcon icon={<AlertOutlined />} message="市场概览" description={latest.market_overview} /> : null}
+							{latest.market_overview ? <DetailsButton label="市场概览">{latest.market_overview}</DetailsButton> : null}
 							{latest.strategy_summary ? <Card size="small" title="完整策略研判"><div style={{ whiteSpace: "pre-wrap", lineHeight: 1.8 }}>{latest.strategy_summary}</div></Card> : null}
 							{extraSections}
 							<Card title="全部个股信号">

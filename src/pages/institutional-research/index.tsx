@@ -3,6 +3,7 @@ import { backfillFocusResearch, backfillInstitutionalResearch, backfillPublicRes
 import { BasicContent } from "#src/components/basic-content";
 import { impactBiasColor, impactBiasLabel, ImpactCard } from "#src/components/institutional-holding-evidence/ImpactCard";
 import { PageHeading } from "#src/components/page-heading";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { useUserStore } from "#src/store/user";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, App, Button, Card, Checkbox, Col, Descriptions, Drawer, Empty, Input, List, Row, Select, Space, Spin, Statistic, Table, Tabs, Tag, Typography } from "antd";
@@ -143,8 +144,7 @@ function AccountResearchPage({ username }: { username: string }) {
 			: r.holding_impacts?.length
 				? (
 					<>
-						<Space wrap>{r.holding_impacts.map(i => <Tag key={`${i.symbol}-${i.relation}`} color={impactBiasColor(i)} title={i.net_bias?.reason}>{`${i.name} · ${impactBiasLabel(i)}`}</Tag>)}</Space>
-						<Paragraph ellipsis={{ rows: 2 }} style={{ marginTop: 8, marginBottom: 0 }}>{r.holding_impacts[0].net_bias?.reason || r.holding_impacts[0].mechanism}</Paragraph>
+						<Space wrap>{r.holding_impacts.map(i => <Tag key={`${i.symbol}-${i.relation}`} color={impactBiasColor(i)}>{`${i.name} · ${impactBiasLabel(i)}`}</Tag>)}</Space>
 						<Button type="link" onClick={() => setSelected(r.id)}>查看偏向、依据与反转条件</Button>
 					</>
 				)
@@ -181,9 +181,7 @@ function AccountResearchPage({ username }: { username: string }) {
 		<BasicContent>
 			<Space direction="vertical" size="large" style={{ width: "100%" }}>
 				<PageHeading
-					eyebrow="RESEARCH / INSTITUTIONAL VIEWS"
 					title="机构观点与消息"
-					description="汇集公开研报与新闻观点，核验来源并跟踪持仓影响"
 					actions={(
 						<Space wrap>
 							<Button onClick={() => client.invalidateQueries({ queryKey: overviewKey })}>刷新页面</Button>
@@ -204,7 +202,7 @@ function AccountResearchPage({ username }: { username: string }) {
 						</Space>
 					)}
 				/>
-				{query.isError && <Alert type="error" showIcon message="机构研究数据暂不可用" description={summary ? "补充资料读取失败，可以继续阅读已载入的报告。" : "请刷新重试。"} />}
+				{query.isError && <Alert type="error" showIcon message={summary ? "补充资料读取失败" : "机构研究数据暂不可用"} action={<Button onClick={() => query.refetch()}>重试</Button>} />}
 				<Tabs
 					activeKey={tab}
 					onChange={setTab}
@@ -214,9 +212,8 @@ function AccountResearchPage({ username }: { username: string }) {
 							: (
 								<Space direction="vertical" style={{ width: "100%" }}>
 									<Text type="secondary">
-										读取当前账号自选盯盘中尚未清仓、股数大于0的持仓；同步于
+										持仓同步于
 										{stamp(data.holdings_as_of)}
-										。影响方向是研究判断，等待业务数据确认。
 									</Text>
 									{data.holdings_status !== "ok"
 										? <Alert type="error" message="持仓读取失败，无法判断影响范围" />
@@ -236,11 +233,10 @@ function AccountResearchPage({ username }: { username: string }) {
 																	</Tag>
 																)}
 															>
-																{h.impacts.length ? h.impacts.map(impactCard) : <Text type="secondary">近48小时已采集资料中未发现匹配；不等于没有风险。</Text>}
+																{h.impacts.length ? h.impacts.map(impactCard) : <Text type="secondary">近48小时暂无匹配资料</Text>}
 																{!!h.recent_focus_impacts?.length && (
 																	<>
 																		<Title level={5}>最近核验的重点观点（历史参考）</Title>
-																		<Text type="secondary">按实际披露日期排列，不表示今日新增或观点仍然有效。</Text>
 																		{h.recent_focus_impacts.map(impactCard)}
 																	</>
 																)}
@@ -289,13 +285,7 @@ function AccountResearchPage({ username }: { username: string }) {
 									{admin && <Button disabled={starting || latest?.status === "running" || (!!institution && groupFor(institution) !== "focus")} onClick={() => refresh("associations")}>更新近30天持仓关联</Button>}
 									{admin && <Button disabled={starting || latest?.status === "running" || (!!institution && groupFor(institution) !== "focus")} onClick={() => refresh("public")}>{institution ? `补采${names[institution]}近30天公开资料` : "补采重点机构近30天公开资料"}</Button>}
 								</Space>
-								<Text type="secondary">研报、公开观点和新闻消息全部展示，按发布时间排序；待核验内容保留标记，新闻事实不计观点命中率。</Text>
-								<Text type="secondary">
-									最多展示最近
-									{summary?.record_limit ?? "—"}
-									{" "}
-									篇。1/5/20/60 个交易日分别观察；未到期不计失败，缺失行情不填零。
-								</Text>
+								{summary && <DetailsButton label="研报口径">{`最近 ${summary.record_limit} 篇按发布时间排序。新闻事实不计命中率。分别观察 1/5/20/60 个交易日，缺失行情及未到期样本不计入统计。\n${summary.coverage_note || ""}`}</DetailsButton>}
 								<Table
 									rowKey="id"
 									columns={columns}
@@ -318,7 +308,7 @@ function AccountResearchPage({ username }: { username: string }) {
 							? sectionStatus
 							: (
 								<Space direction="vertical" style={{ width: "100%" }}>
-									<Alert type="warning" showIcon message="仅统计已核验、有明确方向且观察到期的报告；看多与看空、历史补录与事前留档分开。匹配不代表因果或可交易收益。" />
+									<DetailsButton label="匹配度口径">统计对象为已核验、方向明确且观察到期的报告，按方向和留档类型分组。PDF 与公开目录交叉核验，按公开收录日后首个交易日开盘观察。</DetailsButton>
 									<Select aria-label="来源分组" style={{ width: 230 }} value={sourceGroup} onChange={sourceGroup => changeFilters({ sourceGroup })} options={[{ value: "", label: "全部来源（分组显示）" }, { value: "focus", label: "11家重点机构" }, { value: "supplemental", label: "补充公开源" }]} />
 									<Title level={5}>样本覆盖与数据缺口</Title>
 									<Table
@@ -339,7 +329,6 @@ function AccountResearchPage({ username }: { username: string }) {
 										]}
 									/>
 									<Title level={5}>已到期窗口的走势匹配</Title>
-									<Text type="secondary">公开PDF与目录交叉核验；目录收录日可能晚于原文落款，按收录日后首个交易日开盘保守观察。短窗口匹配不能代替原评级完整期限的检验。</Text>
 									<Table
 										rowKey={r => `${r.institution}-${r.direction}-${r.sessions}-${r.cohort}-${r.direction_basis}-${r.evidence_level}-${r.publication_basis}`}
 										dataSource={data.scorecards.filter(r => !sourceGroup || groupFor(r.institution) === sourceGroup)}
@@ -375,7 +364,7 @@ function AccountResearchPage({ username }: { username: string }) {
 											return (
 												<>
 													<Tag>{s.group === "supplemental" ? "历史公开原文补采" : state ? statusNames[state.status] || state.status : "尚未采集"}</Tag>
-													<Text type="secondary">{state?.errors?.join("；")}</Text>
+													{!!state?.errors?.length && <DetailsButton label="查看原因">{state.errors.join("\n")}</DetailsButton>}
 												</>
 											);
 										} }, { title: "覆盖范围", dataIndex: "limitations" }]}
@@ -418,8 +407,7 @@ function AccountResearchPage({ username }: { username: string }) {
 								</Card>
 							</Col>
 						</Row>
-						{summary.coverage_note && <Alert type="info" showIcon message={summary.coverage_note} />}
-						{latest && <Alert showIcon type={latest.status === "failed" ? "error" : latest.status === "partial" ? "warning" : "info"} message={`最近任务：${statusNames[latest.status] || latest.status} · ${stamp(latest.started_at)}`} description={[latest.error, ...(latest.payload.errors || []), ...((latest.payload.review?.errors || []).map(e => e.reason))].filter(Boolean).slice(0, 4).join("；") || `新增 ${latest.payload.new_reports || 0} 篇，修订 ${latest.payload.corrected_reports || 0} 篇关联说明，更新 ${latest.payload.review?.completed || 0} 个行情观察`} />}
+						{latest && <StatusNotice showIcon type={latest.status === "failed" ? "error" : latest.status === "partial" ? "warning" : "info"} message={`最近任务 · ${statusNames[latest.status] || latest.status} · ${stamp(latest.started_at)}`} description={[latest.error, ...(latest.payload.errors || []), ...((latest.payload.review?.errors || []).map(e => e.reason))].filter(Boolean).slice(0, 4).join("\n") || `新增 ${latest.payload.new_reports || 0} 篇，修订 ${latest.payload.corrected_reports || 0} 篇关联说明，更新 ${latest.payload.review?.completed || 0} 个行情观察`} />}
 					</>
 				)}
 			</Space>

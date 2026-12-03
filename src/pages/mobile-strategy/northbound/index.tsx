@@ -4,7 +4,6 @@ import { MobileStrategyPage } from "#src/components/MobileStrategy/MobileStrateg
 const config = {
 	icon: "🏦",
 	title: "北向资金",
-	subtitle: "外资追踪 · 聪明钱流",
 	strategyType: "northbound",
 	fetchData: (limit = 13) => fetchNorthboundRecommendations(limit),
 	refreshData: (limit = 13) => refreshNorthboundRecommendations(limit),

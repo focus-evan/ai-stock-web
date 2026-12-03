@@ -1,4 +1,4 @@
-import { Alert } from "antd";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 
 export default function StrategyAuditNotice({ pathname }: { pathname: string }) {
 	const name = pathname.replace(/\/$/, "").split("/").pop() || "";
@@ -7,13 +7,14 @@ export default function StrategyAuditNotice({ pathname }: { pathname: string }) 
 	const board = ["dragon-head", "emotion-relay", "skill-tactics", "adaptive-confluence"].includes(name);
 	if (!pathname.startsWith("/short-term-strategy/") || !(paused || gated || board))
 		return null;
+	if (paused)
+		return <StatusNotice showIcon type="warning" style={{ margin: "12px 16px" }} message="暂停新开仓" description="继续观察和管理已有持仓退出。规则恢复前需积累可核验的前向成交样本。" />;
 	return (
-		<Alert
-			showIcon
-			type={paused ? "warning" : "info"}
-			style={{ margin: "12px 16px" }}
-			message={paused ? "本战法暂停新开仓，继续观察和管理已有持仓退出" : gated ? "开仓前先检查上一交易日沪深300是否站上MA20" : "涨停候选不等于能成交，缺少排队成交证据时仅观察"}
-			description="推荐价是观察参考，模拟成交使用信号发布后的有效盘口。未经前向验证的评分只作展示；新规则需要独立积累成交样本，历史收益不能证明新规则有效。"
-		/>
+		<div style={{ margin: "8px 16px" }}>
+			<DetailsButton label="开仓规则">
+				<p>{gated ? "开仓前先检查上一交易日沪深300是否站上MA20。" : "缺少排队成交证据的涨停候选仅观察。"}</p>
+				<p>模拟成交使用信号发布后的有效盘口。推荐价供观察，评分与前向验证状态在战法复盘中查看。</p>
+			</DetailsButton>
+		</div>
 	);
 }

@@ -1,5 +1,6 @@
 import type { PortfolioQualityAudit } from "#src/api/portfolio";
 import { fetchPortfolioQualityAudit } from "#src/api/portfolio";
+import { DetailsButton } from "#src/components/status-notice";
 import { Alert, Button, Card, Space, Table, Tag, Typography } from "antd";
 import { useCallback, useEffect, useState } from "react";
 
@@ -21,7 +22,7 @@ export default function PortfolioAuditPanel() {
 			setError("");
 		}
 		catch {
-			setError("交易证据审计暂不可用，账户显示值尚未验证。");
+			setError("交易证据核验暂不可用");
 		}
 		finally {
 			setLoading(false);
@@ -31,9 +32,18 @@ export default function PortfolioAuditPanel() {
 		void load();
 	}, [load]);
 	return (
-		<Card title="交易证据与账户核验" style={{ marginBottom: 20 }} extra={<Button onClick={() => void load()} loading={loading}>刷新核验</Button>}>
+		<Card
+			title="交易证据与账户核验"
+			style={{ marginBottom: 20 }}
+			extra={(
+				<Space wrap>
+					<DetailsButton label="核验口径">固定周期推荐收益、卖单胜率与完整交易净胜率使用不同分母。分批卖出合并为一轮。历史重建、修复账目和缺少原始证据的轮次不计有效战绩。</DetailsButton>
+					<Button onClick={() => void load()} loading={loading}>刷新核验</Button>
+				</Space>
+			)}
+		>
 			<Space direction="vertical" style={{ width: "100%" }}>
-				<Alert type={error ? "error" : "info"} showIcon message={error || "同时保留现行和归档组合；账目修复与历史重建不计有效战绩。"} description="固定周期推荐收益、卖单胜率与完整交易净胜率使用不同分母。分批卖出合并为一轮，缺少盘口或资金证据时显示未验证。" />
+				{error && <Alert type="error" showIcon message={error} />}
 				<Table<PortfolioQualityAudit>
 					rowKey="portfolio_id"
 					loading={loading}

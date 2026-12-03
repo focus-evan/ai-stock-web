@@ -1,5 +1,6 @@
 import type { UnwindAnalysisExt, UnwindBacktestResult, UnwindPlanExt } from "#src/api/strategy/unwind-extra";
 import { fetchUnwindBacktest, saveUnwindSettings } from "#src/api/strategy/unwind-extra";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { SafetyOutlined, WarningOutlined } from "@ant-design/icons";
 import { Alert, Col, Empty, Form, Input, InputNumber, message, Modal, Row, Space, Spin, Statistic, Switch, Table, Tag, Typography } from "antd";
 import { useEffect, useState } from "react";
@@ -45,14 +46,12 @@ export function StrategyOverview({ plan, analysis }: { plan: UnwindPlanExt, anal
 							<Col xs={12} md={8}><Statistic title="累计追加资金" value={recovery.additional_capital} precision={2} prefix={symbol} /></Col>
 							<Col xs={24} md={8}>
 								<Tag color={recovery.total_recovered ? "green" : "orange"}>{recovery.total_recovered ? "已登记账本整体回本" : "整体尚未回本"}</Tag>
-								<div><Text type="secondary">降低持仓均价不会消除已经发生的亏损。</Text></div>
 							</Col>
 						</Row>
-						<Text type="secondary">{recovery.scope}</Text>
+						{recovery.scope && <DetailsButton label="损益口径">{recovery.scope}</DetailsButton>}
 					</>
 				)
-				: <Alert type="warning" showIcon message={recovery.reason || "账本需核对"} />)}
-			<Alert type="info" showIcon message="系统自动评估基本面与当天情绪，满足条件后生成解套策略；当前操作看上方实时结果。" style={{ marginBottom: 8 }} />
+				: <StatusNotice type="warning" showIcon message="账本需核对" description={recovery.reason} />)}
 			<Space wrap size={[6, 6]}>
 				<SafetyOutlined style={{ color: "#722ed1" }} />
 				{diagnosis && (
@@ -71,26 +70,11 @@ export function StrategyOverview({ plan, analysis }: { plan: UnwindPlanExt, anal
 				{analysis.at_limit_up && <Tag color="red">涨停附近</Tag>}
 				{analysis.at_limit_down && <Tag color="green">跌停附近</Tag>}
 			</Space>
-			{diagnosis && (
-				<div style={{ marginTop: 6 }}>
-					<Text type="secondary">{diagnosis.why}</Text>
-				</div>
-			)}
-			{fundamentals && (
-				<div style={{ marginTop: 2 }}>
-					<Text type="secondary">
-						{fundamentals.reasons.join("；")}
-						{fundamentals.analyzed_at ? `（分析时间 ${fundamentals.analyzed_at}）` : ""}
-					</Text>
-				</div>
-			)}
-			{marketEmotion && (
-				<div style={{ marginTop: 2 }}>
-					<Text type="secondary">{marketEmotion.reason}</Text>
-				</div>
-			)}
+			<DetailsButton label="评估依据">
+				{[diagnosis?.why, ...(fundamentals?.reasons || []), marketEmotion?.reason, fundamentals?.analyzed_at && `分析时间 ${fundamentals.analyzed_at}`].filter(Boolean).join("\n")}
+			</DetailsButton>
 			{review?.triggered && (
-				<Alert
+				<StatusNotice
 					style={{ marginTop: 8 }}
 					showIcon
 					type={review.pending ? "warning" : "success"}

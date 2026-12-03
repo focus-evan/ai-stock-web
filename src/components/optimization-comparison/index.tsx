@@ -14,6 +14,7 @@ import {
 	fetchOptimizationBatches,
 	fetchOptimizationComparison,
 } from "#src/api/portfolio/optimization";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { Alert, Button, Card, Descriptions, Empty, Form, Input, Modal, Select, Space, Spin, Table, Tabs, Tag, Typography } from "antd";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -404,12 +405,19 @@ export default function OptimizationComparison() {
 	};
 	const currentBatch = data?.batch || batches.find(batch => batch.id === batchId);
 	return (
-		<Card title="重大优化前后对比" extra={<Button onClick={openRegistration}>登记重大优化</Button>}>
+		<Card
+			title="重大优化前后对比"
+			extra={(
+				<Space wrap>
+					<DetailsButton label="对比口径">按完整交易日对照入场窗口，退出跟踪至统计截止或下一次重大优化。结果按账面、同成本和已核验样本展示，供同期对照。</DetailsButton>
+					<Button onClick={openRegistration}>登记重大优化</Button>
+				</Space>
+			)}
+		>
 			<Space direction="vertical" size={16} style={{ width: "100%" }}>
-				<Alert type="info" showIcon message="前后表现不等于优化造成的提升" description="按完整交易日的入场窗口尽量等长对照，退出跟踪至统计截止或下一次重大优化，以先到者为准。区分账面、同成本与已核验证据；行情和样本结构可能同时变化。日常参数进化与重大优化批次分别记录。" />
 				{saveNotice && <Alert type="success" message={saveNotice} closable onClose={() => setSaveNotice("")} />}
 				{listError && <Alert type="error" showIcon message={listError} />}
-				{!schemaReady && <Alert type="info" showIcon message="尚未建立重大优化批次记录，请先登记需要跟踪的优化。" />}
+				{!schemaReady && <Alert type="info" showIcon message="尚未建立优化批次记录" />}
 				<Space wrap>
 					<Select aria-label="优化批次" placeholder="选择优化批次" style={{ minWidth: 260 }} loading={listLoading} value={batchId} onChange={setBatchId} options={batches.map(batch => ({ value: batch.id, label: `${batch.name} · ${batch.effective_at}` }))} />
 					<Select aria-label="对比交易日窗口" style={{ width: 160 }} value={windowDays} onChange={setWindowDays} options={[20, 40, 60].map(value => ({ value, label: `${value}个交易日窗口` }))} />
@@ -438,7 +446,7 @@ export default function OptimizationComparison() {
 									（北京时间）· 目标入场窗口
 									{data.window_days}
 									{" "}
-									个交易日。展开战法可查看胜负平、置信区间、推荐、账户和逐轮交易。
+									个交易日
 								</Text>
 								<Table<OptimizationComparisonRow>
 									aria-label="战法优化前后总览"
@@ -478,10 +486,10 @@ export default function OptimizationComparison() {
 										) },
 									]}
 								/>
-								{data.methodology.length > 0 && <Alert type="info" message="统计方法" description={[...new Set(data.methodology)].map(text => <div key={text}>{text}</div>)} />}
+								{data.methodology.length > 0 && <DetailsButton label="统计方法">{[...new Set(data.methodology)].join("\n")}</DetailsButton>}
 							</Space>
 						)
-						: !loading && !listLoading && !listError && !comparisonError && <Empty description="暂无重大优化批次。登记后可按同一批次查看持续积累的前后表现。" />}
+						: !loading && !listLoading && !listError && !comparisonError && <Empty description="暂无重大优化批次" />}
 				</Spin>
 			</Space>
 			<Modal
@@ -500,7 +508,7 @@ export default function OptimizationComparison() {
 				maskClosable={!saving}
 				width={680}
 			>
-				<Alert style={{ marginBottom: 16 }} type="info" showIcon message="登记记录只追加，不能覆盖历史批次" description="请以实际生效时间作为分界。时间留空使用登记时刻；同成本口径固定为0.25%。日常参数更新无需逐次登记为重大优化。" />
+				<StatusNotice style={{ marginBottom: 16 }} type="info" showIcon message="登记后仅新增批次" description="以实际生效时间作为分界，留空使用登记时刻。同成本口径固定为 0.25%。" />
 				{saveError && <Alert style={{ marginBottom: 16 }} type="error" showIcon message={saveError} />}
 				<Form form={form} layout="vertical" onFinish={saveBatch} disabled={saving}>
 					<Form.Item name="name" label="批次名称" rules={[{ required: true, whitespace: true, message: "请填写批次名称" }]}><Input placeholder="例如：交易证据与胜率口径优化" maxLength={120} /></Form.Item>

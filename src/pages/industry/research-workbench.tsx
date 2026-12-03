@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { IndustryAnalysisBatch } from "./quant-analysis";
 import type { IndustryResearch, ResearchCompany } from "./research-model";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { Alert, Button, Card, Collapse, Empty, Select, Table, Tabs, Tag, Typography } from "antd";
 import { useMemo, useRef, useState } from "react";
 import { AIEvolutionPanel, AIJudgmentCard, AIResearchStatus, useIndustryAI } from "./ai-research";
@@ -82,9 +83,7 @@ export default function ResearchWorkbench({ chainCode, research, analysis, legac
 		<div className="s-industry-workbench">
 			<div className="industry-research-intro">
 				<div>
-					<Tag color="red">S老师产业研究方法</Tag>
-					<Title level={3}>先看全景，再聚焦值得深研的环节</Title>
-					<Paragraph>{research.question}</Paragraph>
+					<Title level={3}>产业研究</Title>
 				</div>
 				<Button onClick={exportRecords}>导出AI研究与复盘</Button>
 			</div>
@@ -102,7 +101,6 @@ export default function ResearchWorkbench({ chainCode, research, analysis, legac
 				{" "}
 				· 统一报告期：
 				{research.report_period || "待补"}
-				。财务仅为合并报表，产业目录描述仍需逐条核验。
 			</Paragraph>
 			<AIResearchStatus {...ai} onRefresh={() => { void ai.refresh(); }} />
 			<div className="industry-research-toolbar">
@@ -114,7 +112,6 @@ export default function ResearchWorkbench({ chainCode, research, analysis, legac
 					选择细分环节
 					<Select aria-label="选择细分环节" showSearch optionFilterProp="label" value={selected?.id} onChange={selectSector} options={visible.map(s => ({ value: s.id, label: `${s.layer_name} / ${s.name}` }))} />
 				</label>
-				<Text type="secondary">AI判断与证据保存在服务器，自动复核并保留历史版本。</Text>
 			</div>
 			<Tabs
 				className="industry-research-tabs"
@@ -181,16 +178,14 @@ export default function ResearchWorkbench({ chainCode, research, analysis, legac
 								<Card title={`${selected.name} · 竞争研究`}>
 									<Alert type="info" showIcon message={selected.competition.status} />
 									<div className="industry-competition-grid">
-										{[["竞争格局", selected.competition.landscape, "谁参与，位置如何变化？"], ["竞争焦点", selected.competition.focus, "这个阶段真正比什么？"], ["壁垒线索", selected.competition.barriers, "优势如何持续，需要哪些验证？"]].map(([name, values, prompt]) => (
+										{[["竞争格局", selected.competition.landscape], ["竞争焦点", selected.competition.focus], ["壁垒线索", selected.competition.barriers]].map(([name, values]) => (
 											<section key={name as string}>
 												<Title level={5}>{name as string}</Title>
 												<ul>{(values as string[]).map(v => <li key={v}>{v}</li>)}</ul>
 												{!(values as string[]).length && <Text type="secondary">资料待补</Text>}
-												<p>{prompt as string}</p>
 											</section>
 										))}
 									</div>
-									<Paragraph type="secondary">观察角度可包括同行、上下游、地域扩张和第二增长曲线，按行业选择，不要求每次凑齐四项。</Paragraph>
 								</Card>
 								<Card title="公司优势如何对应竞争焦点"><Table rowKey="stock_code" size="small" scroll={{ x: 850 }} dataSource={selected.companies} columns={[companyColumn, { title: "产品与位置", dataIndex: "products", render: value => value || "待补" }, { title: "已有优势线索（待核验）", dataIndex: "advantage_clue", render: value => value || "尚无优势证据" }, { title: "映射依据与边界", render: (_, c: ResearchCompany) => <Evidence company={c} /> }]} /></Card>
 								{(ai.data?.latest?.output?.companies || []).filter(c => c.sector_ids?.includes(selected.id)).map(company => <AIJudgmentCard key={company.subject_id} title={company.name} judgment={company} evidence={ai.data?.latest?.evidence} current={!!ai.data?.current} />)}
@@ -201,15 +196,14 @@ export default function ResearchWorkbench({ chainCode, research, analysis, legac
 						? (
 							<>
 								<Card title={`${selected.name} · 先诊断，再作判断`}><Table rowKey="stock_code" size="small" scroll={{ x: 780 }} dataSource={selected.companies} columns={[companyColumn, { title: "证据状态", render: (_, c: ResearchCompany) => <Tag color={c.observation.financial_status === "available" ? "blue" : "orange"}>{c.observation.financial_status === "available" ? "报告期已对齐" : "数据待补"}</Tag> }, { title: "需要解释的经营问题", render: (_, c: ResearchCompany) => <ul className="industry-research-list">{[...c.observation.financial_gaps, ...c.observation.diagnostics].map(x => <li key={x}>{x}</li>)}</ul> }, { title: "业务口径", render: (_, c: ResearchCompany) => c.observation.business_scope }]} /></Card>
-								{selected.financial_count ? <QuantAnalysis key={selected.id} analysis={financial} /> : <Alert type="warning" showIcon message="该环节尚无可对齐的财务样本" description="先补齐报告期和披露日期，再比较经营数据。缺数据不等于公司或赛道应该被排除。" />}
+								{selected.financial_count ? <QuantAnalysis key={selected.id} analysis={financial} /> : <Alert type="warning" showIcon message="财务样本待对齐" />}
 							</>
 						)
 						: <Empty description="先选择有数据的细分环节" /> },
 					{ key: "valuation", label: "估值与持续跟踪", children: selected
 						? (
 							<>
-								<Card title="好公司与好价格分别判断">
-									<Paragraph>行情数据用于提出问题：当前价格隐含怎样的成长、多久能兑现、什么证据会改变判断。单个 PE 数字不能证明低估。</Paragraph>
+								<Card title="估值数据" extra={<DetailsButton label="估值口径">按行情日期阅读市值和 PE，并结合成长、兑现时点及证据核验。</DetailsButton>}>
 									<Table rowKey="stock_code" size="small" scroll={{ x: 780 }} dataSource={selected.companies} columns={[companyColumn, { title: "市值（亿）", render: (_, c: ResearchCompany) => num(c.observation.market.market_cap) }, { title: "PE.ttm", render: (_, c: ResearchCompany) => num(c.observation.market.pe_ttm) }, { title: "行情日期", render: (_, c: ResearchCompany) => c.observation.market.date || "待补" }, { title: "研究状态", render: (_, c: ResearchCompany) => c.observation.valuation_status }]} />
 								</Card>
 								<Card title="季检、年检与变化触发">
@@ -228,6 +222,7 @@ export default function ResearchWorkbench({ chainCode, research, analysis, legac
 					{ key: "sources", label: "方法与原始资料", children: (
 						<>
 							<Card title="按研究对象组合方法">
+								<Paragraph>{research.question}</Paragraph>
 								<div className="industry-fact-grid">
 									{research.methods.map(method => (
 										<section key={method.id}>
@@ -238,7 +233,7 @@ export default function ResearchWorkbench({ chainCode, research, analysis, legac
 								</div>
 								<ul className="industry-research-list">{research.principles.map(p => <li key={p}>{p}</li>)}</ul>
 							</Card>
-							<Alert type="warning" showIcon message="当前证据范围" description={<ul>{research.limitations.map(x => <li key={x}>{x}</li>)}</ul>} />
+							<StatusNotice type="warning" showIcon message="当前证据范围" description={<ul>{research.limitations.map(x => <li key={x}>{x}</li>)}</ul>} />
 							<Collapse items={[{ key: "catalog", label: "展开原有产业图谱与历史资料", children: <HistoricalCatalog render={legacy} /> }]} />
 						</>
 					) },

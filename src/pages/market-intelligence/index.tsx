@@ -2,6 +2,7 @@ import type { IntelligenceArticle, IntelligenceRun, IntelligenceSource } from "#
 import { fetchIntelligence, fetchIntelligenceRun, refreshIntelligence, setIntelligenceSource } from "#src/api/market-intelligence";
 import { BasicContent } from "#src/components/basic-content";
 import { PageHeading } from "#src/components/page-heading";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { useUserStore } from "#src/store/user";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, App, Button, Card, Col, Drawer, Empty, Input, List, Row, Select, Space, Spin, Statistic, Switch, Table, Tabs, Tag, Typography } from "antd";
@@ -71,9 +72,7 @@ export default function MarketIntelligencePage() {
 		<BasicContent>
 			<Space direction="vertical" size="large" style={{ width: "100%" }}>
 				<PageHeading
-					eyebrow="01 / MARKET INTELLIGENCE"
 					title="每日重点情报"
-					description="先看新增变化，再看影响与证据"
 					actions={(
 						<Space wrap>
 							<Button onClick={() => {
@@ -101,12 +100,12 @@ export default function MarketIntelligencePage() {
 						</Text>
 					)}
 				</Space>
-				{overview.isError && <Alert type="error" showIcon message="情报服务暂不可用" description="无法读取最新任务状态，请稍后重试。" action={<Button onClick={() => overview.refetch()}>重试</Button>} />}
+				{overview.isError && <Alert type="error" showIcon message="情报服务暂不可用" action={<Button onClick={() => overview.refetch()}>重试</Button>} />}
 				{selectedRun && detail.isError && <Alert type="error" message="历史批次读取失败" action={<Button onClick={() => detail.refetch()}>重试</Button>} />}
 				{historical && <Alert type="info" showIcon message={`正在查看历史情报：${formatTime(run?.cutoff)}`} />}
-				{isRunning(run?.status) && <Alert type="info" showIcon icon={<Spin size="small" />} message={statusLabel[run!.status]} description="页面会自动更新。采集和AI分析完成后，重点与证据会一起显示。" />}
-				{failed && <Alert type="error" showIcon message="本轮分析未完成" description={run?.error || "已采集的资料保留在下方，可重新运行。"} />}
-				{((coverage?.failed || 0) + (coverage?.limited || 0)) > 0 && <Alert type="warning" showIcon message={`${coverage!.failed} 个来源抓取失败，${coverage!.limited || 0} 个原站受限，当前结论覆盖不完整`} description="缺失数据不代表没有风险或没有新消息，可在信息源页查看。" />}
+				{isRunning(run?.status) && <Alert type="info" showIcon icon={<Spin size="small" />} message={statusLabel[run!.status]} />}
+				{failed && <StatusNotice type="error" showIcon message="本轮分析未完成" description={run?.error} />}
+				{((coverage?.failed || 0) + (coverage?.limited || 0)) > 0 && <Alert type="warning" showIcon message={`${coverage!.failed} 个来源失败 · ${coverage!.limited || 0} 个来源受限`} action={<Button onClick={() => setTab("sources")}>查看来源</Button>} />}
 				<Row gutter={[12, 12]}>
 					<Col xs={12} lg={6}><Card size="small"><Statistic title="重点变化" value={analysis?.highlights.length ?? "—"} /></Card></Col>
 					<Col xs={12} lg={6}><Card size="small"><Statistic title="新增资料" value={coverage?.new_articles ?? "—"} /></Card></Col>
@@ -128,16 +127,13 @@ export default function MarketIntelligencePage() {
 												<Title level={4}>{analysis.headline}</Title>
 												<Paragraph style={{ marginBottom: 0 }}>{analysis.summary}</Paragraph>
 											</Card>
-											{analysis.highlights.map((item, index) => (
+											{analysis.highlights.map(item => (
 												<Card
 													key={`${item.category}-${item.evidence_ids.join(",")}`}
 													title={(
 														<Space wrap>
 															<Tag color={item.priority === "high" ? "red" : item.priority === "medium" ? "blue" : "default"}>{priorityLabel[item.priority]}</Tag>
 															<Text strong>
-																{index + 1}
-																.
-																{" "}
 																{item.title}
 															</Text>
 														</Space>
@@ -154,18 +150,14 @@ export default function MarketIntelligencePage() {
 														{item.fact}
 													</Paragraph>
 													<Paragraph>
-														<Text strong>为什么重要：</Text>
-														{item.why_it_matters}
-													</Paragraph>
-													<Paragraph>
 														<Text strong>接下来验证：</Text>
 														{item.watch_next}
 													</Paragraph>
-													<Paragraph type="secondary">
-														不确定性：
-														{item.uncertainty}
-													</Paragraph>
 													<Space wrap>
+														<DetailsButton label="影响详情">
+															<Paragraph>{item.why_it_matters}</Paragraph>
+															<Paragraph type="secondary" style={{ marginBottom: 0 }}>{item.uncertainty}</Paragraph>
+														</DetailsButton>
 														{item.evidence_ids.map((id) => {
 															const evidence = articles.find(a => a.id === id);
 															return evidence
@@ -183,13 +175,13 @@ export default function MarketIntelligencePage() {
 											))}
 											{analysis.highlights.length === 0 && <Empty description="AI未筛出足够证据支持的重点变化" />}
 											<Row gutter={[16, 16]}>
-												<Col xs={24} lg={8}><Card title="风险与反证">{observationList(analysis.risks, "本轮未提取到具体风险；不代表市场无风险")}</Card></Col>
+												<Col xs={24} lg={8}><Card title="风险与反证">{observationList(analysis.risks, "暂无可核验风险线索")}</Card></Col>
 												<Col xs={24} lg={8}><Card title="观点分歧">{observationList(analysis.disagreements, "本轮未提取到明确分歧")}</Card></Col>
 												<Col xs={24} lg={8}><Card title="接下来观察">{observationList(analysis.watchlist, "等待新增证据")}</Card></Col>
 											</Row>
 										</>
 									)
-									: !isRunning(run?.status) && <Empty description={report?.analysis_status === "no_new_evidence" ? "本轮没有新增且日期明确的可分析资料；可查看分类原文和历史情报" : failed ? "AI结果不可用，已抓取资料仍可阅读" : "首次抓取完成后，这里将展示最重要的变化"} />}
+									: !isRunning(run?.status) && <Empty description={report?.analysis_status === "no_new_evidence" ? "暂无可分析的新增资料" : failed ? "分析结果不可用" : "等待首次抓取"} />}
 							</Space>
 						) },
 						{ key: "articles", label: `分类原文（${articles.length}）`, children: (
@@ -247,7 +239,6 @@ export default function MarketIntelligencePage() {
 						) },
 						{ key: "sources", label: "信息源与抓取状态", children: (
 							<>
-								<Paragraph type="secondary">原站无法读取时尝试公开转载；仅拿到摘要会降级为待核验线索。机构与大V优先级不代表预测胜率。管理员可调整启用状态。</Paragraph>
 								<Table<IntelligenceSource>
 									rowKey="id"
 									dataSource={data?.sources || []}

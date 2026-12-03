@@ -3,6 +3,7 @@ import type { ColumnsType } from "antd/es/table";
 import type { AnalysisData } from "./presentation";
 import { deleteAnalysisRecord, fetchAnalysisDetail, fetchAnalysisHistory, fetchStockAnalysis, retrySaveStockAnalysis } from "#src/api/strategy";
 import PortfolioAnalysisPanel from "#src/components/PortfolioAnalysisPanel";
+import { StatusNotice } from "#src/components/status-notice";
 import StrategyPerformanceDashboard from "#src/components/StrategyPerformanceDashboard";
 import UnwindTrackingPanel from "#src/components/UnwindTrackingPanel";
 import WatchlistModal from "#src/components/WatchlistModal";
@@ -208,7 +209,6 @@ export function HistoryTab({ initialFilter = "", initialId }: { initialFilter?: 
 								条
 							</span>
 						</h2>
-						<p>每次分析独立留存：宏观、赛道、公司、估值、技术面、筹码与拥挤度。选择股票后连续回看。</p>
 					</div>
 					<div className="sa-history-tools">
 						<Segmented aria-label="历史展示方式" value={view} onChange={value => setView(String(value))} options={[{ value: "timeline", label: "分析时间线" }, { value: "table", label: "列表" }]} />
@@ -478,9 +478,7 @@ export default function StockAnalysisPage() {
 		<AnalysisSurface className="sa-workspace">
 			<header className="sa-workspace-header app-page-hero">
 				<div>
-					<span className="sa-eyebrow">股票研究工作台</span>
 					<h1>个股分析</h1>
-					<p>先看重点，再按宏观、基本面、技术面、筹码与拥挤度逐层判断。</p>
 				</div>
 				<div className="sa-search">
 					<div className="sa-search-controls">
@@ -494,7 +492,7 @@ export default function StockAnalysisPage() {
 			{workspace === "research" && (
 				<div className="sa-subnav">
 					<Segmented value={activeTab} onChange={key => selectTab(key as TabKey)} options={[{ value: "analyze", label: "本次分析", icon: <SearchOutlined /> }, { value: "history", label: "历史记录", icon: <HistoryOutlined /> }]} />
-					<span className="sa-muted">{loading ? `正在分析 ${submittedStock} · 已等待 ${elapsed} 秒` : "研究结果与历史快照"}</span>
+					{loading && <span className="sa-muted">{`正在分析 ${submittedStock} · 已等待 ${elapsed} 秒`}</span>}
 				</div>
 			)}
 			{workspace === "tracking" && <div className="sa-subnav"><Segmented value={activeTab} onChange={key => selectTab(key as TabKey)} options={[{ value: "watchlist", label: "自选盯盘" }, { value: "portfolio", label: "整体持仓" }, { value: "unwind", label: "解套跟踪" }, { value: "wildman", label: "野人每日实战" }]} /></div>}
@@ -508,40 +506,22 @@ export default function StockAnalysisPage() {
 								已等待
 								{elapsed}
 								{" "}
-								秒。可切换查看历史记录，结果完成后在「本次分析」查看。
+								秒
 							</p>
 							<Skeleton active paragraph={{ rows: 4 }} title={false} />
 						</div>
 					)}
-					{error && !loading && <Alert type="error" showIcon message="分析未完成" description={error} action={<Button onClick={handleAnalyze}>重试</Button>} />}
+					{error && !loading && <StatusNotice type="error" showIcon message="分析未完成" description={error} action={<Button onClick={handleAnalyze}>重试</Button>} />}
 					{!loading && !error && !data && (
 						<div className="sa-empty">
 							<div className="sa-empty-icon"><SearchOutlined /></div>
-							<h2>从一只股票开始</h2>
-							<p>输入股票代码或公司名称，查看研究结论、风险与价格计划。</p>
-							<div className="sa-empty-grid">
-								<div>
-									<span>01</span>
-									<h3>判断与计划</h3>
-									<p>建议、风险、参考区间</p>
-								</div>
-								<div>
-									<span>02</span>
-									<h3>研究依据</h3>
-									<p>宏观、赛道、公司、估值、技术、筹码</p>
-								</div>
-								<div>
-									<span>03</span>
-									<h3>历史留痕</h3>
-									<p>回看每一次判断的时间</p>
-								</div>
-							</div>
+							<h2>输入股票代码或公司名称</h2>
 							<Button icon={<HistoryOutlined />} onClick={() => selectTab("history")}>查看历史记录</Button>
 						</div>
 					)}
 					{data && !loading && (
 						<>
-							{data.history_saved === false && <Alert type="warning" showIcon message="分析已完成，历史尚未保存" description={data.history_error || "请重试保存原始快照。"} action={<Button loading={savingHistory} onClick={retryHistory}>重试保存</Button>} />}
+							{data.history_saved === false && <StatusNotice type="warning" showIcon message="分析尚未保存" description={data.history_error} action={<Button loading={savingHistory} onClick={retryHistory}>重试保存</Button>} />}
 							{data.history_saved && data.history_id && (
 								<div className="sa-save-status">
 									已保存独立分析快照 ·

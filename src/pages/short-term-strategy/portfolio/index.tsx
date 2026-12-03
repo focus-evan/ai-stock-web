@@ -20,6 +20,7 @@ import {
 import { BasicContent } from "#src/components/basic-content";
 import OptimizationComparison from "#src/components/optimization-comparison";
 import PortfolioAuditPanel from "#src/components/portfolio-audit";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import StrategyOperationsPanel from "#src/components/strategy-operations";
 import {
 	ArrowDownOutlined,
@@ -207,7 +208,7 @@ function FollowStockCard({ stock }: { stock: FollowStock }) {
 				</Row>
 				<div style={{ background: "#fafafa", borderRadius: 4, padding: "8px 12px", marginTop: 4 }}>
 					<Text type="secondary" style={{ fontSize: 12 }}>跟投理由</Text>
-					<div style={{ fontSize: 13, marginTop: 4 }}>{stock.reason}</div>
+					<DetailsButton label="推荐理由">{stock.reason}</DetailsButton>
 				</div>
 			</Card>
 		</Col>
@@ -250,7 +251,7 @@ function FollowSection({ followList, followLoading, onTrigger }: {
 			style={{ borderRadius: 8 }}
 		>
 			{followList.length === 0
-				? <Empty description="暂无跟投建议，请等待交易完成后自动生成" />
+				? <Empty description="暂无跟投建议" />
 				: (
 					<Tabs
 						defaultActiveKey="0"
@@ -261,7 +262,7 @@ function FollowSection({ followList, followLoading, onTrigger }: {
 								<div>
 									<Row gutter={16} style={{ marginBottom: 16 }}>
 										<Col span={16}>
-											<Alert
+											<StatusNotice
 												type="info"
 												showIcon
 												message="大盘行情"
@@ -287,7 +288,7 @@ function FollowSection({ followList, followLoading, onTrigger }: {
 										))}
 									</Row>
 									{follow.risk_warning && (
-										<Alert
+										<StatusNotice
 											type="warning"
 											showIcon
 											message="风险提示"
@@ -296,7 +297,7 @@ function FollowSection({ followList, followLoading, onTrigger }: {
 										/>
 									)}
 									{follow.strategy_summary && (
-										<Alert
+										<StatusNotice
 											type="success"
 											showIcon
 											message="策略总结"
@@ -866,23 +867,19 @@ export default function PortfolioDashboard() {
 			</div>
 
 			<StrategyOperationsPanel />
-			{account.failed && <Alert type="error" showIcon message={`本组合资料读取失败：${account.failed}`} action={<Button onClick={() => void account.refresh()}>重新读取</Button>} />}
+			{account.failed && <StatusNotice type="error" showIcon message="组合资料读取失败" description={account.failed} action={<Button onClick={() => void account.refresh()}>重新读取</Button>} />}
 			<PortfolioAuditPanel />
 			<Collapse
 				style={{ marginBottom: 20 }}
 				items={[{
 					key: "optimization-comparison",
-					label: "重大优化前后对比 · 查看战绩、同成本胜率与数据质量",
+					label: "重大优化前后对比",
 					children: <OptimizationComparison />,
 				}]}
 			/>
-			<Alert
-				style={{ marginBottom: 16 }}
-				showIcon
-				type={detail?.portfolio.id === selectedId && detail?.quality_audit?.data_quality_passed ? "info" : "warning"}
-				message={detail?.portfolio.id === selectedId && detail?.quality_audit?.data_quality_passed ? "当前组合账务已核验，策略盈利能力仍需独立前向验证" : "当前组合收益为账面显示值，尚未通过完整证据核验"}
-				description="归档账户保留在上方审计表；异常买价、资金缺口和重建成交不能作为战法盈利证据。"
-			/>
+			{detail?.portfolio.id === selectedId && !detail.quality_audit?.data_quality_passed && (
+				<StatusNotice style={{ marginBottom: 16 }} showIcon type="warning" message="组合账面收益待核验" description="可展开上方核验表中的相应账户，查看价格、资金及成交问题。" />
+			)}
 			{loading && portfolios.length === 0
 				? (
 					<Skeleton active paragraph={{ rows: 12 }} />
@@ -1333,14 +1330,6 @@ export default function PortfolioDashboard() {
 							<Select.Option value="测试组合">测试组合</Select.Option>
 						</Select>
 					</Form.Item>
-
-					<Alert
-						type="info"
-						showIcon
-						message="AI 将根据最新策略推荐自动分配资金"
-						description="创建后，系统会获取策略推荐股票，由AI智能分配资金比例并模拟建仓。龙头战法 10:15 交易，情绪接力 09:55 交易，事件驱动 09:55 交易。"
-						style={{ marginBottom: 16 }}
-					/>
 
 					<Form.Item>
 						<Button

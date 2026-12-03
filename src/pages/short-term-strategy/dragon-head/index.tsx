@@ -10,6 +10,7 @@ import { fetchDragonHeadRecommendations, refreshDragonHeadRecommendations } from
 import { BasicContent } from "#src/components/basic-content";
 import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import RecommendationHistory from "#src/components/RecommendationHistory";
+import { StatusNotice } from "#src/components/status-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { DragonHeadFollowExecutionTab } from "#src/pages/short-term-strategy/dragon-head-follow";
 import {
@@ -22,7 +23,6 @@ import {
 	WarningOutlined,
 } from "@ant-design/icons";
 import {
-	Alert,
 	Button,
 	Card,
 	Col,
@@ -517,9 +517,9 @@ export default function DragonHead() {
 									<Button type="primary" icon={<ReloadOutlined spin={refreshing} />} onClick={handleRefresh} loading={refreshing}>{refreshing ? `刷新中 ${refreshSeconds}s` : "刷新推荐"}</Button>
 								</div>
 
-								{data.data_quality?.degraded && <Alert style={{ marginBottom: 16 }} type="warning" showIcon icon={<WarningOutlined />} message="当前结果使用了降级数据，请勿将其视为完全实时的龙头接力信号" description={`数据来源: ${data.data_quality?.source || "unknown"}，fallback: ${data.data_quality?.fallback_level || "none"}`} />}
+								{data.data_quality?.degraded && <StatusNotice style={{ marginBottom: 16 }} type="warning" showIcon icon={<WarningOutlined />} message="数据降级 · 等待实时核验" description={`来源 ${data.data_quality.source || "待核验"} · 降级级别 ${data.data_quality.fallback_level || "未标注"}`} />}
 
-								<Alert
+								<StatusNotice
 									style={{ marginBottom: 16 }}
 									type={marketRisk === "高" ? "warning" : "info"}
 									showIcon

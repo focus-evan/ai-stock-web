@@ -66,7 +66,6 @@ export default function MobileDragonHead() {
 			<MobilePageHeader
 				icon="👑"
 				title="龙头战法"
-				subtitle="连板龙头 · 主线主升"
 				date={data?.trading_date}
 				count={data?.recommendations?.length}
 				refreshing={refreshing}

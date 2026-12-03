@@ -121,8 +121,6 @@ body { color: var(--app-text); -webkit-font-smoothing: antialiased; }
 .ant-tabs-top > .ant-tabs-nav .ant-tabs-ink-bar { height: 3px; border-radius: 3px; }
 .app-section-heading { padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .app-section-heading h1 { font-size: 25px; font-weight: 650; line-height: 1.4; margin: 6px 0; letter-spacing: -.5px; }
-.app-section-heading p { margin: 0; font-size: 13px; line-height: 1.8; color: #b6c9df; }
-.app-section-eyebrow { display: block; font: 11px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .14em; color: #73dbe8; }
 .app-section-actions { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
 .app-page-hero :is(h1, h2, h3, h4) > .anticon, .strategy-heading > .ant-space > .ant-space-item:first-child > .anticon, .sa-workspace-header .sa-eyebrow { color: #73dbe8 !important; }
 .app-login-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #36526f; margin-top: 48px; padding-top: 24px; gap: 16px; }

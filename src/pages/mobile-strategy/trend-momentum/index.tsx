@@ -4,7 +4,6 @@ import { MobileStrategyPage } from "#src/components/MobileStrategy/MobileStrateg
 const config = {
 	icon: "⚡",
 	title: "趋势动量",
-	subtitle: "强势趋势 · 动量持续",
 	strategyType: "trend_momentum",
 	fetchData: (limit = 13) => fetchTrendMomentumRecommendations(limit),
 	refreshData: (limit = 13) => refreshTrendMomentumRecommendations(limit),

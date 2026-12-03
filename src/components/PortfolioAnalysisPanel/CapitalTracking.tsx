@@ -1,4 +1,5 @@
 import type { CapitalEvidence, CapitalStockCard, PortfolioCapitalTracking } from "#src/api/strategy/portfolioCapitalTypes";
+import { StatusNotice } from "#src/components/status-notice";
 import { Alert, Card, Col, Collapse, Empty, Row, Space, Table, Tabs, Tag, Typography } from "antd";
 
 const { Text, Paragraph } = Typography;
@@ -146,7 +147,7 @@ export function CapitalTrackingOverview({ data }: { data?: PortfolioCapitalTrack
 				</Space>
 			)}
 		>
-			<Alert showIcon type={stale || data.market.state === "defensive" ? "warning" : "info"} message={data.market.conclusion} description={data.market.warnings?.join("；")} />
+			<StatusNotice showIcon type={stale || data.market.state === "defensive" ? "warning" : "info"} message={data.market.conclusion} description={data.market.warnings?.join("；")} />
 			<Tabs
 				style={{ marginTop: 12 }}
 				items={[

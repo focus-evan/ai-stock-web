@@ -50,7 +50,6 @@ export default function ExecutionStatus({ data, currency, stockCode, stockName }
 								</Typography.Text>
 							</div>
 						)}
-						<Typography.Text>{summary.reason}</Typography.Text>
 						<div className="unwind-execution-quote">
 							{signal.quote?.price != null && signal.quote.price > 0
 								? (
@@ -80,7 +79,12 @@ export default function ExecutionStatus({ data, currency, stockCode, stockName }
 			<Collapse
 				style={{ marginTop: 10 }}
 				items={[
-					{ key: "basis", label: outOfRange ? "复核与价位依据（卖出观察价超出今日常规范围）" : "复核与价位依据", children: <ExecutionDetails data={data} signal={signal} band={band} currency={currency} /> },
+					{ key: "basis", label: outOfRange ? "复核与价位依据（卖出观察价超出今日常规范围）" : "复核与价位依据", children: (
+						<>
+							<Typography.Paragraph>{summary.reason}</Typography.Paragraph>
+							<ExecutionDetails data={data} signal={signal} band={band} currency={currency} />
+						</>
+					) },
 					{ key: "events", label: `盘中状态记录（${data?.events?.length || 0}）`, children: (
 						<Table
 							size="small"

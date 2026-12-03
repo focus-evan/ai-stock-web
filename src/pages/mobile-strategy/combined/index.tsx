@@ -5,7 +5,6 @@ import { MobileStrategyPage } from "#src/components/MobileStrategy/MobileStrateg
 const config = {
 	icon: "🎯",
 	title: "综合战法",
-	subtitle: "多策略共振 · 综合研判",
 	strategyType: "combined",
 	fetchData: (limit = 13) => fetchCombinedRecommendations(limit),
 	refreshData: (limit = 13) => refreshCombinedRecommendations(limit),

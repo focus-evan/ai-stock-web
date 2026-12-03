@@ -274,7 +274,6 @@ export default function ShadowStockPage() {
 			<Spin spinning={loading} tip="加载中...">
 				<div style={{ padding: "0 4px" }}>
 					{refreshError && <Alert type="warning" showIcon message={refreshError} style={{ marginBottom: 12 }} />}
-					<Alert type="info" showIcon message="影子股估值研究：股权估值占比不是预期收益或股价涨幅，需结合持股证据、摊薄、账面价值和退出约束核验。" style={{ marginBottom: 12 }} />
 					{/* 顶部信息栏 */}
 					<div className="app-page-hero business-inline-hero" style={{ marginBottom: 20 }}>
 						<div style={{ minWidth: 0 }}>

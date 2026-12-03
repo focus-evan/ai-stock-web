@@ -1,6 +1,7 @@
 import type { IndustryAnalysisBatch } from "./quant-analysis";
 import type { IndustryResearch } from "./research-model";
 import { BasicContent } from "#src/components/basic-content";
+import { StatusNotice } from "#src/components/status-notice";
 import {
 	ApiOutlined,
 	AppstoreOutlined,
@@ -22,7 +23,6 @@ import {
 	TrophyOutlined,
 } from "@ant-design/icons";
 import {
-	Alert,
 	Badge,
 	Card,
 	Col,
@@ -697,7 +697,7 @@ export default function IndustryAnalysis() {
 			{loading
 				? <div style={{ textAlign: "center", padding: "60px 0" }}><Spin size="large" /></div>
 				: error
-					? <Alert type="error" showIcon message="加载失败" description={error} />
+					? <StatusNotice type="error" showIcon message="加载失败" description={error} />
 					: chainData
 						? chainData.research
 							? (
@@ -706,7 +706,7 @@ export default function IndustryAnalysis() {
 							: (
 								<>
 									<QuantAnalysis key={activeTab} analysis={chainData.analysis} />
-									<Alert type="info" showIcon message="产业链研究映射" description="以下静态技术规格、市场份额与实力分保留为历史研究资料，尚未核验当前有效性；不进入本批S量化评分。" style={{ marginBottom: 24 }} />
+									<StatusNotice type="info" showIcon message="历史产业链资料 · 待核验" description="历史技术规格、市场份额与实力分未计入本批 S 量化评分。" style={{ marginBottom: 24 }} />
 									{chainData.layers?.length ? chainData.layers.map(layer => renderLayerContent(layer)) : <Empty description="该产业尚无公司映射" />}
 								</>
 							)

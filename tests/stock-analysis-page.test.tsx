@@ -1,5 +1,5 @@
 import type { AnalysisData } from "../src/pages/short-term-strategy/stock-analysis/presentation";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fetchAnalysisDetail, fetchAnalysisHistory, fetchStockAnalysis, retrySaveStockAnalysis } from "../src/api/strategy";
 import AnalysisResult from "../src/pages/short-term-strategy/stock-analysis/analysis-result";
@@ -129,7 +129,7 @@ describe("stock analysis presentation and request lifecycle", () => {
 		await screen.findByRole("heading", { name: /第二次分析/ });
 		await act(async () => pending.resolve({ status: "success", data: { history_id: 8, history_saved: true } }));
 		expect(screen.queryByText("打开本次历史分析")).not.toBeInTheDocument();
-		expect(screen.getByText("分析已完成，历史尚未保存")).toBeInTheDocument();
+		expect(screen.getByText("分析尚未保存")).toBeInTheDocument();
 	});
 	it("keeps missing direction unknown and preserves a genuine zero price change", () => {
 		render(<AnalysisSurface><AnalysisResult data={report()} /></AnalysisSurface>);
@@ -138,10 +138,13 @@ describe("stock analysis presentation and request lifecycle", () => {
 		expect(screen.queryByText("震荡")).not.toBeInTheDocument();
 		expect(screen.getByText("未经胜率校准")).toBeInTheDocument();
 	});
-	it("exposes degraded results and a buy/veto conflict without silently changing the stored advice", () => {
+	it("exposes degraded results and a buy/veto conflict without silently changing the stored advice", async () => {
 		render(<AnalysisSurface><AnalysisResult data={report({ llm_enhanced: false, action: "买入", score: 112, veto_checks: { veto_triggered: true, items: [] } })} /></AnalysisSurface>);
 		expect(screen.getByText("本次为规则降级结果")).toBeInTheDocument();
-		expect(screen.getByText(/原始建议仍为买入/)).toBeInTheDocument();
+		expect(screen.queryByText(/原始建议仍为买入/)).not.toBeInTheDocument();
+		const alert = screen.getByText("报告标记已触发否决，请先核验风险").closest<HTMLElement>("[role=alert]")!;
+		fireEvent.click(within(alert).getByRole("button", { name: "查看详情" }));
+		expect(await screen.findByText(/原始建议仍为买入/)).toBeInTheDocument();
 		expect(screen.getByText("原始值 112")).toBeInTheDocument();
 		expect(screen.getByText("买入", { selector: "strong" })).toBeInTheDocument();
 	});

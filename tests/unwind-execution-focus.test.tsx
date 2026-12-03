@@ -43,7 +43,7 @@ describe("focused unwind status", () => {
 	it("shows one current conclusion and dates the old review event", () => {
 		render(<ExecutionStatus data={waiting} currency="¥" stockCode="300502" stockName="新易盛" />);
 		expect(screen.getByText("现在：暂不操作")).toBeInTheDocument();
-		expect(screen.getByText("10月26日触发的跌幅复核尚未完成")).toBeInTheDocument();
+		expect(screen.queryByText("10月26日触发的跌幅复核尚未完成")).not.toBeInTheDocument();
 		expect(screen.getByText(/报价 ¥250.45 · 13:41:00/)).toBeInTheDocument();
 		expect(screen.queryByText("当前操作股数")).not.toBeInTheDocument();
 		expect(screen.queryByText("当前下单价格")).not.toBeInTheDocument();
@@ -53,6 +53,7 @@ describe("focused unwind status", () => {
 	it("explains structural prices on request and distinguishes unreachable upper from reachable lower", () => {
 		render(<ExecutionStatus data={waiting} currency="¥" stockCode="300502" stockName="新易盛" />);
 		fireEvent.click(screen.getByText("复核与价位依据（卖出观察价超出今日常规范围）"));
+		expect(screen.getByText("10月26日触发的跌幅复核尚未完成")).toBeInTheDocument();
 		expect(screen.getByText(/结构取消卖出线\s*¥354.55/)).toBeInTheDocument();
 		expect(screen.getByText(/结构暂停买回线\s*¥224.01/)).toBeInTheDocument();
 		expect(screen.getByText(/10日最高价\s*¥348.50.*0.25.*24.1621/)).toBeInTheDocument();

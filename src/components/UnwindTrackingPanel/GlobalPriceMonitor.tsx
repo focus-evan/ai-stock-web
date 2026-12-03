@@ -291,10 +291,10 @@ function UnwindMonitorSession({ userId }: { userId: string }) {
 									<strong style={{ fontSize: 22 }}>{alert.plannedBuyback > 0 ? `${alert.symbol}${alert.plannedBuyback.toFixed(3)}` : "待生成"}</strong>
 								</div>
 							</div>
-							<p>
-								<b>{alert.stage === "risk" ? "暂停原因：" : alert.stage === "recovery" ? "当前待办：" : "操作依据："}</b>
+							<details>
+								<summary>{alert.stage === "risk" ? "暂停原因" : alert.stage === "recovery" ? "待办详情" : "操作依据"}</summary>
 								{alert.reason}
-							</p>
+							</details>
 							{alert.confirmed && alert.shares > 0 && (
 								<p>
 									本次最多
@@ -302,7 +302,7 @@ function UnwindMonitorSession({ userId }: { userId: string }) {
 									{" "}
 									股 ·
 									{alert.side === "buy" ? "接回" : "卖出旧仓"}
-									，以券商可用数量和当前有效信号为准
+									（核对券商可用数量）
 								</p>
 							)}
 							<p>
@@ -318,7 +318,6 @@ function UnwindMonitorSession({ userId }: { userId: string }) {
 				</div>
 			</Modal>
 			<Modal title="历史提醒 · 仅供复盘" open={historyOpen} onCancel={() => setHistoryOpen(false)} footer={null} width={660} zIndex={UNWIND_ALERT_Z_INDEX - 1} getContainer={() => container}>
-				<Alert type="info" showIcon message="历史记录不会弹窗催办，不计入当前操作提醒。" />
 				<div style={{ maxHeight: "55vh", overflowY: "auto" }}>
 					{history.length === 0 && <Empty description="暂无历史提醒" />}
 					{history.map(alert => (

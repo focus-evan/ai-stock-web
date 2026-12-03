@@ -2,9 +2,10 @@ import type { VolumePriceData, VolumePriceStock } from "#src/api/strategy/types"
 import type { ColumnsType } from "antd/es/table";
 import { fetchVolumePriceRecommendations, refreshVolumePriceRecommendations } from "#src/api/strategy";
 import RecommendationHistory from "#src/components/RecommendationHistory";
+import { StatusNotice } from "#src/components/status-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { BarChartOutlined, FireOutlined, ReloadOutlined } from "@ant-design/icons";
-import { Alert, Badge, Button, Card, Col, Empty, message, Row, Skeleton, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
+import { Badge, Button, Card, Col, Empty, message, Row, Skeleton, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
 import React, { useEffect, useState } from "react";
 
 import "#src/pages/short-term-strategy/strategy-visuals.css";
@@ -267,7 +268,7 @@ const VolumePricePage: React.FC = () => {
 	if (error) {
 		return (
 			<div className="strategy-workspace" style={{ padding: 24 }}>
-				<Alert
+				<StatusNotice
 					message="加载失败"
 					description={error}
 					type="error"

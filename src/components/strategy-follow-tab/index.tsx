@@ -11,6 +11,7 @@ import {
 	triggerStrategyAutoFollow,
 	triggerStrategyFollowSnapshot,
 } from "#src/api/strategy";
+import { StatusNotice } from "#src/components/status-notice";
 import StrategyTradeJournal from "#src/components/strategy-trade-journal";
 import {
 	ArrowDownOutlined,
@@ -23,7 +24,6 @@ import {
 	SyncOutlined,
 } from "@ant-design/icons";
 import {
-	Alert,
 	Button,
 	Card,
 	Col,
@@ -200,12 +200,12 @@ function RecommendationFollowTab({ strategyType, title, isOvernight = false }: P
 
 	return (
 		<Spin spinning={loading}>
-			<Alert
+			<StatusNotice
 				style={{ marginBottom: 16 }}
 				type="info"
 				showIcon
-				message={`${summary?.settlement_horizon_days ?? "待确认"}个交易日 / ${summary?.settlement_mode === "next_day_open" ? "次日开盘" : "到期收盘"}，成熟样本${pricedCount}条`}
-				description={`历史重建已排除${summary?.excluded_reconstruction_count ?? 0}条；缺失和未成熟记录不按0%计入。下面卡片的最新涨跌幅仅是跟进参考，不是已成交利润。`}
+				message={`成熟样本 ${pricedCount} 条 · ${summary?.settlement_horizon_days ?? "待确认"} 个交易日`}
+				description={`结算取${summary?.settlement_mode === "next_day_open" ? "次日开盘价" : "到期收盘价"}。已排除 ${summary?.excluded_reconstruction_count ?? 0} 条历史重建。缺失与未成熟样本留空，最新涨跌幅为跟进参考。`}
 			/>
 			<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
 				<Space align="center" wrap>

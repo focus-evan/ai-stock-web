@@ -3,6 +3,7 @@ import {
 	fetchShadowStockRecommendations,
 	generateShadowStockRecommendations,
 } from "#src/api/shadow-stock";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 
 import {
 	Alert,
@@ -497,10 +498,9 @@ export default function ShadowStockRecommendPage() {
 
 	return (
 		<div style={{ padding: "0 16px 32px" }}>
-			<Alert type="info" showIcon message="股权估值占比不是投资收益率；研究排序不代表买入信号。仅展示符合证据及计算条件的候选，不强凑数量。" style={{ marginBottom: 12 }} />
 			{error && <Alert type="error" showIcon message={error} style={{ marginBottom: 12 }} />}
-			{data?.historical_only && <Alert type="warning" showIcon message="当前为历史评分快照，不代表今天仍符合推荐条件。" style={{ marginBottom: 12 }} />}
-			{data?.message && <Alert type={data.status === "error" || data.status === "failed" ? "error" : "info"} message={data.message} style={{ marginBottom: 12 }} />}
+			{data?.historical_only && !hasData && <Alert type="warning" showIcon message="历史评分快照" style={{ marginBottom: 12 }} />}
+			{data?.message && <StatusNotice type={data.status === "error" || data.status === "failed" ? "error" : "info"} message={data.status === "error" || data.status === "failed" ? "推荐读取未完成" : "存在筛选或数据提示"} description={data.message} style={{ marginBottom: 12 }} />}
 			{!!data?.excluded_count && (
 				<Text type="secondary">
 					已过滤
@@ -524,7 +524,8 @@ export default function ShadowStockRecommendPage() {
 			>
 				<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
 					<Space wrap>
-						<Text strong>📅 选择日期：</Text>
+						<Text strong>推荐日期</Text>
+						<DetailsButton label="估值口径">股权估值占比按持股证据和估值条件计算。排序用于研究，买入信号须另行核验。</DetailsButton>
 						<DatePicker
 							aria-label="推荐日期"
 							disabled={generating}

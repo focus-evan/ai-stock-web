@@ -1,5 +1,6 @@
 import type { StrategyFollowType, StrategyTradeCycle, StrategyTradeJournalData, StrategyTradeStatus } from "#src/api/strategy";
 import { fetchStrategyTradeJournal } from "#src/api/strategy";
+import { DetailsButton } from "#src/components/status-notice";
 import { ReloadOutlined } from "@ant-design/icons";
 import { Alert, Button, Empty, Grid, Segmented, Space, Table, Tag, Tooltip, Typography } from "antd";
 import { useEffect, useState } from "react";
@@ -42,7 +43,6 @@ export default function StrategyTradeJournal({ strategyType }: { strategyType: S
 		};
 	}, [strategyType, status, page, requestKey]);
 
-	const reasonCell = (value: string) => <div title={value} style={{ whiteSpace: "pre-wrap", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{value}</div>;
 	const columns = [
 		{ title: "股票", key: "stock", width: 150, fixed: screens.md ? "left" as const : undefined, render: (_: unknown, item: StrategyTradeCycle) => (
 			<>
@@ -67,13 +67,13 @@ export default function StrategyTradeJournal({ strategyType }: { strategyType: S
 			</Space>
 		) },
 		{ title: "买入日期", dataIndex: "buy_date", width: 115, render: (value: string | null) => value || "未记录" },
-		{ title: "买入原因", dataIndex: "buy_reason", width: 250, render: (value: string | null) => reasonCell(reasonText(value)) },
+		{ title: "买入原因", dataIndex: "buy_reason", width: 115, render: (value: string | null) => value ? <DetailsButton label="买入详情">{value}</DetailsButton> : "未记录" },
 		{ title: "买入价格", dataIndex: "buy_price", width: 120, render: priceText },
 		{ title: "买入股数", dataIndex: "buy_quantity", width: 125, render: quantityText },
 		{ title: "卖出日期", dataIndex: "sell_date", width: 115, render: (value: string | null) => value || "未卖出" },
 		{ title: "卖出价格", dataIndex: "sell_price", width: 120, render: priceText },
 		{ title: "卖出股数", dataIndex: "sell_quantity", width: 125, render: quantityText },
-		{ title: "卖出原因", key: "sell_reason", width: 250, render: (_: unknown, item: StrategyTradeCycle) => reasonCell(item.sell_count ? reasonText(item.sell_reason) : "未卖出") },
+		{ title: "卖出原因", key: "sell_reason", width: 115, render: (_: unknown, item: StrategyTradeCycle) => item.sell_reason && item.sell_count ? <DetailsButton label="卖出详情">{item.sell_reason}</DetailsButton> : item.sell_count ? "未记录" : "未卖出" },
 	];
 
 	return (
@@ -142,7 +142,7 @@ export default function StrategyTradeJournal({ strategyType }: { strategyType: S
 						loading={loading}
 						columns={columns}
 						dataSource={data?.items || []}
-						scroll={{ x: 1860 }}
+						scroll={{ x: 1590 }}
 						locale={{ emptyText: <Empty description={status === "all" ? "暂无实际模拟成交" : "暂无符合条件的交易记录"} /> }}
 						pagination={{ current: page, pageSize: 20, total: data?.total || 0, showSizeChanger: false, onChange: setPage }}
 						expandable={{

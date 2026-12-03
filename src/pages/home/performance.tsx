@@ -1,5 +1,6 @@
 import type { DashboardData } from "#src/api/portfolio/dashboard";
 import type { EChartsOption } from "echarts";
+import { DetailsButton } from "#src/components/status-notice";
 import { Empty, theme } from "antd";
 import ReactECharts from "echarts-for-react";
 import { useMemo } from "react";
@@ -31,7 +32,7 @@ export default function Performance({ data }: { data: DashboardData }) {
 	return usable.length
 		? (
 			<>
-				<p className="wb-chart-note">原始账户自建账以来的全部账面结算记录；缺失日期留空。历史价格异常账户的曲线仅供核对，不代表有效战绩。</p>
+				<DetailsButton label="曲线口径">曲线使用原始账户的账面结算值，缺失日期留空。历史价格异常的账户待核验。</DetailsButton>
 				<ReactECharts className="wb-chart" option={option} notMerge opts={{ renderer: "svg" }} />
 			</>
 		)

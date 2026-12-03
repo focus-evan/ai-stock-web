@@ -91,7 +91,7 @@ export default function SectorOverview({ sector, period, onOpen }: { sector: Res
 								</section>
 							))}
 						</div>
-						{available < sector.companies.length && <Alert type="info" showIcon message={`${sector.companies.length - available} 家公司财务尚未对齐`} description="横线表示该项缺失或不可比。具体缺口可在完整财务页查看。" />}
+						{available < sector.companies.length && <Alert type="info" showIcon message={`${sector.companies.length - available} 家公司财务待对齐`} />}
 					</>
 				)
 				: <Empty description="此环节尚未建立公司关联，本批财务也未包含该环节。当前为真实资料缺口。" />}

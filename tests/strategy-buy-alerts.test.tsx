@@ -2,7 +2,7 @@ import type { StrategyBuyAlert, StrategySellRecord, StrategySellsByDate, TodaySt
 import { fetchStrategyBuysByDate, fetchStrategySellsByDate, fetchTodayStrategyBuys } from "#src/api/strategy";
 import { useUserStore } from "#src/store/user";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import ShortTermTradeAlerts from "../src/components/short-term-trade-alerts";
 import { names } from "../src/components/strategy-buy-alerts/format";
@@ -62,6 +62,10 @@ async function tick(ms = 100) {
 		await vi.advanceTimersByTimeAsync(ms);
 	});
 }
+async function openDetails(name: string, index = 0) {
+	fireEvent.click(screen.getAllByRole("button", { name })[index]);
+	await tick();
+}
 beforeEach(() => {
 	vi.useFakeTimers();
 	vi.setSystemTime(new Date(`${day}T02:00:00Z`));
@@ -86,7 +90,11 @@ it("highlights any strategy with original price, fractional lots, shares and rea
 	expect(screen.getByText("事件驱动 · 股票1（688001）")).toBeInTheDocument();
 	expect(screen.getByText("买入 2.01 手（201 股）")).toBeInTheDocument();
 	expect(screen.getByText("买入价格 ¥10.1250")).toHaveStyle({ color: "#cf1322", fontWeight: "800" });
+	expect(screen.queryByText("事件催化，成交盘口确认")).not.toBeInTheDocument();
+	await openDetails("买入原因");
 	expect(screen.getByText("事件催化，成交盘口确认")).toBeInTheDocument();
+	await openDetails("买入原因");
+	await openDetails("跟投详情");
 	expect(screen.getByText(/事件催化 · 第5个交易日收盘 · 最大追价 1.40% · 最低盈亏比 1.10/)).toBeInTheDocument();
 	expect(screen.getByText("固定周期胜率 62.50% · 近10笔胜率 70.00% · 综合质量分 72.5")).toBeInTheDocument();
 	expect(screen.getByText("该战法保本胜率 40.00% · 胜率安全边际 +22.50个百分点")).toBeInTheDocument();
@@ -102,6 +110,9 @@ it("finds new buys on the next poll and preserves each fill", async () => {
 	await tick(15000);
 	expect(screen.getByText("今日模拟买入 · 2 笔 · 1 个战法")).toBeInTheDocument();
 	expect(screen.getByText("买入价格 ¥10.2000")).toBeInTheDocument();
+	const fill = screen.getByText("买入价格 ¥10.2000").closest<HTMLElement>("article")!;
+	fireEvent.click(within(fill).getByRole("button", { name: "买入原因" }));
+	await tick();
 	expect(screen.getByText("第二笔确认")).toBeInTheDocument();
 });
 it("uses the configured strategy count when an older response omits it", async () => {
@@ -145,7 +156,9 @@ it("rejects yesterday's data and removes buys at Beijing midnight", async () => 
 	await tick(1100);
 	await tick();
 	expect(screen.queryByText("买入价格 ¥10.1250")).not.toBeInTheDocument();
-	expect(screen.getByText("服务器与本地日期不一致，请校准时间后刷新。")).toBeInTheDocument();
+	expect(screen.getByText("今日买入更新失败")).toBeInTheDocument();
+	await openDetails("查看详情");
+	expect(screen.getByText("返回日期不一致，请核对日期后刷新。")).toBeInTheDocument();
 });
 it("shows unknown original fields without substituting recommendation prices", async () => {
 	fetchBuys.mockResolvedValue(response([{ ...item(), buy_price: null, buy_quantity: null, buy_lots: null, buy_reason: null, verification_status: "unverified", follow: { ...item().follow, status: "unknown", label: "暂无法判断" } }]));
@@ -184,7 +197,9 @@ it("queries a historical date with each strategy's price, shares and reason and 
 	expect(screen.getByText("2026-09-15 模拟买入 · 2 笔 · 2 个战法")).toBeInTheDocument();
 	expect(screen.getAllByText("买入价格 ¥8.7500")).toHaveLength(2);
 	expect(screen.getAllByText("买入 87 手（8,700 股）")).toHaveLength(2);
-	expect(screen.getAllByText("历史成交原因")).toHaveLength(2);
+	expect(screen.getAllByRole("button", { name: "买入原因" })).toHaveLength(2);
+	await openDetails("买入原因");
+	expect(screen.getByText("历史成交原因")).toBeInTheDocument();
 	expect(screen.queryByText("买入价格 ¥10.1250")).not.toBeInTheDocument();
 	expect(screen.queryByText("可考虑跟投")).not.toBeInTheDocument();
 	expect(screen.queryByText("是否值得跟投：")).not.toBeInTheDocument();
@@ -279,10 +294,15 @@ it("switches buy/sell tabs and shows original sell facts, shared metrics and str
 	expect(screen.getByText("今日模拟卖出 · 2 笔 · 2 个战法")).toBeInTheDocument();
 	expect(screen.getAllByText("卖出价格 ¥11.1250")).toHaveLength(2);
 	expect(screen.getAllByText("卖出 2.01 手（201 股）")).toHaveLength(2);
+	await openDetails("卖出理由");
 	expect(screen.getByText("事件兑现，分批卖出")).toBeInTheDocument();
+	await openDetails("卖出理由");
+	await openDetails("卖出策略详情");
 	expect(screen.getByText(/触发止盈先兑现70%/)).toBeInTheDocument();
+	expect(screen.getByText("固定周期胜率 62.50% · 近10笔胜率 70.00% · 综合质量分 72.5")).toBeInTheDocument();
+	await openDetails("卖出策略详情");
+	await openDetails("卖出策略详情", 1);
 	expect(screen.getByText(/触发止盈全额兑现/)).toBeInTheDocument();
-	expect(screen.getAllByText("固定周期胜率 62.50% · 近10笔胜率 70.00% · 综合质量分 72.5")).toHaveLength(2);
 	expect(screen.getAllByText(/已记录盈亏 ¥-20.50/)).toHaveLength(2);
 	expect(screen.queryByText("是否值得跟投：")).not.toBeInTheDocument();
 	expect(screen.queryByText("买入价格 ¥10.1250")).not.toBeInTheDocument();
@@ -339,6 +359,7 @@ it("does not label unavailable sells as an empty day and keeps missing original 
 	await tick();
 	expect(screen.getByText("卖出价格 未记录")).toBeInTheDocument();
 	expect(screen.getByText("卖出 未记录")).toBeInTheDocument();
+	await openDetails("卖出理由");
 	expect(screen.getByText("原始成交未记录原因")).toBeInTheDocument();
 	expect(screen.getByText("成交数据待核验")).toBeInTheDocument();
 });
@@ -351,7 +372,9 @@ it("rejects stale sells after Beijing midnight and does not mix owner accounts",
 	await tick(1100);
 	await tick();
 	expect(screen.queryByText("卖出价格 ¥11.1250")).not.toBeInTheDocument();
-	expect(screen.getByText("服务器与本地日期不一致，请校准时间后刷新。")).toBeInTheDocument();
+	expect(screen.getByText("今日卖出更新失败")).toBeInTheDocument();
+	await openDetails("查看详情");
+	expect(screen.getByText("返回日期不一致，请核对日期后刷新。")).toBeInTheDocument();
 	await act(async () => {
 		useUserStore.setState({ id: "8" });
 	});

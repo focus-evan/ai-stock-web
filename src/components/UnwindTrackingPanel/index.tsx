@@ -15,11 +15,11 @@ import {
 	refreshUnwindPlans,
 } from "#src/api/strategy";
 import { recordUnwindTradeExt } from "#src/api/strategy/unwind-extra";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import {
 	ArrowDownOutlined,
 	ArrowUpOutlined,
 	ReloadOutlined,
-	SafetyOutlined,
 	SwapOutlined,
 	WarningOutlined,
 } from "@ant-design/icons";
@@ -509,48 +509,42 @@ export default function UnwindTrackingPanel() {
 					<Button type="primary" icon={<ReloadOutlined />} loading={refreshing !== null || loading} onClick={() => handleRefresh()}>更新全部策略</Button>
 				)}
 			/>
-			{loadError && <Alert type="error" showIcon message="策略读取失败，暂勿按旧快照操作" description={loadError} action={<Button onClick={() => loadData(false)}>重试读取</Button>} style={{ marginBottom: 16 }} />}
+			{loadError && <StatusNotice type="error" showIcon message="策略读取失败，暂停操作" description={loadError} action={<Button onClick={() => loadData(false)}>重试读取</Button>} style={{ marginBottom: 16 }} />}
 			<PriceMonitor onPlans={receiveMonitoredPlans} />
 			<PortfolioRisk onSaved={() => handleRefresh()} />
-			<Alert
-				showIcon
-				type="warning"
-				icon={<SafetyOutlined />}
-				message={`通用规则 · ${method?.name || "底仓保护反T（先卖后买）"}`}
-				description={(
-					<div>
-						<div>{method?.capital_rule || "先卖已有可用仓位，再用卖出资金低价买回，不追加资金。"}</div>
-						<Text type="secondary">
-							{method?.position_rule}
-							；
-							{method?.trend_rule}
-						</Text>
-						{method?.cost_rule && <div><Text type="secondary">{method.cost_rule}</Text></div>}
-						{method?.portfolio_rule && <div><Text type="secondary">{method.portfolio_rule}</Text></div>}
-						{extraRuleKeys.map((key) => {
-							const text = extraRules[key];
-							return typeof text === "string" && text
-								? <div key={key}><Text type="secondary">{text}</Text></div>
-								: null;
-						})}
-						<div><Text type="secondary">{method?.schedule}</Text></div>
-						{Boolean(method?.evidence?.length) && (
-							<div style={{ marginTop: 4 }}>
-								<Text type="secondary">规则依据：</Text>
-								<Space size={8} wrap>
-									{method?.evidence?.map(item => (
-										<Link key={item.url} href={item.url} target="_blank" rel="noreferrer">{item.title}</Link>
-									))}
-								</Space>
-							</div>
-						)}
-						<div style={{ marginTop: 4 }}><Text type="danger">{method?.risk_notice}</Text></div>
-					</div>
-				)}
-				style={{ borderRadius: 10, marginBottom: 16 }}
-			/>
+			<div style={{ marginBottom: 12 }}>
+				<DetailsButton label="解套规则">
+					<Text strong>{method?.name || "底仓保护反T（先卖后买）"}</Text>
+					<div>{method?.capital_rule || "先卖已有可用仓位，再用卖出资金低价买回，不追加资金。"}</div>
+					<Text type="secondary">
+						{method?.position_rule}
+						；
+						{method?.trend_rule}
+					</Text>
+					{method?.cost_rule && <div><Text type="secondary">{method.cost_rule}</Text></div>}
+					{method?.portfolio_rule && <div><Text type="secondary">{method.portfolio_rule}</Text></div>}
+					{extraRuleKeys.map((key) => {
+						const text = extraRules[key];
+						return typeof text === "string" && text
+							? <div key={key}><Text type="secondary">{text}</Text></div>
+							: null;
+					})}
+					<div><Text type="secondary">{method?.schedule}</Text></div>
+					{Boolean(method?.evidence?.length) && (
+						<div style={{ marginTop: 4 }}>
+							<Text type="secondary">规则依据：</Text>
+							<Space size={8} wrap>
+								{method?.evidence?.map(item => (
+									<Link key={item.url} href={item.url} target="_blank" rel="noreferrer">{item.title}</Link>
+								))}
+							</Space>
+						</div>
+					)}
+					<div style={{ marginTop: 4 }}><Text type="danger">{method?.risk_notice}</Text></div>
+				</DetailsButton>
+			</div>
 
-			{pollFailed && <Alert type="warning" showIcon message="页面更新暂时失败；旧触发提示到期后自动失效，请等待重新连接" style={{ marginBottom: 12 }} />}
+			{pollFailed && <Alert type="warning" showIcon message="更新失败，等待行情恢复" style={{ marginBottom: 12 }} />}
 			<Row gutter={[12, 12]} style={{ marginBottom: 16 }}>
 				<Col xs={12} md={6}><Card className="app-metric-card" size="small"><Statistic title="自动跟踪持仓" value={plans.length} suffix="只" /></Card></Col>
 				<Col xs={12} md={6}><Card className="app-metric-card" size="small"><Statistic title="仍低于有效成本" value={losingCount} suffix="只" valueStyle={{ color: "#389e0d" }} /></Card></Col>
@@ -562,7 +556,7 @@ export default function UnwindTrackingPanel() {
 				? (
 					<Card bordered={false} style={{ borderRadius: 12 }}>
 						<Empty
-							description="暂无持仓。请先在“自选盯盘”加入股票并填写成本价、股数，本页会自动同步。"
+							description="暂无持仓，请在自选盯盘录入"
 						/>
 					</Card>
 				)
@@ -735,7 +729,7 @@ export default function UnwindTrackingPanel() {
 										<Button disabled={plan.open_sold_shares > 0} onClick={() => openTrade(plan, "add")}>记录补仓</Button>
 										<Button disabled={plan.open_sold_shares > 0 || plan.current_shares <= 0} onClick={() => openTrade(plan, "reduce")}>记录卖出</Button>
 										<Button disabled={plan.open_sold_shares < lotSize} onClick={() => openTrade(plan, "buy")}>录入已成交买回</Button>
-										<Text type="secondary">只录入券商已成交记录；按钮不会下单，未录入卖出前不会提示买回。</Text>
+										<Text type="secondary">仅录入券商已成交记录</Text>
 									</Space>
 
 									{(plan.analysis_history.length > 0 || plan.trades.length > 0) && (

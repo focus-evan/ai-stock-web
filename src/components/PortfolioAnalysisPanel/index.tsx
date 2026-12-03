@@ -508,7 +508,7 @@ const PortfolioAnalysisPanel: React.FC = () => {
 	return (
 		<>
 			{/* Header Card */}
-			{generating && <Alert type="info" showIcon message="正在后台生成持仓分析，通常需要数分钟。完成后自动更新，刷新页面也可继续查看进度。" style={{ marginTop: 16 }} />}
+			{generating && <Alert type="info" showIcon message="正在生成持仓分析" style={{ marginTop: 16 }} />}
 			{jobNotice && <Alert type="warning" showIcon message={jobNotice} style={{ marginTop: 16 }} />}
 			<Card
 				className="app-page-hero portfolio-overview"

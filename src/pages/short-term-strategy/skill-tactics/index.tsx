@@ -15,6 +15,7 @@ import {
 import { BasicContent } from "#src/components/basic-content";
 import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import RecommendationHistory from "#src/components/RecommendationHistory";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import {
 	BarChartOutlined,
@@ -27,7 +28,6 @@ import {
 	ThunderboltOutlined,
 } from "@ant-design/icons";
 import {
-	Alert,
 	Button,
 	Card,
 	Col,
@@ -196,18 +196,15 @@ function SkillTacticsPerformancePanel({ strategyType }: { strategyType: SkillTac
 	const weekly = [...(item.weekly || [])].reverse().slice(0, 8);
 	return (
 		<Space direction="vertical" size={16} style={{ width: "100%" }}>
-			<Alert
-				showIcon
-				type={item.trade.avg_return_pct != null && item.trade.avg_return_pct < 0 ? "warning" : "info"}
-				message="不可改写收益复盘"
-				description={`按交易所日历结算；历史重建和异常基线排除，历史缓存仅作研究，自动进化仅使用前向留存的交易样本。当前结算口径：${item.settlement_rule.label}。`}
-			/>
-			<Alert
-				type="warning"
-				showIcon
-				message={item.trust_reason || "信号收益尚未通过前向成交验证"}
-				description={`前向成熟样本：${item.trade.forward_sample_count ?? 0}；胜率95%区间：${item.trade.win_rate_ci95_pct?.map(v => `${v.toFixed(1)}%`).join(" ～ ") || "未验证"}。`}
-			/>
+			<Space wrap>
+				<Tag>{`前向成熟样本 ${item.trade.forward_sample_count ?? 0} 笔`}</Tag>
+				<DetailsButton label="收益口径">
+					{`结算取${item.settlement_rule.label}。自动进化使用前向成交样本，排除历史重建和异常基线。`}
+				</DetailsButton>
+				<DetailsButton label="跟投核验">
+					{`${item.trust_reason || "信号收益待验证"}\n胜率 95% 区间 ${item.trade.win_rate_ci95_pct?.map(v => `${v.toFixed(1)}%`).join(" ～ ") || "未验证"}`}
+				</DetailsButton>
+			</Space>
 			<Row gutter={[12, 12]}>
 				<Col xs={12} md={6}><Card size="small"><Statistic title="成熟买入样本" value={item.trade.sample_count || 0} /></Card></Col>
 				<Col xs={12} md={6}><Card size="small"><Statistic title="固定周期推荐胜率" value={item.trade.win_rate_pct ?? "未验证"} suffix={item.trade.win_rate_pct == null ? undefined : "%"} precision={1} /></Card></Col>
@@ -398,7 +395,7 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 		<Space direction="vertical" size={16} style={{ width: "100%" }}>
 			<Row gutter={[16, 16]}>
 				<Col xs={24} lg={16}>
-					<Alert
+					<StatusNotice
 						type={alertType}
 						showIcon
 						message={report.top_verdict || report.mode}
@@ -415,12 +412,12 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 									)
 									: null}
 								<Text>{report.source?.note || "候选池来自原始行情事实，再按四个本地 skill 规则分别评分和映射动作。"}</Text>
-								<Space wrap>
-									{(report.mainlines || []).map(item => <Tag key={item} color="processing">{item}</Tag>)}
-								</Space>
 							</Space>
 						)}
 					/>
+					<Space wrap style={{ marginTop: 8 }}>
+						{(report.mainlines || []).map(item => <Tag key={item} color="processing">{item}</Tag>)}
+					</Space>
 				</Col>
 				<Col xs={24} lg={8}>
 					<Card size="small">

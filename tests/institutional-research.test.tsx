@@ -104,6 +104,8 @@ describe("institutional research", () => {
 		expect(await screen.findByRole("button", { name: "第二页研报" })).toBeInTheDocument();
 		expect(fetchInstitutionalResearch).not.toHaveBeenCalled();
 		fireEvent.click(screen.getByRole("tab", { name: "来源与运行记录" }));
+		expect(screen.queryByText("访问失败")).not.toBeInTheDocument();
+		fireEvent.click(await screen.findByRole("button", { name: "查看原因" }));
 		expect(await screen.findByText("访问失败")).toBeInTheDocument();
 		expect(fetchInstitutionalResearch).toHaveBeenCalledOnce();
 	});
@@ -199,6 +201,7 @@ describe("institutional research", () => {
 	it("shows source failure and leaves absent scorecards empty", async () => {
 		mount();
 		fireEvent.click(await screen.findByRole("tab", { name: "来源与运行记录" }));
+		fireEvent.click(await screen.findByRole("button", { name: "查看原因" }));
 		expect(await screen.findByText("访问失败")).toBeInTheDocument();
 		fireEvent.click(screen.getByRole("tab", { name: "机构历史匹配度" }));
 		expect(await screen.findByText("1条原报告时间待核验；1条原文待核验")).toBeInTheDocument();

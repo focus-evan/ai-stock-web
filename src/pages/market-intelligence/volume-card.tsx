@@ -1,4 +1,5 @@
 import { fetchVolume, refreshVolume } from "#src/api/market-intelligence";
+import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, App, Button, Card, Col, Collapse, Empty, List, Row, Space, Statistic, Table, Tag, Typography } from "antd";
 import { useState } from "react";
@@ -33,13 +34,17 @@ export default function VolumeCard() {
 			<Space direction="vertical" size="middle" style={{ width: "100%" }}>
 				<Space wrap>
 					<Tag color={data?.runtime.running ? "blue" : "default"}>{data?.runtime.running ? "按交易节奏自动跟踪" : "量能自动任务未运行"}</Tag>
-					<Text type="secondary">北京时间 · 交易日更新 · 休市沿用最近交易日</Text>
+					{data?.runtime.checkpoints && (
+						<DetailsButton label="更新计划">
+							{data.runtime.checkpoints.map(c => `${c.time} ${c.name}`).join(" · ")}
+							（北京时间，交易日更新）
+						</DetailsButton>
+					)}
 				</Space>
-				{data?.runtime.checkpoints && <Text type="secondary">{data.runtime.checkpoints.map(c => `${c.time} ${c.name}`).join(" → ")}</Text>}
 				{query.isError && <Alert type="error" message="量能数据读取失败" action={<Button onClick={() => query.refetch()}>重试</Button>} />}
-				{data && !data.runtime.calendar_known && <Alert type="warning" message="交易日历待更新，自动跟踪暂停推定交易日" />}
-				{data?.stale && <Alert type="warning" showIcon message="当前显示的是上次量能记录，本检查点数据尚未更新" />}
-				{data?.last_attempt?.error && <Alert type="warning" showIcon message="最近一次量能更新未完成" description={data.last_attempt.error} />}
+				{data && !data.runtime.calendar_known && <Alert type="warning" message="交易日历待更新" />}
+				{data?.stale && <Alert type="warning" showIcon message="量能待更新，显示上次记录" />}
+				{data?.last_attempt?.error && <StatusNotice type="warning" showIcon message="最近一次量能更新未完成" description={data.last_attempt.error} />}
 				{latest
 					? (
 						<>
@@ -87,23 +92,14 @@ export default function VolumeCard() {
 									</Tag>
 								))}
 							</Space>
-							<Paragraph style={{ margin: 0 }}>
-								<Text strong>通俗理解：</Text>
-								{latest.meaning}
-							</Paragraph>
-							<Paragraph style={{ margin: 0 }}>
-								<Text strong>有没有延续：</Text>
-								{latest.continuity}
-							</Paragraph>
-							<Paragraph style={{ margin: 0 }}>
-								<Text strong>接下来怎么看：</Text>
-								{latest.next_watch}
-							</Paragraph>
-							{intraday && latest.estimated_close_amount !== null && <Alert type="info" message={`全天预估：${amount(latest.estimated_close_amount)}（估算）`} description={latest.estimate_note} />}
-							<Text type="secondary">{latest.scope}</Text>
+							{intraday && latest.estimated_close_amount !== null && <StatusNotice type="info" message={`全天预估 ${amount(latest.estimated_close_amount)}`} description={latest.estimate_note} />}
 							<Collapse items={[
-								{ key: "method", label: "计算口径、数据来源与判断边界", children: (
+								{ key: "method", label: "量能详情", children: (
 									<Space direction="vertical">
+										<Paragraph>{latest.meaning}</Paragraph>
+										<Paragraph>{latest.continuity}</Paragraph>
+										<Paragraph>{latest.next_watch}</Paragraph>
+										<Text type="secondary">{latest.scope}</Text>
 										<Paragraph>{latest.method}</Paragraph>
 										<List size="small" dataSource={latest.limitations} renderItem={item => <List.Item>{item}</List.Item>} />
 										<Space wrap>{latest.sources.map(source => <a key={source.url} href={safeHref(source.url)} target="_blank" rel="noreferrer">{source.name}</a>)}</Space>

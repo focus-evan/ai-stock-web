@@ -22,7 +22,7 @@ describe("operation and performance separation", () => {
 		expect(await screen.findByText("旧策略未接入调度")).toBeInTheDocument();
 		expect(screen.getByText("0 轮 / 排除 1 轮")).toBeInTheDocument();
 		expect(screen.getAllByText("暂无有效样本")).toHaveLength(2);
-		expect(screen.getByText(/其中修复记录 2 条/)).toBeInTheDocument();
+		expect(screen.getByText("修复 2 条")).toBeInTheDocument();
 		expect(screen.getByText("暂无扫描")).toBeInTheDocument();
 		expect(screen.getByText("0 笔")).toBeInTheDocument();
 	});

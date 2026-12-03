@@ -79,7 +79,7 @@ describe("workbench interactions", () => {
 	it("shows a recoverable error without a fictitious zero-value account", async () => {
 		vi.mocked(fetchDashboard).mockResolvedValue({ status: "error", data: fixture() });
 		open();
-		expect(await screen.findByText("工作台数据更新失败")).toBeVisible();
+		expect(await screen.findByText("工作台数据不可用")).toBeVisible();
 		expect(screen.queryByText("模拟总资产")).not.toBeInTheDocument();
 		vi.mocked(fetchDashboard).mockResolvedValue({ status: "success", data: fixture() });
 		fireEvent.click(screen.getByRole("button", { name: "重试" }));
@@ -90,7 +90,7 @@ describe("workbench interactions", () => {
 		open();
 		await screen.findByText("模拟总资产");
 		fireEvent.click(screen.getByRole("button", { name: "刷新数据" }));
-		expect(await screen.findByText(/当前保留上次成功读取/)).toBeVisible();
+		expect(await screen.findByText("工作台更新失败，显示上次快照")).toBeVisible();
 		expect(screen.getAllByText("102,500.00").length).toBeGreaterThan(0);
 	});
 	it("shows actual position profit and uses the API direction for a buy", async () => {

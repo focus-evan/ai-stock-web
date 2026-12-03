@@ -1,4 +1,5 @@
 import type { AnalysisData } from "./presentation";
+import { StatusNotice } from "#src/components/status-notice";
 import WatchlistModal from "#src/components/WatchlistModal";
 import { StarOutlined } from "@ant-design/icons";
 import { Alert, Button, Progress, Space, Tabs, Tag } from "antd";
@@ -328,9 +329,9 @@ export default function AnalysisResult({ data, historical = false }: {
 				<Button icon={<StarOutlined />} onClick={() => setWatchlistOpen(true)}>加入自选盯盘</Button>
 			</div>
 			{data.fuzzy_match && <Alert showIcon type="warning" message="当前股票由名称模糊匹配，请先核对代码" description={data.candidates?.map(item => `${item.stock_name}（${item.stock_code}）`).join("、")} />}
-			{veto && <Alert showIcon type="error" message="报告标记已触发否决，请先核验风险" description={data.action === "买入" ? "原始建议仍为买入，与否决标记冲突；本页保留原始结果供核验。" : data.veto_checks?.summary} />}
-			{downgraded && <Alert showIcon type="warning" message="本次为规则降级结果" description="以下建议与评分来自降级规则，完整模型分析未成功；请先核验依据，再决定是否采用。" />}
-			{warnings.length > 0 && <Alert showIcon type="warning" message="本次数据存在缺口或降级" description={<TextList items={warnings} />} />}
+			{veto && <StatusNotice showIcon type="error" message="报告标记已触发否决，请先核验风险" description={data.action === "买入" ? "原始建议仍为买入，与否决标记冲突；本页保留原始结果供核验。" : data.veto_checks?.summary} />}
+			{downgraded && <StatusNotice showIcon type="warning" message="本次为规则降级结果" description="以下建议与评分来自降级规则，完整模型分析未成功；请先核验依据，再决定是否采用。" />}
+			{warnings.length > 0 && <StatusNotice showIcon type="warning" message="本次数据存在缺口或降级" description={<TextList items={warnings} />} />}
 			<div className="sa-verdict">
 				<div className={`sa-action sa-action-${actionTone(data.action)}`}>
 					<span className="sa-field-label">原始分析建议</span>

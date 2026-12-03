@@ -4,7 +4,6 @@ import { MobileStrategyPage } from "#src/components/MobileStrategy/MobileStrateg
 const config = {
 	icon: "🚀",
 	title: "突破战法",
-	subtitle: "价格突破 · 量能放大",
 	strategyType: "breakthrough",
 	fetchData: (limit = 13) => fetchBreakthroughRecommendations(limit),
 	refreshData: (limit = 13) => refreshBreakthroughRecommendations(limit),
