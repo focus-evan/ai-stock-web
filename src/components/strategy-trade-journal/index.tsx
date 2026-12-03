@@ -94,9 +94,6 @@ export default function StrategyTradeJournal({ strategyType }: { strategyType: S
 				/>
 				<Button icon={<ReloadOutlined />} loading={loading} onClick={() => setRevision(value => value + 1)}>刷新交易记录</Button>
 			</Space>
-			<Text type="secondary" style={{ display: "block", marginBottom: 12 }}>
-				每条记录对应一次建仓到清仓，盈亏按本轮逐笔买卖金额与留存费用汇总。分批成交显示成交均价和累计股数；展开可查看明细，鼠标停留盈亏可查看计算口径。
-			</Text>
 			{data && (
 				<Space wrap style={{ marginBottom: 12 }}>
 					<Tag>
@@ -119,6 +116,7 @@ export default function StrategyTradeJournal({ strategyType }: { strategyType: S
 							{data.summary.unverified}
 						</Tag>
 					)}
+					{data.summary.anomalous > 0 && <Tag color="red">{`价格异常 ${data.summary.anomalous}`}</Tag>}
 					{(data.summary.repaired || 0) > 0 && (
 						<Tag color="orange">
 							已修复
@@ -136,16 +134,6 @@ export default function StrategyTradeJournal({ strategyType }: { strategyType: S
 					)}
 				</Space>
 			)}
-			{(data?.summary.unverified || 0) > 0 && (
-				<Alert
-					type="warning"
-					showIcon
-					style={{ marginBottom: 12 }}
-					message={(data?.summary.anomalous || 0) > 0 ? `发现 ${data?.summary.anomalous} 条价格异常记录，收益待核验` : "部分交易账目或成交证据未通过核验"}
-					description="请展开查看具体原因。账目不完整、缺少盘口证据及已修复记录均不能作为有效战绩或跟投依据。"
-				/>
-			)}
-			{(data?.summary.repaired || 0) > 0 && <Alert type="warning" showIcon style={{ marginBottom: 12 }} message="异常账目已修复，原始记录已归档" description="修复后的股数与资金用于对账，不代表原交易有效；已清仓的旧买入不再作为跟投依据。" />}
 			{error
 				? <Alert type="error" showIcon message={error} action={<Button onClick={() => setRevision(value => value + 1)}>重试</Button>} />
 				: (
@@ -155,7 +143,7 @@ export default function StrategyTradeJournal({ strategyType }: { strategyType: S
 						columns={columns}
 						dataSource={data?.items || []}
 						scroll={{ x: 1860 }}
-						locale={{ emptyText: <Empty description={status === "all" ? "暂无实际模拟成交，买入成交后自动记录" : "暂无符合条件的交易记录"} /> }}
+						locale={{ emptyText: <Empty description={status === "all" ? "暂无实际模拟成交" : "暂无符合条件的交易记录"} /> }}
 						pagination={{ current: page, pageSize: 20, total: data?.total || 0, showSizeChanger: false, onChange: setPage }}
 						expandable={{
 							expandedRowRender: item => (

@@ -56,6 +56,7 @@ describe("strategy executed trade journal", () => {
 	it("shows all eight requested fields and expands the individual executions", async () => {
 		render(<StrategyTradeJournal strategyType="a_share_leader_tactics" />);
 		expect(await screen.findByText("中京电子")).toBeInTheDocument();
+		expect(screen.queryByText(/每条记录对应一次建仓到清仓/)).not.toBeInTheDocument();
 		for (const name of ["买入日期", "买入原因", "买入价格", "买入股数", "卖出日期", "卖出价格", "卖出股数", "卖出原因"])
 			expect(screen.getByRole("columnheader", { name })).toBeInTheDocument();
 		expect(screen.getByText("2026-09-07")).toBeInTheDocument();
@@ -89,12 +90,15 @@ describe("strategy executed trade journal", () => {
 		fetchJournal.mockResolvedValue(response([{ ...cycle, buy_price: 2, sell_price: 6.8903, verification_status: "anomalous", performance_eligible: false, verification_issues: ["缺少原始成交盘口"], sell_reason: "硬性止盈：盈利245.5%" }]));
 		render(<StrategyTradeJournal strategyType="beijing_chaogu_first_board" />);
 		expect(await screen.findByText("价格异常，收益待核验")).toBeInTheDocument();
-		expect(screen.getByText("发现 1 条价格异常记录，收益待核验")).toBeInTheDocument();
+		expect(screen.getByText("价格异常 1")).toBeInTheDocument();
+		expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 		expect(screen.getByText("¥2.0000")).toBeInTheDocument();
 		expect(screen.getByText("硬性止盈：盈利245.5%")).toBeInTheDocument();
 		expect(screen.getAllByText("50,000 股")).toHaveLength(2);
 		expect(screen.getByText("盈亏待核验")).toBeInTheDocument();
 		expect(screen.queryByText("+¥117,500.00")).not.toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: /expand row|展开行/i }));
+		expect(await screen.findByRole("alert")).toHaveTextContent("缺少原始成交盘口");
 	});
 
 	it("uses the executed journal by default for every strategy", async () => {
@@ -113,7 +117,8 @@ describe("strategy executed trade journal", () => {
 		fetchJournal.mockResolvedValue(result);
 		render(<StrategyTradeJournal strategyType="emotion_relay" />);
 		expect(await screen.findByText("账目已修复，不计战绩")).toBeInTheDocument();
-		expect(screen.getByText("异常账目已修复，原始记录已归档")).toBeInTheDocument();
+		expect(screen.getByText("已修复 1")).toBeInTheDocument();
+		expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 		expect(screen.queryByText("缺少原始成交证据")).not.toBeInTheDocument();
 		expect(screen.getByText("修复账目 · 不计战绩")).toBeInTheDocument();
 	});
