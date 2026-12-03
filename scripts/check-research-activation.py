@@ -1,11 +1,16 @@
+import datetime
+import fcntl
 import hashlib
 import importlib.util
 import io
 import json
 from pathlib import Path
+import shutil
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
+import uuid
 
 spec = importlib.util.spec_from_file_location('activation', Path(__file__).with_name('activate-research-library.py'))
 module = importlib.util.module_from_spec(spec)
@@ -23,13 +28,19 @@ class ActivationTests(unittest.TestCase):
                         'entries': [{'href': 'content/report.html'}], 'attachments': []}
         (self.web / 'catalog.json').write_text(json.dumps(self.catalog))
         (self.web / 'content/report.html').write_text('old')
+        (self.web / 'index.html').write_text('<title>Research</title>')
+        (self.web / '_ui').mkdir()
+        (self.web / '_ui/catalog.js').write_text('')
+        (self.web / '_ui/catalog.css').write_text('')
 
     def tearDown(self):
         self.temp.cleanup()
 
-    def bundle(self, baseline=None):
-        catalog = {**self.catalog, 'fingerprint': 'new'}
-        files = {'catalog.json': json.dumps(catalog).encode(), 'content/report.html': b'new'}
+    def bundle(self, baseline=None, *, version='new'):
+        catalog = {**self.catalog, 'fingerprint': version}
+        manifest = {'files': ['report.html'], 'sourceHashes': {'report.html': hashlib.sha256(version.encode()).hexdigest()}}
+        files = {'catalog.json': json.dumps(catalog).encode(), 'content/report.html': version.encode(),
+                 '.sync-manifest.json': json.dumps(manifest).encode()}
         request = {'base': baseline or module.status(self.web)['base'], 'revision': 'test',
                    'files': {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}}
         files['_publish-request.json'] = json.dumps(request).encode()
@@ -40,6 +51,13 @@ class ActivationTests(unittest.TestCase):
                 member.size = len(data)
                 archive.addfile(member, io.BytesIO(data))
         return bundle
+
+    def publish(self, version):
+        return module.activate(self.bundle(version=version), self.root, self.web, lambda _: None)
+
+    def releases(self):
+        return {p for p in (self.root / 'releases').iterdir() if p.is_dir() and not p.is_symlink()
+                and p.name[:1].isdigit()}
 
     def test_success_keeps_previous_bytes_and_web_pointer(self):
         result = module.activate(self.bundle(), self.root, self.web, lambda _: None)
@@ -64,6 +82,125 @@ class ActivationTests(unittest.TestCase):
         for value in ['../outside', '/etc/passwd', 'foo/../../outside', 'foo\\bar', './a']:
             with self.assertRaises(ValueError):
                 module.safe_relative(value)
+
+    def test_direct_previous_and_newest_distinct_catalogs_survive(self):
+        snapshots = [Path(self.publish(v)['release']) for v in ['a', 'b', 'c', 'd', 'e', 'e', 'f', 'f']]
+        self.assertEqual(self.releases(), {snapshots[i] for i in (1, 2, 3, 5, 6, 7)})
+        self.assertEqual(self.web.resolve(), snapshots[-1])
+        record = json.loads((self.root / 'last-publish.json').read_text())
+        self.assertEqual(Path(record['rollback']), snapshots[-2])
+        bootstrap, = self.base.glob('research-library.rollback-*')
+        self.assertEqual((bootstrap / 'content/report.html').read_text(), 'old')
+
+    def test_same_second_and_repeated_catalogs_keep_five_actual_predecessors(self):
+        class FixedClock(datetime.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2026, 12, 3, 3, 2, 1, tzinfo=tz)
+
+        snapshots = []
+        with patch.object(module.datetime, 'datetime', FixedClock):
+            for index in range(8):
+                # Random suffixes are deliberately reverse-sorted relative to publication order.
+                release_uuid = uuid.UUID(int=(0xffffffff - index) << 96)
+                with patch.object(module.uuid, 'uuid4', return_value=release_uuid):
+                    snapshots.append(Path(self.publish('same')['release']))
+        self.assertEqual(self.releases(), set(snapshots[-6:]))
+
+    def test_missing_catalog_target_does_not_displace_a_valid_rollback(self):
+        snapshots = [Path(self.publish(v)['release']) for v in 'abcdef']
+        (snapshots[4] / 'content/report.html').unlink()
+        current = Path(self.publish('g')['release'])
+        self.assertEqual(self.releases(), {current, snapshots[5], *snapshots[:4]})
+        for path in self.releases():
+            self.assertTrue((path / 'content/report.html').is_file())
+
+    def test_first_publish_after_upgrade_keeps_existing_rollback_history(self):
+        releases = self.root / 'releases'
+        releases.mkdir(parents=True)
+        legacy = []
+        for i in range(6):
+            snapshot = releases / f'20260101T00000{i}Z-0000000{i}'
+            shutil.copytree(self.web, snapshot)
+            (snapshot / 'catalog.json').write_text(json.dumps({**self.catalog, 'fingerprint': str(i)}))
+            legacy.append(snapshot)
+        self.web.rename(self.base / 'bootstrap')
+        (self.root / 'current').symlink_to(legacy[-1], target_is_directory=True)
+        self.web.symlink_to(self.root / 'current', target_is_directory=True)
+        record = {'status': 'published', 'release': str(legacy[-1]), 'rollback': str(legacy[-2])}
+        (self.root / 'last-publish.json').write_text(json.dumps(record))
+        current = Path(self.publish('upgraded')['release'])
+        self.assertEqual(self.releases(), {current, *legacy[1:]})
+
+    def test_publish_after_manual_rollback_keeps_actual_previous_and_last_published(self):
+        old = [Path(self.publish(v)['release']) for v in 'abcdef']
+        module.replace_link(self.root / 'current', old[0])
+        result = self.publish('g')
+        self.assertEqual(Path(result['rollback']), old[0])
+        self.assertEqual(self.web.resolve(), Path(result['release']))
+        self.assertEqual(self.releases(), {self.web.resolve(), old[0], *old[2:]})
+
+    def test_empty_or_malformed_history_refills_from_verified_snapshots(self):
+        for version in 'abcde':
+            self.publish(version)
+        record = self.root / 'last-publish.json'
+        for history, version in (([], 'f'), ('not a list', 'g')):
+            with self.subTest(history=history):
+                old = self.releases()
+                previous = self.web.resolve()
+                metadata = json.loads(record.read_text())
+                metadata['retention']['rollbacks'] = history
+                record.write_text(json.dumps(metadata))
+                result = self.publish(version)
+                self.assertEqual(result['status'], 'published')
+                self.assertNotIn('warning', result['retention'])
+                kept = self.releases() - {Path(result['release'])}
+                self.assertIn(previous, kept)
+                self.assertEqual(len(kept), 5)
+                self.assertLessEqual(kept, old)
+                self.assertEqual(set(result['retention']['rollbacks']), {p.name for p in kept})
+
+    def test_failed_publication_and_active_lock_leave_history_intact(self):
+        old = [Path(self.publish(v)['release']) for v in 'abcdef']
+        with (self.root / 'publish.lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with self.assertRaises(BlockingIOError):
+                self.publish('locked')
+        self.assertEqual(self.releases(), set(old))
+
+        def fail(_):
+            raise RuntimeError('HTTP failure')
+
+        with self.assertRaisesRegex(RuntimeError, 'HTTP failure'):
+            module.activate(self.bundle(version='failed'), self.root, self.web, fail)
+        self.assertEqual(self.web.resolve(), old[-1])
+        self.assertTrue(all(p.is_dir() for p in old))
+        current = Path(self.publish('g')['release'])
+        self.assertEqual(self.releases(), {current, *old[1:]})
+
+    def test_cleanup_error_keeps_success_and_next_publish_retries(self):
+        old = [Path(self.publish(v)['release']) for v in 'abcdef']
+        with patch.object(module.shutil, 'rmtree', side_effect=OSError('disk temporarily busy')):
+            result = self.publish('g')
+        self.assertEqual(result['status'], 'published')
+        self.assertTrue(result['retention']['warning'])
+        current = Path(result['release'])
+        self.assertEqual(self.web.resolve(), current)
+        final = Path(self.publish('h')['release'])
+        self.assertEqual(self.releases(), {final, current, *old[2:]})
+        self.assertNotIn('a', [p.read_text() for p in self.root.rglob('content/report.html')])
+
+    def test_external_symlink_is_never_followed_for_removal(self):
+        for version in 'abcdef':
+            self.publish(version)
+        outside = self.base / 'outside'
+        outside.mkdir()
+        marker = outside / 'only-copy'
+        marker.write_text('preserve')
+        (self.root / 'releases/20200101T000000Z-00000000').symlink_to(outside, target_is_directory=True)
+        result = self.publish('g')
+        self.assertEqual(result['status'], 'published')
+        self.assertEqual(marker.read_text(), 'preserve')
 
 
 if __name__ == '__main__':

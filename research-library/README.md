@@ -31,7 +31,9 @@ corepack pnpm research:sync --source "D:/another-report-root"
 
 五个在用报告任务在报告成功生成后执行发布收尾；每30分钟的心跳检查用于漏跑补偿。无变化不上传、不通知；失败保留上一版并报告错误。财报公告追踪保持用户要求的暂停状态。机器及 Codex 需在线才能运行本地生成与补偿，网页过期提示独立按北京时间计算。
 
-生产内容目录 `/var/www/html/financial-data-platform-main/research-library` 指向 `/data/research-library-publisher/current`。每次发布在 `releases/` 保留上版；哈希不匹配、来源并发变化、漏掉线上专题或探测失败均中止或回滚。`last-publish.json` 记录版本和回滚点；锁文件防止并发发布。后续整站 `deploy-main.sh` 会保留此独立内容指针。首次安装只上传 `scripts/activate-research-library.py` 到专用发布目录；SSH 使用现有密钥，不存密码。
+生产内容目录 `/var/www/html/financial-data-platform-main/research-library` 指向 `/data/research-library-publisher/current`。哈希不匹配、来源并发变化、漏掉线上专题或线上探测失败时，发布中止或回滚。锁文件防止并发发布。后续整站 `deploy-main.sh` 会保留此独立内容指针。首次安装只上传 `scripts/activate-research-library.py` 到专用发布目录，SSH 使用现有密钥。
+
+每次线上探测通过并写入发布记录后，发布器保留当前版和最近 5 个可回滚版本。直接上一版优先保留，其余名额优先选目录内容不同的较新版本。目录内容不同的版本不足时，用最近的完整版本补足。清理前逐版检查目录引用的页面、附件及已有同步清单。`last-publish.json` 的 `retention.rollbacks` 记录保留的回滚点。若清理失败，已发布的内容继续服务，记录中的 `retention.warning` 给出原因，下次成功发布时重试。
 
 报告日期优先读取对应 `latest.json` 的生成时间，行情日期单独显示；历史页不会套用今天的日期。每日模块显示当前、等待新一期或暂停状态；周末不误报工作日晨报过期，节假日请结合报告说明。页面每分钟检查是否有新一期并提示刷新，不在阅读时强制跳转。
 
