@@ -27,7 +27,7 @@ describe("portfolio background generation", () => {
 		render(<PortfolioAnalysisPanel />);
 		fireEvent.click((await screen.findAllByRole("button", { name: /生成分析/ }))[0]);
 		await waitFor(() => expect(fetchPortfolioAnalysisJob).toHaveBeenCalledWith("new-job"));
-		expect(screen.getByText(/正在后台生成持仓分析/)).toBeInTheDocument();
+		expect(screen.getByText("正在生成持仓分析")).toBeInTheDocument();
 		expect(triggerPortfolioAnalysis).toHaveBeenCalledTimes(1);
 	});
 
@@ -35,7 +35,7 @@ describe("portfolio background generation", () => {
 		vi.mocked(fetchPortfolioAnalysisJob).mockResolvedValue({ status: "running", job_id: "existing" });
 		render(<PortfolioAnalysisPanel />);
 		await waitFor(() => expect(fetchPortfolioAnalysisJob).toHaveBeenCalledWith("existing"));
-		expect(screen.getByText(/正在后台生成持仓分析/)).toBeInTheDocument();
+		expect(screen.getByText("正在生成持仓分析")).toBeInTheDocument();
 		expect(triggerPortfolioAnalysis).not.toHaveBeenCalled();
 	});
 
@@ -45,7 +45,7 @@ describe("portfolio background generation", () => {
 		render(<PortfolioAnalysisPanel />);
 		expect(await screen.findByText("任务状态已失效")).toBeInTheDocument();
 		expect(triggerPortfolioAnalysis).not.toHaveBeenCalled();
-		expect(screen.queryByText(/正在后台生成持仓分析/)).not.toBeInTheDocument();
+		expect(screen.queryByText("正在生成持仓分析")).not.toBeInTheDocument();
 		expect(screen.getByText(report.generated_at)).toBeInTheDocument();
 	});
 
@@ -54,6 +54,6 @@ describe("portfolio background generation", () => {
 		vi.mocked(fetchPortfolioAnalysisJob).mockResolvedValue({ status: "success", job_id: "done", data: { ...report, generated_at: "2026-09-09 00:10:00" } });
 		render(<PortfolioAnalysisPanel />);
 		expect(await screen.findByText("2026-09-09 00:10:00")).toBeInTheDocument();
-		expect(screen.queryByText(/正在后台生成持仓分析/)).not.toBeInTheDocument();
+		expect(screen.queryByText("正在生成持仓分析")).not.toBeInTheDocument();
 	});
 });

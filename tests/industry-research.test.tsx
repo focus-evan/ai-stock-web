@@ -141,7 +141,7 @@ it("does not expose rejected financial values in the initial overview", () => {
 	changed.sectors[0].companies[0].observation.metrics.revenue = 999999;
 	render(<ResearchWorkbench {...props} research={changed} />);
 	expect(screen.queryByText(/999999/)).not.toBeInTheDocument();
-	expect(screen.getByText("1 家公司财务尚未对齐")).toBeInTheDocument();
+	expect(screen.getByText("1 家公司财务待对齐")).toBeInTheDocument();
 });
 
 it("opens detailed financial verification from the overview", async () => {

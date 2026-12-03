@@ -661,7 +661,7 @@ export function FollowPanel({
 			</div>
 
 			{latest.risk_warning && (
-				<StatusNotice style={{ marginBottom: 16 }} type="warning" showIcon message="风险待核验" description={latest.risk_warning} />
+				<StatusNotice style={{ marginBottom: 16 }} type="warning" showIcon message="风险提示" description={latest.risk_warning} />
 			)}
 
 			<Card

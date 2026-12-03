@@ -20,7 +20,7 @@ it("keeps the humanoid tab accessible after another industry's request fails", a
 	render(<Industry />);
 	await screen.findByText("加载失败");
 	fireEvent.click(screen.getByRole("tab", { name: /人形机器人/ }));
-	expect(await screen.findByText("该产业尚无S量化完整批次")).toBeInTheDocument();
+	expect(await screen.findByText("暂无完整的 S 量化批次")).toBeInTheDocument();
 });
 
 it("a slow prior industry response cannot replace the selected industry", async () => {
@@ -34,7 +34,7 @@ it("a slow prior industry response cannot replace the selected industry", async 
 	}));
 	render(<Industry />);
 	fireEvent.click(await screen.findByRole("tab", { name: /人形机器人/ }));
-	await screen.findByText("该产业尚无S量化完整批次");
+	await screen.findByText("暂无完整的 S 量化批次");
 	await act(async () => complete({ ok: true, json: async () => ({ success: true, data: { layers: [{ id: 1, name: "过期产业内容", technologies: [] }] } }) }));
 	expect(screen.queryByText("过期产业内容")).not.toBeInTheDocument();
 });

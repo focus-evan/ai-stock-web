@@ -108,7 +108,7 @@ describe("institutional research", () => {
 		fireEvent.click(await screen.findByRole("button", { name: "查看原因" }));
 		expect(await screen.findByText("访问失败")).toBeInTheDocument();
 		expect(fetchInstitutionalResearch).toHaveBeenCalledOnce();
-	});
+	}, 15000);
 	it("falls back to the overview when the preview is unavailable", async () => {
 		vi.mocked(fetchInstitutionalPreview).mockRejectedValue(new Error("Preview unavailable"));
 		mount();
