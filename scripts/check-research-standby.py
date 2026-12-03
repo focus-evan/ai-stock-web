@@ -180,6 +180,30 @@ class StandbyTests(unittest.TestCase):
         self.assertEqual(self.copy()['status'],'current')
         self.assertFalse((self.backup/'releases'/self.ids[0]).exists())
 
+    def test_preseed_copies_only_verified_old_site_bytes_without_switching_or_aliasing(self):
+        oldest = self.publish()
+        self.publish()
+        sync['export'](self.primary,self.wire)
+        old_site = self.primary/'releases'/oldest
+        lane = self.base/'inbox'/'knowledge'
+        lane.mkdir(parents=True)
+        (lane.parent/'.ai-stock-pull-inbox').write_text('ai-stock standby v1\n')
+        metadata = self.base/'metadata'
+        metadata.mkdir()
+        shutil.copy2(self.wire/'current.json',metadata/'current.json')
+        shutil.copytree(self.wire/'manifests',metadata/'manifests')
+        result = sync['preseed'](metadata,lane,old_site)
+        self.assertGreater(result['copied_bytes'],0)
+        self.assertGreater(result['remaining_objects'],0)  # New release files must be fetched.
+        self.assertFalse((lane/'current.json').exists())
+        h=hashlib.sha256(b'page0').hexdigest()
+        cached=lane/'objects'/h[:2]/h
+        self.assertNotEqual(cached.stat().st_ino,(old_site/'content/page').stat().st_ino)
+        old_site.joinpath('content/page').write_text('old edited')
+        self.assertEqual(cached.read_bytes(),b'page0')
+        self.assertEqual(sync['preseed'](metadata,lane,old_site)['copied_objects'],0)
+        self.assertTrue((self.web/'unique').is_file())
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -192,6 +192,64 @@ def load_state(exchange):
     return data, head, states
 
 
+def preseed(metadata, exchange, web):
+    """Seed the receiving transport cache from verified bytes already on the old site."""
+    raw, head, states = load_state(metadata)
+    marker = exchange.parent / '.ai-stock-pull-inbox'
+    require(exchange.name == 'knowledge' and exchange.resolve(strict=True) == exchange and
+            not marker.is_symlink() and marker.read_text() == 'ai-stock standby v1\n',
+            'Expected an existing, dedicated knowledge receiving lane')
+    live = web.resolve(strict=True)
+    require(live.is_dir() and exchange != live and live not in exchange.parents and exchange not in live.parents,
+            'The receiving cache must be separate from the served knowledge site')
+    objects = exchange / 'objects'
+    require(objects.resolve() == objects, 'Unexpected transport object directory')
+    objects.mkdir(exist_ok=True)
+    by_path = {}
+    for files in states.values():
+        for rel, value in files.items():
+            by_path.setdefault(rel, set()).add(value)
+    wanted = set().union(*by_path.values())
+    verified, memo = set(), {}
+    for value in wanted:
+        p = objects / value[:2] / value
+        require(p.resolve() == p, 'Unexpected link in receiving cache')
+        if p.exists() and file_sha(p, memo) == value:
+            verified.add(value)
+    existing = len(verified)
+    copied_bytes = 0
+    for rel, alternatives in by_path.items():
+        if alternatives <= verified:
+            continue
+        src = live / rel
+        if not src.is_file() or src.resolve() != src:
+            continue
+        value = file_sha(src, memo)
+        if value not in alternatives or value in verified:
+            continue
+        obj = objects / value[:2] / value
+        obj.parent.mkdir(exist_ok=True)
+        # Copy to a fresh inode and check the copy: the old site can change
+        # while it is being read and must never share writable cache inodes.
+        fd, temp_name = tempfile.mkstemp(dir=obj.parent, prefix='.seed-')
+        tmp = Path(temp_name)
+        try:
+            os.close(fd)
+            shutil.copyfile(src, tmp)
+            if file_sha(tmp, memo) != value:
+                continue
+            tmp.chmod(0o644)
+            os.replace(tmp, obj)
+            verified.add(value)
+            copied_bytes += obj.stat().st_size
+        finally:
+            tmp.unlink(missing_ok=True)
+    require((metadata/'current.json').read_bytes() == raw, 'Source metadata changed during preseed')
+    return {'status': 'preseeded', 'current': head['current'], 'total_objects': len(wanted),
+            'already_verified': existing, 'copied_objects': len(verified)-existing,
+            'copied_bytes': copied_bytes, 'remaining_objects': len(wanted)-len(verified)}
+
+
 def verify_tree(directory, files, memo, reuse):
     require(directory.resolve(strict=True) == directory, 'Unexpected snapshot link')
     require(pub['snapshot_files'](directory) == set(files), 'Snapshot paths differ: ' + directory.name)
@@ -365,16 +423,22 @@ def main():
     os.umask(0o022)  # Published files and snapshot directories must remain readable by Nginx.
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
-    for name in ('export', 'apply', 'verify'):
+    for name in ('export', 'apply', 'verify', 'preseed'):
         cmd = sub.add_parser(name)
-        cmd.add_argument('--root', type=Path, required=True)
         cmd.add_argument('--exchange', type=Path, required=True)
+        if name != 'preseed':
+            cmd.add_argument('--root', type=Path, required=True)
         if name != 'export':
             cmd.add_argument('--web', type=Path, required=True)
+        if name == 'preseed':
+            cmd.add_argument('--metadata', type=Path, required=True)
+        if name in ('apply', 'verify'):
             cmd.add_argument('--base-url', required=True)
     args = parser.parse_args()
     if args.action == 'export':
         result = export(args.root, args.exchange)
+    elif args.action == 'preseed':
+        result = preseed(args.metadata, args.exchange, args.web)
     else:
         result = apply(args.root, args.web, args.exchange, args.base_url, args.action == 'verify')
     print(json.dumps(result))
