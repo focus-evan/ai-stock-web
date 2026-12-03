@@ -6,7 +6,7 @@ import { ImpactCard, impactNames } from "./ImpactCard";
 
 export default function InstitutionalHoldingEvidence() {
 	const username = useUserStore(s => s.username);
-	const query = useQuery({ queryKey: ["institutional-research", username], queryFn: fetchInstitutionalResearch, enabled: !!username, refetchInterval: 60000 });
+	const query = useQuery({ queryKey: ["institutional-research", username], queryFn: ({ signal }) => fetchInstitutionalResearch(signal), enabled: !!username, staleTime: 60000, refetchInterval: 60000 });
 	const data = query.data?.data;
 	return (
 		<Card title="持仓消息面多空" style={{ marginTop: 16 }} extra={<Button onClick={() => query.refetch()} disabled={!username}>刷新消息</Button>}>

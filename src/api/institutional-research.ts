@@ -104,8 +104,39 @@ export interface ResearchOverview {
 	coverage_note: string
 	record_limit: number
 }
-export const fetchInstitutionalResearch = () => request.get("institutional-research", { ignoreLoading: true, retry: 0 }).json<{ data: ResearchOverview }>();
-export const fetchInstitutionalReport = (id: string) => request.get(`institutional-research/reports/${encodeURIComponent(id)}`, { retry: 0 }).json<{ data: ResearchReport }>();
+export type ResearchListReport = Pick<ResearchReport, "id" | "institution" | "published_at" | "holding_impacts" | "holding_impact_status"> & {
+	payload: Pick<ResearchReport["payload"], "title" | "summary" | "source_url" | "content_type" | "evidence_level" | "time_precision" | "verified" | "report_date" | "catalog_published_at" | "publication_month" | "verification_method" | "direction" | "rating" | "evaluation_symbol">
+	review?: ResearchReview | null
+};
+export interface ResearchPreview {
+	reports: ResearchListReport[]
+	sources: ResearchOverview["sources"]
+	record_limit: number
+	total: number
+	page: number
+	page_size: number
+	runtime: ResearchOverview["runtime"]
+	diagnostics: Pick<NonNullable<ResearchOverview["diagnostics"]>, "archived" | "focus_verified" | "focus_covered">
+	fresh_count: number
+	coverage_note?: string
+	holdings_status?: string
+	holdings_count?: number
+	affected_holdings_count?: number | null
+	history?: ResearchOverview["history"]
+}
+export interface ResearchPageParams {
+	page: number
+	page_size: number
+	group: string
+	institution: string
+	content_type: string
+}
+export function fetchInstitutionalPreview({ institution, content_type, ...pagination }: ResearchPageParams, enrich: boolean, signal?: AbortSignal) {
+	const searchParams = { ...pagination, enrich, institution: institution || undefined, content_type: content_type || undefined };
+	return request.get("institutional-research/preview", { searchParams, signal, ignoreLoading: true, retry: 0 }).json<{ data: ResearchPreview }>();
+}
+export const fetchInstitutionalResearch = (signal?: AbortSignal) => request.get("institutional-research", { signal, ignoreLoading: true, retry: 0 }).json<{ data: ResearchOverview }>();
+export const fetchInstitutionalReport = (id: string, signal?: AbortSignal) => request.get(`institutional-research/reports/${encodeURIComponent(id)}`, { signal, ignoreLoading: true, retry: 0 }).json<{ data: ResearchReport }>();
 export const refreshInstitutionalResearch = () => request.post("institutional-research/refresh", { retry: 0 }).json<{ status: string, run_id?: string }>();
 export const backfillInstitutionalResearch = () => request.post("institutional-research/backfill", { retry: 0 }).json<{ status: string, run_id?: string }>();
 export const backfillFocusResearch = () => request.post("institutional-research/backfill-focus", { retry: 0 }).json<{ status: string, run_id?: string }>();

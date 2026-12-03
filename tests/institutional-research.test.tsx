@@ -1,5 +1,5 @@
-import type { ResearchOverview, ResearchReport } from "#src/api/institutional-research";
-import { backfillPublicResearch, fetchInstitutionalReport, fetchInstitutionalResearch, rebuildHoldingAssociations, refreshInstitutionalResearch } from "#src/api/institutional-research";
+import type { ResearchOverview, ResearchPreview, ResearchReport } from "#src/api/institutional-research";
+import { backfillPublicResearch, fetchInstitutionalPreview, fetchInstitutionalReport, fetchInstitutionalResearch, rebuildHoldingAssociations, refreshInstitutionalResearch } from "#src/api/institutional-research";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { App, ConfigProvider } from "antd";
@@ -8,8 +8,9 @@ import InstitutionalResearchPage from "../src/pages/institutional-research";
 import { filterReports, percent, safeLink } from "../src/pages/institutional-research/data";
 import { ensureInstitutionalResearchRoute } from "../src/router/utils/ensure-institutional-research-route";
 
-vi.mock("#src/api/institutional-research", () => ({ fetchInstitutionalResearch: vi.fn(), fetchInstitutionalReport: vi.fn(), refreshInstitutionalResearch: vi.fn(), backfillInstitutionalResearch: vi.fn(), backfillFocusResearch: vi.fn(), backfillPublicResearch: vi.fn(), rebuildHoldingAssociations: vi.fn(), importInstitutionalReport: vi.fn() }));
-vi.mock("#src/store/user", () => ({ useUserStore: (selector: (s: { roles: string[], username: string }) => unknown) => selector({ roles: ["admin"], username: "admin" }) }));
+vi.mock("#src/api/institutional-research", () => ({ fetchInstitutionalPreview: vi.fn(), fetchInstitutionalResearch: vi.fn(), fetchInstitutionalReport: vi.fn(), refreshInstitutionalResearch: vi.fn(), backfillInstitutionalResearch: vi.fn(), backfillFocusResearch: vi.fn(), backfillPublicResearch: vi.fn(), rebuildHoldingAssociations: vi.fn(), importInstitutionalReport: vi.fn() }));
+const account = vi.hoisted(() => ({ roles: ["admin"], username: "admin" }));
+vi.mock("#src/store/user", () => ({ useUserStore: (selector: (s: typeof account) => unknown) => selector(account) }));
 vi.mock("#src/components/basic-content", () => ({ BasicContent: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
 vi.mock("echarts-for-react", () => ({ default: () => <div>行情走势图</div> }));
 
@@ -38,13 +39,23 @@ const initial: ResearchOverview = {
 	record_limit: 500,
 };
 const clients: QueryClient[] = [];
+const firstPage: ResearchPreview = { reports: [report], sources: initial.sources, record_limit: 500, page: 1, page_size: 10,	total: 16, diagnostics: { archived: 20, focus_verified: 4, focus_covered: 2 }, runtime: initial.runtime, fresh_count: 3 };
 function mount() {
 	const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
 	clients.push(client);
-	return render(<QueryClientProvider client={client}><ConfigProvider theme={{ token: { motion: false } }}><App><InstitutionalResearchPage /></App></ConfigProvider></QueryClientProvider>);
+	const page = () => <QueryClientProvider client={client}><ConfigProvider theme={{ token: { motion: false } }}><App><InstitutionalResearchPage /></App></ConfigProvider></QueryClientProvider>;
+	const view = render(page());
+	return {
+		changeUser(username: string) {
+			account.username = username;
+			view.rerender(page());
+		},
+	};
 }
 beforeEach(() => {
 	vi.resetAllMocks();
+	account.username = "admin";
+	vi.mocked(fetchInstitutionalPreview).mockRejectedValue(new Error("legacy API"));
 	vi.mocked(fetchInstitutionalResearch).mockResolvedValue({ data: structuredClone(initial) });
 	vi.mocked(fetchInstitutionalReport).mockResolvedValue({ data: report });
 });
@@ -54,6 +65,63 @@ afterEach(() => {
 });
 
 describe("institutional research", () => {
+	it("makes the first report readable and opens its detail while account analysis is pending", async () => {
+		let release!: (value: { data: ResearchPreview }) => void;
+		vi.mocked(fetchInstitutionalPreview).mockImplementation((_params, enrich) => enrich
+			? new Promise((resolve) => { release = resolve; })
+			: Promise.resolve({ data: firstPage }));
+		mount();
+		const title = await screen.findByRole("button", { name: "合成测试报告" });
+		await waitFor(() => expect(fetchInstitutionalPreview).toHaveBeenCalledTimes(2));
+		expect(fetchInstitutionalResearch).not.toHaveBeenCalled();
+		expect(screen.getByText("仅用于测试的研究判断")).toBeInTheDocument();
+		expect(screen.queryByText("当前无有效持仓")).not.toBeInTheDocument();
+		fireEvent.click(title);
+		expect(await screen.findByText("测试证据正文", { selector: ".ant-typography" })).toBeInTheDocument();
+		expect(screen.getByText("正在载入持仓关联")).toBeInTheDocument();
+		release({ data: { ...firstPage, holdings_count: 1, holdings_status: "ok" } });
+		await waitFor(() => expect(screen.queryByText("正在载入持仓关联")).not.toBeInTheDocument());
+	});
+	it("keeps readable reports on screen when their follow-up analysis fails", async () => {
+		vi.mocked(fetchInstitutionalPreview).mockImplementation(async (_params, enrich) => {
+			if (enrich)
+				throw new Error("Analysis temporarily unavailable");
+			return { data: firstPage };
+		});
+		mount();
+		expect(await screen.findByRole("button", { name: "合成测试报告" })).toBeVisible();
+		expect((await screen.findAllByText("读取失败")).length).toBeGreaterThan(0);
+		expect(screen.getByText("仅用于测试的研究判断")).toBeVisible();
+		expect(fetchInstitutionalResearch).not.toHaveBeenCalled();
+	});
+	it("reads the next real page and fetches archive analysis only for a full-data view", async () => {
+		vi.mocked(fetchInstitutionalPreview).mockImplementation(async ({ page }, enrich) => ({
+			data: { ...firstPage, page, reports: page === 1 ? [report] : [{ ...report, id: "p2", payload: { ...report.payload, title: "第二页研报" } }], ...(enrich && { holdings_status: "ok" }) },
+		}));
+		mount();
+		await screen.findByRole("button", { name: "合成测试报告" });
+		fireEvent.click(screen.getByTitle("2"));
+		expect(await screen.findByRole("button", { name: "第二页研报" })).toBeInTheDocument();
+		expect(fetchInstitutionalResearch).not.toHaveBeenCalled();
+		fireEvent.click(screen.getByRole("tab", { name: "来源与运行记录" }));
+		expect(await screen.findByText("访问失败")).toBeInTheDocument();
+		expect(fetchInstitutionalResearch).toHaveBeenCalledOnce();
+	});
+	it("falls back to the overview when the preview is unavailable", async () => {
+		vi.mocked(fetchInstitutionalPreview).mockRejectedValue(new Error("Preview unavailable"));
+		mount();
+		expect(await screen.findByRole("button", { name: "合成测试报告" })).toBeInTheDocument();
+		expect(fetchInstitutionalResearch).toHaveBeenCalledTimes(1);
+	});
+	it("clears account-specific results and an open report on identity change", async () => {
+		const { changeUser } = mount();
+		fireEvent.click(await screen.findByRole("button", { name: "合成测试报告" }));
+		expect(await screen.findByText("我的持仓多空分析")).toBeInTheDocument();
+		vi.mocked(fetchInstitutionalResearch).mockImplementation(() => new Promise(() => {}));
+		changeUser("other");
+		await waitFor(() => expect(screen.queryByText("我的持仓多空分析")).not.toBeInTheDocument());
+		expect(screen.queryByRole("button", { name: "合成测试报告" })).not.toBeInTheDocument();
+	});
 	it("opens personalized bull and bear conditions from a message and filters unrelated messages", async () => {
 		const own = { ...report.payload.impacts[0], report_id: report.id, analysis_origin: "system_inference" as const, relation: "macro", bull_case: "需求落地时存在支持", bear_case: "高利率对估值形成压力", horizon: "短期估值", verified: false };
 		const linked = { ...report, holding_impacts: [own], holding_impact_status: "matched" as const };
