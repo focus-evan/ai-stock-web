@@ -29,7 +29,7 @@ export interface RefreshTokenResult {
 }
 
 export function fetchRefreshToken(data: { readonly refreshToken: string }) {
-	return request.post("system/refresh-token", { json: data }).json<ApiResponse<RefreshTokenResult>>();
+	return request.post("system/refresh-token", { json: data, ignoreLoading: true }).json<ApiResponse<RefreshTokenResult>>();
 }
 
 export interface ChangePasswordData {

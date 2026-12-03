@@ -70,7 +70,7 @@ describe("short-term trade alerts", () => {
 		for (const price of screen.getAllByText("买入价格 ¥10.1250"))
 			expect(price).toHaveStyle({ color: "#cf1322", fontWeight: "800" });
 		for (const tactic of SHORT_TERM_TACTICS)
-			expect(fetchJournal).toHaveBeenCalledWith(tactic.type, "all", 100, 0);
+			expect(fetchJournal).toHaveBeenCalledWith(tactic.type, "all", 100, 0, { signal: expect.any(AbortSignal), ignoreLoading: true });
 	});
 
 	it("labels a sale distinctly, retaining the earlier buy cost and quantity", async () => {
@@ -96,8 +96,9 @@ describe("short-term trade alerts", () => {
 			return item;
 		});
 		fetchJournal.mockResolvedValueOnce(response(old, 101)).mockResolvedValueOnce(response([cycle()], 101));
-		const items = await loadTacticTradeCycles("a_share_leader_tactics");
-		expect(fetchJournal).toHaveBeenLastCalledWith("a_share_leader_tactics", "all", 100, 100);
+		const { signal } = new AbortController();
+		const items = await loadTacticTradeCycles("a_share_leader_tactics", signal);
+		expect(fetchJournal).toHaveBeenLastCalledWith("a_share_leader_tactics", "all", 100, 100, { signal, ignoreLoading: true });
 		expect(todayTradeAlerts(SHORT_TERM_TACTICS[2], items, day)).toHaveLength(1);
 	});
 

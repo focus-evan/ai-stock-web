@@ -30,7 +30,7 @@ export async function loadTacticTradeCycles(strategy: ShortTermTactic["type"], s
 	let total = 1;
 	while (offset < total) {
 		signal?.throwIfAborted();
-		const response = await fetchStrategyTradeJournal(strategy, "all", 100, offset);
+		const response = await fetchStrategyTradeJournal(strategy, "all", 100, offset, { signal, ignoreLoading: true });
 		signal?.throwIfAborted();
 		if (response.status !== "success" || !response.data)
 			throw new Error("成交记录加载失败");

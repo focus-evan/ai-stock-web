@@ -66,6 +66,21 @@ class ActivationTests(unittest.TestCase):
         self.assertTrue(self.web.is_symlink())
         self.assertEqual(result['collections'], 1)
 
+    def test_overview_is_derived_from_the_same_release_and_preserved_on_rollback(self):
+        first = Path(self.publish('one')['release'])
+        first_bytes = (first / 'catalog-overview.json').read_bytes()
+        second = Path(self.publish('two')['release'])
+        for release, fingerprint in ((first, 'one'), (second, 'two')):
+            summary = json.loads((release / 'catalog-overview.json').read_bytes())
+            full = json.loads((release / 'catalog.json').read_bytes())
+            self.assertEqual(summary['fingerprint'], fingerprint)
+            self.assertEqual(summary['collections'], full['collections'])
+            self.assertEqual(summary['reportCount'], len(full['entries']))
+            self.assertEqual(summary['attachmentCount'], len(full['attachments']))
+            self.assertNotIn('entries', summary)
+            self.assertNotIn('attachments', summary)
+        self.assertEqual((first / 'catalog-overview.json').read_bytes(), first_bytes)
+
     def test_failed_probe_restores_original_web(self):
         def fail(_):
             raise RuntimeError('HTTP failure')

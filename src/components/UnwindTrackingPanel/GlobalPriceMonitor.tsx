@@ -71,7 +71,7 @@ function UnwindMonitorSession({ userId }: { userId: string }) {
 	const actionCount = currentAlerts.filter(alert => alert.confirmed).length;
 	const reviewOnly = actionCount === 0;
 	const reviewTitle = currentAlerts.some(alert => alert.stage === "risk") ? "风险复核提醒" : "退出评估提醒";
-	const check = useCallback(async () => {
+	const check = useCallback(async (options: { ignoreLoading?: boolean } = {}) => {
 		if (inFlight.current)
 			return;
 		inFlight.current = true;
@@ -80,7 +80,7 @@ function UnwindMonitorSession({ userId }: { userId: string }) {
 		setNextAt(new Date(lastAttempt.current + MONITOR_INTERVAL));
 		setChecking(true);
 		try {
-			const [planResult, alertResult] = await Promise.allSettled([fetchUnwindPlans(10), fetchUnwindAlerts()]);
+			const [planResult, alertResult] = await Promise.allSettled([fetchUnwindPlans(10, options), fetchUnwindAlerts(false, options)]);
 			if (run !== generation.current)
 				return;
 			const received = Date.now();
@@ -218,26 +218,24 @@ function UnwindMonitorSession({ userId }: { userId: string }) {
 	useEffect(() => {
 		if (!enabled)
 			return;
-		void check();
+		const poll = () => void check({ ignoreLoading: true });
+		poll();
 		const timer = window.setInterval(() => {
 			if (Date.now() - lastAttempt.current >= MONITOR_INTERVAL)
-				void check();
+				poll();
 		}, 1000);
 		const wake = () => {
 			if (document.visibilityState === "visible")
-				void check();
-		};
-		const online = () => {
-			void check();
+				poll();
 		};
 		document.addEventListener("visibilitychange", wake);
-		window.addEventListener("online", online);
+		window.addEventListener("online", poll);
 		return () => {
 			generation.current++;
 			inFlight.current = false;
 			window.clearInterval(timer);
 			document.removeEventListener("visibilitychange", wake);
-			window.removeEventListener("online", online);
+			window.removeEventListener("online", poll);
 		};
 	}, [enabled, check]);
 	return (

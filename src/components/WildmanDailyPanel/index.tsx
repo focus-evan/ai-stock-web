@@ -34,9 +34,9 @@ export default function WildmanDailyPanel({ onOpenLedger, embedded = false }: { 
 		setNow(new Date());
 		setError("");
 	}, []);
-	const load = useCallback(async () => {
+	const load = useCallback(async (options: { ignoreLoading?: boolean } = {}) => {
 		try {
-			const response = await fetchUnwindPlans(10);
+			const response = await fetchUnwindPlans(10, options);
 			if (!mounted.current)
 				return;
 			if (response.status !== "success")
@@ -58,7 +58,7 @@ export default function WildmanDailyPanel({ onOpenLedger, embedded = false }: { 
 		mounted.current = true;
 		void load();
 		const timer = window.setInterval(() => setNow(new Date()), 30000);
-		const reader = embedded ? window.setInterval(() => void load(), 60000) : null;
+		const reader = embedded ? window.setInterval(() => void load({ ignoreLoading: true }), 60000) : null;
 		return () => {
 			mounted.current = false;
 			window.clearInterval(timer);
@@ -165,7 +165,7 @@ export default function WildmanDailyPanel({ onOpenLedger, embedded = false }: { 
 					<a href={sourceUrl} target="_blank" rel="noreferrer">查看野人完整讲解 ↗</a>
 				</div>
 			</header>
-			{error && <Alert type="error" showIcon message={error} action={<Button onClick={load}>重试</Button>} />}
+			{error && <Alert type="error" showIcon message={error} action={<Button onClick={() => void load()}>重试</Button>} />}
 			<Alert type={staleCount ? "warning" : "info"} showIcon message={staleCount ? `${staleCount} 只当天预案待更新 / 已过有效期，其余 ${readyCount} 只可查看计划` : `今日策略已就绪 ${readyCount} 只 · 当前条件通过 ${actionableCount} 只`} description={`后台每个交易日09:00起，使用上一交易日完整日线生成当天预案；关闭网页也会生成。${embedded ? "手册内每60秒读取计划，到价提醒在完整工作台查看。" : "页面每10分钟核验价格并到价弹窗。"}日线依据为前一交易日是正常的；盘中报价超过120秒只暂停当前动作，保留当天计划。实际卖出后先记录成交，再重算接回价与股数。`} />
 			{embedded
 				? (

@@ -275,7 +275,7 @@ it("switches buy/sell tabs and shows original sell facts, shared metrics and str
 	expect(screen.getByRole("tab", { name: "当天买入" })).toHaveAttribute("aria-selected", "true");
 	expect(fetchSells).not.toHaveBeenCalled();
 	await openSells();
-	expect(fetchSells).toHaveBeenCalledWith(day, expect.any(AbortSignal));
+	expect(fetchSells).toHaveBeenCalledWith(day, expect.any(AbortSignal), { ignoreLoading: true });
 	expect(screen.getByText("今日模拟卖出 · 2 笔 · 2 个战法")).toBeInTheDocument();
 	expect(screen.getAllByText("卖出价格 ¥11.1250")).toHaveLength(2);
 	expect(screen.getAllByText("卖出 2.01 手（201 股）")).toHaveLength(2);
@@ -315,7 +315,7 @@ it("keeps the selected historical day across tabs and suppresses present-day sel
 	fireEvent.click(screen.getByRole("button", { name: "前一天" }));
 	await tick();
 	await openSells();
-	expect(fetchSells).toHaveBeenCalledWith("2026-09-15", expect.any(AbortSignal));
+	expect(fetchSells).toHaveBeenCalledWith("2026-09-15", expect.any(AbortSignal), { ignoreLoading: false });
 	expect(screen.getByLabelText("查询卖出日期")).toHaveValue("2026-09-15");
 	expect(screen.getByText("2026-09-15 模拟卖出 · 1 笔 · 1 个战法")).toBeInTheDocument();
 	expect(screen.queryByText("战法综合表现：")).not.toBeInTheDocument();

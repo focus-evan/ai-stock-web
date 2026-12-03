@@ -7,7 +7,7 @@ import ky from "ky";
 
 import { AUTH_HEADER, LANG_HEADER, REFRESH_TOKEN_PATH } from "./constants";
 import { handleErrorResponse } from "./error-response";
-import { globalProgress } from "./global-progress";
+import { withGlobalProgress } from "./global-progress";
 import { goLogin } from "./go-login";
 import { refreshTokenAndRetry } from "./refresh";
 
@@ -27,11 +27,7 @@ const defaultConfig: Options = {
 	},
 	hooks: {
 		beforeRequest: [
-			(request, options) => {
-				const ignoreLoading = options.ignoreLoading;
-				if (!ignoreLoading) {
-					globalProgress.start();
-				}
+			(request) => {
 				// 不需要携带 token 的请求
 				const isWhiteRequest = requestWhiteList.some(url => request.url.endsWith(url));
 				if (!isWhiteRequest) {
@@ -44,10 +40,6 @@ const defaultConfig: Options = {
 		],
 		afterResponse: [
 			async (request, options, response) => {
-				const ignoreLoading = options.ignoreLoading;
-				if (!ignoreLoading) {
-					globalProgress.done();
-				}
 				// request error
 				if (!response.ok) {
 					if (response.status === 401) {
@@ -83,4 +75,4 @@ const defaultConfig: Options = {
 	},
 };
 
-export const request = ky.create(defaultConfig);
+export const request = withGlobalProgress(ky.create(defaultConfig));

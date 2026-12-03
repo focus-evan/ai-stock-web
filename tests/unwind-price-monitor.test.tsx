@@ -154,6 +154,8 @@ describe("durable unwind notifications", () => {
 		});
 		expect(fetchUnwindAlerts).toHaveBeenCalledTimes(2);
 		expect(fetchUnwindPlans).toHaveBeenCalledTimes(2);
+		expect(fetchUnwindAlerts).toHaveBeenLastCalledWith(false, { ignoreLoading: true });
+		expect(fetchUnwindPlans).toHaveBeenLastCalledWith(10, { ignoreLoading: true });
 		fireEvent.click(screen.getByRole("switch"));
 		await act(async () => {
 			vi.advanceTimersByTime(MONITOR_INTERVAL);

@@ -1,47 +1,41 @@
+import type { Input, KyInstance, Options } from "ky";
 import { useGlobalStore } from "#src/store/global";
 
-// 定义一个全局变量用于追踪当前有多少请求正在进行中
-let requestCount = 0;
+let activeRequests = 0;
 
-export const globalProgress = {
-	/**
-	 * 启动请求
-	 *
-	 * 如果请求计数为 0，则显示全局加载动画，并将请求计数加 1。
-	 */
-	start() {
-		if (requestCount === 0) {
-			// 显示全局加载动画
-			useGlobalStore.getState().openGlobalSpin();
-		}
-		// 请求计数加 1
-		requestCount++;
-	},
-
-	/**
-	 * 请求完成后的回调函数
-	 *
-	 * @description 将请求计数减 1，并保证请求计数不会小于 0；
-	 *              如果请求计数为 0，则隐藏全局加载动画
-	 */
-	done() {
-		// 请求计数减 1，但保证请求计数不会小于 0
-		requestCount = Math.max(requestCount - 1, 0);
-		if (requestCount === 0) {
-			// 隐藏全局加载动画
-			useGlobalStore.getState().closeGlobalSpin();
-		}
-	},
-
-	/**
-	 * 强制完成请求
-	 *
-	 * 将请求计数直接设置为0，并隐藏全局加载动画
-	 */
-	forceFinish() {
-		// 直接将请求计数设置为 0
-		requestCount = 0;
-		// 隐藏全局加载动画
+function finish() {
+	activeRequests--;
+	if (activeRequests === 0)
 		useGlobalStore.getState().closeGlobalSpin();
-	},
-};
+}
+
+export function withGlobalProgress(client: KyInstance, silentByDefault = false): KyInstance {
+	function track(send: KyInstance["get"]): KyInstance["get"] {
+		return <T>(input: Input, options?: Options) => {
+			const response = send<T>(input, options);
+			if (!(options?.ignoreLoading ?? silentByDefault)) {
+				if (++activeRequests === 1)
+					useGlobalStore.getState().openGlobalSpin();
+				// One slot spans retries and authentication refresh. Observe settlement
+				// without replacing Ky's response promise and its .json()/.text() methods.
+				void response.then(finish, finish);
+			}
+			return response;
+		};
+	}
+
+	const tracked = Object.assign(track(client), client);
+	for (const method of ["get", "post", "put", "patch", "delete", "head"] as const)
+		tracked[method] = track(client[method]);
+
+	tracked.extend = (defaults) => {
+		let silent = silentByDefault;
+		const extended = client.extend((parent) => {
+			const next = typeof defaults === "function" ? defaults(parent) : defaults;
+			silent = next.ignoreLoading ?? silent;
+			return next;
+		});
+		return withGlobalProgress(extended, silent);
+	};
+	return tracked;
+}

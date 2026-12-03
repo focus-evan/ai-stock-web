@@ -360,7 +360,7 @@ export default function UnwindTrackingPanel() {
 			pending = true;
 			const requestId = ++loadSequence.current;
 			try {
-				const response = await fetchUnwindPlans(10);
+				const response = await fetchUnwindPlans(10, { ignoreLoading: true });
 				if (response.status !== "success")
 					throw new Error("读取策略失败");
 				if (alive && requestId === loadSequence.current) {

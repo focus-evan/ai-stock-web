@@ -21,7 +21,7 @@ export * from "./types";
  */
 export function fetchDashboard() {
 	return request
-		.get("portfolio/dashboard", { timeout: 30000, retry: 0 })
+		.get("portfolio/dashboard", { timeout: 30000, retry: 0, ignoreLoading: true })
 		.json<DashboardResponse>();
 }
 

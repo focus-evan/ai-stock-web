@@ -209,6 +209,18 @@ def previous_order(record, previous, releases):
     return list(dict.fromkeys(recent + history))
 
 
+def write_catalog_overview(directory, catalog):
+    overview = {key: catalog[key] for key in ('version', 'fingerprint', 'syncedAt', 'categories', 'collections')
+                if key in catalog}
+    overview.update(reportCount=len(catalog['entries']), attachmentCount=len(catalog['attachments']))
+    data = json.dumps(overview, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    path = directory / 'catalog-overview.json'
+    if not path.exists() or path.read_bytes() != data:
+        path.unlink(missing_ok=True)  # Previous snapshots may share this inode.
+        path.write_bytes(data)
+        path.chmod(0o644)
+
+
 def build_release(archive, members, request, baseline, web, release, staging):
     if release.exists() or release.is_symlink():
         raise FileExistsError(release)
@@ -227,6 +239,7 @@ def build_release(archive, members, request, baseline, web, release, staging):
         for name, expected in request['files'].items():
             assert digest((staging / name).read_bytes()) == expected, 'Hash mismatch: ' + name
         catalog = validate_catalog(staging, baseline['collections'])
+        write_catalog_overview(staging, catalog)
         staging.rename(release)
         return catalog
     except Exception:

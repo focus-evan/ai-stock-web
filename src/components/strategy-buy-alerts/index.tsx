@@ -83,7 +83,7 @@ export default function StrategyBuyAlerts({ userId }: { userId: string }) {
 	const query = useQuery<StrategyBuysByDate | StrategySellsByDate>({
 		queryKey: ["strategy-trade-alerts", userId, day, direction],
 		queryFn: async ({ signal }) => {
-			const response = direction === "sell" ? await fetchStrategySellsByDate(day, signal) : isToday ? await fetchTodayStrategyBuys(signal) : await fetchStrategyBuysByDate(day, signal);
+			const response = direction === "sell" ? await fetchStrategySellsByDate(day, signal, { ignoreLoading: isToday }) : isToday ? await fetchTodayStrategyBuys(signal) : await fetchStrategyBuysByDate(day, signal);
 			if (response.status !== "success" || !response.data)
 				throw new Error(response.message || `模拟${side}读取失败`);
 			return response.data;

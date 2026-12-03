@@ -1,3 +1,4 @@
+import type { Options } from "ky";
 import type {
 	BreakthroughResponse,
 	CombinedResponse,
@@ -1541,13 +1542,13 @@ export interface UnwindAlertEvent {
 	read_at: string | null
 }
 
-export function fetchUnwindAlerts(includeRead = false) {
-	return request.get("strategy/combined/watchlist/unwind-alerts", { searchParams: { include_read: includeRead }, timeout: 15000, retry: 0 })
+export function fetchUnwindAlerts(includeRead = false, options: Pick<Options, "ignoreLoading"> = {}) {
+	return request.get("strategy/combined/watchlist/unwind-alerts", { ...options, searchParams: { include_read: includeRead }, timeout: 15000, retry: 0 })
 		.json<{ status: string, data: { items: UnwindAlertEvent[], server_time: string } }>();
 }
 
 export function acknowledgeUnwindAlerts(ids: number[], state: "delivered" | "read") {
-	return request.post("strategy/combined/watchlist/unwind-alerts/receipts", { json: { ids, state }, timeout: 15000, retry: 0 }).json<{ status: string }>();
+	return request.post("strategy/combined/watchlist/unwind-alerts/receipts", { json: { ids, state }, timeout: 15000, retry: 0, ignoreLoading: state === "delivered" }).json<{ status: string }>();
 }
 
 export interface UnwindRiskReview {
@@ -1580,9 +1581,10 @@ export interface UnwindMethod {
 	evidence?: Array<{ title: string, url: string }>
 }
 
-export function fetchUnwindPlans(historyLimit = 10) {
+export function fetchUnwindPlans(historyLimit = 10, options: Pick<Options, "ignoreLoading"> = {}) {
 	return request
 		.get("strategy/combined/watchlist/unwind-plans", {
+			...options,
 			searchParams: { history_limit: historyLimit },
 			timeout: 30000,
 		})
@@ -1965,8 +1967,9 @@ export interface StrategyTradeJournalData {
 	strategy_type: StrategyFollowType
 	summary: { total: number, holding: number, closed: number, incomplete: number, unverified: number, anomalous: number, repaired?: number, excluded_reconstruction_count: number }
 }
-export function fetchStrategyTradeJournal(strategyType: StrategyFollowType, status: StrategyTradeStatus = "all", limit = 20, offset = 0) {
+export function fetchStrategyTradeJournal(strategyType: StrategyFollowType, status: StrategyTradeStatus = "all", limit = 20, offset = 0, options: Pick<Options, "signal" | "ignoreLoading"> = {}) {
 	return request.get("strategy/trade-journal", {
+		...options,
 		searchParams: { strategy_type: strategyType, status, limit, offset },
 		timeout: 15000,
 	}).json<{ status: string, message?: string, data: StrategyTradeJournalData | null }>();
@@ -2039,7 +2042,7 @@ export interface TodayStrategyBuys {
 	strategy_count: number
 }
 export function fetchTodayStrategyBuys(signal?: AbortSignal) {
-	return request.get("strategy/today-buys", { signal, timeout: 25000 })
+	return request.get("strategy/today-buys", { signal, timeout: 25000, ignoreLoading: true })
 		.json<{ status: string, data: TodayStrategyBuys | null, message?: string }>();
 }
 
@@ -2074,7 +2077,7 @@ export interface StrategySellRecord extends Pick<StrategyBuyAlert, "trade_id" | 
 export interface StrategySellsByDate extends Omit<TodayStrategyBuys, "items"> {
 	items: StrategySellRecord[]
 }
-export function fetchStrategySellsByDate(tradingDate: string, signal?: AbortSignal) {
-	return request.get("strategy/sells", { searchParams: { trading_date: tradingDate }, signal, timeout: 25000 })
+export function fetchStrategySellsByDate(tradingDate: string, signal?: AbortSignal, options: Pick<Options, "ignoreLoading"> = {}) {
+	return request.get("strategy/sells", { ...options, searchParams: { trading_date: tradingDate }, signal, timeout: 25000 })
 		.json<{ status: string, data: StrategySellsByDate | null, message?: string }>();
 }
