@@ -1,0 +1,8 @@
+{
+	"version": "liwei-paired-evolution-v1",
+	"transcript_cutoff": "2026-10-26T23:59:59+08:00",
+	"window_sessions": 20,
+	"min_pairs": 16,
+	"min_hit_gain": 0.05,
+	"max_p_value": 0.05
+}

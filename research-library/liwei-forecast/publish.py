@@ -20,6 +20,7 @@ TARGET='root@121.196.147.222'
 REMOTE='/data/research-library-publisher'
 PUBLIC='http://121.196.147.222:3667/research-library/'
 PREFIX='content/skill-list/liwei-personal-model/'
+EVOLUTION_PREFIX='content/skill-list/liwei-evolved-model/'
 PORTAL='content/skill-list/index.html'
 SSH=['-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=10']
 
@@ -78,8 +79,22 @@ def portal_navigation(page):
     return re.sub(pattern,lambda m:card,page,count=1,flags=re.S)
 
 
-def publish(state,output,branch):
+def evolution_navigation(page):
+    pattern = r'<a\b[^>]*href="liwei-evolved-model/index[.]html"[^>]*>.*?</a>'
+    card = '<a class="card" href="liwei-evolved-model/index.html"><h3>立伟模型新版</h3><p>指数预判、已通过的对照验证和版本记录。</p></a>'
+    if re.search(pattern, page, re.S):
+        return re.sub(pattern, lambda _: card, page, count=1, flags=re.S)
+    original = r'<a\b[^>]*href="liwei-personal-model/index[.]html"[^>]*>.*?</a>'
+    page, count = re.subn(original, lambda m: card + m.group(), page, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError('方法页缺少可核对的立伟模型入口')
+    return page
+
+
+def publish(state,output,branch, *, evolution=False):
     state,output=Path(state),Path(output)
+    prefix = EVOLUTION_PREFIX if evolution else PREFIX
+    navigation = evolution_navigation if evolution else portal_navigation
     revision=checked_revision(branch)
     before_services=services()
     baseline=json.loads(ssh(f'python3 {REMOTE}/activate-research-library.py status'))
@@ -92,11 +107,11 @@ def publish(state,output,branch):
         put(candidate/name,raw)
     old=read(candidate/'catalog.json');catalog=copy.deepcopy(old)
     portal=(candidate/PORTAL).read_text(encoding='utf-8')
-    put(candidate/PORTAL,portal_navigation(portal).encode())
+    put(candidate/PORTAL,navigation(portal).encode())
     local_portal=output.parent/'index.html'
     if local_portal.exists():
         local=local_portal.read_text(encoding='utf-8')
-        put(local_portal,portal_navigation(local).encode())
+        put(local_portal,navigation(local).encode())
     original_hashes=hashes(output)
     dashboard=read(output/'forecast-latest.json')
     for relative in original_hashes:
@@ -104,13 +119,13 @@ def publish(state,output,branch):
         if p.suffix not in ('.html','.json','.txt'):raise ValueError('发布范围出现未审核文件: '+relative)
         raw=p.read_bytes()
         if p.suffix=='.html':raw=decorate(raw.decode(),3+relative.count('/')).encode()
-        put(candidate/PREFIX/relative,raw)
+        put(candidate/prefix/relative,raw)
     now=dt.datetime.now(TZ)
-    identifier_prefix=PREFIX.removeprefix('content/')
+    identifier_prefix=prefix.removeprefix('content/')
     for key in ('entries','attachments'):
         catalog[key]=[e for e in catalog[key] if not e['id'].startswith(identifier_prefix)]
     for relative in original_hashes:
-        p=candidate/PREFIX/relative;name=PREFIX+relative
+        p=candidate/prefix/relative;name=prefix+relative
         entry={'id':name.removeprefix('content/'),'href':name,'collection':'skill-list','category':'method'}
         if p.suffix=='.html':
             title=re.search(r'<title>(.*?)</title>',p.read_text(encoding='utf-8'),re.S).group(1)
@@ -131,7 +146,7 @@ def publish(state,output,branch):
     overlays={k:v for k,v in hashes(candidate).items() if k not in ('catalog.json','.sync-manifest.json')}
     for name,value in overlays.items():
         key=name.removeprefix('content/')
-        manifest['sourceHashes'][key]=original_hashes[name.removeprefix(PREFIX)] if name.startswith(PREFIX) else value
+        manifest['sourceHashes'][key]=original_hashes[name.removeprefix(prefix)] if name.startswith(prefix) else value
         if key not in manifest['files']:manifest['files'].append(key)
     manifest['files'].sort()
     catalog['fingerprint']=digest(json.dumps(manifest['sourceHashes'],sort_keys=True,separators=(',',':')).encode())
@@ -143,9 +158,10 @@ def publish(state,output,branch):
     write(candidate/'catalog.json',catalog);write(candidate/'.sync-manifest.json',manifest)
     new_hashes=hashes(candidate);all_files={**baseline['files'],**new_hashes}
     changed=[n for n,v in new_hashes.items() if baseline['files'].get(n)!=v]
-    if any(not (n.startswith(PREFIX) or n in (PORTAL,'catalog.json','.sync-manifest.json')) for n in changed):raise ValueError('超出发布范围')
+    if any(not (n.startswith(prefix) or n in (PORTAL,'catalog.json','.sync-manifest.json')) for n in changed):raise ValueError('超出发布范围')
     # Existing per-day public evidence is immutable, including reviews and receipts.
-    if any(n.startswith(PREFIX+'daily/') and n in baseline['files'] for n in changed):raise ValueError('试图改写已公开日级快照')
+    immutable_prefixes = (prefix+'daily/', prefix+'validation/')
+    if any(n.startswith(immutable_prefixes) and n in baseline['files'] for n in changed):raise ValueError('试图改写已公开的归档')
     for e in catalog['entries']+catalog['attachments']:
         if urllib.parse.unquote(e['href']) not in all_files:raise ValueError('目录链接目标不存在')
     if hashes(output)!=original_hashes:raise ValueError('本地输出在准备期间发生变化')
@@ -179,12 +195,12 @@ def publish(state,output,branch):
     if services()!=before_services:raise ValueError('发布期间服务状态发生变化，请核查')
     published_at=dt.datetime.now(TZ).isoformat()
     for p in sorted((state/'forecasts').glob('*.json')):
-        f=read(p);name=PREFIX+'daily/'+f['target_date']+'/forecast.json'
+        f=read(p);name=prefix+'daily/'+f['target_date']+'/forecast.json'
         receipt_path=state/'receipts'/p.name
         if not receipt_path.exists() and name in all_files:
             if read(output/'daily'/f['target_date']/'forecast.json')!=f:raise ValueError('公开预判与本地冻结记录不一致')
             immutable(receipt_path,{'target_date':f['target_date'],'forecast_sha256':sha(f),'published_at':published_at,
                 'release':result['release'],'public_file_sha256':all_files[name],'revision':revision})
-    result.update(public_url=PUBLIC+PREFIX+'index.html',verified_at=published_at,unrelated_files_preserved=len(baseline['files'])-sum(n in baseline['files'] for n in changed),probes=probes,branch=branch,services_unchanged=True)
+    result.update(public_url=PUBLIC+prefix+'index.html',verified_at=published_at,unrelated_files_preserved=len(baseline['files'])-sum(n in baseline['files'] for n in changed),probes=probes,branch=branch,services_unchanged=True)
     write(attempt/'verification.json',result);write(state/'last-publication.json',result)
     return {k:v for k,v in result.items() if k!='probes'}

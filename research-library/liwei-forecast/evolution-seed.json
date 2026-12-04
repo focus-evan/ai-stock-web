@@ -1,0 +1,27 @@
+{
+	"title": "窄幅整理时单独判断次日收盘",
+	"hypothesis": "失败记录里有中期风险判断和次日收盘强度不一致的情况。新增材料区分信号期限及均线夹层内等待方向。低置信判断遇到收盘仍在前一日区间且当日涨跌已收敛时，试验单独判断次日平收。0.3%沿用已有收盘分类边界，属于本次可验证的规则参数。",
+	"error_refs": [
+		{ "date": "2026-11-05", "symbol": "000001.SS" },
+		{ "date": "2026-11-18", "symbol": "399001.SZ" },
+		{ "date": "2026-11-26", "symbol": "399001.SZ" }
+	],
+	"source_refs": [
+		{ "id": "7707518385186202354", "anchor": "今天大盘被夹在10日到 20日均线之间波动" },
+		{ "id": "7708959299376983707", "anchor": "所以短线看反弹一天没有问题" }
+	],
+	"rules": [
+		{
+			"id": "E01",
+			"from": ["up", "down", "abstain"],
+			"confidence": ["low"],
+			"when": [
+				{ "feature": "close_inside_previous_range", "op": "eq", "value": true },
+				{ "feature": "absolute_change_pct", "op": "lte", "value": 0.3 }
+			],
+			"direction": "flat",
+			"reason": "行情仍在前一日区间内且单日收盘波动已经收敛，给出次日平收这一独立预判。",
+			"invalidation": "目标日收盘相对上一收盘越出±0.3%区间，则平收预判失败。"
+		}
+	]
+}

@@ -54,7 +54,8 @@ class Checks(unittest.TestCase):
         self.assertEqual(CAL.next('2026-09-30'),'2026-10-08')
         self.assertEqual(CAL.next('2026-10-09'),'2026-10-12')
         self.assertEqual(CAL.last_completed(dt.datetime(2026,10,27,11,tzinfo=market.TZ)),'2026-10-26')
-        with self.assertRaises(ValueError):CAL.next('2026-12-31')
+        year=max(CAL.spec['verified_years'])+1
+        with self.assertRaises(ValueError):CAL.is_open(f'{year}-01-05')
     def test_threshold_boundaries(self):
         self.assertEqual(ledger.direction(.3,.3),'flat')
         self.assertEqual(ledger.direction(-.3,.3),'flat')
