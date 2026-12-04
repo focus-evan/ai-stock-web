@@ -46,7 +46,7 @@ def upcoming(calendar, contract, now):
 
 def engine_hash():
     names = ('evolution.py', 'evolution_rules.py', 'ledger.py', 'market.py')
-    return sha({name: hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in names})
+    return sha({name: hashlib.sha256((HERE/name).read_text(encoding='utf-8').encode()).hexdigest() for name in names})
 
 
 def case_for(predicted, actual):
