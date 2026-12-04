@@ -13832,11 +13832,11 @@
     }
   ],
   "sync": {
-    "run_id": "favorites_20261203",
+    "run_id": "favorites_20261204",
     "status": "processing_pending",
     "scan_status": "complete",
     "previous_ai_count": 196,
-    "scanned_at": "2026-12-03 11:04 +08:00",
+    "scanned_at": "2026-12-04 11:03 +08:00",
     "selected_new": 0,
     "merged_new": 0,
     "failed": 1,

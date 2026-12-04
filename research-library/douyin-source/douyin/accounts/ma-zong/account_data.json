@@ -44868,10 +44868,10 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261203",
+    "run_id": "daily_20261204",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-03 11:04 +08:00",
+    "scanned_at": "2026-12-04 11:03 +08:00",
     "latest_observed_id": "7714537124927106746",
     "pending_ids": [
       "7704330918665047781",
