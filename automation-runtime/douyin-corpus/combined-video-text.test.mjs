@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {extractedTextResult,hasCompletedAudio,mediaCacheAction,mergePendingIds} from './corpus.mjs';
+import {extractedTextResult,hasCompletedAudio,mediaCacheAction,mediaCleanupAction,mergePendingIds} from './corpus.mjs';
 
 const audio={download_status:'ok',transcription_status:'ok',transcript:'原始口播文字',media_bytes:4096,media_sha256:'a'.repeat(64),duration_seconds:52};
 const item={source_type:'image_ocr',extraction_kind:'video_frames',source_text:'【口播】原始口播文字\n【视频画面字幕OCR】突破后回踩确认',audio_asr_evidence:audio};
@@ -37,4 +37,14 @@ test('a page-observed local MP4 can be transcribed without persisting a signed m
   assert.equal(mediaCacheAction({media_url:'https://v26-web.douyinvod.com/example'},false,0,false),'download');
   assert.throws(()=>mediaCacheAction({},false,0,false),/No playable media/);
   assert.equal(mediaCacheAction({media_url:'https://v26-web.douyinvod.com/example'},true,4096,false),'download');
+});
+
+test('media cleanup verifies each approved published record and retains uncertain text',()=>{
+  const item={aweme_id:'1234567890123456'};
+  const record={aweme_id:item.aweme_id,sync_run_id:'daily_old',reviewed_at:'reviewed-at'};
+  const approved={review_status:'approved',reviewed_at:'reviewed-at',corrected_transcript:'已复核全文'};
+  assert.equal(mediaCleanupAction('daily_old',item,approved,record),'remove');
+  assert.equal(mediaCleanupAction('daily_new',item,approved,record),'skip');
+  assert.equal(mediaCleanupAction('daily_old',item,{...approved,corrected_transcript:'数字待听辨'},record),'retain_for_review');
+  assert.equal(mediaCleanupAction('daily_old',item,{...approved,review_status:'pending'},record),'skip');
 });

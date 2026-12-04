@@ -47,6 +47,13 @@ export function mediaCacheAction(item,cacheExists,cacheSize,hasMp4Header){
   throw Error('No playable media file observed on the video page');
 }
 
+export function mediaCleanupAction(id,item,result,record){
+  if(result.review_status!=='approved')return 'skip';
+  if(!record||record.sync_run_id!==id||record.reviewed_at!==result.reviewed_at)return 'skip';
+  if(/待听辨|待复核|待核对/.test(result.corrected_transcript||''))return 'retain_for_review';
+  return 'remove';
+}
+
 function initialize() {
   if(fs.existsSync(registryFile)){console.log(JSON.stringify({status:'registry_exists',accounts:registry().accounts.length}));return;}
   const accounts = fs.readdirSync(path.join(site,'accounts')).filter(slug => fs.existsSync(path.join(site,'accounts',slug,'account_data.json'))).map(slug => {
@@ -269,10 +276,11 @@ function validate() {
 
 async function cleanup(id) {
   const b=read(batchFile(id));const r=await fetch('http://121.196.147.222:3667/research-library/content/douyin/logs/latest_update_summary.json',{signal:AbortSignal.timeout(20000)});
-  if(!r.ok||(await r.json()).run_id!==id)throw Error('Public run verification is required before media cleanup');
+  if(!r.ok)throw Error('Public run summary is unavailable; media cleanup is blocked');
+  const summary=await r.json();if(!Number.isInteger(summary.site?.account_records)||summary.site.account_records<1)throw Error('Public run summary is invalid; media cleanup is blocked');
   const published=new Map();for(const a of registry().accounts){const response=await fetch(`http://121.196.147.222:3667/research-library/content/douyin/accounts/${a.slug}/account_data.json`,{signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('Public account verification failed');published.set(a.slug,(await response.json()).items);}
   let removed=0,retainedForReview=0;const mediaRoot=path.resolve(root,'media');
-  for(const item of b.items){if(!fs.existsSync(resultFile(item)))continue;const result=read(resultFile(item));if(result.review_status!=='approved')continue;const record=published.get(item.slug)?.find(i=>i.aweme_id===item.aweme_id);if(!record||record.sync_run_id!==id||record.reviewed_at!==result.reviewed_at)continue;if(/待听辨|待复核|待核对/.test(result.corrected_transcript||'')){retainedForReview++;continue;}const file=path.resolve(mediaRoot,`${item.slug}_${item.aweme_id}.m4a`);if(!file.startsWith(mediaRoot+path.sep))throw Error('Unsafe cache path');if(fs.existsSync(file)){fs.unlinkSync(file);removed++;}}
+  for(const item of b.items){if(!fs.existsSync(resultFile(item)))continue;const result=read(resultFile(item));const record=published.get(item.slug)?.find(i=>i.aweme_id===item.aweme_id);const action=mediaCleanupAction(id,item,result,record);if(action==='skip')continue;if(action==='retain_for_review'){retainedForReview++;continue;}const file=path.resolve(mediaRoot,`${item.slug}_${item.aweme_id}.m4a`);if(!file.startsWith(mediaRoot+path.sep))throw Error('Unsafe cache path');if(fs.existsSync(file)){fs.unlinkSync(file);removed++;}}
   console.log(JSON.stringify({status:'media_cleaned',removed,retained_for_review:retainedForReview}));
 }
 
