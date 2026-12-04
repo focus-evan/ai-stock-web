@@ -34,7 +34,12 @@ def export_configuration(state, calendar, now):
     if not proof or proof['status'] != 'qualified':
         return {'status': 'not_qualified'}
     relative, config = configuration(trial)
-    immutable(REPO/relative, config)
+    path = REPO/relative
+    if path.exists():
+        if read(path) != config:
+            raise ValueError('已导出的模型规则与验证通过的版本不一致')
+    else:
+        immutable(path, config)
     return {'status': 'configuration_ready', 'git_path': relative, 'model': trial['id']}
 
 

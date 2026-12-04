@@ -1,11 +1,12 @@
 import datetime as dt
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from evolution import V1, actuals_for, assess, diagnose, upcoming, verify_inputs
-from evolution_release import export_configuration, promote_or_refresh, verify_configuration
+from evolution_release import configuration, export_configuration, promote_or_refresh, verify_configuration
 from evolution_rules import apply_rules, corpus_records, prepare_revision
 from ledger import Calendar, freeze, read, sha, timestamp
 from market import SYMBOLS, TZ
@@ -162,6 +163,20 @@ class EvolutionChecks(unittest.TestCase):
             git.return_value.stdout = b'{"id":"other-model"}'
             with self.assertRaisesRegex(ValueError, '一致'):
                 verify_configuration(candidate, 'fixed-commit')
+
+    def test_config_export_is_idempotent_after_json_formatting(self):
+        candidate = {field: None for field in (
+            'title', 'hypothesis', 'rules', 'baseline_id', 'baseline_contract_sha256', 'baseline_rubric_sha256',
+            'engine_sha256', 'source_cutoff', 'evidence', 'policy', 'registered_at', 'first_target',
+        )}
+        candidate['id'] = 'liwei-v2-112233445566'
+        with TemporaryDirectory() as path, patch('evolution_release.REPO', Path(path)), \
+                patch('evolution_release.open_trial', return_value=candidate), \
+                patch('evolution_release.assess_state', return_value={'status': 'qualified'}):
+            expected = export_configuration(Path(path), CALENDAR, NOW)
+            relative, config = configuration(candidate)
+            (Path(path)/relative).write_text(json.dumps(config, indent=2), encoding='utf-8')
+            self.assertEqual(export_configuration(Path(path), CALENDAR, NOW), expected)
 
     def test_public_link_is_idempotent_and_keeps_v1(self):
         original = '<div><a class="card" href="liwei-personal-model/index.html">初版</a><a href="other/">其他</a></div>'
