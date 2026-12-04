@@ -1,0 +1,69 @@
+{
+  "work_id": "7715092601372440165",
+  "recorded_at": "2026-12-04T15:30:19.426006+08:00",
+  "transcript_sha256": "d8f5f1fa2ed16a1c430b48b1547d424852b7eb45015ead6977cd45c999b720ef",
+  "judgments": [
+    {
+      "id": "7715092601372440165:pcb",
+      "kind": "direction",
+      "board": "pcb",
+      "date": "2026-12-04",
+      "window": "daily",
+      "expected": "up",
+      "statement": "看 PCB 板块反弹修复",
+      "anchor": "CCL的普通版和PCB 这些市值小的呢 它反弹强度会比较大",
+      "benchmark_code": "90.BK0877"
+    },
+    {
+      "id": "7715092601372440165:optical",
+      "kind": "direction",
+      "board": "optical",
+      "date": "2026-12-04",
+      "window": "daily",
+      "expected": "up",
+      "statement": "看光模块继续反弹修复",
+      "anchor": "光模块光芯片也都在反弹进程中 明天我觉得整体都会看反弹修复的",
+      "benchmark_code": "90.BK1136"
+    },
+    {
+      "id": "7715092601372440165:robotics",
+      "kind": "direction",
+      "board": "robotics",
+      "date": "2026-12-04",
+      "window": "daily",
+      "expected": "up",
+      "statement": "看机器人跟随市场走修复",
+      "anchor": "明天我看着跟随指数走修复行情",
+      "reason": "同一段提到该板块前一日洗盘，原视频平台简介标为机器人。",
+      "benchmark_code": "90.BK1090"
+    },
+    {
+      "id": "7715092601372440165:semiequip",
+      "kind": "watch",
+      "board": "semi-materials-equipment",
+      "statement": "继续关注半导体设备和材料",
+      "anchor": "我觉得值得持续关注 尤其是半导体设备和材料"
+    },
+    {
+      "id": "7715092601372440165:quantum",
+      "kind": "watch",
+      "board": "quantum",
+      "statement": "关注量子科技的新题材表现",
+      "anchor": "我觉得可以关注量子科技"
+    },
+    {
+      "id": "7715092601372440165:cyber",
+      "kind": "watch",
+      "board": "cybersecurity",
+      "statement": "关注网络安全方向",
+      "anchor": "还网络安全这个方向"
+    },
+    {
+      "id": "7715092601372440165:chem",
+      "kind": "watch",
+      "board": "chemicals",
+      "statement": "化工去弱留强，观察板块分化",
+      "anchor": "继续走墙的咱就继续割据 走弱地直接减肥"
+    }
+  ]
+}

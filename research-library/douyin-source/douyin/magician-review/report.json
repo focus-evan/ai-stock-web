@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-12-04T14:43:56.159161+08:00",
+  "method": "board-direction-v1",
+  "generated_at": "2026-12-04T15:31:21.583348+08:00",
   "scanned_at": "2026-12-04T14:27:10+08:00",
   "totals": {
     "live": {
@@ -7,17 +8,116 @@
       "miss": 0
     },
     "replay": {
-      "hit": 2,
-      "miss": 2
+      "hit": 0,
+      "miss": 3
     }
   },
   "judgments": [
     {
-      "id": "7715291189343546213:themes",
-      "statement": "量子科技、网络安全和稳定币留意分歧",
-      "anchor": "新周期的稳定币网络安全量的科技",
+      "id": "7715092601372440165:robotics",
+      "kind": "direction",
+      "board": "robotics",
+      "date": "2026-12-04",
+      "window": "daily",
+      "expected": "up",
+      "statement": "看机器人跟随市场走修复",
+      "anchor": "明天我看着跟随指数走修复行情",
+      "reason": "同一段提到该板块前一日洗盘，原视频平台简介标为机器人。",
+      "benchmark_code": "90.BK1090",
+      "source": {
+        "id": "7715092601372440165",
+        "title": "12.4盘前预测",
+        "published_at": "2026-12-03T22:59:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7715092601372440165"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
+      "status": "miss",
+      "actual": "当日下跌 -4.25%",
+      "scope": "replay",
+      "change_pct": -4.25,
+      "actual_direction": "down"
+    },
+    {
+      "id": "7715092601372440165:pcb",
+      "kind": "direction",
+      "board": "pcb",
+      "date": "2026-12-04",
+      "window": "daily",
+      "expected": "up",
+      "statement": "看 PCB 板块反弹修复",
+      "anchor": "CCL的普通版和PCB 这些市值小的呢 它反弹强度会比较大",
+      "benchmark_code": "90.BK0877",
+      "source": {
+        "id": "7715092601372440165",
+        "title": "12.4盘前预测",
+        "published_at": "2026-12-03T22:59:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7715092601372440165"
+      },
+      "benchmark": {
+        "code": "90.BK0877",
+        "name": "PCB",
+        "label": "PCB",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0877.html"
+      },
+      "board_label": "PCB",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
+      "status": "miss",
+      "actual": "当日下跌 -5.89%",
+      "reason": "",
+      "scope": "replay",
+      "change_pct": -5.89,
+      "actual_direction": "down"
+    },
+    {
+      "id": "7715092601372440165:optical",
+      "kind": "direction",
+      "board": "optical",
+      "date": "2026-12-04",
+      "window": "daily",
+      "expected": "up",
+      "statement": "看光模块继续反弹修复",
+      "anchor": "光模块光芯片也都在反弹进程中 明天我觉得整体都会看反弹修复的",
+      "benchmark_code": "90.BK1136",
+      "source": {
+        "id": "7715092601372440165",
+        "title": "12.4盘前预测",
+        "published_at": "2026-12-03T22:59:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7715092601372440165"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
+      "status": "miss",
+      "actual": "当日下跌 -5.86%",
+      "reason": "",
+      "scope": "replay",
+      "change_pct": -5.86,
+      "actual_direction": "down"
+    },
+    {
+      "id": "7715291189343546213:stablecoin",
       "kind": "watch",
-      "reason": "这是题材关注项。",
+      "topic": "稳定币",
+      "statement": "留意新题材分歧时的机会",
+      "anchor": "新周期的稳定币网络安全量的科技",
       "source": {
         "id": "7715291189343546213",
         "title": "12.4午评",
@@ -25,16 +125,19 @@
         "slot": "午间",
         "url": "https://www.douyin.com/video/7715291189343546213"
       },
-      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "benchmark": null,
+      "board_label": "稳定币",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
       "status": "context",
-      "actual": ""
+      "actual": "",
+      "reason": ""
     },
     {
-      "id": "7715291189343546213:robot",
+      "id": "7715291189343546213:robotics",
+      "kind": "watch",
+      "board": "robotics",
       "statement": "周一机器人若未反包，短期暂时回避",
       "anchor": "周一如果整个板块不反包的情况下",
-      "kind": "watch",
-      "reason": "需要先明确作者所指板块的指数和反包标准，跟踪原文条件。",
       "source": {
         "id": "7715291189343546213",
         "title": "12.4午评",
@@ -42,108 +145,149 @@
         "slot": "午间",
         "url": "https://www.douyin.com/video/7715291189343546213"
       },
-      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
       "status": "context",
-      "actual": ""
-    },
-    {
-      "id": "7715092601372440165:support",
-      "statement": "先看上证支撑 3645",
-      "anchor": "先看支撑位 3645点",
-      "kind": "support",
-      "date": "2026-12-04",
-      "symbol": "sh000001",
-      "window": "daily",
-      "level": 3645,
-      "source": {
-        "id": "7715092601372440165",
-        "title": "12.4盘前预测",
-        "published_at": "2026-12-03T22:59:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7715092601372440165"
-      },
-      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
-      "status": "pending",
       "actual": "",
-      "reason": "",
-      "scope": "replay"
+      "reason": ""
     },
     {
-      "id": "7715092601372440165:resistance",
-      "statement": "上证上方观察 3700",
-      "anchor": "伤害还离位 3700点",
-      "kind": "resistance",
-      "date": "2026-12-04",
-      "symbol": "sh000001",
-      "window": "daily",
-      "level": 3700,
-      "source": {
-        "id": "7715092601372440165",
-        "title": "12.4盘前预测",
-        "published_at": "2026-12-03T22:59:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7715092601372440165"
-      },
-      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
-      "status": "pending",
-      "actual": "",
-      "reason": "",
-      "scope": "replay"
-    },
-    {
-      "id": "7715092601372440165:market",
-      "statement": "外围无明显扰动时，看市场修复",
-      "anchor": "明天整体市场 我看着修复航停为主",
-      "kind": "direction",
-      "date": "2026-12-04",
-      "symbol": "sh000001",
-      "window": "daily",
-      "expected": "up",
-      "scenario": true,
-      "condition": {
-        "text": "外围无明显扰动是作者的前提，未给量化门槛。上证涨跌用于对照主情景。"
-      },
-      "source": {
-        "id": "7715092601372440165",
-        "title": "12.4盘前预测",
-        "published_at": "2026-12-03T22:59:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7715092601372440165"
-      },
-      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
-      "status": "pending",
-      "actual": "",
-      "reason": "",
-      "scope": "replay"
-    },
-    {
-      "id": "7714971878419239867:breadth",
-      "statement": "美股、韩国市场表现较好时，期待 A 股普涨",
-      "anchor": "明天咱们应该有一根大洋了",
+      "id": "7715291189343546213:ai",
       "kind": "watch",
-      "reason": "有外盘前提，作者还提到约 4000 家收涨；缺少统一宽度口径，保留为情景。",
+      "topic": "AI硬件",
+      "statement": "短期看震荡",
+      "anchor": "短期 我觉得还是以震荡为主",
       "source": {
-        "id": "7714971878419239867",
-        "title": "12.3复盘总结",
-        "published_at": "2026-12-03T15:11:00+08:00",
-        "slot": "收盘",
-        "url": "https://www.douyin.com/video/7714971878419239867"
+        "id": "7715291189343546213",
+        "title": "12.4午评",
+        "published_at": "2026-12-04T11:50:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7715291189343546213"
       },
-      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "benchmark": null,
+      "board_label": "AI硬件",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
       "status": "context",
-      "actual": ""
+      "actual": "",
+      "reason": ""
     },
     {
-      "id": "7714920848184934395:afternoon",
-      "statement": "午后市场体验可能好于上午",
-      "anchor": "我觉得下午的体验感应该会比上午好一点",
-      "kind": "direction",
-      "date": "2026-12-03",
-      "symbol": "sh000001",
-      "window": "afternoon",
-      "expected": "up",
-      "scenario": true,
-      "reason": "原话是市场体感，这里并列上证午后相对午盘的涨跌供对照。",
+      "id": "7715092601372440165:semiequip",
+      "kind": "watch",
+      "board": "semi-materials-equipment",
+      "statement": "继续关注半导体设备和材料",
+      "anchor": "我觉得值得持续关注 尤其是半导体设备和材料",
+      "source": {
+        "id": "7715092601372440165",
+        "title": "12.4盘前预测",
+        "published_at": "2026-12-03T22:59:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7715092601372440165"
+      },
+      "benchmark": {
+        "code": "2.931743",
+        "name": "半导体材料设备",
+        "label": "半导体设备和材料",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/zz/2.931743.html"
+      },
+      "board_label": "半导体设备和材料",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
+      "status": "context",
+      "actual": "",
+      "reason": ""
+    },
+    {
+      "id": "7715092601372440165:quantum",
+      "kind": "watch",
+      "board": "quantum",
+      "statement": "关注量子科技的新题材表现",
+      "anchor": "我觉得可以关注量子科技",
+      "source": {
+        "id": "7715092601372440165",
+        "title": "12.4盘前预测",
+        "published_at": "2026-12-03T22:59:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7715092601372440165"
+      },
+      "benchmark": {
+        "code": "90.BK0710",
+        "name": "量子科技",
+        "label": "量子科技",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0710.html"
+      },
+      "board_label": "量子科技",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
+      "status": "context",
+      "actual": "",
+      "reason": ""
+    },
+    {
+      "id": "7715092601372440165:cyber",
+      "kind": "watch",
+      "board": "cybersecurity",
+      "statement": "关注网络安全方向",
+      "anchor": "还网络安全这个方向",
+      "source": {
+        "id": "7715092601372440165",
+        "title": "12.4盘前预测",
+        "published_at": "2026-12-03T22:59:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7715092601372440165"
+      },
+      "benchmark": {
+        "code": "90.BK0655",
+        "name": "网络安全",
+        "label": "网络安全",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0655.html"
+      },
+      "board_label": "网络安全",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
+      "status": "context",
+      "actual": "",
+      "reason": ""
+    },
+    {
+      "id": "7715092601372440165:chem",
+      "kind": "watch",
+      "board": "chemicals",
+      "statement": "化工去弱留强，观察板块分化",
+      "anchor": "继续走墙的咱就继续割据 走弱地直接减肥",
+      "source": {
+        "id": "7715092601372440165",
+        "title": "12.4盘前预测",
+        "published_at": "2026-12-03T22:59:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7715092601372440165"
+      },
+      "benchmark": {
+        "code": "1.000813",
+        "name": "细分化工",
+        "label": "化工",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/zz/1.000813.html"
+      },
+      "board_label": "化工",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
+      "status": "context",
+      "actual": "",
+      "reason": ""
+    },
+    {
+      "id": "7714920848184934395:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "statement": "关注机器人午后或次日的启动机会",
+      "anchor": "可能下午就启动了 不然呢 也就是明天启动",
       "source": {
         "id": "7714920848184934395",
         "title": "12.3午评",
@@ -151,260 +295,18 @@
         "slot": "午间",
         "url": "https://www.douyin.com/video/7714920848184934395"
       },
-      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-04T15:30:19.426006+08:00",
       "status": "context",
-      "actual": "午后走低 -0.11%",
-      "scope": "replay",
-      "value": 3664.021,
-      "sources": [
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
-        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq",
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=5&ma=no&datalen=1000"
-      ]
-    },
-    {
-      "id": "7714722521086658489:support",
-      "statement": "上证观察 3640 支撑",
-      "anchor": "下干直升位 3640点",
-      "kind": "support",
-      "date": "2026-12-03",
-      "symbol": "sh000001",
-      "window": "daily",
-      "level": 3640,
-      "source": {
-        "id": "7714722521086658489",
-        "title": "12月3日盘前预测",
-        "published_at": "2026-12-02T23:03:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7714722521086658489"
-      },
-      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
-      "status": "context",
-      "actual": "最低 3649.47，未跌破 3640",
-      "reason": "作者列出的是观察点位。",
-      "scope": "replay"
-    },
-    {
-      "id": "7714722521086658489:open",
-      "statement": "若美股没有低开高走，A 股次日可能低开",
-      "anchor": "那对于我们影响最多也就是明天一个低开而已",
-      "kind": "direction",
-      "date": "2026-12-03",
-      "symbol": "sh000001",
-      "window": "open",
-      "expected": "down",
-      "scenario": true,
-      "condition": {
-        "text": "作者没有指定用于认定条件的美股指数。开盘方向只作情景对照。"
-      },
-      "source": {
-        "id": "7714722521086658489",
-        "title": "12月3日盘前预测",
-        "published_at": "2026-12-02T23:03:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7714722521086658489"
-      },
-      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
-      "status": "context",
-      "actual": "低开 -0.27%",
-      "reason": "作者没有指定用于认定条件的美股指数。开盘方向只作情景对照。",
-      "scope": "replay",
-      "value": 3657.994,
-      "sources": [
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
-        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq",
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=5&ma=no&datalen=1000"
-      ]
-    },
-    {
-      "id": "7714349636253538176:support",
-      "statement": "上证观察 3630 支撑",
-      "anchor": "支撑位3630点",
-      "kind": "support",
-      "date": "2026-12-02",
-      "symbol": "sh000001",
-      "window": "daily",
-      "level": 3630,
-      "source": {
-        "id": "7714349636253538176",
-        "title": "12.2盘前预测",
-        "published_at": "2026-12-01T22:56:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7714349636253538176"
-      },
-      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
-      "status": "context",
-      "actual": "最低 3649.23，未跌破 3630",
-      "reason": "作者列出的是观察点位。",
-      "scope": "replay"
-    },
-    {
-      "id": "7714349636253538176:market",
-      "statement": "外围表现配合时，看市场延续修复",
-      "anchor": "明天我是看好修复行情的",
-      "kind": "direction",
-      "date": "2026-12-02",
-      "symbol": "sh000001",
-      "window": "daily",
-      "expected": "up",
-      "scenario": true,
-      "condition": {
-        "text": "作者指向外围尤其韩国市场，未给量化触发门槛。"
-      },
-      "source": {
-        "id": "7714349636253538176",
-        "title": "12.2盘前预测",
-        "published_at": "2026-12-01T22:56:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7714349636253538176"
-      },
-      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
-      "status": "context",
-      "actual": "收涨 +0.40%",
-      "reason": "作者指向外围尤其韩国市场，未给量化触发门槛。",
-      "scope": "replay",
-      "value": 3667.755,
-      "sources": [
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
-        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq"
-      ]
-    },
-    {
-      "id": "7708782172522479615:open",
-      "statement": "预判上证次日低开",
-      "anchor": "那么我们明天低开啊 应该是没得跑",
-      "kind": "direction",
-      "date": "2026-11-17",
-      "symbol": "sh000001",
-      "window": "open",
-      "expected": "down",
-      "source": {
-        "id": "7708782172522479615",
-        "title": "11.17盘前预测",
-        "published_at": "2026-11-16T22:51:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7708782172522479615"
-      },
-      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
-      "status": "hit",
-      "actual": "低开 -0.47%",
-      "reason": "",
-      "scope": "replay",
-      "value": 3585.665,
-      "sources": [
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
-        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq",
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=5&ma=no&datalen=1000"
-      ]
-    },
-    {
-      "id": "7706184587408834402:market",
-      "statement": "盘前看指数次日继续修复",
-      "anchor": "我们明天还是看反弹修复的",
-      "kind": "direction",
-      "date": "2026-11-10",
-      "symbol": "sh000001",
-      "window": "daily",
-      "expected": "up",
-      "reason": "指数段落的点位为上证量级，以当日上证收涨核验修复方向。只考察这一天。",
-      "source": {
-        "id": "7706184587408834402",
-        "title": "11.10盘前预测",
-        "published_at": "2026-11-09T22:51:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7706184587408834402"
-      },
-      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
-      "status": "hit",
-      "actual": "收涨 +0.08%",
-      "scope": "replay",
-      "value": 3663.724,
-      "sources": [
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
-        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq"
-      ]
-    },
-    {
-      "id": "7703181225963991522:growth",
-      "statement": "以创业板为锚，观察低开后能否走高",
-      "anchor": "那么明天有望迎来低开高走",
-      "kind": "path_recovery",
-      "date": "2026-11-02",
-      "symbol": "sz399006",
-      "window": "daily",
-      "scenario": true,
-      "reason": "原话同时讨论光模块与创业板，以创业板行情作情景对照。",
-      "source": {
-        "id": "7703181225963991522",
-        "title": "11.2盘前预测",
-        "published_at": "2026-11-01T20:37:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7703181225963991522"
-      },
-      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
-      "status": "context",
-      "actual": "高开 +1.05%，收盘较开盘 +0.80%",
-      "scope": "replay",
-      "value": 2458.698,
-      "sources": [
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&scale=240&ma=no&datalen=110",
-        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,110,qfq"
-      ]
-    },
-    {
-      "id": "7698385511010200994:growth",
-      "statement": "预判创业板指次日修复",
-      "anchor": "整体呢 创业板指数也该修复了",
-      "kind": "direction",
-      "date": "2026-10-20",
-      "symbol": "sz399006",
-      "window": "daily",
-      "expected": "up",
-      "reason": "当日创业板指的收盘方向作为这句次日修复判断的核验口径。",
-      "source": {
-        "id": "7698385511010200994",
-        "title": "10月20号盘前预测",
-        "published_at": "2026-10-19T22:27:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7698385511010200994"
-      },
-      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
-      "status": "miss",
-      "actual": "收跌 -0.26%",
-      "scope": "replay",
-      "value": 2739.203,
-      "sources": [
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&scale=240&ma=no&datalen=110",
-        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,110,qfq"
-      ]
-    },
-    {
-      "id": "7697997454595661032:open",
-      "statement": "上证开盘可能到 3674 点以下",
-      "anchor": "明天可能低开到3674以下",
-      "kind": "touch_below",
-      "date": "2026-10-19",
-      "symbol": "sh000001",
-      "window": "open",
-      "level": 3674,
-      "source": {
-        "id": "7697997454595661032",
-        "title": "10.19盘前预测",
-        "published_at": "2026-10-18T21:21:00+08:00",
-        "slot": "夜间",
-        "url": "https://www.douyin.com/video/7697997454595661032"
-      },
-      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
-      "status": "miss",
-      "actual": "开盘 3694.12 点",
-      "reason": "",
-      "scope": "replay",
-      "value": 3694.118,
-      "sources": [
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
-        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq",
-        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=5&ma=no&datalen=1000"
-      ]
+      "actual": "",
+      "reason": ""
     }
   ],
   "works": [

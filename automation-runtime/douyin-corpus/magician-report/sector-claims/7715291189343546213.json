@@ -1,0 +1,28 @@
+{
+  "work_id": "7715291189343546213",
+  "recorded_at": "2026-12-04T15:30:19.426006+08:00",
+  "transcript_sha256": "ef4e9a42cae32047e3bab8f561225498bee06d3e4d0b45c62690e87a910f7614",
+  "judgments": [
+    {
+      "id": "7715291189343546213:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "statement": "周一机器人若未反包，短期暂时回避",
+      "anchor": "周一如果整个板块不反包的情况下"
+    },
+    {
+      "id": "7715291189343546213:stablecoin",
+      "kind": "watch",
+      "topic": "稳定币",
+      "statement": "留意新题材分歧时的机会",
+      "anchor": "新周期的稳定币网络安全量的科技"
+    },
+    {
+      "id": "7715291189343546213:ai",
+      "kind": "watch",
+      "topic": "AI硬件",
+      "statement": "短期看震荡",
+      "anchor": "短期 我觉得还是以震荡为主"
+    }
+  ]
+}

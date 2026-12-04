@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 
 from judgments import atomic_json, collect, read_json, validate_record, stamp
-from market import TZ
+from market import TZ, capture
 
 
 def intake(batch, path, now):
@@ -60,7 +60,7 @@ def freeze(works, draft, folder, now):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('intake', 'freeze'))
+    parser.add_argument('action', choices=('intake', 'freeze', 'quotes'))
     parser.add_argument('--batch', type=Path)
     parser.add_argument('--state', type=Path, required=True)
     parser.add_argument('--account', type=Path)
@@ -70,6 +70,11 @@ def main():
     now = dt.datetime.now(TZ)
     if args.action == 'intake':
         result = intake(read_json(args.batch), args.state, now)
+    elif args.action == 'quotes':
+        book = read_json(args.state) if args.state.exists() else {}
+        result = capture(book, now)
+        if result.get('boards'):
+            atomic_json(args.state, book)
     else:
         records = read_json(args.draft)
         works = collect(read_json(args.account), read_json(args.state))

@@ -1,7 +1,6 @@
 """Build the Ma Zong forecast review from frozen statements and real quotations."""
 import argparse
 from collections import Counter
-import concurrent.futures
 import datetime as dt
 from html import escape
 import json
@@ -9,11 +8,11 @@ from pathlib import Path
 import re
 
 from judgments import PROFILE, SCHEDULE, STATUS, collect, evaluate, load_records, read_json, stamp, atomic_json
-from market import NAMES, TZ, download
+from market import TZ, update_quotes
 
 
 HERE = Path(__file__).resolve().parent
-TITLE = '交易魔法师 · 判断复盘'
+TITLE = '交易魔法师 · 板块判断复盘'
 
 
 def esc(text):
@@ -24,18 +23,20 @@ def day_label(value):
     return stamp(value).strftime('%m-%d %H:%M')
 
 
-def summarize(rows):
-    counts = Counter()
+def distinct_scored(rows):
     seen = set()
     for row in sorted(rows, key=lambda x: x['source']['published_at']):
         if row['status'] not in {'hit', 'miss'}:
             continue
-        key = (row['date'], row['symbol'], row['window'], row['kind'], row.get('expected'),
-               row.get('level'), tuple(row.get('band', ())))
+        key = (row['scope'], row['date'], row['board'], row['window'])
         if key in seen:
             continue
         seen.add(key)
-        counts[(row['scope'], row['status'])] += 1
+        yield row
+
+
+def summarize(rows):
+    counts = Counter((row['scope'], row['status']) for row in distinct_scored(rows))
     return {
         mode: {'hit': counts[mode, 'hit'], 'miss': counts[mode, 'miss']}
         for mode in ('live', 'replay')
@@ -48,24 +49,25 @@ def result_card(row):
     actual = row['actual'] or {'pending':'等该时段结束', 'conditional':'查看触发条件',
               'unverified':'核验后更新', 'late':'发布后观点', 'context':'作者观察'}[row['status']]
     details = ('<p>'+esc(row['reason'])+'</p>') if row.get('reason') else ''
-    if row.get('sources'):
-        details += '<p class="sources">' + ' · '.join(
-            f'<a href="{esc(url)}">{(("新浪行情","腾讯行情","新浪 5 分钟")[i])}</a>'
-            for i, url in enumerate(row['sources'])
-        ) + '</p>'
-    instrument = ' · '+esc(NAMES[row['symbol']]) if row.get('symbol') else ''
+    spec = row.get('benchmark')
+    if spec:
+        details += f'<p class="sources"><a href="{esc(spec["url"])}">{esc(spec["provider"])} · {esc(spec["name"])}</a></p>'
+    instrument = ' · '+esc(row['board_label'])
     classification = {'live':'同步验证', 'replay':'历史回放'}.get(row.get('scope'), '')
+    horizon = {'daily': '全天', 'afternoon': '午后'}.get(row.get('window'), '')
+    window_label = f'<span class="case-window">{esc(row["date"][5:])} · {horizon}</span>' if horizon else ''
+    forecast_direction = {'up': '看涨', 'down': '看跌'}.get(row.get('expected'), '')
     visible_classification = f'<span>{classification}</span>' if row['status'] in ('hit', 'miss') else ''
     market_side = '' if row['kind'] == 'watch' else (
-        f'<div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>{esc(actual)}</p></div>'
+        f'<div class="arrow" aria-hidden="true">→</div><div><span>板块表现</span><p>{esc(actual)}</p></div>'
     )
     comparison_class = 'comparison' if market_side else 'comparison observation'
     return f'''<article id="{esc(row["id"])}" class="call {row["status"]}" data-result="{row["status"]}">
 <div class="call-meta"><time datetime="{source["published_at"]}">{day_label(source["published_at"])}</time>
 <span>{esc(source["slot"])}{instrument}</span>{visible_classification}<span class="tag {row["status"]}"><i></i>{label}</span></div>
-<div class="{comparison_class}"><div><span>他的判断</span><h3>{esc(row["statement"])}</h3></div>{market_side}</div>
+<div class="{comparison_class}"><div><span>{esc("他的判断 · "+forecast_direction if forecast_direction else "他的关注")}</span><h3>{esc(row["statement"])}</h3></div>{market_side}</div>
 <details><summary>依据与行情</summary>{details}<p>{esc(classification)} · 目标 {esc(row.get("date", "待定"))}</p>
-<a href="{source["url"]}">抖音原作品 ↗</a></details></article>'''
+<a href="{source["url"]}">抖音原作品 ↗</a></details>{window_label}</article>'''
 
 
 def rail(mode, counts):
@@ -79,14 +81,19 @@ def rail(mode, counts):
 <span style="width:{width:.2f}%"></span></div></div>'''
 
 
-def highlights(rows):
+def board_highlights(rows):
     cards = []
-    for status, label in (('hit', '最近一次兑现'), ('miss', '最近一次偏离')):
-        row = next((r for r in rows if r['status'] == status), None)
-        if row:
-            cards.append(f'''<a class="spotlight {status}" href="#{esc(row["id"])}">
-<span>{label} · {row["date"][5:]}</span><strong>{esc(row["statement"])}</strong>
-<b>{esc(row["actual"])}</b></a>''')
+    settled = sorted(distinct_scored(rows), key=lambda r: (r['date'], r['source']['published_at']), reverse=True)
+    latest = {}
+    for row in settled:
+        latest.setdefault(row['board'], row)
+    for key, row in list(latest.items())[:8]:
+        label = '看涨' if row['expected'] == 'up' else '看跌'
+        status = row['status']
+        count = Counter(r['status'] for r in settled if key == r['board'])
+        cards.append(f'''<a class="spotlight {status}" href="#{esc(row["id"])}">
+<span>{esc(row["board_label"])} · {row["date"][5:]}</span><strong>{label} → {esc(row["actual"])}</strong>
+<b>{STATUS[status]} · 历次 {count["hit"]} 对 / {count["miss"]} 偏离</b></a>''')
     return '<div class="spotlights">' + ''.join(cards) + '</div>' if cards else ''
 
 
@@ -101,11 +108,13 @@ def recent_work(work):
 def link_portal(file):
     raw = file.read_bytes().decode('utf-8')
     html = raw.replace('\r\n', '\n')
-    if 'href="magician-review/index.html"' in html:
-        if raw != html:
-            file.write_text(html, encoding='utf-8', newline='\n')
+    existing = 'href="magician-review/index.html">'
+    if existing in html:
+        updated = html.replace(existing+'判断复盘 ↗', existing+'板块判断复盘 ↗')
+        if raw != updated:
+            file.write_text(updated, encoding='utf-8', newline='\n')
         return
-    link = '<a class="button" href="magician-review/index.html">判断复盘 ↗</a>'
+    link = '<a class="button" href="magician-review/index.html">板块判断复盘 ↗</a>'
     pattern = r'<a\b[^>]*href="accounts/ma-zong/index[.]html"[^>]*>.*?</a>'
     updated, count = re.subn(pattern, lambda m: m.group(0) + ' ' + link, html, flags=re.S)
     if count != 1:
@@ -126,19 +135,19 @@ def render(data):
     css = (HERE/'report.css').read_text(encoding='utf-8')
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{TITLE}</title><meta name="description" content="交易魔法师发布的行情判断与真实市场的逐条核验。">
+<title>{TITLE}</title><meta name="description" content="逐条验证交易魔法师对行业和题材板块的涨跌判断。">
 <style>{css}</style></head><body><main class="mag-report">
 <header class="mag-hero"><div>
 <a class="back" href="../index.html">抖音研究资料</a><h1>{TITLE}</h1>
 <div class="hero-links"><a href="{PROFILE}">抖音账号 ↗</a><a href="../accounts/ma-zong/index.html">已同步文稿 ↗</a></div>
 </div><div class="hero-card"><span>最新作品 · {source_time}</span>{first}<small>主页已扫至 {sync_time} · 北京时间</small></div></header>
 <section class="mag-insights" aria-label="判断兑现情况">
-<div class="panel accuracy"><h2>判断兑现情况</h2>{rail('live',data['totals']['live'])}{rail('replay',data['totals']['replay'])}{highlights(data['judgments'])}
-<details><summary>计分口径</summary><p>只统计在目标时段前公开、能对应明确指数与时段的判断。观望、条件未触发、口径模糊以及正在等待行情的记录不计分。相同判断只计一次。涨跌方向以 ±0.05% 为平盘区间。同步验证以判断入库的时间为准，历史回放以抖音原文时间为准。</p></details></div>
+<div class="panel accuracy"><h2>板块方向兑现</h2>{rail('live',data['totals']['live'])}{rail('replay',data['totals']['replay'])}{board_highlights(data['judgments'])}
+<details><summary>核验口径</summary><p>全天比较板块昨收与当日收盘，午后比较板块午盘与当日收盘。以对应板块涨跌幅的正负核验涨跌，持平不算命中。只统计时段开始前公开、板块和方向明确的判断。同一板块同一时段只统计首次明确判断。关注项和前提待核的情景保留在记录中。</p></details></div>
 <div class="panel schedule"><h2>每天更新</h2><div class="mag-clock">{schedule}</div>
 <details><summary>实测发布时间</summary><div class="times">{evidence}</div></details></div></section>
 <div class="mag-layout"><section class="mag-cases">
-<div class="section-head"><h2>判断与行情</h2><div class="filters" role="group" aria-label="筛选判断">
+<div class="section-head"><h2>逐条板块判断</h2><div class="filters" role="group" aria-label="筛选判断">
 <button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="hit" aria-pressed="false">兑现</button>
 <button type="button" data-filter="miss" aria-pressed="false">偏离</button><button type="button" data-filter="pending" aria-pressed="false">待验证</button></div></div>
 <p class="empty" data-empty hidden>暂无符合条件的判断</p>{features or '<p class="empty">等待首条可核验判断</p>'}
@@ -149,7 +158,9 @@ const cards = [...document.querySelectorAll(".call")];
 for (const button of buttons) {{
   button.addEventListener("click", () => {{
     for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
-    for (const card of cards) card.hidden = button.dataset.filter !== "all" && card.dataset.result !== button.dataset.filter;
+    const filter = button.dataset.filter;
+    for (const card of cards) card.hidden = filter !== "all" && card.dataset.result !== filter &&
+      !(filter === "pending" && card.dataset.result === "unverified");
     document.querySelector("[data-empty]").hidden = cards.length === 0 || cards.some(card => !card.hidden);
   }});
 }}
@@ -166,19 +177,22 @@ def main():
     parser.add_argument('--judgments', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--portal', type=Path)
+    parser.add_argument('--market-cache', type=Path)
     args = parser.parse_args()
     now = dt.datetime.now(TZ)
     account, intake = read_json(args.account), read_json(args.intake)
     works = collect(account, intake)
     records = load_records(args.judgments, works)
-    symbols = {case['symbol'] for case, _, _ in records if case['kind'] != 'watch'}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        bundle = dict(zip(symbols, pool.map(download, symbols)))
-    rows = [evaluate(case, work, time, bundle, now) for case, work, time in records]
-    rows.sort(key=lambda row: (row['source']['published_at'], row['id']), reverse=True)
+    market_cache = args.market_cache or args.intake.with_name('sector-quotes.json')
+    quotes = read_json(market_cache) if market_cache.exists() else {}
+    update_quotes(quotes, records, now)
+    atomic_json(market_cache, quotes)
+    rows = [evaluate(case, work, time, quotes, now) for case, work, time in records]
+    rows.sort(key=lambda row: (row['kind'] == 'direction', row['source']['published_at'], row['id']), reverse=True)
     latest = [dict((k, v) for k, v in work.items() if k != 'transcript') for work in
               sorted(works.values(), key=lambda w: stamp(w['published_at']), reverse=True)[:30]]
     data = {
+        'method': 'board-direction-v1',
         'generated_at': now.isoformat(), 'scanned_at': intake.get('scanned_at') or account['sync'].get('scanned_at'),
         'totals': summarize(rows), 'judgments': rows, 'works': latest,
         'schedule_samples': [w for w in latest if w['slot'] in {'夜间', '盘前', '午间', '收盘'}][:9],

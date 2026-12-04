@@ -1,0 +1,14 @@
+{
+  "work_id": "7714920848184934395",
+  "recorded_at": "2026-12-04T15:30:19.426006+08:00",
+  "transcript_sha256": "3cb6f3e8a2e891fd5f83eb3514e99cafb4dd9f5f121852f885eb05f9ffd35e98",
+  "judgments": [
+    {
+      "id": "7714920848184934395:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "statement": "关注机器人午后或次日的启动机会",
+      "anchor": "可能下午就启动了 不然呢 也就是明天启动"
+    }
+  ]
+}

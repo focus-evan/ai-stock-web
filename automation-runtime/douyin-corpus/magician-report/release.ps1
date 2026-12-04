@@ -33,7 +33,7 @@ try {
     & $python -X utf8 -m unittest discover -s . -p test_report.py
     Assert-Exit '验证判断报告'
     $reportArgs = @('report.py', '--account', "$html/douyin/accounts/ma-zong/account_data.json",
-                    '--intake', $Intake, '--judgments', "$PSScriptRoot/claims", '--output', $output,
+                    '--intake', $Intake, '--judgments', "$PSScriptRoot/sector-claims", '--output', $output,
                     '--portal', "$html/douyin/index.html")
     & $python -X utf8 @reportArgs
     Assert-Exit '生成判断报告'
@@ -81,5 +81,5 @@ try {
 $url = 'http://121.196.147.222:3667/research-library/content/douyin/magician-review/'
 $published = Invoke-RestMethod -Uri ($url+'report.json') -TimeoutSec 12
 $built = Get-Content -Raw -LiteralPath "$output/report.json" -Encoding UTF8 | ConvertFrom-Json -Depth 50
-if ($published.generated_at -ne $built.generated_at) { throw '主站尚未校验到本轮报告' }
+if ($published.generated_at -ne $built.generated_at -or $published.method -ne 'board-direction-v1') { throw '主站尚未校验到本轮板块报告' }
 @{ revision = $revision; branch = $ref; report = $url; generated_at = $built.generated_at } | ConvertTo-Json -Compress
