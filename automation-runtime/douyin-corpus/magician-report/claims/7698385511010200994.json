@@ -1,0 +1,18 @@
+{
+  "work_id": "7698385511010200994",
+  "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+  "transcript_sha256": "380b83331137c208a389be4649b476ebcc027eaf583192a2d7a1ae5c4ca0bc09",
+  "judgments": [
+    {
+      "id": "7698385511010200994:growth",
+      "statement": "预判创业板指次日修复",
+      "anchor": "整体呢 创业板指数也该修复了",
+      "kind": "direction",
+      "date": "2026-10-20",
+      "symbol": "sz399006",
+      "window": "daily",
+      "expected": "up",
+      "reason": "当日创业板指的收盘方向作为这句次日修复判断的核验口径。"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "work_id": "7706184587408834402",
+  "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+  "transcript_sha256": "422deccf9543b507c79573c7664914cbe72b1c3188c6020231fe7ec27df2ccd9",
+  "judgments": [
+    {
+      "id": "7706184587408834402:market",
+      "statement": "盘前看指数次日继续修复",
+      "anchor": "我们明天还是看反弹修复的",
+      "kind": "direction",
+      "date": "2026-11-10",
+      "symbol": "sh000001",
+      "window": "daily",
+      "expected": "up",
+      "reason": "指数段落的点位为上证量级，以当日上证收涨核验修复方向。只考察这一天。"
+    }
+  ]
+}

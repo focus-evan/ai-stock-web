@@ -1,0 +1,17 @@
+{
+  "work_id": "7697997454595661032",
+  "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+  "transcript_sha256": "6e2e8e686bd047a2b83d766c3c22620ad7fda31c15953858c031aed43c9c236d",
+  "judgments": [
+    {
+      "id": "7697997454595661032:open",
+      "statement": "上证开盘可能到 3674 点以下",
+      "anchor": "明天可能低开到3674以下",
+      "kind": "touch_below",
+      "date": "2026-10-19",
+      "symbol": "sh000001",
+      "window": "open",
+      "level": 3674
+    }
+  ]
+}

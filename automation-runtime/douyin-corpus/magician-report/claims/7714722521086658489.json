@@ -1,0 +1,31 @@
+{
+  "work_id": "7714722521086658489",
+  "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+  "transcript_sha256": "fce38e822430749dfe89c029c80abfc531ada7b02dfa7b03f29c5e23cc33c124",
+  "judgments": [
+    {
+      "id": "7714722521086658489:open",
+      "statement": "若美股没有低开高走，A 股次日可能低开",
+      "anchor": "那对于我们影响最多也就是明天一个低开而已",
+      "kind": "direction",
+      "date": "2026-12-03",
+      "symbol": "sh000001",
+      "window": "open",
+      "expected": "down",
+      "scenario": true,
+      "condition": {
+        "text": "作者没有指定用于认定条件的美股指数。开盘方向只作情景对照。"
+      }
+    },
+    {
+      "id": "7714722521086658489:support",
+      "statement": "上证观察 3640 支撑",
+      "anchor": "下干直升位 3640点",
+      "kind": "support",
+      "date": "2026-12-03",
+      "symbol": "sh000001",
+      "window": "daily",
+      "level": 3640
+    }
+  ]
+}

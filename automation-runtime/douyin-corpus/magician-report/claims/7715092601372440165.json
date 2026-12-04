@@ -1,0 +1,41 @@
+{
+  "work_id": "7715092601372440165",
+  "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+  "transcript_sha256": "d8f5f1fa2ed16a1c430b48b1547d424852b7eb45015ead6977cd45c999b720ef",
+  "judgments": [
+    {
+      "id": "7715092601372440165:market",
+      "statement": "外围无明显扰动时，看市场修复",
+      "anchor": "明天整体市场 我看着修复航停为主",
+      "kind": "direction",
+      "date": "2026-12-04",
+      "symbol": "sh000001",
+      "window": "daily",
+      "expected": "up",
+      "scenario": true,
+      "condition": {
+        "text": "外围无明显扰动是作者的前提，未给量化门槛。上证涨跌用于对照主情景。"
+      }
+    },
+    {
+      "id": "7715092601372440165:support",
+      "statement": "先看上证支撑 3645",
+      "anchor": "先看支撑位 3645点",
+      "kind": "support",
+      "date": "2026-12-04",
+      "symbol": "sh000001",
+      "window": "daily",
+      "level": 3645
+    },
+    {
+      "id": "7715092601372440165:resistance",
+      "statement": "上证上方观察 3700",
+      "anchor": "伤害还离位 3700点",
+      "kind": "resistance",
+      "date": "2026-12-04",
+      "symbol": "sh000001",
+      "window": "daily",
+      "level": 3700
+    }
+  ]
+}

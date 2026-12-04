@@ -1,0 +1,18 @@
+{
+  "work_id": "7703181225963991522",
+  "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+  "transcript_sha256": "472fb63983a26c5e39ad5e8bd0b6adb54e29e276c728b8d36e2a16bed161497a",
+  "judgments": [
+    {
+      "id": "7703181225963991522:growth",
+      "statement": "以创业板为锚，观察低开后能否走高",
+      "anchor": "那么明天有望迎来低开高走",
+      "kind": "path_recovery",
+      "date": "2026-11-02",
+      "symbol": "sz399006",
+      "window": "daily",
+      "scenario": true,
+      "reason": "原话同时讨论光模块与创业板，以创业板行情作情景对照。"
+    }
+  ]
+}

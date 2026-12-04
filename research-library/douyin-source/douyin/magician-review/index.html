@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交易魔法师 · 判断复盘</title><meta name="description" content="交易魔法师发布的行情判断与真实市场的逐条核验。">
+<style>body { margin: 0; background: #f4f6f9; }
+.mag-report { --ink: #182638; --muted: #536276; --line: #d8e1ea; --blue: #214e88; --gain: #126052; --loss: #973b42; margin: 0 auto; padding: clamp(15px,3vw,32px); max-width: 1220px; color: var(--ink); font: 15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+.mag-report * { box-sizing: border-box; }
+.mag-report a { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+.mag-report h1,.mag-report h2,.mag-report h3,.mag-report p { margin: 0; overflow-wrap: anywhere; }
+.mag-report h2 { font-size: 21px; }
+.mag-report time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mag-hero { display: grid; grid-template-columns: 1fr minmax(240px,.52fr); gap: 24px; align-items: center; color: #fff; background: #152e4a; background: linear-gradient(122deg,#14273e 20%,#174a58); padding: clamp(22px,4vw,48px); border-radius: 19px; }
+.mag-hero h1 { color: #fff; font-size: clamp(28px,4.3vw,52px); line-height: 1.18; padding: 10px 0 16px; letter-spacing: -.03em; }
+.mag-hero a { color: #e5f2ff; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; }
+.mag-hero .back,.hero-card span,.hero-card small { color: #d0e1f0; font-size: 13px; }
+.hero-card { display: grid; gap: 4px; border: 1px solid #6e8999; padding: 16px 20px; border-radius: 12px; background-color: #102940; }
+.hero-card a { font-size: 19px; font-weight: 700; }
+.mag-insights,.mag-layout { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); gap: 18px; margin-top: 18px; }
+.mag-insights h2 { margin-bottom: 14px; }
+.panel,.call { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.rail { display: grid; grid-template-columns: 105px 1fr; align-items: center; gap: 3px 10px; margin-bottom: 13px; }
+.rail span { color: var(--muted); }.rail b { font-weight: 650; font-variant-numeric: tabular-nums; }
+.track { height: 12px; grid-column: 1/-1; border-radius: 8px; overflow: hidden; background: #d48d91; }
+.track span { display: block; height: 100%; background: #337f72; }
+.spotlights { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.mag-report .spotlight { display: grid; gap: 2px; padding: 7px 10px; border-radius: 8px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); }
+.spotlight.hit { background: #eaf6f2; }.spotlight.miss { background: #fbefef; }
+.spotlight span,.spotlight b { color: var(--muted); font-size: 12px; }.spotlight strong { font-size: 13px; }
+.call:target { outline: 2px solid var(--blue); scroll-margin-top: 24px; }
+.mag-clock { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; }
+.mag-clock div { display: grid; padding: 5px 7px; background: #edf3fa; border-radius: 6px; }
+.mag-clock span { font-size: 12px; color: var(--muted); }.mag-clock b { font-variant-numeric: tabular-nums; }.times { display: grid; gap: 3px; }
+.mag-report details { margin-top: 9px; font-size: 13px; color: var(--muted); }
+.mag-report summary { cursor: pointer; color: var(--blue); }.mag-report details p,.mag-report details a { margin-top: 5px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 4px 0 12px; }
+.mag-updates h2 { margin: 4px 0 12px; }.filters { display: flex; flex-wrap: wrap; gap: 5px; }
+.filters button { font: inherit; font-size: 13px; cursor: pointer; padding: 4px 10px; border-radius: 30px; border: 1px solid var(--line); color: #243d5a; background: #fff; }
+.filters button[aria-pressed="true"] { background: #254a73; color: #fff; border-color: #254a73; }
+.mag-report :focus-visible { outline: 2px solid #006dab; outline-offset: 3px; }
+.call { margin-bottom: 10px; border-left: 4px solid #8b9eb6; padding: 14px 17px; }
+.call.hit { border-left-color: #307f70; }.call.miss { border-left-color: #ad575e; }
+.call-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--muted); font-size: 13px; }
+.tag { margin-left: auto; border-radius: 6px; background: #e8eef5; color: #384f6d; font-weight: 650; padding: 3px 7px; white-space: nowrap; }
+.tag.hit { color: var(--gain); background: #dcf2ec; }.tag.miss { color: var(--loss); background: #fbe5e6; }
+.tag.pending,.tag.unverified { color: #664515; background: #f8efd9; }.tag i { display: inline-block; margin-right: 5px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; vertical-align: 2px; }
+.comparison { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 13px; margin-top: 10px; }
+.comparison.observation { grid-template-columns: 1fr; }
+.comparison span { color: var(--muted); font-size: 12px; }.comparison h3,.comparison p { font-size: 16px; line-height: 1.45; font-weight: 650; }
+.arrow { align-self: center; color: #52738e; font-size: 19px; }
+.entry { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 7px 10px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.entry:first-child { padding-top: 0; }.entry:last-child { border-bottom: 0; }.entry a { font-weight: 650; }
+.entry ul { margin: 5px 0 0; padding-left: 1.2em; }.entry>span { font-size: 12px; color: var(--muted); }
+.empty { color: var(--muted); padding: 12px 0; } [hidden] { display: none !important; }
+@media(max-width:780px) { .mag-hero,.mag-insights,.mag-layout { grid-template-columns: 1fr; } .hero-card { max-width: 460px; } }
+@media(max-width:425px) { .panel { padding: 14px; }.comparison { grid-template-columns: 1fr; gap: 5px; }.arrow { display: none; }.mag-clock { grid-template-columns: repeat(3,minmax(0,1fr)); }.entry { grid-template-columns: auto minmax(0,1fr); }.entry>span { grid-column: 2; } }
+</style></head><body><main class="mag-report">
+<header class="mag-hero"><div>
+<a class="back" href="../index.html">抖音研究资料</a><h1>交易魔法师 · 判断复盘</h1>
+<div class="hero-links"><a href="https://www.douyin.com/user/MS4wLjABAAAAnB-ki-s2qMUvIDbEQ9FqCn5_81kZL43qWKvUTVkQ9CQ">抖音账号 ↗</a><a href="../accounts/ma-zong/index.html">已同步文稿 ↗</a></div>
+</div><div class="hero-card"><span>最新作品 · 12-04 11:50</span><a href="https://www.douyin.com/video/7715291189343546213">12.4午评 ↗</a><small>主页已扫至 12-04 14:27 · 北京时间</small></div></header>
+<section class="mag-insights" aria-label="判断兑现情况">
+<div class="panel accuracy"><h2>判断兑现情况</h2><div class="rail"><span>同步验证</span><b>待首批结算</b></div><div class="rail"><span>历史回放</span><b>2 / 4 兑现</b>
+<div class="track" role="img" aria-label="兑现 2 条，偏离 2 条">
+<span style="width:50.00%"></span></div></div><div class="spotlights"><a class="spotlight hit" href="#7708782172522479615:open">
+<span>最近一次兑现 · 11-17</span><strong>预判上证次日低开</strong>
+<b>低开 -0.47%</b></a><a class="spotlight miss" href="#7698385511010200994:growth">
+<span>最近一次偏离 · 10-20</span><strong>预判创业板指次日修复</strong>
+<b>收跌 -0.26%</b></a></div>
+<details><summary>计分口径</summary><p>只统计在目标时段前公开、能对应明确指数与时段的判断。观望、条件未触发、口径模糊以及正在等待行情的记录不计分。相同判断只计一次。涨跌方向以 ±0.05% 为平盘区间。同步验证以判断入库的时间为准，历史回放以抖音原文时间为准。</p></details></div>
+<div class="panel schedule"><h2>每天更新</h2><div class="mag-clock"><div><span>盘前</span><b>08:55</b></div><div><span>盘前补扫</span><b>09:05</b></div><div><span>午间</span><b>12:05</b></div><div><span>午间补扫</span><b>12:55</b></div><div><span>收盘</span><b>15:35</b></div><div><span>夜间</span><b>23:05</b></div><div><span>夜间补扫</span><b>23:40</b></div></div>
+<details><summary>实测发布时间</summary><div class="times"><a href="https://www.douyin.com/video/7715291189343546213"><time>12-04 11:50</time> 12.4午评 ↗</a><a href="https://www.douyin.com/video/7715092601372440165"><time>12-03 22:59</time> 12.4盘前预测 ↗</a><a href="https://www.douyin.com/video/7714971878419239867"><time>12-03 15:11</time> 12.3复盘总结 ↗</a><a href="https://www.douyin.com/video/7714920848184934395"><time>12-03 11:53</time> 12.3午评 ↗</a><a href="https://www.douyin.com/video/7714722521086658489"><time>12-02 23:03</time> 12月3日盘前预测 ↗</a><a href="https://www.douyin.com/video/7714603899403828965"><time>12-02 15:23</time> 12.2复盘总结 ↗</a><a href="https://www.douyin.com/video/7714547660028312421"><time>12-02 11:44</time> 12.2午评 ↗</a><a href="https://www.douyin.com/video/7714349636253538176"><time>12-01 22:56</time> 12.2盘前预测 ↗</a><a href="https://www.douyin.com/video/7714176790377909346"><time>12-01 11:45</time> 12.1午评 ↗</a></div></details></div></section>
+<div class="mag-layout"><section class="mag-cases">
+<div class="section-head"><h2>判断与行情</h2><div class="filters" role="group" aria-label="筛选判断">
+<button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="hit" aria-pressed="false">兑现</button>
+<button type="button" data-filter="miss" aria-pressed="false">偏离</button><button type="button" data-filter="pending" aria-pressed="false">待验证</button></div></div>
+<p class="empty" data-empty hidden>暂无符合条件的判断</p><article id="7715291189343546213:themes" class="call context" data-result="context">
+<div class="call-meta"><time datetime="2026-12-04T11:50:00+08:00">12-04 11:50</time>
+<span>午间</span><span class="tag context"><i></i>观察线索</span></div>
+<div class="comparison observation"><div><span>他的判断</span><h3>量子科技、网络安全和稳定币留意分歧</h3></div></div>
+<details><summary>依据与行情</summary><p>这是题材关注项。</p><p> · 目标 待定</p>
+<a href="https://www.douyin.com/video/7715291189343546213">抖音原作品 ↗</a></details></article><article id="7715291189343546213:robot" class="call context" data-result="context">
+<div class="call-meta"><time datetime="2026-12-04T11:50:00+08:00">12-04 11:50</time>
+<span>午间</span><span class="tag context"><i></i>观察线索</span></div>
+<div class="comparison observation"><div><span>他的判断</span><h3>周一机器人若未反包，短期暂时回避</h3></div></div>
+<details><summary>依据与行情</summary><p>需要先明确作者所指板块的指数和反包标准，跟踪原文条件。</p><p> · 目标 待定</p>
+<a href="https://www.douyin.com/video/7715291189343546213">抖音原作品 ↗</a></details></article><article id="7715092601372440165:support" class="call pending" data-result="pending">
+<div class="call-meta"><time datetime="2026-12-03T22:59:00+08:00">12-03 22:59</time>
+<span>夜间 · 上证综指</span><span class="tag pending"><i></i>待验证</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>先看上证支撑 3645</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>等该时段结束</p></div></div>
+<details><summary>依据与行情</summary><p>历史回放 · 目标 2026-12-04</p>
+<a href="https://www.douyin.com/video/7715092601372440165">抖音原作品 ↗</a></details></article><article id="7715092601372440165:resistance" class="call pending" data-result="pending">
+<div class="call-meta"><time datetime="2026-12-03T22:59:00+08:00">12-03 22:59</time>
+<span>夜间 · 上证综指</span><span class="tag pending"><i></i>待验证</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>上证上方观察 3700</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>等该时段结束</p></div></div>
+<details><summary>依据与行情</summary><p>历史回放 · 目标 2026-12-04</p>
+<a href="https://www.douyin.com/video/7715092601372440165">抖音原作品 ↗</a></details></article><article id="7715092601372440165:market" class="call pending" data-result="pending">
+<div class="call-meta"><time datetime="2026-12-03T22:59:00+08:00">12-03 22:59</time>
+<span>夜间 · 上证综指</span><span class="tag pending"><i></i>待验证</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>外围无明显扰动时，看市场修复</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>等该时段结束</p></div></div>
+<details><summary>依据与行情</summary><p>历史回放 · 目标 2026-12-04</p>
+<a href="https://www.douyin.com/video/7715092601372440165">抖音原作品 ↗</a></details></article><article id="7714971878419239867:breadth" class="call context" data-result="context">
+<div class="call-meta"><time datetime="2026-12-03T15:11:00+08:00">12-03 15:11</time>
+<span>收盘</span><span class="tag context"><i></i>观察线索</span></div>
+<div class="comparison observation"><div><span>他的判断</span><h3>美股、韩国市场表现较好时，期待 A 股普涨</h3></div></div>
+<details><summary>依据与行情</summary><p>有外盘前提，作者还提到约 4000 家收涨；缺少统一宽度口径，保留为情景。</p><p> · 目标 待定</p>
+<a href="https://www.douyin.com/video/7714971878419239867">抖音原作品 ↗</a></details></article><article id="7714920848184934395:afternoon" class="call context" data-result="context">
+<div class="call-meta"><time datetime="2026-12-03T11:53:00+08:00">12-03 11:53</time>
+<span>午间 · 上证综指</span><span class="tag context"><i></i>观察线索</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>午后市场体验可能好于上午</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>午后走低 -0.11%</p></div></div>
+<details><summary>依据与行情</summary><p>原话是市场体感，这里并列上证午后相对午盘的涨跌供对照。</p><p class="sources"><a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&amp;scale=240&amp;ma=no&amp;datalen=110">新浪行情</a> · <a href="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq">腾讯行情</a> · <a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&amp;scale=5&amp;ma=no&amp;datalen=1000">新浪 5 分钟</a></p><p>历史回放 · 目标 2026-12-03</p>
+<a href="https://www.douyin.com/video/7714920848184934395">抖音原作品 ↗</a></details></article><article id="7714722521086658489:support" class="call context" data-result="context">
+<div class="call-meta"><time datetime="2026-12-02T23:03:00+08:00">12-02 23:03</time>
+<span>夜间 · 上证综指</span><span class="tag context"><i></i>观察线索</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>上证观察 3640 支撑</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>最低 3649.47，未跌破 3640</p></div></div>
+<details><summary>依据与行情</summary><p>作者列出的是观察点位。</p><p>历史回放 · 目标 2026-12-03</p>
+<a href="https://www.douyin.com/video/7714722521086658489">抖音原作品 ↗</a></details></article><article id="7714722521086658489:open" class="call context" data-result="context">
+<div class="call-meta"><time datetime="2026-12-02T23:03:00+08:00">12-02 23:03</time>
+<span>夜间 · 上证综指</span><span class="tag context"><i></i>观察线索</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>若美股没有低开高走，A 股次日可能低开</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>低开 -0.27%</p></div></div>
+<details><summary>依据与行情</summary><p>作者没有指定用于认定条件的美股指数。开盘方向只作情景对照。</p><p class="sources"><a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&amp;scale=240&amp;ma=no&amp;datalen=110">新浪行情</a> · <a href="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq">腾讯行情</a> · <a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&amp;scale=5&amp;ma=no&amp;datalen=1000">新浪 5 分钟</a></p><p>历史回放 · 目标 2026-12-03</p>
+<a href="https://www.douyin.com/video/7714722521086658489">抖音原作品 ↗</a></details></article><article id="7714349636253538176:support" class="call context" data-result="context">
+<div class="call-meta"><time datetime="2026-12-01T22:56:00+08:00">12-01 22:56</time>
+<span>夜间 · 上证综指</span><span class="tag context"><i></i>观察线索</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>上证观察 3630 支撑</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>最低 3649.23，未跌破 3630</p></div></div>
+<details><summary>依据与行情</summary><p>作者列出的是观察点位。</p><p>历史回放 · 目标 2026-12-02</p>
+<a href="https://www.douyin.com/video/7714349636253538176">抖音原作品 ↗</a></details></article><article id="7714349636253538176:market" class="call context" data-result="context">
+<div class="call-meta"><time datetime="2026-12-01T22:56:00+08:00">12-01 22:56</time>
+<span>夜间 · 上证综指</span><span class="tag context"><i></i>观察线索</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>外围表现配合时，看市场延续修复</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>收涨 +0.40%</p></div></div>
+<details><summary>依据与行情</summary><p>作者指向外围尤其韩国市场，未给量化触发门槛。</p><p class="sources"><a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&amp;scale=240&amp;ma=no&amp;datalen=110">新浪行情</a> · <a href="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq">腾讯行情</a></p><p>历史回放 · 目标 2026-12-02</p>
+<a href="https://www.douyin.com/video/7714349636253538176">抖音原作品 ↗</a></details></article><article id="7708782172522479615:open" class="call hit" data-result="hit">
+<div class="call-meta"><time datetime="2026-11-16T22:51:00+08:00">11-16 22:51</time>
+<span>夜间 · 上证综指</span><span>历史回放</span><span class="tag hit"><i></i>兑现</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>预判上证次日低开</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>低开 -0.47%</p></div></div>
+<details><summary>依据与行情</summary><p class="sources"><a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&amp;scale=240&amp;ma=no&amp;datalen=110">新浪行情</a> · <a href="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq">腾讯行情</a> · <a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&amp;scale=5&amp;ma=no&amp;datalen=1000">新浪 5 分钟</a></p><p>历史回放 · 目标 2026-11-17</p>
+<a href="https://www.douyin.com/video/7708782172522479615">抖音原作品 ↗</a></details></article><article id="7706184587408834402:market" class="call hit" data-result="hit">
+<div class="call-meta"><time datetime="2026-11-09T22:51:00+08:00">11-09 22:51</time>
+<span>夜间 · 上证综指</span><span>历史回放</span><span class="tag hit"><i></i>兑现</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>盘前看指数次日继续修复</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>收涨 +0.08%</p></div></div>
+<details><summary>依据与行情</summary><p>指数段落的点位为上证量级，以当日上证收涨核验修复方向。只考察这一天。</p><p class="sources"><a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&amp;scale=240&amp;ma=no&amp;datalen=110">新浪行情</a> · <a href="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq">腾讯行情</a></p><p>历史回放 · 目标 2026-11-10</p>
+<a href="https://www.douyin.com/video/7706184587408834402">抖音原作品 ↗</a></details></article><article id="7703181225963991522:growth" class="call context" data-result="context">
+<div class="call-meta"><time datetime="2026-11-01T20:37:00+08:00">11-01 20:37</time>
+<span>夜间 · 创业板指</span><span class="tag context"><i></i>观察线索</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>以创业板为锚，观察低开后能否走高</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>高开 +1.05%，收盘较开盘 +0.80%</p></div></div>
+<details><summary>依据与行情</summary><p>原话同时讨论光模块与创业板，以创业板行情作情景对照。</p><p class="sources"><a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&amp;scale=240&amp;ma=no&amp;datalen=110">新浪行情</a> · <a href="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,110,qfq">腾讯行情</a></p><p>历史回放 · 目标 2026-11-02</p>
+<a href="https://www.douyin.com/video/7703181225963991522">抖音原作品 ↗</a></details></article><article id="7698385511010200994:growth" class="call miss" data-result="miss">
+<div class="call-meta"><time datetime="2026-10-19T22:27:00+08:00">10-19 22:27</time>
+<span>夜间 · 创业板指</span><span>历史回放</span><span class="tag miss"><i></i>偏离</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>预判创业板指次日修复</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>收跌 -0.26%</p></div></div>
+<details><summary>依据与行情</summary><p>当日创业板指的收盘方向作为这句次日修复判断的核验口径。</p><p class="sources"><a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&amp;scale=240&amp;ma=no&amp;datalen=110">新浪行情</a> · <a href="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,110,qfq">腾讯行情</a></p><p>历史回放 · 目标 2026-10-20</p>
+<a href="https://www.douyin.com/video/7698385511010200994">抖音原作品 ↗</a></details></article><article id="7697997454595661032:open" class="call miss" data-result="miss">
+<div class="call-meta"><time datetime="2026-10-18T21:21:00+08:00">10-18 21:21</time>
+<span>夜间 · 上证综指</span><span>历史回放</span><span class="tag miss"><i></i>偏离</span></div>
+<div class="comparison"><div><span>他的判断</span><h3>上证开盘可能到 3674 点以下</h3></div><div class="arrow" aria-hidden="true">→</div><div><span>市场结果</span><p>开盘 3694.12 点</p></div></div>
+<details><summary>依据与行情</summary><p class="sources"><a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&amp;scale=240&amp;ma=no&amp;datalen=110">新浪行情</a> · <a href="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq">腾讯行情</a> · <a href="https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&amp;scale=5&amp;ma=no&amp;datalen=1000">新浪 5 分钟</a></p><p>历史回放 · 目标 2026-10-19</p>
+<a href="https://www.douyin.com/video/7697997454595661032">抖音原作品 ↗</a></details></article>
+</section><aside class="mag-updates"><h2>他的更新</h2><div class="panel"><article class="entry"><time datetime="2026-12-04T11:50:00+08:00">12-04 11:50</time>
+<div><a href="https://www.douyin.com/video/7715291189343546213">12.4午评 ↗</a><ul><li>上午撤出机器人。周一若板块未能反包，短期暂时回避。华为链已经获利了结。</li><li>量子科技、网络安全及稳定币题材等分歧。AI硬件短期偏震荡，下午关注韩国市场。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-04T10:52:00+08:00">12-04 10:52</time>
+<div><a href="https://www.douyin.com/video/7715276281881930597">不服不行 ↗</a><ul><li>称机器人随指数被动拉升、缺少主动强势，因此在上午离场。</li><li>新周期个别方向封板，下一交易日有分歧再观察。群内提醒和成交为作者自述。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-03T22:59:00+08:00">12-03 22:59</time>
+<div><a href="https://www.douyin.com/video/7715092601372440165">12.4盘前预测 ↗</a><ul><li>若外围无明显冲击，主看市场修复。上证先看3645点支撑，上方观察3700点。</li><li>留意量子科技、网络安全和稳定币，看半导体设备材料、机器人及AI硬件的修复。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-03T15:17:00+08:00">12-03 15:17</time>
+<div><a href="https://www.douyin.com/video/7714973417741910001">降龙十八掌 ↗</a><ul><li>用「降龙十八掌」说法玩笑式谈收阳，作品发布于15:17。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-03T15:11:00+08:00">12-03 15:11</time>
+<div><a href="https://www.douyin.com/video/7714971878419239867">12.3复盘总结 ↗</a><ul><li>当日下午偏震荡，复盘时观察到上证收盘高于开盘。</li><li>若美股与韩国市场表现较好，预计12月4日可能普涨，留意半导体设备、机器人和AI硬件。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-03T11:53:00+08:00">12-03 11:53</time>
+<div><a href="https://www.douyin.com/video/7714920848184934395">12.3午评 ↗</a><ul><li>认为午后体验或比早盘好，期待机器人最快午后、较晚次日启动。</li><li>继续观察化工、半导体设备、AI硬件，并留意六氟化物方向的分歧。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-03T11:38:00+08:00">12-03 11:38</time>
+<div><a href="https://www.douyin.com/video/7714916997540390757">炒股靠“猜” ↗</a><ul><li>回应此前提示化工和国产算力，也说明个人的判断会有失误。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-03T10:22:00+08:00">12-03 10:22</time>
+<div><a href="https://www.douyin.com/video/7714897473818811813">实力无需证明，粉丝会替我说话 不忘初心，一心一意为散户着想 ↗</a><ul><li>回顾前期对化工和国产算力的观点并描述上午表现。入场、出场与收益为作者自述。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-02T23:03:00+08:00">12-02 23:03</time>
+<div><a href="https://www.douyin.com/video/7714722521086658489">12月3日盘前预测 ↗</a><ul><li>若美股不能低开高走，提到A股次日可能低开；上证观察3700点和3640点。</li><li>国产算力以观察为主，留意半导体设备材料、机器人及AI硬件。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-02T15:23:00+08:00">12-02 15:23</time>
+<div><a href="https://www.douyin.com/video/7714603899403828965">12.2复盘总结 ↗</a><ul><li>结合美股晚盘变化，提出次日可能低开再逐步拉起的情景。</li><li>观察机器人回踩后的修复、国产半导体与AI硬件。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-02T11:44:00+08:00">12-02 11:44</time>
+<div><a href="https://www.douyin.com/video/7714547660028312421">12.2午评 ↗</a><ul><li>偏看科技短期反弹，指向光模块、光芯片、半导体设备与材料。</li><li>机器人仍偏弱修复，观察国产算力能否由分歧转为一致。</li></ul></div><span>已转录</span></article><article class="entry"><time datetime="2026-12-02T11:04:00+08:00">12-02 11:04</time>
+<div><a href="https://www.douyin.com/video/7714537124927106746">差点被家人们埋住 ↗</a><ul><li>作者用“敲地板救家人们”调侃自己前一日抄底机器人板块，称当日开盘后被卖盘砸到，自己跑得快。</li><li>作者称机器人股冲高后也做了减仓，并抱怨连续卖盘；“昨天我低吸的机器人，今天冲高也减仓”的关键动词仍待回听确认。</li></ul></div><span>已转录</span></article></div></aside></div>
+</main><script>
+const buttons = [...document.querySelectorAll(".filters button")];
+const cards = [...document.querySelectorAll(".call")];
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+    for (const card of cards) card.hidden = button.dataset.filter !== "all" && card.dataset.result !== button.dataset.filter;
+    document.querySelector("[data-empty]").hidden = cards.length === 0 || cards.some(card => !card.hidden);
+  });
+}
+for (const link of document.querySelectorAll(".spotlight")) {
+  link.addEventListener("click", () => document.querySelector('[data-filter="all"]').click());
+}
+</script></body></html>

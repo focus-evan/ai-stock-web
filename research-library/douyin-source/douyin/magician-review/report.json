@@ -1,0 +1,959 @@
+{
+  "generated_at": "2026-12-04T14:43:56.159161+08:00",
+  "scanned_at": "2026-12-04T14:27:10+08:00",
+  "totals": {
+    "live": {
+      "hit": 0,
+      "miss": 0
+    },
+    "replay": {
+      "hit": 2,
+      "miss": 2
+    }
+  },
+  "judgments": [
+    {
+      "id": "7715291189343546213:themes",
+      "statement": "量子科技、网络安全和稳定币留意分歧",
+      "anchor": "新周期的稳定币网络安全量的科技",
+      "kind": "watch",
+      "reason": "这是题材关注项。",
+      "source": {
+        "id": "7715291189343546213",
+        "title": "12.4午评",
+        "published_at": "2026-12-04T11:50:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7715291189343546213"
+      },
+      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715291189343546213:robot",
+      "statement": "周一机器人若未反包，短期暂时回避",
+      "anchor": "周一如果整个板块不反包的情况下",
+      "kind": "watch",
+      "reason": "需要先明确作者所指板块的指数和反包标准，跟踪原文条件。",
+      "source": {
+        "id": "7715291189343546213",
+        "title": "12.4午评",
+        "published_at": "2026-12-04T11:50:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7715291189343546213"
+      },
+      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715092601372440165:support",
+      "statement": "先看上证支撑 3645",
+      "anchor": "先看支撑位 3645点",
+      "kind": "support",
+      "date": "2026-12-04",
+      "symbol": "sh000001",
+      "window": "daily",
+      "level": 3645,
+      "source": {
+        "id": "7715092601372440165",
+        "title": "12.4盘前预测",
+        "published_at": "2026-12-03T22:59:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7715092601372440165"
+      },
+      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "status": "pending",
+      "actual": "",
+      "reason": "",
+      "scope": "replay"
+    },
+    {
+      "id": "7715092601372440165:resistance",
+      "statement": "上证上方观察 3700",
+      "anchor": "伤害还离位 3700点",
+      "kind": "resistance",
+      "date": "2026-12-04",
+      "symbol": "sh000001",
+      "window": "daily",
+      "level": 3700,
+      "source": {
+        "id": "7715092601372440165",
+        "title": "12.4盘前预测",
+        "published_at": "2026-12-03T22:59:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7715092601372440165"
+      },
+      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "status": "pending",
+      "actual": "",
+      "reason": "",
+      "scope": "replay"
+    },
+    {
+      "id": "7715092601372440165:market",
+      "statement": "外围无明显扰动时，看市场修复",
+      "anchor": "明天整体市场 我看着修复航停为主",
+      "kind": "direction",
+      "date": "2026-12-04",
+      "symbol": "sh000001",
+      "window": "daily",
+      "expected": "up",
+      "scenario": true,
+      "condition": {
+        "text": "外围无明显扰动是作者的前提，未给量化门槛。上证涨跌用于对照主情景。"
+      },
+      "source": {
+        "id": "7715092601372440165",
+        "title": "12.4盘前预测",
+        "published_at": "2026-12-03T22:59:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7715092601372440165"
+      },
+      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "status": "pending",
+      "actual": "",
+      "reason": "",
+      "scope": "replay"
+    },
+    {
+      "id": "7714971878419239867:breadth",
+      "statement": "美股、韩国市场表现较好时，期待 A 股普涨",
+      "anchor": "明天咱们应该有一根大洋了",
+      "kind": "watch",
+      "reason": "有外盘前提，作者还提到约 4000 家收涨；缺少统一宽度口径，保留为情景。",
+      "source": {
+        "id": "7714971878419239867",
+        "title": "12.3复盘总结",
+        "published_at": "2026-12-03T15:11:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7714971878419239867"
+      },
+      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7714920848184934395:afternoon",
+      "statement": "午后市场体验可能好于上午",
+      "anchor": "我觉得下午的体验感应该会比上午好一点",
+      "kind": "direction",
+      "date": "2026-12-03",
+      "symbol": "sh000001",
+      "window": "afternoon",
+      "expected": "up",
+      "scenario": true,
+      "reason": "原话是市场体感，这里并列上证午后相对午盘的涨跌供对照。",
+      "source": {
+        "id": "7714920848184934395",
+        "title": "12.3午评",
+        "published_at": "2026-12-03T11:53:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7714920848184934395"
+      },
+      "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+      "status": "context",
+      "actual": "午后走低 -0.11%",
+      "scope": "replay",
+      "value": 3664.021,
+      "sources": [
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
+        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq",
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=5&ma=no&datalen=1000"
+      ]
+    },
+    {
+      "id": "7714722521086658489:support",
+      "statement": "上证观察 3640 支撑",
+      "anchor": "下干直升位 3640点",
+      "kind": "support",
+      "date": "2026-12-03",
+      "symbol": "sh000001",
+      "window": "daily",
+      "level": 3640,
+      "source": {
+        "id": "7714722521086658489",
+        "title": "12月3日盘前预测",
+        "published_at": "2026-12-02T23:03:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7714722521086658489"
+      },
+      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+      "status": "context",
+      "actual": "最低 3649.47，未跌破 3640",
+      "reason": "作者列出的是观察点位。",
+      "scope": "replay"
+    },
+    {
+      "id": "7714722521086658489:open",
+      "statement": "若美股没有低开高走，A 股次日可能低开",
+      "anchor": "那对于我们影响最多也就是明天一个低开而已",
+      "kind": "direction",
+      "date": "2026-12-03",
+      "symbol": "sh000001",
+      "window": "open",
+      "expected": "down",
+      "scenario": true,
+      "condition": {
+        "text": "作者没有指定用于认定条件的美股指数。开盘方向只作情景对照。"
+      },
+      "source": {
+        "id": "7714722521086658489",
+        "title": "12月3日盘前预测",
+        "published_at": "2026-12-02T23:03:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7714722521086658489"
+      },
+      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+      "status": "context",
+      "actual": "低开 -0.27%",
+      "reason": "作者没有指定用于认定条件的美股指数。开盘方向只作情景对照。",
+      "scope": "replay",
+      "value": 3657.994,
+      "sources": [
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
+        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq",
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=5&ma=no&datalen=1000"
+      ]
+    },
+    {
+      "id": "7714349636253538176:support",
+      "statement": "上证观察 3630 支撑",
+      "anchor": "支撑位3630点",
+      "kind": "support",
+      "date": "2026-12-02",
+      "symbol": "sh000001",
+      "window": "daily",
+      "level": 3630,
+      "source": {
+        "id": "7714349636253538176",
+        "title": "12.2盘前预测",
+        "published_at": "2026-12-01T22:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7714349636253538176"
+      },
+      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+      "status": "context",
+      "actual": "最低 3649.23，未跌破 3630",
+      "reason": "作者列出的是观察点位。",
+      "scope": "replay"
+    },
+    {
+      "id": "7714349636253538176:market",
+      "statement": "外围表现配合时，看市场延续修复",
+      "anchor": "明天我是看好修复行情的",
+      "kind": "direction",
+      "date": "2026-12-02",
+      "symbol": "sh000001",
+      "window": "daily",
+      "expected": "up",
+      "scenario": true,
+      "condition": {
+        "text": "作者指向外围尤其韩国市场，未给量化触发门槛。"
+      },
+      "source": {
+        "id": "7714349636253538176",
+        "title": "12.2盘前预测",
+        "published_at": "2026-12-01T22:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7714349636253538176"
+      },
+      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+      "status": "context",
+      "actual": "收涨 +0.40%",
+      "reason": "作者指向外围尤其韩国市场，未给量化触发门槛。",
+      "scope": "replay",
+      "value": 3667.755,
+      "sources": [
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
+        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq"
+      ]
+    },
+    {
+      "id": "7708782172522479615:open",
+      "statement": "预判上证次日低开",
+      "anchor": "那么我们明天低开啊 应该是没得跑",
+      "kind": "direction",
+      "date": "2026-11-17",
+      "symbol": "sh000001",
+      "window": "open",
+      "expected": "down",
+      "source": {
+        "id": "7708782172522479615",
+        "title": "11.17盘前预测",
+        "published_at": "2026-11-16T22:51:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7708782172522479615"
+      },
+      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+      "status": "hit",
+      "actual": "低开 -0.47%",
+      "reason": "",
+      "scope": "replay",
+      "value": 3585.665,
+      "sources": [
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
+        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq",
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=5&ma=no&datalen=1000"
+      ]
+    },
+    {
+      "id": "7706184587408834402:market",
+      "statement": "盘前看指数次日继续修复",
+      "anchor": "我们明天还是看反弹修复的",
+      "kind": "direction",
+      "date": "2026-11-10",
+      "symbol": "sh000001",
+      "window": "daily",
+      "expected": "up",
+      "reason": "指数段落的点位为上证量级，以当日上证收涨核验修复方向。只考察这一天。",
+      "source": {
+        "id": "7706184587408834402",
+        "title": "11.10盘前预测",
+        "published_at": "2026-11-09T22:51:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7706184587408834402"
+      },
+      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+      "status": "hit",
+      "actual": "收涨 +0.08%",
+      "scope": "replay",
+      "value": 3663.724,
+      "sources": [
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
+        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq"
+      ]
+    },
+    {
+      "id": "7703181225963991522:growth",
+      "statement": "以创业板为锚，观察低开后能否走高",
+      "anchor": "那么明天有望迎来低开高走",
+      "kind": "path_recovery",
+      "date": "2026-11-02",
+      "symbol": "sz399006",
+      "window": "daily",
+      "scenario": true,
+      "reason": "原话同时讨论光模块与创业板，以创业板行情作情景对照。",
+      "source": {
+        "id": "7703181225963991522",
+        "title": "11.2盘前预测",
+        "published_at": "2026-11-01T20:37:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7703181225963991522"
+      },
+      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+      "status": "context",
+      "actual": "高开 +1.05%，收盘较开盘 +0.80%",
+      "scope": "replay",
+      "value": 2458.698,
+      "sources": [
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&scale=240&ma=no&datalen=110",
+        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,110,qfq"
+      ]
+    },
+    {
+      "id": "7698385511010200994:growth",
+      "statement": "预判创业板指次日修复",
+      "anchor": "整体呢 创业板指数也该修复了",
+      "kind": "direction",
+      "date": "2026-10-20",
+      "symbol": "sz399006",
+      "window": "daily",
+      "expected": "up",
+      "reason": "当日创业板指的收盘方向作为这句次日修复判断的核验口径。",
+      "source": {
+        "id": "7698385511010200994",
+        "title": "10月20号盘前预测",
+        "published_at": "2026-10-19T22:27:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7698385511010200994"
+      },
+      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+      "status": "miss",
+      "actual": "收跌 -0.26%",
+      "scope": "replay",
+      "value": 2739.203,
+      "sources": [
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&scale=240&ma=no&datalen=110",
+        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,110,qfq"
+      ]
+    },
+    {
+      "id": "7697997454595661032:open",
+      "statement": "上证开盘可能到 3674 点以下",
+      "anchor": "明天可能低开到3674以下",
+      "kind": "touch_below",
+      "date": "2026-10-19",
+      "symbol": "sh000001",
+      "window": "open",
+      "level": 3674,
+      "source": {
+        "id": "7697997454595661032",
+        "title": "10.19盘前预测",
+        "published_at": "2026-10-18T21:21:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7697997454595661032"
+      },
+      "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+      "status": "miss",
+      "actual": "开盘 3694.12 点",
+      "reason": "",
+      "scope": "replay",
+      "value": 3694.118,
+      "sources": [
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=110",
+        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,110,qfq",
+        "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=5&ma=no&datalen=1000"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "7715291189343546213",
+      "title": "12.4午评",
+      "published_at": "2026-12-04T11:50:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7715291189343546213",
+      "points": [
+        "上午撤出机器人。周一若板块未能反包，短期暂时回避。华为链已经获利了结。",
+        "量子科技、网络安全及稳定币题材等分歧。AI硬件短期偏震荡，下午关注韩国市场。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7715276281881930597",
+      "title": "不服不行",
+      "published_at": "2026-12-04T10:52:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7715276281881930597",
+      "points": [
+        "称机器人随指数被动拉升、缺少主动强势，因此在上午离场。",
+        "新周期个别方向封板，下一交易日有分歧再观察。群内提醒和成交为作者自述。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7715092601372440165",
+      "title": "12.4盘前预测",
+      "published_at": "2026-12-03T22:59:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7715092601372440165",
+      "points": [
+        "若外围无明显冲击，主看市场修复。上证先看3645点支撑，上方观察3700点。",
+        "留意量子科技、网络安全和稳定币，看半导体设备材料、机器人及AI硬件的修复。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714973417741910001",
+      "title": "降龙十八掌",
+      "published_at": "2026-12-03T15:17:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7714973417741910001",
+      "points": [
+        "用「降龙十八掌」说法玩笑式谈收阳，作品发布于15:17。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714971878419239867",
+      "title": "12.3复盘总结",
+      "published_at": "2026-12-03T15:11:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7714971878419239867",
+      "points": [
+        "当日下午偏震荡，复盘时观察到上证收盘高于开盘。",
+        "若美股与韩国市场表现较好，预计12月4日可能普涨，留意半导体设备、机器人和AI硬件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714920848184934395",
+      "title": "12.3午评",
+      "published_at": "2026-12-03T11:53:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7714920848184934395",
+      "points": [
+        "认为午后体验或比早盘好，期待机器人最快午后、较晚次日启动。",
+        "继续观察化工、半导体设备、AI硬件，并留意六氟化物方向的分歧。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714916997540390757",
+      "title": "炒股靠“猜”",
+      "published_at": "2026-12-03T11:38:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7714916997540390757",
+      "points": [
+        "回应此前提示化工和国产算力，也说明个人的判断会有失误。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714897473818811813",
+      "title": "实力无需证明，粉丝会替我说话 不忘初心，一心一意为散户着想",
+      "published_at": "2026-12-03T10:22:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7714897473818811813",
+      "points": [
+        "回顾前期对化工和国产算力的观点并描述上午表现。入场、出场与收益为作者自述。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714722521086658489",
+      "title": "12月3日盘前预测",
+      "published_at": "2026-12-02T23:03:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7714722521086658489",
+      "points": [
+        "若美股不能低开高走，提到A股次日可能低开；上证观察3700点和3640点。",
+        "国产算力以观察为主，留意半导体设备材料、机器人及AI硬件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714603899403828965",
+      "title": "12.2复盘总结",
+      "published_at": "2026-12-02T15:23:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7714603899403828965",
+      "points": [
+        "结合美股晚盘变化，提出次日可能低开再逐步拉起的情景。",
+        "观察机器人回踩后的修复、国产半导体与AI硬件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714547660028312421",
+      "title": "12.2午评",
+      "published_at": "2026-12-02T11:44:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7714547660028312421",
+      "points": [
+        "偏看科技短期反弹，指向光模块、光芯片、半导体设备与材料。",
+        "机器人仍偏弱修复，观察国产算力能否由分歧转为一致。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714537124927106746",
+      "title": "差点被家人们埋住",
+      "published_at": "2026-12-02T11:04:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7714537124927106746",
+      "points": [
+        "作者用“敲地板救家人们”调侃自己前一日抄底机器人板块，称当日开盘后被卖盘砸到，自己跑得快。",
+        "作者称机器人股冲高后也做了减仓，并抱怨连续卖盘；“昨天我低吸的机器人，今天冲高也减仓”的关键动词仍待回听确认。",
+        "关于前一日买入和当日减仓的描述属于作者自述，未独立核实，不构成交易建议。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-02 11:23:42",
+      "observed_at": null
+    },
+    {
+      "id": "7714349636253538176",
+      "title": "12.2盘前预测",
+      "published_at": "2026-12-01T22:56:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7714349636253538176",
+      "points": [
+        "主看修复，条件是外围表现配合。上证观察3700点压力和3630点支撑。",
+        "预计国产算力前排可能走分歧，关注半导体设备和材料，另提示化工方向。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714176790377909346",
+      "title": "12.1午评",
+      "published_at": "2026-12-01T11:45:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7714176790377909346",
+      "points": [
+        "作者称上午行情主要在震荡消化获利盘；表示把前一日减仓的机器人仓位接回一部分，因为早盘跌幅较大。",
+        "作者认为科技板块前期上涨较多、短线需要回调；称机器人较弱、华为链前排较强而后排走弱。具体“后排”后的语句含糊。",
+        "作者建议轻仓者观察机会、重仓者先观望，并称反弹阶段可关注小票、留意风格切换；均为作者观点。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-02 11:23:42",
+      "observed_at": null
+    },
+    {
+      "id": "7714159203006422202",
+      "title": "机器人之父",
+      "published_at": "2026-12-01T10:37:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7714159203006422202",
+      "points": [
+        "作者称前一日提示减仓机器人板块，次日又低吸买回部分仓位，并估算这类高抛低吸可能带来十来个点收益。",
+        "作者预计当日上午先出现分歧和洗盘，临近中午或下午可能再拉升，并提醒空仓踏空者关注反弹机会。",
+        "“十来个点”及操作节奏是作者个人说法，未独立核实；若干识别词仍待听辨。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-02 11:23:42",
+      "observed_at": null
+    },
+    {
+      "id": "7713042851781988345",
+      "title": "朱莉说下周还会拉",
+      "published_at": "2026-11-28T10:25:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7713042851781988345",
+      "points": [
+        "原帖可见发布正文为“朱莉说下周还会拉”及股票、股民等标签；详情页另显示作者声明内容由 AI 生成。",
+        "本地音频识别只得到无法可靠辨认的短串，未将其当完整口播；本条仅保留页面可见发布正文。"
+      ],
+      "transcript_source": "published_caption",
+      "reviewed_at": "2026-11-30 11:24:50",
+      "observed_at": null
+    },
+    {
+      "id": "7712754784054365888",
+      "title": "小白不知道的秘密",
+      "published_at": "2026-11-27T18:30:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7712754784054365888",
+      "points": [
+        "作者认为场内 ETF 较灵活，适合不容易选择个股的投资者，并列举通信、芯片/半导体设备、消费电子、机械、创新药、卫星航天、AI应用等方向。",
+        "作者将 ETF 称作行业平均值，并称没有创业板、科创板权限的用户也能购买相应 ETF；“20厘米涨停”的具体产品与适用机制需回核原视频。",
+        "“CPU光模块”“科状芯片”“科技杂柔”等词疑似识别错误，已标待听辨，没有强行替换。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-30 11:24:50",
+      "observed_at": null
+    },
+    {
+      "id": "7711946047538866107",
+      "title": "朱莉想喝啥",
+      "published_at": "2026-11-25T11:29:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7711946047538866107",
+      "points": [
+        "作品用对话式情景表达当天市场缩量，并以“下午能不能给拉一拉”引出对行情的期待。",
+        "后续围绕豆浆、牛奶、现榨或袋装饮品展开生活化玩笑，没有点名个股或给出可执行买卖指令。",
+        "“燕麦奶、脱脂、现榨/袋装/现磨”等词根据语境谨慎整理，尚不确定部分在全文中标为待听辨。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-26 11:18:37",
+      "observed_at": null
+    },
+    {
+      "id": "7711585754878889381",
+      "title": "11.24午评",
+      "published_at": "2026-11-24T12:11:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7711585754878889381",
+      "points": [
+        "马总称上午市场高开低走并释放分歧，认为约2000亿的市场成交与偏强外围环境使其暂不悲观；“五屏”“市场放量约2000亿”等细节需复听确认。",
+        "他继续看好机器人、物理AI方向，倾向锁仓；半导体处于压力位尝试突破但情绪未一致，AI硬件表现偏弱。",
+        "他认为指数位置不高，存在向上反弹预期；对有预期的板块继续观察和持有。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-25 11:11:57",
+      "observed_at": null
+    },
+    {
+      "id": "7711565589781980594",
+      "title": "符合预期 保持耐心",
+      "published_at": "2026-11-24T10:53:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7711565589781980594",
+      "points": [
+        "作者称当日量能有所释放、盘面有承接，并继续看好机器人与物理AI方向，表示自己选择锁仓。",
+        "作者建议错过行情的人先等待，认为追高可能被套；并称选题材应结合个人认知。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-24 11:09:21",
+      "observed_at": null
+    },
+    {
+      "id": "7711239960049744787",
+      "title": "擎天柱之父",
+      "published_at": "2026-11-23T13:49:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7711239960049744787",
+      "points": [
+        "作者称自己在盘中分歧时继续看多一个被转写为“青天柱”的方向，并回顾此前在3500点附近提示做多、11月12日提示减仓。",
+        "这些是作者对过往操作的自述，未核实买卖记录或实际结果。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-24 11:09:21",
+      "observed_at": null
+    },
+    {
+      "id": "7710450050006922865",
+      "title": "下周会不会拉",
+      "published_at": "2026-11-21T10:44:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7710450050006922865",
+      "points": [
+        "作者用与“主力”通话的戏剧化对话，表达对下周拉升和板块选择的期待。",
+        "没有清晰的标的、买入条件或可核验操作方案。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-21 11:22:28",
+      "observed_at": null
+    },
+    {
+      "id": "7710140897086978432",
+      "title": "今天加了两层 下周继续",
+      "published_at": "2026-11-20T14:44:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7710140897086978432",
+      "points": [
+        "作者称日内加仓后仍保留资金，认为极端冰点位置可能出现修复，并计划观察下周位置再决定是否继续加仓。",
+        "提醒不要满仓，具体持仓比例自动转写存在不确定性。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-21 11:22:28",
+      "observed_at": null
+    },
+    {
+      "id": "7710092923551105915",
+      "title": "下午会不会拉",
+      "published_at": "2026-11-20T11:38:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7710092923551105915",
+      "points": [
+        "作者以打电话给主力的情景表达对午后拉升及板块轮动的期待。",
+        "作品没有给出可验证的买点、卖点或仓位条件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-21 11:22:28",
+      "observed_at": null
+    },
+    {
+      "id": "7710079617679473275",
+      "title": "看我操作",
+      "published_at": "2026-11-20T10:46:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7710079617679473275",
+      "points": [
+        "出现明确点位和短线方向判断，但未说明仓位、标的或验证条件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-20 11:17:27",
+      "observed_at": null
+    },
+    {
+      "id": "7710072242482629093",
+      "title": "干活",
+      "published_at": "2026-11-20T10:18:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7710072242482629093",
+      "points": [
+        "作者认为当日位置有一定性价比，提到此前减仓后考虑加回，并称仍可能出现反弹。",
+        "没有给出明确标的、仓位比例或反弹确认条件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-21 11:22:28",
+      "observed_at": null
+    },
+    {
+      "id": "7709757050272128677",
+      "title": "朱莉我想对你说",
+      "published_at": "2026-11-19T13:54:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7709757050272128677",
+      "points": [
+        "这是作者对盘中拉升节奏的看法，不是可验证的主力行为事实。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-20 11:17:27",
+      "observed_at": null
+    },
+    {
+      "id": "7709456007101633509",
+      "title": "小张大爱",
+      "published_at": "2026-11-18T18:26:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7709456007101633509",
+      "points": [
+        "该作品无明确交易方法或市场判断。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-20 11:17:27",
+      "observed_at": null
+    },
+    {
+      "id": "7709416002900035560",
+      "title": "多运动维持健康",
+      "published_at": "2026-11-18T15:51:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7709416002900035560",
+      "points": [
+        "视频是作者与搭档围绕苹果和角色表演的轻松互动，未提供市场分析。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-21 11:22:28",
+      "observed_at": null
+    },
+    {
+      "id": "7709334898952139707",
+      "title": "最快看下午 最迟看周五",
+      "published_at": "2026-11-18T10:36:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7709334898952139707",
+      "points": [
+        "这是作者给出的条件情景；字幕转写中关键市场描述和具体数字有误识风险。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-11-20 11:17:27",
+      "observed_at": null
+    }
+  ],
+  "schedule_samples": [
+    {
+      "id": "7715291189343546213",
+      "title": "12.4午评",
+      "published_at": "2026-12-04T11:50:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7715291189343546213",
+      "points": [
+        "上午撤出机器人。周一若板块未能反包，短期暂时回避。华为链已经获利了结。",
+        "量子科技、网络安全及稳定币题材等分歧。AI硬件短期偏震荡，下午关注韩国市场。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7715092601372440165",
+      "title": "12.4盘前预测",
+      "published_at": "2026-12-03T22:59:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7715092601372440165",
+      "points": [
+        "若外围无明显冲击，主看市场修复。上证先看3645点支撑，上方观察3700点。",
+        "留意量子科技、网络安全和稳定币，看半导体设备材料、机器人及AI硬件的修复。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714971878419239867",
+      "title": "12.3复盘总结",
+      "published_at": "2026-12-03T15:11:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7714971878419239867",
+      "points": [
+        "当日下午偏震荡，复盘时观察到上证收盘高于开盘。",
+        "若美股与韩国市场表现较好，预计12月4日可能普涨，留意半导体设备、机器人和AI硬件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714920848184934395",
+      "title": "12.3午评",
+      "published_at": "2026-12-03T11:53:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7714920848184934395",
+      "points": [
+        "认为午后体验或比早盘好，期待机器人最快午后、较晚次日启动。",
+        "继续观察化工、半导体设备、AI硬件，并留意六氟化物方向的分歧。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714722521086658489",
+      "title": "12月3日盘前预测",
+      "published_at": "2026-12-02T23:03:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7714722521086658489",
+      "points": [
+        "若美股不能低开高走，提到A股次日可能低开；上证观察3700点和3640点。",
+        "国产算力以观察为主，留意半导体设备材料、机器人及AI硬件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714603899403828965",
+      "title": "12.2复盘总结",
+      "published_at": "2026-12-02T15:23:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7714603899403828965",
+      "points": [
+        "结合美股晚盘变化，提出次日可能低开再逐步拉起的情景。",
+        "观察机器人回踩后的修复、国产半导体与AI硬件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714547660028312421",
+      "title": "12.2午评",
+      "published_at": "2026-12-02T11:44:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7714547660028312421",
+      "points": [
+        "偏看科技短期反弹，指向光模块、光芯片、半导体设备与材料。",
+        "机器人仍偏弱修复，观察国产算力能否由分歧转为一致。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714349636253538176",
+      "title": "12.2盘前预测",
+      "published_at": "2026-12-01T22:56:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7714349636253538176",
+      "points": [
+        "主看修复，条件是外围表现配合。上证观察3700点压力和3630点支撑。",
+        "预计国产算力前排可能走分歧，关注半导体设备和材料，另提示化工方向。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-04 14:34:50",
+      "observed_at": "2026-12-04T14:27:10+08:00"
+    },
+    {
+      "id": "7714176790377909346",
+      "title": "12.1午评",
+      "published_at": "2026-12-01T11:45:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7714176790377909346",
+      "points": [
+        "作者称上午行情主要在震荡消化获利盘；表示把前一日减仓的机器人仓位接回一部分，因为早盘跌幅较大。",
+        "作者认为科技板块前期上涨较多、短线需要回调；称机器人较弱、华为链前排较强而后排走弱。具体“后排”后的语句含糊。",
+        "作者建议轻仓者观察机会、重仓者先观望，并称反弹阶段可关注小票、留意风格切换；均为作者观点。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-02 11:23:42",
+      "observed_at": null
+    }
+  ]
+}

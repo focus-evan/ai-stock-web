@@ -1,0 +1,19 @@
+{
+  "work_id": "7714920848184934395",
+  "recorded_at": "2026-12-04T14:37:07.371858+08:00",
+  "transcript_sha256": "3cb6f3e8a2e891fd5f83eb3514e99cafb4dd9f5f121852f885eb05f9ffd35e98",
+  "judgments": [
+    {
+      "id": "7714920848184934395:afternoon",
+      "statement": "午后市场体验可能好于上午",
+      "anchor": "我觉得下午的体验感应该会比上午好一点",
+      "kind": "direction",
+      "date": "2026-12-03",
+      "symbol": "sh000001",
+      "window": "afternoon",
+      "expected": "up",
+      "scenario": true,
+      "reason": "原话是市场体感，这里并列上证午后相对午盘的涨跌供对照。"
+    }
+  ]
+}

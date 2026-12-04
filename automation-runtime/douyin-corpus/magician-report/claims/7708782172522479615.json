@@ -1,0 +1,17 @@
+{
+  "work_id": "7708782172522479615",
+  "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+  "transcript_sha256": "51366953fc817ff07f75ef76f57f27c3b3fad07ec423e15ca02d3281121eccba",
+  "judgments": [
+    {
+      "id": "7708782172522479615:open",
+      "statement": "预判上证次日低开",
+      "anchor": "那么我们明天低开啊 应该是没得跑",
+      "kind": "direction",
+      "date": "2026-11-17",
+      "symbol": "sh000001",
+      "window": "open",
+      "expected": "down"
+    }
+  ]
+}

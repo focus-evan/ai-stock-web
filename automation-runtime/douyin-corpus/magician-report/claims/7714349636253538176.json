@@ -1,0 +1,31 @@
+{
+  "work_id": "7714349636253538176",
+  "recorded_at": "2026-12-04T14:37:42.510695+08:00",
+  "transcript_sha256": "ca32784f77891ddcdc65b383d2f08cf83787ad3a9ad92d0640a0330647701fad",
+  "judgments": [
+    {
+      "id": "7714349636253538176:market",
+      "statement": "外围表现配合时，看市场延续修复",
+      "anchor": "明天我是看好修复行情的",
+      "kind": "direction",
+      "date": "2026-12-02",
+      "symbol": "sh000001",
+      "window": "daily",
+      "expected": "up",
+      "scenario": true,
+      "condition": {
+        "text": "作者指向外围尤其韩国市场，未给量化触发门槛。"
+      }
+    },
+    {
+      "id": "7714349636253538176:support",
+      "statement": "上证观察 3630 支撑",
+      "anchor": "支撑位3630点",
+      "kind": "support",
+      "date": "2026-12-02",
+      "symbol": "sh000001",
+      "window": "daily",
+      "level": 3630
+    }
+  ]
+}
