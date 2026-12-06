@@ -197,12 +197,16 @@ def build(prior, quotes, now):
 
 def render(report):
     e = html.escape
+    close_label = report.get("close_label", "12月3日收盘")
+    alert = report.get("alert", "新易盛和绿的谐波分别失守220和290。六板股证通电子断板，高速光模块及部分机器人高位股炸板。十只均未触发3日涨幅超25%或5日超35%的硬阈值。各股预警按表内独立触发项判断。")
+    disclosure = report.get("disclosure", "截至06:00，例行持仓公告复查未见重大新增利多/利空。以下列示仍影响判断的已知事项和最新量价。")
+    plan = report.get("risk_plan", "09:45看市场宽度及新易盛210、绿的285、联瑞88。若跌停继续扩张或核心持仓再破位，优先降低风险。仅在关键位和市场承接经下一完整交易日确认后复评总阀门，题材交易暂停。")
     cells = lambda values: "<tr>" + "".join(f"<td>{e(str(value))}</td>" for value in values) + "</tr>"
     table = lambda headers, rows: '<div class="scroll"><table><thead><tr>' + "".join(
         f"<th scope='col'>{e(title)}</th>" for title in headers
     ) + "</tr></thead><tbody>" + "".join(cells(row) for row in rows) + "</tbody></table></div>"
     holdings = table(
-        ("股票 / 持仓", "12月3日收盘", "3日 / 5日", "利多", "利空", "二季度/半年报预期差", "消息级别 / 判断 / 筛查", "今日关注位"),
+        ("股票 / 持仓", close_label, "3日 / 5日", "利多", "利空", "二季度/半年报预期差", "消息级别 / 判断 / 筛查", "今日关注位"),
         ((f"{h['name']} {h['code']} · {h['position']}", f"{h['last_close']:.2f} / {h['one_day_pct']:+.2f}%",
           f"{h['three_day_pct']:+.2f}% / {h['five_day_pct']:+.2f}%", h["bull"], h["bear"],
           f"{h['earnings_status']} · {h['earnings_expectation_result']}。{h['earnings_note']}",
@@ -236,12 +240,12 @@ header{{padding:18px 20px;border-left:5px solid #ff696e;background:#1c273b}}h1,h
 </style></head><body><main>
 <header><small>{e(report['window'])} · 生成于 {e(report['generated_at'])}</small><h1>持仓利多利空监控</h1>
 <p class="red"><strong>总阀门</strong>　{e(report['gate'])}</p></header>
-<section class="alert"><h2>今日高危预警</h2><p>新易盛和绿的谐波分别失守220和290。六板股证通电子断板，高速光模块及部分机器人高位股炸板。十只均未触发3日涨幅超25%或5日超35%的硬阈值。各股预警按表内独立触发项判断。</p></section>
+<section class="alert"><h2>今日高危预警</h2><p>{e(alert)}</p></section>
 <h2>需要重点注意的3只股票</h2><div class="grid">{cards}</div>
-<section><h2>持仓明细</h2><p>截至06:00，例行持仓公告复查未见重大新增利多/利空。以下列示仍影响判断的已知事项和最新量价。</p>{holdings}</section>
-<section><h2>风险预案</h2><p><strong>宏观环境与A股情绪雷达</strong>　<span class="orange">{e(radar['warning'])} · {e(radar['state'])}</span></p>
+<section><h2>持仓明细</h2><p>{e(disclosure)}</p>{holdings}</section>
+<section><h2>风险预案</h2><p><strong>宏观环境与A股情绪雷达</strong>　<span class="{('red' if radar['warning'] == '红色' else 'orange')}">{e(radar['warning'])} · {e(radar['state'])}</span></p>
 <p>RadarScore {radar['radar_score']} · MSS {radar['MSS']} / MBS {radar['MBS']} / FRS {radar['FRS']} / TES {radar['TES']} / ET {radar['ET']}</p>
-<p>{e(radar['note'])}</p><p>09:45看市场宽度及新易盛210、绿的285、联瑞88。若跌停继续扩张或核心持仓再破位，优先降低风险。仅在关键位和市场承接经下一完整交易日确认后复评总阀门，题材交易暂停。</p></section>
+<p>{e(radar['note'])}</p><p>{e(plan)}</p></section>
 <section id="accuracy-review"><h2>判断正确性验证 / 逻辑校准</h2><p>{e(review['review_window'])} · 基准报告 {e(review['prior_generated_at'])}</p>
 <p>{e(review['summary']['main_read'])}</p>{review_table}
 <p>{e(review['logic_corrections'][0])}</p></section>
