@@ -185,16 +185,16 @@ def build(prior, quotes, now):
     return report
 
 
-def main():
+def main(trade_date=TRADE_DATE, report_date=REPORT_DATE, report_builder=build):
     parser = argparse.ArgumentParser()
     parser.add_argument("--prior", type=Path, default=base.ROOT / "latest.json")
     parser.add_argument("--output", type=Path, default=base.ROOT)
     parser.add_argument("--generated-at", type=datetime.fromisoformat)
     args = parser.parse_args()
     prior = json.loads(args.prior.read_text(encoding="utf-8-sig"))
-    if not prior["generated_at"].startswith(TRADE_DATE):
-        raise ValueError("本次复盘需要12月4日06:00版报告")
-    base.TRADE_DATE = TRADE_DATE
+    if not prior["generated_at"].startswith(trade_date):
+        raise ValueError(f"本次复盘需要{trade_date} 06:00版报告")
+    base.TRADE_DATE = trade_date
     with ThreadPoolExecutor(max_workers=5) as pool:
         quotes = dict(zip(base.SYMBOLS, pool.map(base.quote, base.SYMBOLS)))
     for holding in prior["holdings"]:
@@ -202,8 +202,8 @@ def main():
             raise ValueError(f"前收口径不一致 {holding['code']}")
     now = (args.generated_at or datetime.now(base.TZ)).astimezone(base.TZ).replace(microsecond=0)
     stamp = now.strftime("%Y%m%d_%H%M%S")
-    market = {"generated_at": now.isoformat(), "as_of_trade_date": TRADE_DATE, "quotes": quotes}
-    report = build(prior, quotes, now.isoformat())
+    market = {"generated_at": now.isoformat(), "as_of_trade_date": trade_date, "quotes": quotes}
+    report = report_builder(prior, quotes, now.isoformat())
     review = report["accuracy_review"]
     page = base.render(report)
     base.validate(report, review, page, market)
@@ -216,7 +216,7 @@ def main():
     files = {
         archive / f"automation_2_holdings_{stamp}.html": page,
         archive / f"automation_2_holdings_review_{stamp}.json": dump(review),
-        out / "market_tencent_20261207.json": dump(market),
+        out / f"market_tencent_{report_date.replace('-', '')}.json": dump(market),
         out / "review_latest.json": dump(review),
         out / "latest.json": dump(report),
         out / "latest.html": page,
