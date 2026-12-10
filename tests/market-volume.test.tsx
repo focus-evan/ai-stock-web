@@ -45,9 +45,30 @@ function mount(data = base) {
 beforeEach(() => vi.resetAllMocks());
 afterEach(() => {
 	cleanup();
+	vi.unstubAllGlobals();
 	clients.splice(0).forEach(client => client.clear());
 });
 describe("a-share turnover observations", () => {
+	it("shows the local tracking state on an active primary", async () => {
+		const manifest = vi.fn();
+		vi.stubGlobal("fetch", manifest);
+		mount();
+		expect(await screen.findByText("按交易节奏自动跟踪")).toBeInTheDocument();
+		expect(manifest).not.toHaveBeenCalled();
+	});
+	it.each([
+		["standby", true, "由主站自动更新"],
+		["standby", false, "主站更新状态待确认"],
+		["standby", undefined, "主站更新状态待确认"],
+		[undefined, false, "量能自动任务未运行"],
+	] as const)("uses the site role %s and shared scheduler signal %s", async (role, heartbeat, label) => {
+		vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ frontend_commit: "deployed", role })));
+		mount({ ...base, runtime: { ...base.runtime, running: false, enabled: false, shared_scheduler_running: heartbeat } });
+		expect(await screen.findByText(label)).toBeInTheDocument();
+		if (role === "standby")
+			expect(screen.queryByText("量能自动任务未运行")).not.toBeInTheDocument();
+		expect(refreshVolume).not.toHaveBeenCalled();
+	});
 	it("labels estimates and does not turn a missing comparison into zero", async () => {
 		mount();
 		expect(await screen.findByText("可比基准待确认")).toBeInTheDocument();

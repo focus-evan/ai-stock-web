@@ -118,6 +118,7 @@ export interface VolumeOverview {
 	runtime: {
 		enabled: boolean
 		running: boolean
+		shared_scheduler_running?: boolean | null
 		next_run_at: string | null
 		calendar_known: boolean
 		checkpoints: { time: string, name: string, purpose: string }[]

@@ -1,3 +1,4 @@
+import type { VolumeOverview } from "#src/api/market-intelligence";
 import { fetchVolume, refreshVolume } from "#src/api/market-intelligence";
 import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { useQuery } from "@tanstack/react-query";
@@ -9,11 +10,39 @@ const { Text, Paragraph, Title } = Typography;
 const amount = (value: number | null) => value === null ? "待补齐" : `${(value / 1e8).toLocaleString("zh-CN", { maximumFractionDigits: 0 })} 亿元`;
 const change = (value: number | null) => value === null ? "待确认" : `${value > 0 ? "+" : ""}${value.toFixed(1)}%`;
 
+async function readStandbyRole(signal: AbortSignal): Promise<boolean> {
+	const response = await fetch(`${import.meta.env.BASE_URL}release.json`, { signal, cache: "no-cache" });
+	if (!response.ok)
+		throw new Error("站点信息暂不可用");
+	const release = await response.json();
+	if (typeof release?.frontend_commit !== "string")
+		throw new Error("站点信息不完整");
+	return release.role === "standby";
+}
+
+function trackingTag(runtime: VolumeOverview["runtime"], standby?: boolean) {
+	if (runtime.running)
+		return <Tag color="blue">按交易节奏自动跟踪</Tag>;
+	if (standby === undefined)
+		return <Tag>自动更新状态待确认</Tag>;
+	if (!standby)
+		return <Tag>量能自动任务未运行</Tag>;
+	if (runtime.shared_scheduler_running)
+		return <Tag color="blue">由主站自动更新</Tag>;
+	return <Tag>主站更新状态待确认</Tag>;
+}
+
 export default function VolumeCard() {
 	const { message } = App.useApp();
 	const [refreshing, setRefreshing] = useState(false);
 	const query = useQuery({ queryKey: ["market-intelligence-volume"], queryFn: fetchVolume, refetchInterval: 60000 });
 	const data = query.data?.data;
+	const site = useQuery({
+		queryKey: ["deployment", "standby"],
+		queryFn: ({ signal }) => readStandbyRole(signal),
+		enabled: data?.runtime.running === false,
+		staleTime: 5 * 60_000,
+	});
 	const latest = data?.latest;
 	const intraday = latest?.phase === "intraday";
 	async function refresh() {
@@ -33,7 +62,7 @@ export default function VolumeCard() {
 		<Card title="A股量能分析" extra={<Button onClick={refresh} loading={refreshing}>更新量能</Button>} style={{ borderTop: "3px solid #1677ff" }}>
 			<Space direction="vertical" size="middle" style={{ width: "100%" }}>
 				<Space wrap>
-					<Tag color={data?.runtime.running ? "blue" : "default"}>{data?.runtime.running ? "按交易节奏自动跟踪" : "量能自动任务未运行"}</Tag>
+					{data && !query.isError && trackingTag(data.runtime, site.data)}
 					{data?.runtime.checkpoints && (
 						<DetailsButton label="更新计划">
 							{data.runtime.checkpoints.map(c => `${c.time} ${c.name}`).join(" · ")}
