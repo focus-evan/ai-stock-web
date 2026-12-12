@@ -70,7 +70,7 @@ function Calculator({ row }: { row: Row }) {
 	</details>;
 }
 
-function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
+export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 	const { item, a, lot, open, hk, quote, current, confirmed } = row;
 	const tech = a?.technical;
 	const sold = item.open_sold_shares;

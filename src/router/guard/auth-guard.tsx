@@ -7,9 +7,11 @@ import { accessRoutes, whiteRouteNames } from "#src/router/routes";
 import { isSendRoutingRequest } from "#src/router/routes/config";
 import institutionalResearchRoutes from "#src/router/routes/modules/institutional-research";
 import marketIntelligenceRoutes from "#src/router/routes/modules/market-intelligence";
+import personalHomeRoutes from "#src/router/routes/modules/personal-home";
 import researchCenterRoutes from "#src/router/routes/modules/research-center";
 import { ensureInstitutionalResearchRoute } from "#src/router/utils/ensure-institutional-research-route";
 import { ensureMarketIntelligenceRoute } from "#src/router/utils/ensure-market-intelligence-route";
+import { ensurePersonalHomeRoute } from "#src/router/utils/ensure-personal-home-route";
 import { ensureResearchCenterRoute } from "#src/router/utils/ensure-research-center-route";
 import { generateRoutesFromBackend } from "#src/router/utils/generate-routes-from-backend";
 import { generateRoutesByFrontend } from "#src/router/utils/generate-routes-from-frontend";
@@ -128,6 +130,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 				routes = ensureResearchCenterRoute(routes, researchCenterRoutes);
 				routes = ensureMarketIntelligenceRoute(routes, marketIntelligenceRoutes);
 				routes = ensureInstitutionalResearchRoute(routes, institutionalResearchRoutes);
+				routes = ensurePersonalHomeRoute(routes, personalHomeRoutes, latestRoles);
 
 				console.warn("[auth-guard] Final routes count:", routes.length);
 				const uniqueRoutes = removeDuplicateRoutes(routes);

@@ -80,8 +80,8 @@ export async function fetchWildmanDaily(signal?: AbortSignal): Promise<WildmanDa
 	return data;
 }
 
-export async function fetchWildmanHoldings(signal?: AbortSignal): Promise<WildmanHoldings> {
-	const response = await request.get("strategy/combined/watchlist/holdings-summary", { signal, timeout: 30000, retry: 0 })
+export async function fetchWildmanHoldings(signal?: AbortSignal, quiet = false): Promise<WildmanHoldings> {
+	const response = await request.get("strategy/combined/watchlist/holdings-summary", { signal, timeout: 30000, retry: 0, ...(quiet ? { ignoreLoading: true } : {}) })
 		.json<{ status: string, data: WildmanHoldings }>();
 	const data = response.data;
 	if (response.status !== "success" || !data || data.source !== "user_recorded" || !Array.isArray(data.items))

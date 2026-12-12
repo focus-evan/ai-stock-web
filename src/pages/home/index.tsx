@@ -1,6 +1,7 @@
 import type { DashboardPosition, DashboardStrategy, DashboardTrade, Metric } from "#src/api/portfolio/dashboard";
 import type { CSSProperties } from "react";
 import { fetchDashboard } from "#src/api/portfolio";
+import { useAccessStore } from "#src/store/access";
 import { BasicContent } from "#src/components/basic-content";
 import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { ArrowRightOutlined, BookOutlined, FundOutlined, HistoryOutlined, ReadOutlined, ReloadOutlined, SearchOutlined } from "@ant-design/icons";
@@ -27,6 +28,7 @@ function NumberValue({ value, suffix = "", signed = false }: { value: Metric, su
 }
 
 export default function Home() {
+	const personalHome = useAccessStore(state => Boolean(state.flatRouteList["/personal-home"]));
 	const { token } = theme.useToken();
 	const { pathname } = useLocation();
 	const [keyword, setKeyword] = useState("");
@@ -338,6 +340,7 @@ export default function Home() {
 						<Tag>模拟交易</Tag>
 					</h1>
 					<div className="wb-hero-actions">
+						{personalHome && <Link className="wb-library-link" to="/personal-home">个人首页<ArrowRightOutlined /></Link>}
 						<Link className="wb-primary-link" to="/short-term-strategy/stock-analysis">
 							<SearchOutlined />
 							开始个股分析
