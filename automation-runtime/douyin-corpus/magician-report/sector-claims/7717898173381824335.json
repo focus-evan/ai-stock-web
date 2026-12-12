@@ -1,0 +1,31 @@
+{
+  "work_id": "7717898173381824335",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "9f4b048ee2e1ada62a9bb49ef36177a9289248a9d31eb6f97578fabba24824da",
+  "judgments": [
+    {
+      "id": "7717898173381824335:robotics",
+      "kind": "watch",
+      "statement": "提示重视机器人板块的机会",
+      "anchor": "重视机器人板块的机会",
+      "reason": "",
+      "board": "robotics"
+    },
+    {
+      "id": "7717898173381824335:semi-equipment",
+      "kind": "watch",
+      "statement": "认为半导体设备行情尚未结束",
+      "anchor": "半导体设备还没有走完",
+      "reason": "",
+      "board": "semi-equipment"
+    },
+    {
+      "id": "7717898173381824335:retail",
+      "kind": "watch",
+      "statement": "本月中线仍看好零售百货",
+      "anchor": "消费零售百货本月呢中线还是看好的",
+      "reason": "",
+      "topic": "消费零售百货"
+    }
+  ]
+}

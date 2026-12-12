@@ -1,0 +1,47 @@
+{
+  "work_id": "7715345961514199227",
+  "recorded_at": "2026-12-12T15:38:21.422465+08:00",
+  "transcript_sha256": "6e54de387c5d1b9fd0e89f5e4c70258280399e947f950c3dfd5fd62311950413",
+  "judgments": [
+    {
+      "id": "7715345961514199227:semi-equipment",
+      "kind": "watch",
+      "statement": "若下周低开，留意半导体设备的机会",
+      "anchor": "半导体设备、科创指数。所以说下周低开的话，这些还是看机会",
+      "reason": "低开是前提，作者未给出板块全天涨跌判断。",
+      "board": "semi-equipment"
+    },
+    {
+      "id": "7715345961514199227:stablecoin",
+      "kind": "watch",
+      "statement": "下周继续观察稳定币题材的反复",
+      "anchor": "稳定币、网络安全、量子科技，这些下周应该还会不断地反复",
+      "reason": "",
+      "topic": "稳定币"
+    },
+    {
+      "id": "7715345961514199227:cybersecurity",
+      "kind": "watch",
+      "statement": "预计网络安全题材下周仍有反复",
+      "anchor": "网络安全、量子科技，这些下周应该还会不断地反复",
+      "reason": "",
+      "board": "cybersecurity"
+    },
+    {
+      "id": "7715345961514199227:quantum",
+      "kind": "watch",
+      "statement": "预计量子科技题材下周仍有反复",
+      "anchor": "量子科技，这些下周应该还会不断地反复",
+      "reason": "",
+      "board": "quantum"
+    },
+    {
+      "id": "7715345961514199227:ascend",
+      "kind": "watch",
+      "statement": "认为华为昇腾链位置偏高，暂时观望",
+      "anchor": "华为昇腾链，这有点高了，我就先观望了",
+      "reason": "",
+      "board": "ascend"
+    }
+  ]
+}

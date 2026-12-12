@@ -1,0 +1,31 @@
+{
+  "work_id": "7716774150446899387",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "75f158c221c55df891d241563f564c02364ff5d74b997a966f85c14063bbec97",
+  "judgments": [
+    {
+      "id": "7716774150446899387:robotics",
+      "kind": "watch",
+      "statement": "机器人只看一两天的短线修复，获利后考虑离场",
+      "anchor": "博弈的点就是共振指数走短期修复，可能也就涨一两天",
+      "reason": "未单独判断当天下午或次日全天的涨跌。",
+      "board": "robotics"
+    },
+    {
+      "id": "7716774150446899387:stablecoin",
+      "kind": "watch",
+      "statement": "若次日低开，再看稳定币的机会",
+      "anchor": "今天稳定币这个题材，还有网络安全",
+      "reason": "低开是前提。",
+      "topic": "稳定币"
+    },
+    {
+      "id": "7716774150446899387:cybersecurity",
+      "kind": "watch",
+      "statement": "若次日低开，再看网络安全的机会",
+      "anchor": "明天如果有低开的话，可能又是一个好的机会了",
+      "reason": "承接前文稳定币和网络安全，低开是前提。",
+      "board": "cybersecurity"
+    }
+  ]
+}

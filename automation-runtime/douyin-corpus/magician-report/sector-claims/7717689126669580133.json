@@ -1,0 +1,47 @@
+{
+  "work_id": "7717689126669580133",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "29506cd43b7be28ab15f8ba835cce90f4605c4a4ce9aeeaba01ae131ed3dd980",
+  "judgments": [
+    {
+      "id": "7717689126669580133:new-cycle",
+      "kind": "watch",
+      "statement": "认为前排仍有机会，回避转弱的后排个股",
+      "anchor": "前排感觉还没有走完，那么后排走弱了就不要去了",
+      "reason": "",
+      "topic": "量子科技、网络安全等"
+    },
+    {
+      "id": "7717689126669580133:semiconductor",
+      "kind": "watch",
+      "statement": "观察半导体次日能否反包",
+      "anchor": "明天你得看一看能不能反包了，那才是仙人指路",
+      "reason": "作者保留了不能反包的可能性。",
+      "board": "semiconductor"
+    },
+    {
+      "id": "7717689126669580133:switch",
+      "kind": "watch",
+      "statement": "短期仍看好交换机，认为当前处在震荡洗盘期",
+      "anchor": "交换机，短期啊我觉得行情没有走完，我还是看好的",
+      "reason": "",
+      "topic": "交换机"
+    },
+    {
+      "id": "7717689126669580133:retail",
+      "kind": "watch",
+      "statement": "按中线思路在回踩时分批布局",
+      "anchor": "这个题材是中线布局的。短期呢，我觉得就是逢回踩，然后陆续布局",
+      "reason": "",
+      "topic": "零售百货"
+    },
+    {
+      "id": "7717689126669580133:defensive",
+      "kind": "watch",
+      "statement": "将白酒、保险、乳业列为防守方向",
+      "anchor": "可以看消费里边的白酒、保险，还有牛奶这一类的板块",
+      "reason": "",
+      "topic": "白酒、保险、乳业"
+    }
+  ]
+}

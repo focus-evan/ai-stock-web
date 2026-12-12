@@ -1,0 +1,47 @@
+{
+  "work_id": "7716150239568534888",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "afddf6fdc59147c351b7edc136c57c4293cf1a6624f991d0d575c6c81016aef5",
+  "judgments": [
+    {
+      "id": "7716150239568534888:quantum",
+      "kind": "watch",
+      "statement": "继续关注量子科技及抗量子密码",
+      "anchor": "新周期题材可以持续关注量子科技、网络安全方向",
+      "reason": "",
+      "board": "quantum"
+    },
+    {
+      "id": "7716150239568534888:cybersecurity",
+      "kind": "watch",
+      "statement": "短期留意网络安全方向",
+      "anchor": "网络安全方向，包括延伸出来的抗量子密码、稳定币",
+      "reason": "",
+      "board": "cybersecurity"
+    },
+    {
+      "id": "7716150239568534888:stablecoin",
+      "kind": "watch",
+      "statement": "短期继续关注稳定币",
+      "anchor": "稳定币，周五表现得都比较强势，那么短期还可以关注",
+      "reason": "",
+      "topic": "稳定币"
+    },
+    {
+      "id": "7716150239568534888:semiconductor",
+      "kind": "watch",
+      "statement": "提醒半导体板块存在补跌可能，注意仓位",
+      "anchor": "包括半导体设备。但是会不会出现补跌，之后啊，有这个可能",
+      "reason": "仅提示风险，未限定具体日期。",
+      "board": "semiconductor"
+    },
+    {
+      "id": "7716150239568534888:ai",
+      "kind": "watch",
+      "statement": "海外链AI硬件若小幅低开，冲高时考虑做T",
+      "anchor": "如果小幅低开，我觉得你冲高可以考虑做个T",
+      "reason": "取决于开盘幅度和盘中走势。",
+      "topic": "AI硬件"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "work_id": "7717859741364864955",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "432dcd9728dfe2e56d5d49ee3a6afea7ca01e01bbc7dd913d6b793a1557a2a05",
+  "judgments": [
+    {
+      "id": "7717859741364864955:robotics",
+      "kind": "watch",
+      "statement": "关注机器人能否先于指数启动",
+      "anchor": "有可能会优先于指数起来",
+      "board": "robotics"
+    },
+    {
+      "id": "7717859741364864955:retail",
+      "kind": "watch",
+      "statement": "继续看好消费零售，暂时持有",
+      "anchor": "消费零售表现得还是很不错的，马总依旧看好",
+      "topic": "消费零售"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "work_id": "7717320076072514213",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "5db8861494b355e1d7a3104608e9edf64ba28e7b80d100f5e8e7f419441a93c0",
+  "judgments": [
+    {
+      "id": "7717320076072514213:quantum",
+      "kind": "direction",
+      "statement": "预计12月10日量子科技等新题材可能回调",
+      "anchor": "我感觉明天适合减肥啊，可能因为明天要回调了",
+      "reason": "同一段点名量子科技和网络安全后，对这组新题材给出次日回调预期。",
+      "board": "quantum",
+      "date": "2026-12-10",
+      "window": "daily",
+      "expected": "down",
+      "benchmark_code": "90.BK0710"
+    },
+    {
+      "id": "7717320076072514213:cybersecurity",
+      "kind": "direction",
+      "statement": "预计12月10日网络安全等新题材可能回调",
+      "anchor": "我感觉明天适合减肥啊，可能因为明天要回调了",
+      "reason": "同一段点名量子科技和网络安全后，对这组新题材给出次日回调预期。",
+      "board": "cybersecurity",
+      "date": "2026-12-10",
+      "window": "daily",
+      "expected": "down",
+      "benchmark_code": "90.BK0655"
+    },
+    {
+      "id": "7717320076072514213:semi-equipment",
+      "kind": "watch",
+      "statement": "短期看好半导体设备，继续观察波段行情",
+      "anchor": "主要关注半导体设备。短期呢我还是看好的",
+      "reason": "未限定某个交易时段。",
+      "board": "semi-equipment"
+    },
+    {
+      "id": "7717320076072514213:switch",
+      "kind": "watch",
+      "statement": "认为短期行情未结束，留意后排补涨",
+      "anchor": "你可以选择做后排，做个补涨",
+      "reason": "",
+      "topic": "交换机"
+    },
+    {
+      "id": "7717320076072514213:retail",
+      "kind": "watch",
+      "statement": "次日若低开，寻找分批布局机会",
+      "anchor": "今天是分歧，明天低开的话啊，还看机会的",
+      "reason": "",
+      "topic": "零售百货"
+    },
+    {
+      "id": "7717320076072514213:ai",
+      "kind": "watch",
+      "statement": "预计次日可能小幅反弹",
+      "anchor": "AI硬件，明天可能会小幅反弹一下",
+      "reason": "作者概称AI硬件，没有单独指定光模块或PCB等板块。",
+      "topic": "AI硬件"
+    }
+  ]
+}

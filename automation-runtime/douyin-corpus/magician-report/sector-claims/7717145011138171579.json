@@ -1,0 +1,15 @@
+{
+  "work_id": "7717145011138171579",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "c59f528d3783cf67d2e6186499e3d6b0cff8d92f57da4aeaff9fff70d5d556f9",
+  "judgments": [
+    {
+      "id": "7717145011138171579:semi-equipment",
+      "kind": "watch",
+      "statement": "短期看好半导体设备及国产链",
+      "anchor": "短期我比较看好的方向呢，还是半导体设备、国产链为主",
+      "reason": "没有明确限定午后或次日。",
+      "board": "semi-equipment"
+    }
+  ]
+}

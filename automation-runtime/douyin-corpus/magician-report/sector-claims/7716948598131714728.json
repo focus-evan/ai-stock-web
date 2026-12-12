@@ -1,0 +1,63 @@
+{
+  "work_id": "7716948598131714728",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "f47f562d9589ee7a822c012772246c0e7ed17f647fb2bbf5dfc707a57122388d",
+  "judgments": [
+    {
+      "id": "7716948598131714728:quantum",
+      "kind": "watch",
+      "statement": "若次日低开，继续观察量子科技和抗量子密码的机会",
+      "anchor": "量子科技、网络安全方向，包括延伸出来的抗量子密码",
+      "reason": "低开为前提，未明确全天方向。",
+      "board": "quantum"
+    },
+    {
+      "id": "7716948598131714728:cybersecurity",
+      "kind": "watch",
+      "statement": "若次日低开，关注网络安全的机会",
+      "anchor": "网络安全方向，包括延伸出来的抗量子密码、稳定币",
+      "reason": "低开为前提，未明确全天方向。",
+      "board": "cybersecurity"
+    },
+    {
+      "id": "7716948598131714728:stablecoin",
+      "kind": "watch",
+      "statement": "若次日低开，继续留意稳定币",
+      "anchor": "稳定币。我觉得以上板块都还没有走完",
+      "reason": "",
+      "topic": "稳定币"
+    },
+    {
+      "id": "7716948598131714728:semi-materials-equipment",
+      "kind": "watch",
+      "statement": "将半导体设备与材料作为进攻方向，强调控制仓位",
+      "anchor": "主要是关注半导体设备和材料方向",
+      "reason": "",
+      "board": "semi-materials-equipment"
+    },
+    {
+      "id": "7716948598131714728:retail",
+      "kind": "watch",
+      "statement": "防守方向关注零售和百货，考虑中线布局",
+      "anchor": "那重点关注就是零售和百货",
+      "reason": "",
+      "topic": "零售、百货"
+    },
+    {
+      "id": "7716948598131714728:robotics",
+      "kind": "watch",
+      "statement": "次日视机器人反弹力度决定减仓幅度",
+      "anchor": "明天咱就看反弹的力度，决定减肥的多和少了",
+      "reason": "减仓计划未明确板块全天收盘方向。",
+      "board": "robotics"
+    },
+    {
+      "id": "7716948598131714728:ai",
+      "kind": "watch",
+      "statement": "短期看AI硬件反弹，认为持有者可借机减亏",
+      "anchor": "就是这个AI硬件，短期呢也是看反弹",
+      "reason": "未指定单一板块和核验日期。",
+      "topic": "AI硬件"
+    }
+  ]
+}

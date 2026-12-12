@@ -1,0 +1,15 @@
+{
+  "work_id": "7716803748042922853",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "eefa29c7b4852e5b1e916eef61559987dc07c1d826a8f3cc6063ca59a36b5e3a",
+  "judgments": [
+    {
+      "id": "7716803748042922853:robotics",
+      "kind": "watch",
+      "statement": "将机器人反弹视为短线机会，次日若冲高考虑减仓",
+      "anchor": "那就意味着明天冲高的时候，可能就还是要减肥",
+      "reason": "提及盘中冲高后的操作，未判断全天收盘方向。",
+      "board": "robotics"
+    }
+  ]
+}

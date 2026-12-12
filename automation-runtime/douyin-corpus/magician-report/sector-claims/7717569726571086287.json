@@ -1,0 +1,39 @@
+{
+  "work_id": "7717569726571086287",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "d0b436e980ea09c8c34501b7c11ae643794f0eaf8ce13716dcc453c3b6eb8cc7",
+  "judgments": [
+    {
+      "id": "7717569726571086287:retail",
+      "kind": "watch",
+      "statement": "短期继续关注零售百货",
+      "anchor": "我比较看好的就是零售百货方向",
+      "reason": "",
+      "topic": "零售百货"
+    },
+    {
+      "id": "7717569726571086287:switch",
+      "kind": "watch",
+      "statement": "愿再等一天观察交换机能否走强",
+      "anchor": "交换机方向，我觉得还可以再忍一天，等待它爆发",
+      "reason": "等待机会，未明确判断次日收涨。",
+      "topic": "交换机"
+    },
+    {
+      "id": "7717569726571086287:stablecoin",
+      "kind": "watch",
+      "statement": "认为行情仍有持续性，但板块内强弱分化",
+      "anchor": "稳定币，持续性其实还有，但是已经板块分化了",
+      "reason": "",
+      "topic": "稳定币"
+    },
+    {
+      "id": "7717569726571086287:semiconductor",
+      "kind": "watch",
+      "statement": "提醒短期回调风险",
+      "anchor": "半导体啊，今天就是冲高减肥为主，短期注意回调风险",
+      "reason": "未指定具体交易日。",
+      "board": "semiconductor"
+    }
+  ]
+}

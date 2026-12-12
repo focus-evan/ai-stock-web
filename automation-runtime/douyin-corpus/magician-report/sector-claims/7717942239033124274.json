@@ -1,0 +1,31 @@
+{
+  "work_id": "7717942239033124274",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "f0ff34f59a104ace4a155567b9c460d1152740991045c541e1e4dcf6e6c26f47",
+  "judgments": [
+    {
+      "id": "7717942239033124274:optical",
+      "kind": "watch",
+      "statement": "观察资金是否转向创业板，留意光模块",
+      "anchor": "那么时间会不会再次证明光模块呢？先画一个问号",
+      "reason": "",
+      "board": "optical"
+    },
+    {
+      "id": "7717942239033124274:pcb",
+      "kind": "watch",
+      "statement": "将PCB列为创业板反弹时的观察方向",
+      "anchor": "主要就是光模块、PCB这些方向",
+      "reason": "",
+      "board": "pcb"
+    },
+    {
+      "id": "7717942239033124274:semi-equipment",
+      "kind": "watch",
+      "statement": "认为半导体设备和科创方向下周仍有机会",
+      "anchor": "半导体设备、科创方向，这个我今天也低吸了点啊，我觉得下周还有预期",
+      "reason": "表述覆盖下周，没有指定某一交易日。",
+      "board": "semi-equipment"
+    }
+  ]
+}

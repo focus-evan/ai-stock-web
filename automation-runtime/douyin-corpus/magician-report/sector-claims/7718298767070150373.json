@@ -1,0 +1,19 @@
+{
+  "work_id": "7718298767070150373",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "be68187f6d04f0af7af10e00b04058a6e18f30b74b17fa9f97ec5afb7a732236",
+  "judgments": [
+    {
+      "id": "7718298767070150373:robotics",
+      "kind": "direction",
+      "statement": "预计周一机器人板块跟随指数共振走强",
+      "anchor": "机器人，我感觉大概率周一跟随指数共振走强",
+      "board": "robotics",
+      "expected": "up",
+      "date": "2026-12-14",
+      "window": "daily",
+      "reason": "12月12日发布，原话中的“周一”对应12月14日。周二冲高时的减仓计划另记在文稿中。",
+      "benchmark_code": "90.BK1090"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
-  "run_id": "magician_20261204_bootstrap",
-  "started": "2026-12-04 14:27:10",
-  "finished": "2026-12-04 14:34:50",
+  "run_id": "magician_20261212_sync",
+  "started": "2026-12-12 15:35:11",
+  "finished": "2026-12-12 15:57:47",
   "sources": [
     {
       "name": "李一恩",
@@ -38,19 +38,19 @@
     {
       "name": "交易魔法师（马总）",
       "slug": "ma-zong",
-      "selected_new": 11,
-      "downloaded": 12,
-      "transcribed": 12,
-      "text_extracted": 0,
-      "merged_new": 12,
-      "added_this_invocation": 12,
+      "selected_new": 32,
+      "downloaded": 32,
+      "transcribed": 30,
+      "text_extracted": 2,
+      "merged_new": 32,
+      "added_this_invocation": 32,
       "pending": 45,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-04 14:27:10"
+      "scanned_at": "2026-12-12 15:51:20"
     },
     {
       "name": "全能的野人",
@@ -86,14 +86,14 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "D:\\evan\\codes\\.codex-automation-runtime\\douyin-corpus\\logs\\magician_20261204_bootstrap.json",
+  "log": "logs/magician_20261212_sync.json",
   "site": {
     "account_count": 5,
-    "account_records": 1370,
+    "account_records": 1402,
     "favorites_records": 298
   },
   "favorites": {
     "status": "not_scanned",
-    "note": "本轮修复和同步范围为五个公开账号，收藏保留旧资料"
+    "note": "本轮仅同步交易魔法师公开作品，其他账号和收藏保留原有资料"
   }
 }

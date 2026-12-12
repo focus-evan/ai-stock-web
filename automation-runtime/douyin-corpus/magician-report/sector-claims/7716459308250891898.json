@@ -1,0 +1,31 @@
+{
+  "work_id": "7716459308250891898",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "cba880ec3d780267b6b848b3edbcc0af8fcb65b6708b440d0adaa01b850bb639",
+  "judgments": [
+    {
+      "id": "7716459308250891898:stablecoin",
+      "kind": "watch",
+      "statement": "认为稳定币可能接替华为昇腾链，热度过高后需留意风险",
+      "anchor": "有可能会成为替代华为昇腾链的这个题材",
+      "reason": "",
+      "topic": "稳定币"
+    },
+    {
+      "id": "7716459308250891898:switch",
+      "kind": "watch",
+      "statement": "次日观察交换机的强度，暂时观望",
+      "anchor": "明天就看强度吧，我也不确定它能不能走出来",
+      "reason": "",
+      "topic": "交换机"
+    },
+    {
+      "id": "7716459308250891898:semi-materials-equipment",
+      "kind": "watch",
+      "statement": "看好半导体设备与材料的后续行情",
+      "anchor": "半导体设备和半导体材料，我觉得后续还有行情",
+      "reason": "未限定具体交易日或时段。",
+      "board": "semi-materials-equipment"
+    }
+  ]
+}

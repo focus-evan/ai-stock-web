@@ -1,0 +1,47 @@
+{
+  "work_id": "7716403627405076863",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "63c8d7a31073cfef6a5f8eb8f3adf8e3a75a407ca472d793ff82b37f9e88dc0d",
+  "judgments": [
+    {
+      "id": "7716403627405076863:stablecoin",
+      "kind": "watch",
+      "statement": "稳定币相关持仓若下午不涨停，计划退出",
+      "anchor": "下午如果不涨停啊，我就撤退了",
+      "reason": "属于持仓操作计划。",
+      "topic": "稳定币"
+    },
+    {
+      "id": "7716403627405076863:semi-materials-equipment",
+      "kind": "watch",
+      "statement": "关注半导体设备与材料",
+      "anchor": "比较好的方向还是半导体设备和材料",
+      "reason": "",
+      "board": "semi-materials-equipment"
+    },
+    {
+      "id": "7716403627405076863:switch",
+      "kind": "watch",
+      "statement": "留意交换机方向",
+      "anchor": "以及交换机方向，都是比较值得关注的",
+      "reason": "",
+      "topic": "交换机"
+    },
+    {
+      "id": "7716403627405076863:gpu",
+      "kind": "watch",
+      "statement": "国产GPU已经拉升，不考虑追高",
+      "anchor": "国产GPU已经都涨起来了，你不适合追了",
+      "reason": "",
+      "topic": "国产GPU"
+    },
+    {
+      "id": "7716403627405076863:robotics",
+      "kind": "watch",
+      "statement": "将机器人反弹视为离场机会",
+      "anchor": "机器人现在每一次反弹都是你跑路的机会",
+      "reason": "未给出特定时段的涨跌判断。",
+      "board": "robotics"
+    }
+  ]
+}

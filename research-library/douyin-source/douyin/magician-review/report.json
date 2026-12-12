@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-04T15:31:21.583348+08:00",
-  "scanned_at": "2026-12-04T14:27:10+08:00",
+  "generated_at": "2026-12-12T15:57:52.637265+08:00",
+  "scanned_at": "2026-12-12T15:51:20+08:00",
   "totals": {
     "live": {
       "hit": 0,
@@ -9,10 +9,107 @@
     },
     "replay": {
       "hit": 0,
-      "miss": 3
+      "miss": 5
     }
   },
   "judgments": [
+    {
+      "id": "7718298767070150373:robotics",
+      "kind": "direction",
+      "statement": "预计周一机器人板块跟随指数共振走强",
+      "anchor": "机器人，我感觉大概率周一跟随指数共振走强",
+      "board": "robotics",
+      "expected": "up",
+      "date": "2026-12-14",
+      "window": "daily",
+      "reason": "12月12日发布，原话中的“周一”对应12月14日。周二冲高时的减仓计划另记在文稿中。",
+      "benchmark_code": "90.BK1090",
+      "source": {
+        "id": "7718298767070150373",
+        "title": "当下适合的模式",
+        "published_at": "2026-12-12T14:21:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7718298767070150373"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "pending",
+      "actual": "",
+      "scope": "live"
+    },
+    {
+      "id": "7717320076072514213:quantum",
+      "kind": "direction",
+      "statement": "预计12月10日量子科技等新题材可能回调",
+      "anchor": "我感觉明天适合减肥啊，可能因为明天要回调了",
+      "reason": "同一段点名量子科技和网络安全后，对这组新题材给出次日回调预期。",
+      "board": "quantum",
+      "date": "2026-12-10",
+      "window": "daily",
+      "expected": "down",
+      "benchmark_code": "90.BK0710",
+      "source": {
+        "id": "7717320076072514213",
+        "title": "12.10盘前预测",
+        "published_at": "2026-12-09T23:03:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717320076072514213"
+      },
+      "benchmark": {
+        "code": "90.BK0710",
+        "name": "量子科技",
+        "label": "量子科技",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0710.html"
+      },
+      "board_label": "量子科技",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "miss",
+      "actual": "当日上涨 +1.41%",
+      "scope": "replay",
+      "change_pct": 1.41,
+      "actual_direction": "up"
+    },
+    {
+      "id": "7717320076072514213:cybersecurity",
+      "kind": "direction",
+      "statement": "预计12月10日网络安全等新题材可能回调",
+      "anchor": "我感觉明天适合减肥啊，可能因为明天要回调了",
+      "reason": "同一段点名量子科技和网络安全后，对这组新题材给出次日回调预期。",
+      "board": "cybersecurity",
+      "date": "2026-12-10",
+      "window": "daily",
+      "expected": "down",
+      "benchmark_code": "90.BK0655",
+      "source": {
+        "id": "7717320076072514213",
+        "title": "12.10盘前预测",
+        "published_at": "2026-12-09T23:03:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717320076072514213"
+      },
+      "benchmark": {
+        "code": "90.BK0655",
+        "name": "网络安全",
+        "label": "网络安全",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0655.html"
+      },
+      "board_label": "网络安全",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "miss",
+      "actual": "当日上涨 +1.40%",
+      "scope": "replay",
+      "change_pct": 1.4,
+      "actual_direction": "up"
+    },
     {
       "id": "7715092601372440165:robotics",
       "kind": "direction",
@@ -111,6 +208,1690 @@
       "scope": "replay",
       "change_pct": -5.86,
       "actual_direction": "down"
+    },
+    {
+      "id": "7717942239033124274:semi-equipment",
+      "kind": "watch",
+      "statement": "认为半导体设备和科创方向下周仍有机会",
+      "anchor": "半导体设备、科创方向，这个我今天也低吸了点啊，我觉得下周还有预期",
+      "reason": "表述覆盖下周，没有指定某一交易日。",
+      "board": "semi-equipment",
+      "source": {
+        "id": "7717942239033124274",
+        "title": "12.11复盘总结",
+        "published_at": "2026-12-11T15:17:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717942239033124274"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717942239033124274:pcb",
+      "kind": "watch",
+      "statement": "将PCB列为创业板反弹时的观察方向",
+      "anchor": "主要就是光模块、PCB这些方向",
+      "reason": "",
+      "board": "pcb",
+      "source": {
+        "id": "7717942239033124274",
+        "title": "12.11复盘总结",
+        "published_at": "2026-12-11T15:17:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717942239033124274"
+      },
+      "benchmark": {
+        "code": "90.BK0877",
+        "name": "PCB",
+        "label": "PCB",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0877.html"
+      },
+      "board_label": "PCB",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717942239033124274:optical",
+      "kind": "watch",
+      "statement": "观察资金是否转向创业板，留意光模块",
+      "anchor": "那么时间会不会再次证明光模块呢？先画一个问号",
+      "reason": "",
+      "board": "optical",
+      "source": {
+        "id": "7717942239033124274",
+        "title": "12.11复盘总结",
+        "published_at": "2026-12-11T15:17:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717942239033124274"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717898173381824335:semi-equipment",
+      "kind": "watch",
+      "statement": "认为半导体设备行情尚未结束",
+      "anchor": "半导体设备还没有走完",
+      "reason": "",
+      "board": "semi-equipment",
+      "source": {
+        "id": "7717898173381824335",
+        "title": "12.11午评",
+        "published_at": "2026-12-11T12:26:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7717898173381824335"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717898173381824335:robotics",
+      "kind": "watch",
+      "statement": "提示重视机器人板块的机会",
+      "anchor": "重视机器人板块的机会",
+      "reason": "",
+      "board": "robotics",
+      "source": {
+        "id": "7717898173381824335",
+        "title": "12.11午评",
+        "published_at": "2026-12-11T12:26:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7717898173381824335"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717898173381824335:retail",
+      "kind": "watch",
+      "statement": "本月中线仍看好零售百货",
+      "anchor": "消费零售百货本月呢中线还是看好的",
+      "reason": "",
+      "topic": "消费零售百货",
+      "source": {
+        "id": "7717898173381824335",
+        "title": "12.11午评",
+        "published_at": "2026-12-11T12:26:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7717898173381824335"
+      },
+      "benchmark": null,
+      "board_label": "消费零售百货",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717873469372037029:retail",
+      "kind": "watch",
+      "statement": "重申看好12月零售百货行情",
+      "anchor": "我说零售百货12月份要来大行情了",
+      "reason": "作者回顾此前的月度观点，未明确具体交易日及核验时段。",
+      "topic": "零售百货",
+      "source": {
+        "id": "7717873469372037029",
+        "title": "朱莉看我视频了",
+        "published_at": "2026-12-11T10:50:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7717873469372037029"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717859741364864955:robotics",
+      "kind": "watch",
+      "statement": "关注机器人能否先于指数启动",
+      "anchor": "有可能会优先于指数起来",
+      "board": "robotics",
+      "source": {
+        "id": "7717859741364864955",
+        "title": "临时加更",
+        "published_at": "2026-12-11T09:57:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7717859741364864955"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": "",
+      "reason": ""
+    },
+    {
+      "id": "7717859741364864955:retail",
+      "kind": "watch",
+      "statement": "继续看好消费零售，暂时持有",
+      "anchor": "消费零售表现得还是很不错的，马总依旧看好",
+      "topic": "消费零售",
+      "source": {
+        "id": "7717859741364864955",
+        "title": "临时加更",
+        "published_at": "2026-12-11T09:57:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7717859741364864955"
+      },
+      "benchmark": null,
+      "board_label": "消费零售",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": "",
+      "reason": ""
+    },
+    {
+      "id": "7717689126669580133:switch",
+      "kind": "watch",
+      "statement": "短期仍看好交换机，认为当前处在震荡洗盘期",
+      "anchor": "交换机，短期啊我觉得行情没有走完，我还是看好的",
+      "reason": "",
+      "topic": "交换机",
+      "source": {
+        "id": "7717689126669580133",
+        "title": "12.11盘前预测",
+        "published_at": "2026-12-10T22:55:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717689126669580133"
+      },
+      "benchmark": null,
+      "board_label": "交换机",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717689126669580133:semiconductor",
+      "kind": "watch",
+      "statement": "观察半导体次日能否反包",
+      "anchor": "明天你得看一看能不能反包了，那才是仙人指路",
+      "reason": "作者保留了不能反包的可能性。",
+      "board": "semiconductor",
+      "source": {
+        "id": "7717689126669580133",
+        "title": "12.11盘前预测",
+        "published_at": "2026-12-10T22:55:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717689126669580133"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717689126669580133:retail",
+      "kind": "watch",
+      "statement": "按中线思路在回踩时分批布局",
+      "anchor": "这个题材是中线布局的。短期呢，我觉得就是逢回踩，然后陆续布局",
+      "reason": "",
+      "topic": "零售百货",
+      "source": {
+        "id": "7717689126669580133",
+        "title": "12.11盘前预测",
+        "published_at": "2026-12-10T22:55:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717689126669580133"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717689126669580133:new-cycle",
+      "kind": "watch",
+      "statement": "认为前排仍有机会，回避转弱的后排个股",
+      "anchor": "前排感觉还没有走完，那么后排走弱了就不要去了",
+      "reason": "",
+      "topic": "量子科技、网络安全等",
+      "source": {
+        "id": "7717689126669580133",
+        "title": "12.11盘前预测",
+        "published_at": "2026-12-10T22:55:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717689126669580133"
+      },
+      "benchmark": null,
+      "board_label": "量子科技、网络安全等",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717689126669580133:defensive",
+      "kind": "watch",
+      "statement": "将白酒、保险、乳业列为防守方向",
+      "anchor": "可以看消费里边的白酒、保险，还有牛奶这一类的板块",
+      "reason": "",
+      "topic": "白酒、保险、乳业",
+      "source": {
+        "id": "7717689126669580133",
+        "title": "12.11盘前预测",
+        "published_at": "2026-12-10T22:55:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717689126669580133"
+      },
+      "benchmark": null,
+      "board_label": "白酒、保险、乳业",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717569726571086287:switch",
+      "kind": "watch",
+      "statement": "愿再等一天观察交换机能否走强",
+      "anchor": "交换机方向，我觉得还可以再忍一天，等待它爆发",
+      "reason": "等待机会，未明确判断次日收涨。",
+      "topic": "交换机",
+      "source": {
+        "id": "7717569726571086287",
+        "title": "12.10复盘总结",
+        "published_at": "2026-12-10T15:12:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717569726571086287"
+      },
+      "benchmark": null,
+      "board_label": "交换机",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717569726571086287:stablecoin",
+      "kind": "watch",
+      "statement": "认为行情仍有持续性，但板块内强弱分化",
+      "anchor": "稳定币，持续性其实还有，但是已经板块分化了",
+      "reason": "",
+      "topic": "稳定币",
+      "source": {
+        "id": "7717569726571086287",
+        "title": "12.10复盘总结",
+        "published_at": "2026-12-10T15:12:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717569726571086287"
+      },
+      "benchmark": null,
+      "board_label": "稳定币",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717569726571086287:semiconductor",
+      "kind": "watch",
+      "statement": "提醒短期回调风险",
+      "anchor": "半导体啊，今天就是冲高减肥为主，短期注意回调风险",
+      "reason": "未指定具体交易日。",
+      "board": "semiconductor",
+      "source": {
+        "id": "7717569726571086287",
+        "title": "12.10复盘总结",
+        "published_at": "2026-12-10T15:12:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717569726571086287"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717569726571086287:retail",
+      "kind": "watch",
+      "statement": "短期继续关注零售百货",
+      "anchor": "我比较看好的就是零售百货方向",
+      "reason": "",
+      "topic": "零售百货",
+      "source": {
+        "id": "7717569726571086287",
+        "title": "12.10复盘总结",
+        "published_at": "2026-12-10T15:12:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717569726571086287"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717495525180751077:retail",
+      "kind": "watch",
+      "statement": "看好12月零售消费，关注回调机会",
+      "anchor": "我十二月就是看好零售百货、消费这一类",
+      "topic": "消费零售",
+      "source": {
+        "id": "7717495525180751077",
+        "title": "交易需要理解力",
+        "published_at": "2026-12-10T10:24:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7717495525180751077"
+      },
+      "benchmark": null,
+      "board_label": "消费零售",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": "",
+      "reason": ""
+    },
+    {
+      "id": "7717320076072514213:switch",
+      "kind": "watch",
+      "statement": "认为短期行情未结束，留意后排补涨",
+      "anchor": "你可以选择做后排，做个补涨",
+      "reason": "",
+      "topic": "交换机",
+      "source": {
+        "id": "7717320076072514213",
+        "title": "12.10盘前预测",
+        "published_at": "2026-12-09T23:03:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717320076072514213"
+      },
+      "benchmark": null,
+      "board_label": "交换机",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717320076072514213:semi-equipment",
+      "kind": "watch",
+      "statement": "短期看好半导体设备，继续观察波段行情",
+      "anchor": "主要关注半导体设备。短期呢我还是看好的",
+      "reason": "未限定某个交易时段。",
+      "board": "semi-equipment",
+      "source": {
+        "id": "7717320076072514213",
+        "title": "12.10盘前预测",
+        "published_at": "2026-12-09T23:03:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717320076072514213"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717320076072514213:retail",
+      "kind": "watch",
+      "statement": "次日若低开，寻找分批布局机会",
+      "anchor": "今天是分歧，明天低开的话啊，还看机会的",
+      "reason": "",
+      "topic": "零售百货",
+      "source": {
+        "id": "7717320076072514213",
+        "title": "12.10盘前预测",
+        "published_at": "2026-12-09T23:03:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717320076072514213"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717320076072514213:ai",
+      "kind": "watch",
+      "statement": "预计次日可能小幅反弹",
+      "anchor": "AI硬件，明天可能会小幅反弹一下",
+      "reason": "作者概称AI硬件，没有单独指定光模块或PCB等板块。",
+      "topic": "AI硬件",
+      "source": {
+        "id": "7717320076072514213",
+        "title": "12.10盘前预测",
+        "published_at": "2026-12-09T23:03:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7717320076072514213"
+      },
+      "benchmark": null,
+      "board_label": "AI硬件",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717199348438196453:switch",
+      "kind": "watch",
+      "statement": "短期仍看好，预计次日后排个股可能补涨",
+      "anchor": "那么明天啊，我觉得后排是有补涨的预期的",
+      "reason": "只判断部分个股。",
+      "topic": "交换机",
+      "source": {
+        "id": "7717199348438196453",
+        "title": "12.9复盘总结",
+        "published_at": "2026-12-09T15:14:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717199348438196453"
+      },
+      "benchmark": null,
+      "board_label": "交换机",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717199348438196453:robotics",
+      "kind": "watch",
+      "statement": "留意高低切换，但对后排补涨空间持保留意见",
+      "anchor": "就有可能出现高低切换、后排补涨。但是啊，我估计性价比一般",
+      "reason": "",
+      "board": "robotics",
+      "source": {
+        "id": "7717199348438196453",
+        "title": "12.9复盘总结",
+        "published_at": "2026-12-09T15:14:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717199348438196453"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717199348438196453:retail",
+      "kind": "watch",
+      "statement": "次日若低开再看机会",
+      "anchor": "消费零售板块，明天有低开的话看机会",
+      "reason": "",
+      "topic": "消费零售",
+      "source": {
+        "id": "7717199348438196453",
+        "title": "12.9复盘总结",
+        "published_at": "2026-12-09T15:14:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717199348438196453"
+      },
+      "benchmark": null,
+      "board_label": "消费零售",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717199348438196453:new-cycle",
+      "kind": "watch",
+      "statement": "预计次日题材内部进一步分化，前排加速，后排走弱",
+      "anchor": "明天大概率啊，板块是走分化的行情，前排会继续走加速",
+      "reason": "未判断整个板块的涨跌。",
+      "topic": "网络安全、量子科技等",
+      "source": {
+        "id": "7717199348438196453",
+        "title": "12.9复盘总结",
+        "published_at": "2026-12-09T15:14:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7717199348438196453"
+      },
+      "benchmark": null,
+      "board_label": "网络安全、量子科技等",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717145011138171579:semi-equipment",
+      "kind": "watch",
+      "statement": "短期看好半导体设备及国产链",
+      "anchor": "短期我比较看好的方向呢，还是半导体设备、国产链为主",
+      "reason": "没有明确限定午后或次日。",
+      "board": "semi-equipment",
+      "source": {
+        "id": "7717145011138171579",
+        "title": "12.9午评",
+        "published_at": "2026-12-09T11:44:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7717145011138171579"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7717129930195058427:split",
+      "kind": "watch",
+      "statement": "认为行情仍在延续，但板块内部分化",
+      "anchor": "现在板块已经出现了分化，就是你得去弱留强了",
+      "topic": "网络安全、量子科技",
+      "source": {
+        "id": "7717129930195058427",
+        "title": "炒股节奏很重要",
+        "published_at": "2026-12-09T10:45:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7717129930195058427"
+      },
+      "benchmark": null,
+      "board_label": "网络安全、量子科技",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": "",
+      "reason": ""
+    },
+    {
+      "id": "7717129930195058427:robotics",
+      "kind": "watch",
+      "statement": "把机器人反弹视为减仓机会",
+      "anchor": "机器人的每一次反弹都是你跑路的机会",
+      "board": "robotics",
+      "source": {
+        "id": "7717129930195058427",
+        "title": "炒股节奏很重要",
+        "published_at": "2026-12-09T10:45:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7717129930195058427"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": "",
+      "reason": ""
+    },
+    {
+      "id": "7716948598131714728:stablecoin",
+      "kind": "watch",
+      "statement": "若次日低开，继续留意稳定币",
+      "anchor": "稳定币。我觉得以上板块都还没有走完",
+      "reason": "",
+      "topic": "稳定币",
+      "source": {
+        "id": "7716948598131714728",
+        "title": "12.9盘前预测",
+        "published_at": "2026-12-08T23:01:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716948598131714728"
+      },
+      "benchmark": null,
+      "board_label": "稳定币",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716948598131714728:semi-materials-equipment",
+      "kind": "watch",
+      "statement": "将半导体设备与材料作为进攻方向，强调控制仓位",
+      "anchor": "主要是关注半导体设备和材料方向",
+      "reason": "",
+      "board": "semi-materials-equipment",
+      "source": {
+        "id": "7716948598131714728",
+        "title": "12.9盘前预测",
+        "published_at": "2026-12-08T23:01:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716948598131714728"
+      },
+      "benchmark": {
+        "code": "2.931743",
+        "name": "半导体材料设备",
+        "label": "半导体设备和材料",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/zz/2.931743.html"
+      },
+      "board_label": "半导体设备和材料",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716948598131714728:robotics",
+      "kind": "watch",
+      "statement": "次日视机器人反弹力度决定减仓幅度",
+      "anchor": "明天咱就看反弹的力度，决定减肥的多和少了",
+      "reason": "减仓计划未明确板块全天收盘方向。",
+      "board": "robotics",
+      "source": {
+        "id": "7716948598131714728",
+        "title": "12.9盘前预测",
+        "published_at": "2026-12-08T23:01:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716948598131714728"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716948598131714728:retail",
+      "kind": "watch",
+      "statement": "防守方向关注零售和百货，考虑中线布局",
+      "anchor": "那重点关注就是零售和百货",
+      "reason": "",
+      "topic": "零售、百货",
+      "source": {
+        "id": "7716948598131714728",
+        "title": "12.9盘前预测",
+        "published_at": "2026-12-08T23:01:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716948598131714728"
+      },
+      "benchmark": null,
+      "board_label": "零售、百货",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716948598131714728:quantum",
+      "kind": "watch",
+      "statement": "若次日低开，继续观察量子科技和抗量子密码的机会",
+      "anchor": "量子科技、网络安全方向，包括延伸出来的抗量子密码",
+      "reason": "低开为前提，未明确全天方向。",
+      "board": "quantum",
+      "source": {
+        "id": "7716948598131714728",
+        "title": "12.9盘前预测",
+        "published_at": "2026-12-08T23:01:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716948598131714728"
+      },
+      "benchmark": {
+        "code": "90.BK0710",
+        "name": "量子科技",
+        "label": "量子科技",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0710.html"
+      },
+      "board_label": "量子科技",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716948598131714728:cybersecurity",
+      "kind": "watch",
+      "statement": "若次日低开，关注网络安全的机会",
+      "anchor": "网络安全方向，包括延伸出来的抗量子密码、稳定币",
+      "reason": "低开为前提，未明确全天方向。",
+      "board": "cybersecurity",
+      "source": {
+        "id": "7716948598131714728",
+        "title": "12.9盘前预测",
+        "published_at": "2026-12-08T23:01:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716948598131714728"
+      },
+      "benchmark": {
+        "code": "90.BK0655",
+        "name": "网络安全",
+        "label": "网络安全",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0655.html"
+      },
+      "board_label": "网络安全",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716948598131714728:ai",
+      "kind": "watch",
+      "statement": "短期看AI硬件反弹，认为持有者可借机减亏",
+      "anchor": "就是这个AI硬件，短期呢也是看反弹",
+      "reason": "未指定单一板块和核验日期。",
+      "topic": "AI硬件",
+      "source": {
+        "id": "7716948598131714728",
+        "title": "12.9盘前预测",
+        "published_at": "2026-12-08T23:01:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716948598131714728"
+      },
+      "benchmark": null,
+      "board_label": "AI硬件",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716826372421255823:stablecoin",
+      "kind": "watch",
+      "statement": "次日若低开且性价比足够，再考虑稳定币",
+      "anchor": "明天如果低开，有极致性价比的话再考虑",
+      "reason": "",
+      "topic": "稳定币",
+      "source": {
+        "id": "7716826372421255823",
+        "title": "12.8复盘总结",
+        "published_at": "2026-12-08T15:07:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7716826372421255823"
+      },
+      "benchmark": null,
+      "board_label": "稳定币",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716826372421255823:robotics",
+      "kind": "watch",
+      "statement": "预计随指数修复仍有获利机会，若再获利则陆续减仓",
+      "anchor": "大概率明天指数还会修复，那机器人你就还能再赚一点",
+      "reason": "谈及持仓盈亏和减仓时机，未明确板块全天收盘涨跌。",
+      "board": "robotics",
+      "source": {
+        "id": "7716826372421255823",
+        "title": "12.8复盘总结",
+        "published_at": "2026-12-08T15:07:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7716826372421255823"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716826372421255823:ai",
+      "kind": "watch",
+      "statement": "预计12月9日AI硬件延续一天的超跌修复",
+      "anchor": "AI硬件呢，短期我觉得是一个超跌后的这个修复吧，明天应该还会延续修复一天",
+      "reason": "AI硬件涵盖多个细分领域，未指定可核验的单一板块。",
+      "topic": "AI硬件",
+      "source": {
+        "id": "7716826372421255823",
+        "title": "12.8复盘总结",
+        "published_at": "2026-12-08T15:07:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7716826372421255823"
+      },
+      "benchmark": null,
+      "board_label": "AI硬件",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716803748042922853:robotics",
+      "kind": "watch",
+      "statement": "将机器人反弹视为短线机会，次日若冲高考虑减仓",
+      "anchor": "那就意味着明天冲高的时候，可能就还是要减肥",
+      "reason": "提及盘中冲高后的操作，未判断全天收盘方向。",
+      "board": "robotics",
+      "source": {
+        "id": "7716803748042922853",
+        "title": "交易唯有自渡 自己把握吧",
+        "published_at": "2026-12-08T13:39:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7716803748042922853"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716774150446899387:stablecoin",
+      "kind": "watch",
+      "statement": "若次日低开，再看稳定币的机会",
+      "anchor": "今天稳定币这个题材，还有网络安全",
+      "reason": "低开是前提。",
+      "topic": "稳定币",
+      "source": {
+        "id": "7716774150446899387",
+        "title": "12.8午评",
+        "published_at": "2026-12-08T11:44:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7716774150446899387"
+      },
+      "benchmark": null,
+      "board_label": "稳定币",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716774150446899387:robotics",
+      "kind": "watch",
+      "statement": "机器人只看一两天的短线修复，获利后考虑离场",
+      "anchor": "博弈的点就是共振指数走短期修复，可能也就涨一两天",
+      "reason": "未单独判断当天下午或次日全天的涨跌。",
+      "board": "robotics",
+      "source": {
+        "id": "7716774150446899387",
+        "title": "12.8午评",
+        "published_at": "2026-12-08T11:44:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7716774150446899387"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716774150446899387:cybersecurity",
+      "kind": "watch",
+      "statement": "若次日低开，再看网络安全的机会",
+      "anchor": "明天如果有低开的话，可能又是一个好的机会了",
+      "reason": "承接前文稳定币和网络安全，低开是前提。",
+      "board": "cybersecurity",
+      "source": {
+        "id": "7716774150446899387",
+        "title": "12.8午评",
+        "published_at": "2026-12-08T11:44:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7716774150446899387"
+      },
+      "benchmark": {
+        "code": "90.BK0655",
+        "name": "网络安全",
+        "label": "网络安全",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0655.html"
+      },
+      "board_label": "网络安全",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716766713120152256:robotics",
+      "kind": "watch",
+      "statement": "机器人只博弈超跌修复，打算短线参与一两天",
+      "anchor": "这次我博弈也就是一个超跌以后的共振修复反弹",
+      "reason": "作者回顾开盘后的操作，未明确给出后续时段的板块涨跌方向。",
+      "board": "robotics",
+      "source": {
+        "id": "7716766713120152256",
+        "title": "运气好罢了",
+        "published_at": "2026-12-08T11:16:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7716766713120152256"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716576735047716480:switch",
+      "kind": "watch",
+      "statement": "交换机出现异动，短期留意",
+      "anchor": "交换机，这个板块今天有异动，短期可以关注一下",
+      "reason": "",
+      "topic": "交换机",
+      "source": {
+        "id": "7716576735047716480",
+        "title": "12.8盘前预测",
+        "published_at": "2026-12-07T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716576735047716480"
+      },
+      "benchmark": null,
+      "board_label": "交换机",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716576735047716480:stablecoin",
+      "kind": "watch",
+      "statement": "认为稳定币可能成为接替华为昇腾链的新题材",
+      "anchor": "稳定币可能会成为下一个替代华为昇腾链的这种题材",
+      "reason": "",
+      "topic": "稳定币",
+      "source": {
+        "id": "7716576735047716480",
+        "title": "12.8盘前预测",
+        "published_at": "2026-12-07T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716576735047716480"
+      },
+      "benchmark": null,
+      "board_label": "稳定币",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716576735047716480:semi-equipment",
+      "kind": "watch",
+      "statement": "若有反弹，更看好半导体设备的弹性",
+      "anchor": "如果有反弹，半导体设备还是比较猛的方向",
+      "reason": "反弹是前提，也提到板块补跌风险。",
+      "board": "semi-equipment",
+      "source": {
+        "id": "7716576735047716480",
+        "title": "12.8盘前预测",
+        "published_at": "2026-12-07T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716576735047716480"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716576735047716480:retail",
+      "kind": "watch",
+      "statement": "防守方向留意十二月的消费、百货行情",
+      "anchor": "大消费作为防守板块，每年十二月份一般都会有异动行情",
+      "reason": "",
+      "topic": "消费、百货",
+      "source": {
+        "id": "7716576735047716480",
+        "title": "12.8盘前预测",
+        "published_at": "2026-12-07T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716576735047716480"
+      },
+      "benchmark": null,
+      "board_label": "消费、百货",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716576735047716480:quantum",
+      "kind": "watch",
+      "statement": "继续观察量子科技和抗量子密码",
+      "anchor": "持续关注量子科技、网络安全方向",
+      "reason": "",
+      "board": "quantum",
+      "source": {
+        "id": "7716576735047716480",
+        "title": "12.8盘前预测",
+        "published_at": "2026-12-07T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716576735047716480"
+      },
+      "benchmark": {
+        "code": "90.BK0710",
+        "name": "量子科技",
+        "label": "量子科技",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0710.html"
+      },
+      "board_label": "量子科技",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716576735047716480:cybersecurity",
+      "kind": "watch",
+      "statement": "继续关注网络安全",
+      "anchor": "网络安全方向，包括延伸出来的抗量子密码",
+      "reason": "",
+      "board": "cybersecurity",
+      "source": {
+        "id": "7716576735047716480",
+        "title": "12.8盘前预测",
+        "published_at": "2026-12-07T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716576735047716480"
+      },
+      "benchmark": {
+        "code": "90.BK0655",
+        "name": "网络安全",
+        "label": "网络安全",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0655.html"
+      },
+      "board_label": "网络安全",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716576735047716480:ai",
+      "kind": "watch",
+      "statement": "海外链AI硬件短期先观望",
+      "anchor": "AI硬件，海外链，短期先观望",
+      "reason": "",
+      "topic": "AI硬件",
+      "source": {
+        "id": "7716576735047716480",
+        "title": "12.8盘前预测",
+        "published_at": "2026-12-07T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716576735047716480"
+      },
+      "benchmark": null,
+      "board_label": "AI硬件",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716459308250891898:switch",
+      "kind": "watch",
+      "statement": "次日观察交换机的强度，暂时观望",
+      "anchor": "明天就看强度吧，我也不确定它能不能走出来",
+      "reason": "",
+      "topic": "交换机",
+      "source": {
+        "id": "7716459308250891898",
+        "title": "技术面马总是真教阿",
+        "published_at": "2026-12-07T15:23:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7716459308250891898"
+      },
+      "benchmark": null,
+      "board_label": "交换机",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716459308250891898:stablecoin",
+      "kind": "watch",
+      "statement": "认为稳定币可能接替华为昇腾链，热度过高后需留意风险",
+      "anchor": "有可能会成为替代华为昇腾链的这个题材",
+      "reason": "",
+      "topic": "稳定币",
+      "source": {
+        "id": "7716459308250891898",
+        "title": "技术面马总是真教阿",
+        "published_at": "2026-12-07T15:23:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7716459308250891898"
+      },
+      "benchmark": null,
+      "board_label": "稳定币",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716459308250891898:semi-materials-equipment",
+      "kind": "watch",
+      "statement": "看好半导体设备与材料的后续行情",
+      "anchor": "半导体设备和半导体材料，我觉得后续还有行情",
+      "reason": "未限定具体交易日或时段。",
+      "board": "semi-materials-equipment",
+      "source": {
+        "id": "7716459308250891898",
+        "title": "技术面马总是真教阿",
+        "published_at": "2026-12-07T15:23:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7716459308250891898"
+      },
+      "benchmark": {
+        "code": "2.931743",
+        "name": "半导体材料设备",
+        "label": "半导体设备和材料",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/zz/2.931743.html"
+      },
+      "board_label": "半导体设备和材料",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716403627405076863:switch",
+      "kind": "watch",
+      "statement": "留意交换机方向",
+      "anchor": "以及交换机方向，都是比较值得关注的",
+      "reason": "",
+      "topic": "交换机",
+      "source": {
+        "id": "7716403627405076863",
+        "title": "12.7午评",
+        "published_at": "2026-12-07T11:47:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7716403627405076863"
+      },
+      "benchmark": null,
+      "board_label": "交换机",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716403627405076863:stablecoin",
+      "kind": "watch",
+      "statement": "稳定币相关持仓若下午不涨停，计划退出",
+      "anchor": "下午如果不涨停啊，我就撤退了",
+      "reason": "属于持仓操作计划。",
+      "topic": "稳定币",
+      "source": {
+        "id": "7716403627405076863",
+        "title": "12.7午评",
+        "published_at": "2026-12-07T11:47:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7716403627405076863"
+      },
+      "benchmark": null,
+      "board_label": "稳定币",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716403627405076863:semi-materials-equipment",
+      "kind": "watch",
+      "statement": "关注半导体设备与材料",
+      "anchor": "比较好的方向还是半导体设备和材料",
+      "reason": "",
+      "board": "semi-materials-equipment",
+      "source": {
+        "id": "7716403627405076863",
+        "title": "12.7午评",
+        "published_at": "2026-12-07T11:47:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7716403627405076863"
+      },
+      "benchmark": {
+        "code": "2.931743",
+        "name": "半导体材料设备",
+        "label": "半导体设备和材料",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/zz/2.931743.html"
+      },
+      "board_label": "半导体设备和材料",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716403627405076863:robotics",
+      "kind": "watch",
+      "statement": "将机器人反弹视为离场机会",
+      "anchor": "机器人现在每一次反弹都是你跑路的机会",
+      "reason": "未给出特定时段的涨跌判断。",
+      "board": "robotics",
+      "source": {
+        "id": "7716403627405076863",
+        "title": "12.7午评",
+        "published_at": "2026-12-07T11:47:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7716403627405076863"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716403627405076863:gpu",
+      "kind": "watch",
+      "statement": "国产GPU已经拉升，不考虑追高",
+      "anchor": "国产GPU已经都涨起来了，你不适合追了",
+      "reason": "",
+      "topic": "国产GPU",
+      "source": {
+        "id": "7716403627405076863",
+        "title": "12.7午评",
+        "published_at": "2026-12-07T11:47:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7716403627405076863"
+      },
+      "benchmark": null,
+      "board_label": "国产GPU",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716150239568534888:stablecoin",
+      "kind": "watch",
+      "statement": "短期继续关注稳定币",
+      "anchor": "稳定币，周五表现得都比较强势，那么短期还可以关注",
+      "reason": "",
+      "topic": "稳定币",
+      "source": {
+        "id": "7716150239568534888",
+        "title": "12.7盘前预测",
+        "published_at": "2026-12-06T19:23:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716150239568534888"
+      },
+      "benchmark": null,
+      "board_label": "稳定币",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716150239568534888:semiconductor",
+      "kind": "watch",
+      "statement": "提醒半导体板块存在补跌可能，注意仓位",
+      "anchor": "包括半导体设备。但是会不会出现补跌，之后啊，有这个可能",
+      "reason": "仅提示风险，未限定具体日期。",
+      "board": "semiconductor",
+      "source": {
+        "id": "7716150239568534888",
+        "title": "12.7盘前预测",
+        "published_at": "2026-12-06T19:23:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716150239568534888"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716150239568534888:quantum",
+      "kind": "watch",
+      "statement": "继续关注量子科技及抗量子密码",
+      "anchor": "新周期题材可以持续关注量子科技、网络安全方向",
+      "reason": "",
+      "board": "quantum",
+      "source": {
+        "id": "7716150239568534888",
+        "title": "12.7盘前预测",
+        "published_at": "2026-12-06T19:23:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716150239568534888"
+      },
+      "benchmark": {
+        "code": "90.BK0710",
+        "name": "量子科技",
+        "label": "量子科技",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0710.html"
+      },
+      "board_label": "量子科技",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716150239568534888:cybersecurity",
+      "kind": "watch",
+      "statement": "短期留意网络安全方向",
+      "anchor": "网络安全方向，包括延伸出来的抗量子密码、稳定币",
+      "reason": "",
+      "board": "cybersecurity",
+      "source": {
+        "id": "7716150239568534888",
+        "title": "12.7盘前预测",
+        "published_at": "2026-12-06T19:23:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716150239568534888"
+      },
+      "benchmark": {
+        "code": "90.BK0655",
+        "name": "网络安全",
+        "label": "网络安全",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0655.html"
+      },
+      "board_label": "网络安全",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7716150239568534888:ai",
+      "kind": "watch",
+      "statement": "海外链AI硬件若小幅低开，冲高时考虑做T",
+      "anchor": "如果小幅低开，我觉得你冲高可以考虑做个T",
+      "reason": "取决于开盘幅度和盘中走势。",
+      "topic": "AI硬件",
+      "source": {
+        "id": "7716150239568534888",
+        "title": "12.7盘前预测",
+        "published_at": "2026-12-06T19:23:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7716150239568534888"
+      },
+      "benchmark": null,
+      "board_label": "AI硬件",
+      "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715394762644279650:rates",
+      "kind": "watch",
+      "statement": "关注美联储利率决议对成长股和有色的影响",
+      "anchor": "包括成长股、有色这些板块",
+      "reason": "",
+      "topic": "成长股、有色",
+      "source": {
+        "id": "7715394762644279650",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-05T08:05:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7715394762644279650"
+      },
+      "benchmark": null,
+      "board_label": "成长股、有色",
+      "recorded_at": "2026-12-12T15:38:21.422465+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715394762644279650:liquid",
+      "kind": "watch",
+      "statement": "留意周三液冷和光伏产业会议",
+      "anchor": "液冷、光伏的两场产业会议",
+      "reason": "",
+      "topic": "液冷、光伏",
+      "source": {
+        "id": "7715394762644279650",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-05T08:05:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7715394762644279650"
+      },
+      "benchmark": null,
+      "board_label": "液冷、光伏",
+      "recorded_at": "2026-12-12T15:38:21.422465+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715394762644279650:hainan",
+      "kind": "watch",
+      "statement": "认为海南活动利好免税和自贸港相关方向",
+      "anchor": "利好免税、海南自贸港的相关方向",
+      "reason": "作者未指定验证交易日或时段。",
+      "topic": "免税、海南自贸港",
+      "source": {
+        "id": "7715394762644279650",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-05T08:05:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7715394762644279650"
+      },
+      "benchmark": null,
+      "board_label": "免税、海南自贸港",
+      "recorded_at": "2026-12-12T15:38:21.422465+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715394762644279650:data",
+      "kind": "watch",
+      "statement": "留意数据要素产业大会带来的大数据板块机会",
+      "anchor": "可以关注大数据板块",
+      "reason": "",
+      "topic": "大数据",
+      "source": {
+        "id": "7715394762644279650",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-05T08:05:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7715394762644279650"
+      },
+      "benchmark": null,
+      "board_label": "大数据",
+      "recorded_at": "2026-12-12T15:38:21.422465+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715345961514199227:stablecoin",
+      "kind": "watch",
+      "statement": "下周继续观察稳定币题材的反复",
+      "anchor": "稳定币、网络安全、量子科技，这些下周应该还会不断地反复",
+      "reason": "",
+      "topic": "稳定币",
+      "source": {
+        "id": "7715345961514199227",
+        "title": "12月4日收盘总结",
+        "published_at": "2026-12-04T15:22:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7715345961514199227"
+      },
+      "benchmark": null,
+      "board_label": "稳定币",
+      "recorded_at": "2026-12-12T15:38:21.422465+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715345961514199227:semi-equipment",
+      "kind": "watch",
+      "statement": "若下周低开，留意半导体设备的机会",
+      "anchor": "半导体设备、科创指数。所以说下周低开的话，这些还是看机会",
+      "reason": "低开是前提，作者未给出板块全天涨跌判断。",
+      "board": "semi-equipment",
+      "source": {
+        "id": "7715345961514199227",
+        "title": "12月4日收盘总结",
+        "published_at": "2026-12-04T15:22:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7715345961514199227"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-12T15:38:21.422465+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715345961514199227:quantum",
+      "kind": "watch",
+      "statement": "预计量子科技题材下周仍有反复",
+      "anchor": "量子科技，这些下周应该还会不断地反复",
+      "reason": "",
+      "board": "quantum",
+      "source": {
+        "id": "7715345961514199227",
+        "title": "12月4日收盘总结",
+        "published_at": "2026-12-04T15:22:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7715345961514199227"
+      },
+      "benchmark": {
+        "code": "90.BK0710",
+        "name": "量子科技",
+        "label": "量子科技",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0710.html"
+      },
+      "board_label": "量子科技",
+      "recorded_at": "2026-12-12T15:38:21.422465+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715345961514199227:cybersecurity",
+      "kind": "watch",
+      "statement": "预计网络安全题材下周仍有反复",
+      "anchor": "网络安全、量子科技，这些下周应该还会不断地反复",
+      "reason": "",
+      "board": "cybersecurity",
+      "source": {
+        "id": "7715345961514199227",
+        "title": "12月4日收盘总结",
+        "published_at": "2026-12-04T15:22:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7715345961514199227"
+      },
+      "benchmark": {
+        "code": "90.BK0655",
+        "name": "网络安全",
+        "label": "网络安全",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0655.html"
+      },
+      "board_label": "网络安全",
+      "recorded_at": "2026-12-12T15:38:21.422465+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7715345961514199227:ascend",
+      "kind": "watch",
+      "statement": "认为华为昇腾链位置偏高，暂时观望",
+      "anchor": "华为昇腾链，这有点高了，我就先观望了",
+      "reason": "",
+      "board": "ascend",
+      "source": {
+        "id": "7715345961514199227",
+        "title": "12月4日收盘总结",
+        "published_at": "2026-12-04T15:22:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7715345961514199227"
+      },
+      "benchmark": {
+        "code": "90.BK0995",
+        "name": "华为昇腾",
+        "label": "华为昇腾",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0995.html"
+      },
+      "board_label": "华为昇腾",
+      "recorded_at": "2026-12-12T15:38:21.422465+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7715291189343546213:stablecoin",
@@ -311,551 +2092,556 @@
   ],
   "works": [
     {
-      "id": "7715291189343546213",
-      "title": "12.4午评",
-      "published_at": "2026-12-04T11:50:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7715291189343546213",
-      "points": [
-        "上午撤出机器人。周一若板块未能反包，短期暂时回避。华为链已经获利了结。",
-        "量子科技、网络安全及稳定币题材等分歧。AI硬件短期偏震荡，下午关注韩国市场。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
-    },
-    {
-      "id": "7715276281881930597",
-      "title": "不服不行",
-      "published_at": "2026-12-04T10:52:00+08:00",
+      "id": "7718298767070150373",
+      "title": "当下适合的模式",
+      "published_at": "2026-12-12T14:21:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7715276281881930597",
+      "url": "https://www.douyin.com/video/7718298767070150373",
       "points": [
-        "称机器人随指数被动拉升、缺少主动强势，因此在上午离场。",
-        "新周期个别方向封板，下一交易日有分歧再观察。群内提醒和成交为作者自述。"
+        "作者认为当前行情缺少单边上涨趋势，倾向持股两三天并及时止盈止损。他所说的成功率是个人自述。",
+        "预计周一机器人板块大概率随指数共振走强。他计划分批兑现，若周二再冲高，可能清仓。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7715092601372440165",
-      "title": "12.4盘前预测",
-      "published_at": "2026-12-03T22:59:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7715092601372440165",
-      "points": [
-        "若外围无明显冲击，主看市场修复。上证先看3645点支撑，上方观察3700点。",
-        "留意量子科技、网络安全和稳定币，看半导体设备材料、机器人及AI硬件的修复。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
-    },
-    {
-      "id": "7714973417741910001",
-      "title": "降龙十八掌",
-      "published_at": "2026-12-03T15:17:00+08:00",
+      "id": "7718212220346055154",
+      "title": "股民期末考试",
+      "published_at": "2026-12-12T08:45:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7714973417741910001",
+      "url": "https://www.douyin.com/video/7718212220346055154",
       "points": [
-        "用「降龙十八掌」说法玩笑式谈收阳，作品发布于15:17。"
+        "两张模拟试卷把被套、错过行情和盼回本的心态写成填空题和选择题。",
+        "画面没有公布答案，也没有给出板块涨跌判断。"
       ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "transcript_source": "image_ocr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714971878419239867",
-      "title": "12.3复盘总结",
-      "published_at": "2026-12-03T15:11:00+08:00",
+      "id": "7717942239033124274",
+      "title": "12.11复盘总结",
+      "published_at": "2026-12-11T15:17:00+08:00",
       "slot": "收盘",
-      "url": "https://www.douyin.com/video/7714971878419239867",
+      "url": "https://www.douyin.com/video/7717942239033124274",
       "points": [
-        "当日下午偏震荡，复盘时观察到上证收盘高于开盘。",
-        "若美股与韩国市场表现较好，预计12月4日可能普涨，留意半导体设备、机器人和AI硬件。"
+        "作者认为前一天冲高回落、当天探底回升，有横盘整理中的“揉搓线”特征。他称上午买入机器人，消费百货中涨停的继续拿，其他的冲高减仓。",
+        "他留意资金是否转向创业板，点名光模块与PCB。作者称当天低吸了半导体设备、科创方向，认为下周仍有机会。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714920848184934395",
-      "title": "12.3午评",
-      "published_at": "2026-12-03T11:53:00+08:00",
+      "id": "7717935433241818853",
+      "title": "《搓揉线》 @小张小张吃饭用缸",
+      "published_at": "2026-12-11T14:51:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7717935433241818853",
+      "points": [
+        "作者把沪指前一天冲高回落、当天探底回升解释为分别测试上方压力和下方承接。认为在缩量条件下，这类形态往往偏多。",
+        "他认为沪指位置不高，当天外围偏弱却仍有承接，因此看涨后市。讨论对象是大盘，未提出具体板块方向。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
+    },
+    {
+      "id": "7717898173381824335",
+      "title": "12.11午评",
+      "published_at": "2026-12-11T12:26:00+08:00",
       "slot": "午间",
-      "url": "https://www.douyin.com/video/7714920848184934395",
+      "url": "https://www.douyin.com/video/7717898173381824335",
       "points": [
-        "认为午后体验或比早盘好，期待机器人最快午后、较晚次日启动。",
-        "继续观察化工、半导体设备、AI硬件，并留意六氟化物方向的分歧。"
+        "作者称上午加回部分仓位，卖掉交换机后换到机器人，继续持有零售百货。",
+        "他提示关注机器人板块机会，认为半导体设备行情未结束，本月中线仍看好零售百货。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714916997540390757",
-      "title": "炒股靠“猜”",
-      "published_at": "2026-12-03T11:38:00+08:00",
+      "id": "7717877937408104186",
+      "title": "互联网初衷：为粉丝服务",
+      "published_at": "2026-12-11T11:08:00+08:00",
+      "slot": "盘前",
+      "url": "https://www.douyin.com/video/7717877937408104186",
+      "points": [
+        "作者回顾3500点时的买入提醒，称前一天收盘前另发视频提示风险，粉丝群内提醒更早。",
+        "他自述昨天只新开了消费和零售仓位，今天仍然飘红，提醒观众辨别不同博主的观点。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
+    },
+    {
+      "id": "7717873469372037029",
+      "title": "朱莉看我视频了",
+      "published_at": "2026-12-11T10:50:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7714916997540390757",
+      "url": "https://www.douyin.com/video/7717873469372037029",
       "points": [
-        "回应此前提示化工和国产算力，也说明个人的判断会有失误。"
+        "作者回顾早上的视频和群内提醒，自述昨天已布局零售消费，当天继续持有。",
+        "他重申看好12月零售百货行情，称当天板块领涨。提到另一笔“准地天”交易，未指明标的。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714897473818811813",
-      "title": "实力无需证明，粉丝会替我说话 不忘初心，一心一意为散户着想",
-      "published_at": "2026-12-03T10:22:00+08:00",
+      "id": "7717859741364864955",
+      "title": "临时加更",
+      "published_at": "2026-12-11T09:57:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7714897473818811813",
+      "url": "https://www.douyin.com/video/7717859741364864955",
       "points": [
-        "回顾前期对化工和国产算力的观点并描述上午表现。入场、出场与收益为作者自述。"
+        "作者继续看好消费零售，同时留意煤炭等防守板块走强的信号。",
+        "他认为机器人可能早于指数启动，建议留意。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714722521086658489",
-      "title": "12月3日盘前预测",
-      "published_at": "2026-12-02T23:03:00+08:00",
+      "id": "7717689126669580133",
+      "title": "12.11盘前预测",
+      "published_at": "2026-12-10T22:55:00+08:00",
       "slot": "夜间",
-      "url": "https://www.douyin.com/video/7714722521086658489",
+      "url": "https://www.douyin.com/video/7717689126669580133",
       "points": [
-        "若美股不能低开高走，提到A股次日可能低开；上证观察3700点和3640点。",
-        "国产算力以观察为主，留意半导体设备材料、机器人及AI硬件。"
+        "作者预期指数延续震荡，上看3680点压力，下看3620点支撑。若上午冲高，他倾向减仓。",
+        "他观察半导体能否反包，短期仍看好交换机，中线留意零售百货。量子科技、网络安全等题材中，他只关注走强的个股。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714603899403828965",
-      "title": "12.2复盘总结",
-      "published_at": "2026-12-02T15:23:00+08:00",
-      "slot": "收盘",
-      "url": "https://www.douyin.com/video/7714603899403828965",
-      "points": [
-        "结合美股晚盘变化，提出次日可能低开再逐步拉起的情景。",
-        "观察机器人回踩后的修复、国产半导体与AI硬件。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
-    },
-    {
-      "id": "7714547660028312421",
-      "title": "12.2午评",
-      "published_at": "2026-12-02T11:44:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7714547660028312421",
-      "points": [
-        "偏看科技短期反弹，指向光模块、光芯片、半导体设备与材料。",
-        "机器人仍偏弱修复，观察国产算力能否由分歧转为一致。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
-    },
-    {
-      "id": "7714537124927106746",
-      "title": "差点被家人们埋住",
-      "published_at": "2026-12-02T11:04:00+08:00",
+      "id": "7717578284418259961",
+      "title": "我咋仿佛一个小手办",
+      "published_at": "2026-12-10T18:05:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7714537124927106746",
+      "url": "https://www.douyin.com/video/7717578284418259961",
       "points": [
-        "作者用“敲地板救家人们”调侃自己前一日抄底机器人板块，称当日开盘后被卖盘砸到，自己跑得快。",
-        "作者称机器人股冲高后也做了减仓，并抱怨连续卖盘；“昨天我低吸的机器人，今天冲高也减仓”的关键动词仍待回听确认。",
-        "关于前一日买入和当日减仓的描述属于作者自述，未独立核实，不构成交易建议。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-02 11:23:42",
-      "observed_at": null
-    },
-    {
-      "id": "7714349636253538176",
-      "title": "12.2盘前预测",
-      "published_at": "2026-12-01T22:56:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7714349636253538176",
-      "points": [
-        "主看修复，条件是外围表现配合。上证观察3700点压力和3630点支撑。",
-        "预计国产算力前排可能走分歧，关注半导体设备和材料，另提示化工方向。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
-    },
-    {
-      "id": "7714176790377909346",
-      "title": "12.1午评",
-      "published_at": "2026-12-01T11:45:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7714176790377909346",
-      "points": [
-        "作者称上午行情主要在震荡消化获利盘；表示把前一日减仓的机器人仓位接回一部分，因为早盘跌幅较大。",
-        "作者认为科技板块前期上涨较多、短线需要回调；称机器人较弱、华为链前排较强而后排走弱。具体“后排”后的语句含糊。",
-        "作者建议轻仓者观察机会、重仓者先观望，并称反弹阶段可关注小票、留意风格切换；均为作者观点。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-02 11:23:42",
-      "observed_at": null
-    },
-    {
-      "id": "7714159203006422202",
-      "title": "机器人之父",
-      "published_at": "2026-12-01T10:37:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7714159203006422202",
-      "points": [
-        "作者称前一日提示减仓机器人板块，次日又低吸买回部分仓位，并估算这类高抛低吸可能带来十来个点收益。",
-        "作者预计当日上午先出现分歧和洗盘，临近中午或下午可能再拉升，并提醒空仓踏空者关注反弹机会。",
-        "“十来个点”及操作节奏是作者个人说法，未独立核实；若干识别词仍待听辨。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-02 11:23:42",
-      "observed_at": null
-    },
-    {
-      "id": "7713042851781988345",
-      "title": "朱莉说下周还会拉",
-      "published_at": "2026-11-28T10:25:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7713042851781988345",
-      "points": [
-        "原帖可见发布正文为“朱莉说下周还会拉”及股票、股民等标签；详情页另显示作者声明内容由 AI 生成。",
-        "本地音频识别只得到无法可靠辨认的短串，未将其当完整口播；本条仅保留页面可见发布正文。"
+        "配乐短片，作者与两个卡通形象一起跳舞。",
+        "没有可核对的行情口播。"
       ],
       "transcript_source": "published_caption",
-      "reviewed_at": "2026-11-30 11:24:50",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7712754784054365888",
-      "title": "小白不知道的秘密",
-      "published_at": "2026-11-27T18:30:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7712754784054365888",
+      "id": "7717569726571086287",
+      "title": "12.10复盘总结",
+      "published_at": "2026-12-10T15:12:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7717569726571086287",
       "points": [
-        "作者认为场内 ETF 较灵活，适合不容易选择个股的投资者，并列举通信、芯片/半导体设备、消费电子、机械、创新药、卫星航天、AI应用等方向。",
-        "作者将 ETF 称作行业平均值，并称没有创业板、科创板权限的用户也能购买相应 ETF；“20厘米涨停”的具体产品与适用机制需回核原视频。",
-        "“CPU光模块”“科状芯片”“科技杂柔”等词疑似识别错误，已标待听辨，没有强行替换。"
+        "作者认为指数在12月4日大阴线上沿遇阻，次日上午可能再试突破，预计消化抛压可能需要一至两周。",
+        "他继续留意零售百货，愿再等一天观察交换机。稳定币内部已分化，半导体和AI硬件冲高时他倾向减仓。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-30 11:24:50",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7711946047538866107",
-      "title": "朱莉想喝啥",
-      "published_at": "2026-11-25T11:29:00+08:00",
+      "id": "7717561877459689634",
+      "title": "临时",
+      "published_at": "2026-12-10T14:41:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7711946047538866107",
+      "url": "https://www.douyin.com/video/7717561877459689634",
       "points": [
-        "作品用对话式情景表达当天市场缩量，并以“下午能不能给拉一拉”引出对行情的期待。",
-        "后续围绕豆浆、牛奶、现榨或袋装饮品展开生活化玩笑，没有点名个股或给出可执行买卖指令。",
-        "“燕麦奶、脱脂、现榨/袋装/现磨”等词根据语境谨慎整理，尚不确定部分在全文中标为待听辨。"
+        "上午冲高回落，下午未见明显回流，作者认为看多热情有限。",
+        "他认为次日较理想的情形是上午冲高、下午回落，提醒控制仓位。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-26 11:18:37",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7711585754878889381",
-      "title": "11.24午评",
-      "published_at": "2026-11-24T12:11:00+08:00",
+      "id": "7717514873287398143",
+      "title": "12.10午评",
+      "published_at": "2026-12-10T11:39:00+08:00",
       "slot": "午间",
-      "url": "https://www.douyin.com/video/7711585754878889381",
+      "url": "https://www.douyin.com/video/7717514873287398143",
       "points": [
-        "马总称上午市场高开低走并释放分歧，认为约2000亿的市场成交与偏强外围环境使其暂不悲观；“五屏”“市场放量约2000亿”等细节需复听确认。",
-        "他继续看好机器人、物理AI方向，倾向锁仓；半导体处于压力位尝试突破但情绪未一致，AI硬件表现偏弱。",
-        "他认为指数位置不高，存在向上反弹预期；对有预期的板块继续观察和持有。"
+        "作者给出两种午后情景。若资金回流、收出光头阳线，次日仍有预期。若冲高后持续回落，他倾向适当减仓，次日看调整。",
+        "他回顾了上午半导体设备和零售百货的强势表现，认为普涨后需观察午后能否延续。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-25 11:11:57",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7711565589781980594",
-      "title": "符合预期 保持耐心",
-      "published_at": "2026-11-24T10:53:00+08:00",
+      "id": "7717495525180751077",
+      "title": "交易需要理解力",
+      "published_at": "2026-12-10T10:24:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7711565589781980594",
+      "url": "https://www.douyin.com/video/7717495525180751077",
       "points": [
-        "作者称当日量能有所释放、盘面有承接，并继续看好机器人与物理AI方向，表示自己选择锁仓。",
-        "作者建议错过行情的人先等待，认为追高可能被套；并称选题材应结合个人认知。"
+        "作者称自己在零售百货回调时低吸，继续看好12月的零售消费。",
+        "他用同一次回调说明不同交易者对机会的理解有差异。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-24 11:09:21",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7711239960049744787",
-      "title": "擎天柱之父",
-      "published_at": "2026-11-23T13:49:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7711239960049744787",
+      "id": "7717320076072514213",
+      "title": "12.10盘前预测",
+      "published_at": "2026-12-09T23:03:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7717320076072514213",
       "points": [
-        "作者称自己在盘中分歧时继续看多一个被转写为“青天柱”的方向，并回顾此前在3500点附近提示做多、11月12日提示减仓。",
-        "这些是作者对过往操作的自述，未核实买卖记录或实际结果。"
+        "作者预计量子科技、网络安全等新题材次日可能回调，倾向减仓。他短期仍看好半导体设备和交换机，预计AI硬件可能小幅反弹。",
+        "零售百货若低开，他会考虑分批布局。指数上方压力看3690点，下方支撑看3620点，关注美联储点阵图和市场成交量。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-24 11:09:21",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7710450050006922865",
-      "title": "下周会不会拉",
-      "published_at": "2026-11-21T10:44:00+08:00",
+      "id": "7717293438391348879",
+      "title": "明天能涨吗",
+      "published_at": "2026-12-09T21:19:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7710450050006922865",
+      "url": "https://www.douyin.com/video/7717293438391348879",
       "points": [
-        "作者用与“主力”通话的戏剧化对话，表达对下周拉升和板块选择的期待。",
-        "没有清晰的标的、买入条件或可核验操作方案。"
+        "作者问机器人，半导体国产替代次日能不能涨。机器人的回答区分了长期趋势和短期波动。",
+        "作者没有在这条视频中给出明确的涨跌方向。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-21 11:22:28",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7710140897086978432",
-      "title": "今天加了两层 下周继续",
-      "published_at": "2026-11-20T14:44:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7710140897086978432",
+      "id": "7717199348438196453",
+      "title": "12.9复盘总结",
+      "published_at": "2026-12-09T15:14:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7717199348438196453",
       "points": [
-        "作者称日内加仓后仍保留资金，认为极端冰点位置可能出现修复，并计划观察下周位置再决定是否继续加仓。",
-        "提醒不要满仓，具体持仓比例自动转写存在不确定性。"
+        "作者认为资金在提前博弈美联储议息结果，预计次日网络安全、量子科技等题材会分化，交换机板块中涨幅落后的个股有补涨机会。",
+        "他称已趁机器人冲高离场，对板块内低位股补涨的性价比存疑。次日若消费零售低开，他会留意机会。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-21 11:22:28",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7710092923551105915",
-      "title": "下午会不会拉",
-      "published_at": "2026-11-20T11:38:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7710092923551105915",
+      "id": "7717145011138171579",
+      "title": "12.9午评",
+      "published_at": "2026-12-09T11:44:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7717145011138171579",
       "points": [
-        "作者以打电话给主力的情景表达对午后拉升及板块轮动的期待。",
-        "作品没有给出可验证的买点、卖点或仓位条件。"
+        "作者称上午市场震荡、缩量明显，自己已趁机器人冲高离场，等美联储议息结果落地后再看市场能否反弹。",
+        "他短期看好半导体设备和国产链，认为交换机相对抗跌，网络安全、量子科技板块内已有分化。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-21 11:22:28",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7710079617679473275",
-      "title": "看我操作",
-      "published_at": "2026-11-20T10:46:00+08:00",
+      "id": "7717129930195058427",
+      "title": "炒股节奏很重要",
+      "published_at": "2026-12-09T10:45:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7710079617679473275",
+      "url": "https://www.douyin.com/video/7717129930195058427",
       "points": [
-        "出现明确点位和短线方向判断，但未说明仓位、标的或验证条件。"
+        "作者自述前一天早盘买入机器人，当天早盘冲高时离场。",
+        "他认为网络安全、量子科技尚未结束，但板块内部分化，需区分前排和后排。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-20 11:17:27",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7710072242482629093",
-      "title": "干活",
-      "published_at": "2026-11-20T10:18:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7710072242482629093",
+      "id": "7716948598131714728",
+      "title": "12.9盘前预测",
+      "published_at": "2026-12-08T23:01:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7716948598131714728",
       "points": [
-        "作者认为当日位置有一定性价比，提到此前减仓后考虑加回，并称仍可能出现反弹。",
-        "没有给出明确标的、仓位比例或反弹确认条件。"
+        "作者预计沪指短期在3620至3690点间震荡。若次日放量，他认为仍有上行空间，若未放量则考虑上午冲高减仓。",
+        "进攻方向关注半导体设备与材料，防守方向关注零售、百货。量子科技、网络安全、抗量子密码和稳定币若低开，他仍看机会。",
+        "他说机器人次日视反弹力度决定减仓幅度，AI硬件的短线反弹主要给持有者减亏。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-21 11:22:28",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7709757050272128677",
-      "title": "朱莉我想对你说",
-      "published_at": "2026-11-19T13:54:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7709757050272128677",
+      "id": "7716826372421255823",
+      "title": "12.8复盘总结",
+      "published_at": "2026-12-08T15:07:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7716826372421255823",
       "points": [
-        "这是作者对盘中拉升节奏的看法，不是可验证的主力行为事实。"
+        "作者认为沪指站上五日线，头肩底形态逐渐显现。稳定币拉高后，他计划次日只有低开且性价比足够时再考虑。",
+        "他自述上午布局机器人，若次日跟随指数修复再有获利，准备陆续减仓。他还回顾了消费零售和半导体设备的表现。",
+        "他预计AI硬件次日可能再修复一天，持有者可等待反弹再考虑减仓。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-20 11:17:27",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7709456007101633509",
-      "title": "小张大爱",
-      "published_at": "2026-11-18T18:26:00+08:00",
+      "id": "7716803748042922853",
+      "title": "交易唯有自渡 自己把握吧",
+      "published_at": "2026-12-08T13:39:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7709456007101633509",
+      "url": "https://www.douyin.com/video/7716803748042922853",
       "points": [
-        "该作品无明确交易方法或市场判断。"
+        "作者再次强调机器人每次反弹都是考虑离场的机会，自述当天早上刚买入，计划次日冲高时减仓。",
+        "他说这次只做两三天的短线，目标是赚十个点后离场，也提醒基金持有人未必跟得上节奏。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-20 11:17:27",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7709416002900035560",
-      "title": "多运动维持健康",
-      "published_at": "2026-11-18T15:51:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7709416002900035560",
+      "id": "7716774150446899387",
+      "title": "12.8午评",
+      "published_at": "2026-12-08T11:44:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7716774150446899387",
       "points": [
-        "视频是作者与搭档围绕苹果和角色表演的轻松互动，未提供市场分析。"
+        "作者认为早盘冲高回落、午前再度回流是分歧转一致。重申沪指3574点附近的低吸思路，认为海外链AI硬件主动性一般。",
+        "他自述早盘在群里提示机器人，想博弈一两天的修复。稳定币、网络安全受海外影响走弱，他认为若次日低开可再观察。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-21 11:22:28",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7709334898952139707",
-      "title": "最快看下午 最迟看周五",
-      "published_at": "2026-11-18T10:36:00+08:00",
+      "id": "7716766713120152256",
+      "title": "运气好罢了",
+      "published_at": "2026-12-08T11:16:00+08:00",
       "slot": "盘中",
-      "url": "https://www.douyin.com/video/7709334898952139707",
+      "url": "https://www.douyin.com/video/7716766713120152256",
       "points": [
-        "这是作者给出的条件情景；字幕转写中关键市场描述和具体数字有误识风险。"
+        "作者自述上周五上午退出机器人，今天开盘后在粉丝群提示低吸，博弈超跌修复。",
+        "他把这次交易定位为一两天的短线，利润达到心理预期就准备离场，未指定退出时点。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-11-20 11:17:27",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
+    },
+    {
+      "id": "7716576735047716480",
+      "title": "12.8盘前预测",
+      "published_at": "2026-12-07T22:58:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7716576735047716480",
+      "points": [
+        "作者预计若外围持续偏弱，沪指可能再试3574点平台支撑。上方压力看3620点，下方支撑看3560点。",
+        "他继续关注量子科技、网络安全、抗量子密码和稳定币，认为半导体设备若反弹可能较强，但也担心半导体补跌。",
+        "交换机被列为短期观察方向，海外链AI硬件暂时观望。防守方面，他认为牛奶行情已走到后段，留意消费和百货。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
+    },
+    {
+      "id": "7716482616408951291",
+      "title": "操盘手换同门了吗",
+      "published_at": "2026-12-07T16:53:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7716482616408951291",
+      "points": [
+        "作者将自己给出的3630点压力位、盘前3570点支撑位和盘中3574点平台位，与其口述的当天高低点作比较。",
+        "他自述预测正确率有八九成，认为可借助支撑和压力位做日内交易。视频未提供逐日统计。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
+    },
+    {
+      "id": "7716459308250891898",
+      "title": "技术面马总是真教阿",
+      "published_at": "2026-12-07T15:23:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7716459308250891898",
+      "points": [
+        "作者将回踩3574至3600点解读为构筑头肩底，认为当天整体市场仍偏弱，若盘面转好则需及时调整防守仓位。",
+        "他认为稳定币有可能接替华为昇腾链，交换机仍需看次日强度。半导体虽在午后跟随指数走弱，他仍看好设备和材料后续表现。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
+    },
+    {
+      "id": "7716403627405076863",
+      "title": "12.7午评",
+      "published_at": "2026-12-07T11:47:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7716403627405076863",
+      "points": [
+        "作者称早盘与韩国市场同步走V，临近午盘再度跳水。他自述当天小幅买入后浮亏，认为反弹尚未结束。",
+        "他关注半导体设备与材料、交换机，不打算追已上涨的国产GPU。稳定币若午后未涨停，他准备退出。",
+        "他将机器人反弹视为离场机会，同时提到可少量配置防守板块。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
+    },
+    {
+      "id": "7716150239568534888",
+      "title": "12.7盘前预测",
+      "published_at": "2026-12-06T19:23:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7716150239568534888",
+      "points": [
+        "作者预计次日大概率低开，若低开较深，可能低开高走。若低开较浅，早盘或先回踩。他关注3570至3590点区间和上午量能，上方压力看3630点。",
+        "他继续关注量子科技、网络安全、抗量子密码和稳定币，提醒留意半导体补跌风险。海外链AI硬件要看低开幅度再决定是否做T。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
+    },
+    {
+      "id": "7716067315364263119",
+      "title": "23小时交易对我们的影响",
+      "published_at": "2026-12-06T14:02:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7716067315364263119",
+      "points": [
+        "作者介绍他所说的美股每天交易23小时的安排，推测上周五部分外资已提前撤出，认为后续对A股影响有限。",
+        "他认为延长交易时间有利于流动性，但不会改变公司的质地，强调交易纪律。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     }
   ],
   "schedule_samples": [
     {
-      "id": "7715291189343546213",
-      "title": "12.4午评",
-      "published_at": "2026-12-04T11:50:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7715291189343546213",
-      "points": [
-        "上午撤出机器人。周一若板块未能反包，短期暂时回避。华为链已经获利了结。",
-        "量子科技、网络安全及稳定币题材等分歧。AI硬件短期偏震荡，下午关注韩国市场。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
-    },
-    {
-      "id": "7715092601372440165",
-      "title": "12.4盘前预测",
-      "published_at": "2026-12-03T22:59:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7715092601372440165",
-      "points": [
-        "若外围无明显冲击，主看市场修复。上证先看3645点支撑，上方观察3700点。",
-        "留意量子科技、网络安全和稳定币，看半导体设备材料、机器人及AI硬件的修复。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
-    },
-    {
-      "id": "7714971878419239867",
-      "title": "12.3复盘总结",
-      "published_at": "2026-12-03T15:11:00+08:00",
+      "id": "7717942239033124274",
+      "title": "12.11复盘总结",
+      "published_at": "2026-12-11T15:17:00+08:00",
       "slot": "收盘",
-      "url": "https://www.douyin.com/video/7714971878419239867",
+      "url": "https://www.douyin.com/video/7717942239033124274",
       "points": [
-        "当日下午偏震荡，复盘时观察到上证收盘高于开盘。",
-        "若美股与韩国市场表现较好，预计12月4日可能普涨，留意半导体设备、机器人和AI硬件。"
+        "作者认为前一天冲高回落、当天探底回升，有横盘整理中的“揉搓线”特征。他称上午买入机器人，消费百货中涨停的继续拿，其他的冲高减仓。",
+        "他留意资金是否转向创业板，点名光模块与PCB。作者称当天低吸了半导体设备、科创方向，认为下周仍有机会。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714920848184934395",
-      "title": "12.3午评",
-      "published_at": "2026-12-03T11:53:00+08:00",
+      "id": "7717898173381824335",
+      "title": "12.11午评",
+      "published_at": "2026-12-11T12:26:00+08:00",
       "slot": "午间",
-      "url": "https://www.douyin.com/video/7714920848184934395",
+      "url": "https://www.douyin.com/video/7717898173381824335",
       "points": [
-        "认为午后体验或比早盘好，期待机器人最快午后、较晚次日启动。",
-        "继续观察化工、半导体设备、AI硬件，并留意六氟化物方向的分歧。"
+        "作者称上午加回部分仓位，卖掉交换机后换到机器人，继续持有零售百货。",
+        "他提示关注机器人板块机会，认为半导体设备行情未结束，本月中线仍看好零售百货。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714722521086658489",
-      "title": "12月3日盘前预测",
-      "published_at": "2026-12-02T23:03:00+08:00",
+      "id": "7717877937408104186",
+      "title": "互联网初衷：为粉丝服务",
+      "published_at": "2026-12-11T11:08:00+08:00",
+      "slot": "盘前",
+      "url": "https://www.douyin.com/video/7717877937408104186",
+      "points": [
+        "作者回顾3500点时的买入提醒，称前一天收盘前另发视频提示风险，粉丝群内提醒更早。",
+        "他自述昨天只新开了消费和零售仓位，今天仍然飘红，提醒观众辨别不同博主的观点。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
+    },
+    {
+      "id": "7717689126669580133",
+      "title": "12.11盘前预测",
+      "published_at": "2026-12-10T22:55:00+08:00",
       "slot": "夜间",
-      "url": "https://www.douyin.com/video/7714722521086658489",
+      "url": "https://www.douyin.com/video/7717689126669580133",
       "points": [
-        "若美股不能低开高走，提到A股次日可能低开；上证观察3700点和3640点。",
-        "国产算力以观察为主，留意半导体设备材料、机器人及AI硬件。"
+        "作者预期指数延续震荡，上看3680点压力，下看3620点支撑。若上午冲高，他倾向减仓。",
+        "他观察半导体能否反包，短期仍看好交换机，中线留意零售百货。量子科技、网络安全等题材中，他只关注走强的个股。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714603899403828965",
-      "title": "12.2复盘总结",
-      "published_at": "2026-12-02T15:23:00+08:00",
+      "id": "7717569726571086287",
+      "title": "12.10复盘总结",
+      "published_at": "2026-12-10T15:12:00+08:00",
       "slot": "收盘",
-      "url": "https://www.douyin.com/video/7714603899403828965",
+      "url": "https://www.douyin.com/video/7717569726571086287",
       "points": [
-        "结合美股晚盘变化，提出次日可能低开再逐步拉起的情景。",
-        "观察机器人回踩后的修复、国产半导体与AI硬件。"
+        "作者认为指数在12月4日大阴线上沿遇阻，次日上午可能再试突破，预计消化抛压可能需要一至两周。",
+        "他继续留意零售百货，愿再等一天观察交换机。稳定币内部已分化，半导体和AI硬件冲高时他倾向减仓。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714547660028312421",
-      "title": "12.2午评",
-      "published_at": "2026-12-02T11:44:00+08:00",
+      "id": "7717514873287398143",
+      "title": "12.10午评",
+      "published_at": "2026-12-10T11:39:00+08:00",
       "slot": "午间",
-      "url": "https://www.douyin.com/video/7714547660028312421",
+      "url": "https://www.douyin.com/video/7717514873287398143",
       "points": [
-        "偏看科技短期反弹，指向光模块、光芯片、半导体设备与材料。",
-        "机器人仍偏弱修复，观察国产算力能否由分歧转为一致。"
+        "作者给出两种午后情景。若资金回流、收出光头阳线，次日仍有预期。若冲高后持续回落，他倾向适当减仓，次日看调整。",
+        "他回顾了上午半导体设备和零售百货的强势表现，认为普涨后需观察午后能否延续。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714349636253538176",
-      "title": "12.2盘前预测",
-      "published_at": "2026-12-01T22:56:00+08:00",
+      "id": "7717320076072514213",
+      "title": "12.10盘前预测",
+      "published_at": "2026-12-09T23:03:00+08:00",
       "slot": "夜间",
-      "url": "https://www.douyin.com/video/7714349636253538176",
+      "url": "https://www.douyin.com/video/7717320076072514213",
       "points": [
-        "主看修复，条件是外围表现配合。上证观察3700点压力和3630点支撑。",
-        "预计国产算力前排可能走分歧，关注半导体设备和材料，另提示化工方向。"
+        "作者预计量子科技、网络安全等新题材次日可能回调，倾向减仓。他短期仍看好半导体设备和交换机，预计AI硬件可能小幅反弹。",
+        "零售百货若低开，他会考虑分批布局。指数上方压力看3690点，下方支撑看3620点，关注美联储点阵图和市场成交量。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-04 14:34:50",
-      "observed_at": "2026-12-04T14:27:10+08:00"
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     },
     {
-      "id": "7714176790377909346",
-      "title": "12.1午评",
-      "published_at": "2026-12-01T11:45:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7714176790377909346",
+      "id": "7717199348438196453",
+      "title": "12.9复盘总结",
+      "published_at": "2026-12-09T15:14:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7717199348438196453",
       "points": [
-        "作者称上午行情主要在震荡消化获利盘；表示把前一日减仓的机器人仓位接回一部分，因为早盘跌幅较大。",
-        "作者认为科技板块前期上涨较多、短线需要回调；称机器人较弱、华为链前排较强而后排走弱。具体“后排”后的语句含糊。",
-        "作者建议轻仓者观察机会、重仓者先观望，并称反弹阶段可关注小票、留意风格切换；均为作者观点。"
+        "作者认为资金在提前博弈美联储议息结果，预计次日网络安全、量子科技等题材会分化，交换机板块中涨幅落后的个股有补涨机会。",
+        "他称已趁机器人冲高离场，对板块内低位股补涨的性价比存疑。次日若消费零售低开，他会留意机会。"
       ],
       "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-02 11:23:42",
-      "observed_at": null
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
+    },
+    {
+      "id": "7717145011138171579",
+      "title": "12.9午评",
+      "published_at": "2026-12-09T11:44:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7717145011138171579",
+      "points": [
+        "作者称上午市场震荡、缩量明显，自己已趁机器人冲高离场，等美联储议息结果落地后再看市场能否反弹。",
+        "他短期看好半导体设备和国产链，认为交换机相对抗跌，网络安全、量子科技板块内已有分化。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-12 15:57:42",
+      "observed_at": "2026-12-12T15:51:20+08:00"
     }
   ]
 }

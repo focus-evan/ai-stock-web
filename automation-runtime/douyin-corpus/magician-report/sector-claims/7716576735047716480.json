@@ -1,0 +1,63 @@
+{
+  "work_id": "7716576735047716480",
+  "recorded_at": "2026-12-12T15:57:51.683881+08:00",
+  "transcript_sha256": "1dfefe08e0939e168cfe9de9d62be9d35a75e940e2f7d7ff07453922841395e8",
+  "judgments": [
+    {
+      "id": "7716576735047716480:quantum",
+      "kind": "watch",
+      "statement": "继续观察量子科技和抗量子密码",
+      "anchor": "持续关注量子科技、网络安全方向",
+      "reason": "",
+      "board": "quantum"
+    },
+    {
+      "id": "7716576735047716480:cybersecurity",
+      "kind": "watch",
+      "statement": "继续关注网络安全",
+      "anchor": "网络安全方向，包括延伸出来的抗量子密码",
+      "reason": "",
+      "board": "cybersecurity"
+    },
+    {
+      "id": "7716576735047716480:stablecoin",
+      "kind": "watch",
+      "statement": "认为稳定币可能成为接替华为昇腾链的新题材",
+      "anchor": "稳定币可能会成为下一个替代华为昇腾链的这种题材",
+      "reason": "",
+      "topic": "稳定币"
+    },
+    {
+      "id": "7716576735047716480:semi-equipment",
+      "kind": "watch",
+      "statement": "若有反弹，更看好半导体设备的弹性",
+      "anchor": "如果有反弹，半导体设备还是比较猛的方向",
+      "reason": "反弹是前提，也提到板块补跌风险。",
+      "board": "semi-equipment"
+    },
+    {
+      "id": "7716576735047716480:switch",
+      "kind": "watch",
+      "statement": "交换机出现异动，短期留意",
+      "anchor": "交换机，这个板块今天有异动，短期可以关注一下",
+      "reason": "",
+      "topic": "交换机"
+    },
+    {
+      "id": "7716576735047716480:ai",
+      "kind": "watch",
+      "statement": "海外链AI硬件短期先观望",
+      "anchor": "AI硬件，海外链，短期先观望",
+      "reason": "",
+      "topic": "AI硬件"
+    },
+    {
+      "id": "7716576735047716480:retail",
+      "kind": "watch",
+      "statement": "防守方向留意十二月的消费、百货行情",
+      "anchor": "大消费作为防守板块，每年十二月份一般都会有异动行情",
+      "reason": "",
+      "topic": "消费、百货"
+    }
+  ]
+}
