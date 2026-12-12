@@ -40,7 +40,8 @@ export function useHome(enabled = true) {
 			setRadarDone(false);
 		}
 		async function load() {
-			if (busy || document.hidden || closed) return;
+			if (busy || document.hidden || closed)
+				return;
 			const tag = ++version;
 			const valid = () => !closed && version === tag;
 			busy = true;
@@ -49,16 +50,27 @@ export function useHome(enabled = true) {
 			controller = new AbortController();
 			const { signal } = controller;
 			// This is a public, same-origin ledger. Never send a token or render the report as markup.
-			fetch(radarBase + "forecast_log.jsonl", { credentials: "omit", cache: "no-store", redirect: "error", signal })
-				.then(res => res.ok ? res.text() : Promise.reject())
-				.then(lines => { if (valid()) setRadar(parseRadar(lines, beijingTime(new Date(Date.now() + offset.current)).slice(0, 10))); })
-				.catch(() => { if (valid()) setRadar(null); })
-				.finally(() => { if (valid()) setRadarDone(true); });
+			fetch(`${radarBase}forecast_log.jsonl`, { credentials: "omit", cache: "no-store", redirect: "error", signal })
+				.then(res => res.ok ? res.text() : Promise.reject(new Error("情绪雷达读取失败")))
+				.then((lines) => {
+					if (valid())
+						setRadar(parseRadar(lines, beijingTime(new Date(Date.now() + offset.current)).slice(0, 10)));
+				})
+				.catch(() => {
+					if (valid())
+						setRadar(null);
+				})
+				.finally(() => {
+					if (valid())
+						setRadarDone(true);
+				});
 			try {
 				const [response, summary] = await Promise.all([fetchUnwindPlans(1, { ignoreLoading: true }), fetchWildmanHoldings(signal, true)]);
-				if (!valid()) return;
+				if (!valid())
+					return;
 				const data = response.data;
-				if (response.status !== "success" || !data || !("archived" in data) || !Array.isArray(data.archived)) throw Error();
+				if (response.status !== "success" || !data || !("archived" in data) || !Array.isArray(data.archived))
+					throw new Error("持仓与解套账本数据不完整");
 				const checked = reconcile({ items: data.items, total: data.total, archived: data.archived }, summary);
 				const server = timestamp(checked.active[0]?.execution?.server_time)?.getTime();
 				offset.current = server ? server - Date.now() : 0;
@@ -76,13 +88,24 @@ export function useHome(enabled = true) {
 				}
 			}
 			finally {
-				if (valid()) { setLoading(false); busy = false; }
+				if (valid()) {
+					setLoading(false);
+					busy = false;
+				}
 			}
 		}
-		function onVisible() { reset(); void load(); }
+		function onVisible() {
+			reset();
+			void load();
+		}
 		void load();
-		const poll = window.setInterval(() => { void load(); }, 60000);
-		const ticker = window.setInterval(() => { if (!document.hidden) setClock(Date.now() + offset.current); }, 1000);
+		const poll = window.setInterval(() => {
+			void load();
+		}, 60000);
+		const ticker = window.setInterval(() => {
+			if (!document.hidden)
+				setClock(Date.now() + offset.current);
+		}, 1000);
 		document.addEventListener("visibilitychange", onVisible);
 		return () => {
 			closed = true;
@@ -92,5 +115,5 @@ export function useHome(enabled = true) {
 			document.removeEventListener("visibilitychange", onVisible);
 		};
 	}, [enabled, refresh]);
-	return { now: new Date(clock), book, read, loading, radar, radarDone, error, refresh: () => trigger(n => n + 1) };
+	return { now: new Date(clock), book, read, loading, radar, radarDone, error, revision: refresh, refresh: () => trigger(n => n + 1) };
 }

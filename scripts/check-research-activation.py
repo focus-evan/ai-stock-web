@@ -66,6 +66,62 @@ class ActivationTests(unittest.TestCase):
         self.assertTrue(self.web.is_symlink())
         self.assertEqual(result['collections'], 1)
 
+    def add_legacy_holdings(self):
+        private = self.web / module.HOLDINGS_PATH
+        private.mkdir()
+        (private / 'latest.json').write_text('private')
+        (private / 'latest.html').write_text('history')
+        self.catalog['collections'].append({'id': module.HOLDINGS})
+        self.catalog['entries'].append({'id': module.HOLDINGS + '/latest.html',
+                                        'href': module.HOLDINGS_PATH + '/latest.html'})
+        self.catalog['attachments'].append({'collection': module.HOLDINGS, 'href': module.HOLDINGS_PATH + '/latest.json'})
+        self.catalog['entries'].append({'id': 'index.html', 'href': 'content/index.html',
+                                        'searchText': '当前持仓利多利空晨报 其他专题'})
+        (self.web / 'content/index.html').write_text(
+            '<a href="automation-2-holdings/latest.html">old</a>'
+            '<table><tr><td><a href="automation-2-holdings/latest.html">old</a></td></tr></table>'
+            '<a href="report.html">keep</a>')
+        (self.web / 'catalog.json').write_text(json.dumps(self.catalog))
+        (self.web / '.sync-manifest.json').write_text(json.dumps({
+            'files': ['report.html', module.HOLDINGS + '/latest.html'],
+            'sourceHashes': {module.HOLDINGS + '/latest.html': 'old'}}))
+        module.write_catalog_overview(self.web, self.catalog)
+
+    def test_retirement_is_dry_runnable_private_and_idempotent(self):
+        previous = Path(self.publish('initial')['release'])
+        self.add_legacy_holdings()
+        old = module.file_hashes(previous)
+        preview = module.retire_holdings(self.root, self.web)
+        self.assertEqual(preview['removed'], {'entries': 1, 'attachments': 1, 'collections': 1})
+        self.assertEqual(module.file_hashes(previous), old)
+        self.assertFalse((self.root / 'private-holdings').exists())
+        probes = []
+        result = module.retire_holdings(self.root, self.web, revision='abcdef0', probe=probes.append)
+        self.assertEqual(probes, [module.digest((self.web / 'catalog.json').read_bytes())])
+        self.assertEqual(module.file_hashes(previous), old)
+        self.assertFalse((self.web / module.HOLDINGS_PATH).exists())
+        for name in ('catalog.json', 'catalog-overview.json', '.sync-manifest.json', 'content/index.html'):
+            self.assertNotIn(module.HOLDINGS, (self.web / name).read_text())
+        self.assertIn('keep', (self.web / 'content/index.html').read_text())
+        self.assertEqual(json.loads((self.web / 'catalog.json').read_bytes())['entries'][1]['searchText'], '其他专题')
+        archive = Path(result['retirement']['archive'])
+        self.assertEqual((archive / 'latest.html').read_text(), 'history')
+        self.assertEqual(archive.parent, self.root / 'private-holdings')
+        self.assertEqual(archive.parent.stat().st_mode & 0o077, 0)
+        self.assertEqual(module.retire_holdings(self.root, self.web, revision='abcdef0')['status'], 'unchanged')
+
+    def test_old_publisher_cannot_restore_holdings_or_drop_other_collections(self):
+        self.add_legacy_holdings()
+        result = self.publish('legacy')
+        self.assertEqual(result['collections'], 1)
+        self.assertEqual((self.web / 'content/report.html').read_text(), 'legacy')
+        self.assertFalse((self.web / module.HOLDINGS_PATH).exists())
+        self.assertEqual(module.status(self.web)['collections'], ['test'])
+        self.catalog['collections'] = [{'id': module.HOLDINGS}]
+        with self.assertRaisesRegex(ValueError, 'Collection loss'):
+            self.publish('invalid')
+        self.assertEqual((self.web / 'content/report.html').read_text(), 'legacy')
+
     def test_overview_is_derived_from_the_same_release_and_preserved_on_rollback(self):
         first = Path(self.publish('one')['release'])
         first_bytes = (first / 'catalog-overview.json').read_bytes()

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defaultSource, syncLibrary } from "./sync-research-library.mjs";
+import { publicCatalog } from "../public/research-library/_ui/catalog.js";
 
 export async function prepareLibrary() {
 	const source = defaultSource();
@@ -13,7 +14,7 @@ export async function prepareLibrary() {
 	const library = fileURLToPath(new URL("../public/research-library/", import.meta.url));
 	const catalogPath = path.join(library, "catalog.json");
 	if (!fs.existsSync(catalogPath)) throw new Error("Research content is missing. Run pnpm research:sync on the source machine first.");
-	const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+	const catalog = publicCatalog(JSON.parse(fs.readFileSync(catalogPath, "utf8")));
 	if (!catalog.entries?.length) throw new Error("Research catalog is empty.");
 	for (const entry of [...catalog.entries, ...catalog.attachments]) {
 		const relative = decodeURIComponent(entry.href);

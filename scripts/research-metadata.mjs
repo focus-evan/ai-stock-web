@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const policies = {
-	"automation-2-holdings": { days: "weekdays", times: ["06:00"] },
 	"a-share-macro-radar": { days: "weekdays", times: ["06:00"] },
 	"global-tech-radar": { days: "daily", times: ["06:00", "12:00"] },
 	"theme-ignition-v231": { days: "daily", times: ["07:00"] },

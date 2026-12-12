@@ -5,6 +5,7 @@ import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { syncLibrary } from "./sync-research-library.mjs";
+import { retiredCollection, retiredPath } from "../public/research-library/_ui/catalog.js";
 
 const project = fileURLToPath(new URL("../", import.meta.url));
 const library = path.join(project, "public/research-library");
@@ -22,6 +23,7 @@ function run(command, args, options = {}) {
 function filesUnder(root, prefix = "") {
 	return fs.readdirSync(path.join(root, prefix), { withFileTypes: true }).flatMap(item => {
 		const relative = prefix ? `${prefix}/${item.name}` : item.name;
+		if (retiredPath(relative) || relative === "catalog-overview.json") return [];
 		if (item.isSymbolicLink()) throw new Error(`Unexpected publish symlink: ${relative}`);
 		return item.isDirectory() ? filesUnder(root, relative) : [relative];
 	});
@@ -47,9 +49,9 @@ try {
 		const all = Object.fromEntries(filesUnder(library).map(relative => [relative, hash(fs.readFileSync(path.join(library, relative)))]));
 		const baseline = JSON.parse(run("ssh", [...sshOptions, target, `python3 ${remote}/activate-research-library.py status`]));
 		const names = new Set(catalog.collections.map(item => item.id));
-		if (baseline.collections.some(id => !names.has(id))) throw new Error("Publish would omit a live collection; merge its source first.");
+		if (baseline.collections.some(id => id !== retiredCollection && !names.has(id))) throw new Error("Publish would omit a live collection; merge its source first.");
 		const changed = Object.keys(all).filter(name => all[name] !== baseline.files[name]);
-		if (!changed.length) {
+		if (!changed.length && !baseline.collections.includes(retiredCollection) && !Object.keys(baseline.files).some(retiredPath)) {
 			console.log(JSON.stringify({ status: "unchanged", fingerprint: catalog.fingerprint }));
 		} else {
 			const id = randomUUID();
@@ -67,7 +69,7 @@ try {
 			run("scp", [...sshOptions, bundle, `${target}:${remote}/incoming/${id}.tar.gz`]);
 			const result = JSON.parse(run("ssh", [...sshOptions, target, `python3 ${remote}/activate-research-library.py activate ${remote}/incoming/${id}.tar.gz`]));
 			const response = await fetch(`http://121.196.147.222:3667/research-library/catalog.json?verify=${id}`, { cache: "no-store", signal: AbortSignal.timeout(20000) });
-			if (!response.ok || hash(Buffer.from(await response.arrayBuffer())) !== all["catalog.json"]) throw new Error("Public catalog verification failed; inspect last-publish.json before retrying.");
+			if (!response.ok || hash(Buffer.from(await response.arrayBuffer())) !== (result.catalogSha256 || all["catalog.json"])) throw new Error("Public catalog verification failed; inspect last-publish.json before retrying.");
 			fs.writeFileSync(path.join(state, "last-publish.json"), JSON.stringify({ ...result, verifiedAt: new Date().toISOString() }, null, 2));
 			console.log(JSON.stringify(result));
 			// Only this run's transport files; release snapshots live on the server.

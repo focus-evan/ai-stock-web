@@ -5,6 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { findReportDate, publishedPath, resolveLocalLink, shouldInclude, syncLibrary } from "./sync-research-library.mjs";
 import { filterItems, matches, safeHref } from "../public/research-library/_ui/catalog.js";
+import { copyPublicSnapshot } from "./public-research-snapshot.mjs";
 
 test("local report URLs keep subdirectories, Unicode, queries and fragments", () => {
 	const files = new Set(["index.html", "skill-list/中文/index.html", "radar/data.json"]);
@@ -24,6 +25,58 @@ test("local report URLs keep subdirectories, Unicode, queries and fragments", ()
 test("publish documents and assets without browser profiles, credentials or generators", () => {
 	for (const file of ["theme/archive/report.html", "data/rows.csv", "资料/说明.pdf", "data/sample.json", "assets/site.js"]) assert.equal(shouldInclude(file), true);
 	for (const file of [".edge-headless/Default/Preferences", "folder/.env", "_tools/generate.py", "report.py", "server.log", "__pycache__/x.pyc", "_tmp_source.pdf"]) assert.equal(shouldInclude(file), false);
+});
+
+test("retired holdings stay private through a build, fresh sync and cross-source merge", async (t) => {
+	const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "research-visibility-"));
+	t.after(() => fs.rmSync(temporary, { recursive: true, force: true }));
+	const source = path.join(temporary, "source");
+	const assets = path.join(temporary, "public");
+	const destination = path.join(assets, "research-library");
+	const build = path.join(temporary, "build");
+	const id = "automation-2-holdings";
+	for (const file of [id + "/latest.html", id + "/archive/old.html", id + "/latest.json", id + "/evidence.csv"]) {
+		assert.equal(shouldInclude(file), false);
+	}
+	const portal = '<a href="automation-2-holdings/latest.html"><h3>当前持仓利多利空晨报</h3></a><a href="other.html">保留</a>';
+	const output = (base, file, body) => {
+		fs.mkdirSync(path.dirname(path.join(base, file)), { recursive: true });
+		fs.writeFileSync(path.join(base, file), body);
+	};
+	output(source, "index.html", portal);
+	output(source, id + "/latest.html", "private");
+	output(source, "other.html", "<title>公开</title>");
+	const reportFile = path.join(temporary, "report.json");
+	await syncLibrary({ source, destination, reportFile });
+	assert.equal(fs.existsSync(path.join(destination, "content", id)), false);
+	const catalog = JSON.parse(fs.readFileSync(path.join(destination, "catalog.json")));
+	const manifest = JSON.parse(fs.readFileSync(path.join(destination, ".sync-manifest.json")));
+	catalog.collections.push({ id, pageCount: 1, attachmentCount: 1 });
+	for (const [list, name] of [["entries", "latest.html"], ["attachments", "latest.json"]]) {
+		const file = id + "/" + name;
+		catalog[list].push({ id: file, collection: id, href: "content/" + file, title: "私密" });
+		manifest.files.push(file);
+		manifest.sourceHashes[file] = "private";
+		output(destination, "content/" + file, "private");
+	}
+	output(destination, "catalog.json", JSON.stringify(catalog));
+	output(destination, ".sync-manifest.json", JSON.stringify(manifest));
+	output(destination, "content/index.html", portal);
+	output(assets, "icon.svg", "<svg/>");
+	copyPublicSnapshot(assets, build);
+	const snapshot = path.join(build, "research-library");
+	assert.ok(fs.existsSync(path.join(build, "icon.svg")));
+	assert.equal(fs.existsSync(path.join(snapshot, "content", id)), false);
+	fs.unlinkSync(path.join(source, "other.html"));
+	await syncLibrary({ source, destination, reportFile, merge: true });
+	for (const dir of [snapshot, destination]) {
+		for (const file of ["catalog.json", ".sync-manifest.json", "content/index.html"])
+			assert.doesNotMatch(fs.readFileSync(path.join(dir, file), "utf8"), /automation-2-holdings|当前持仓利多利空晨报/);
+		assert.match(fs.readFileSync(path.join(dir, "content/index.html"), "utf8"), /保留/);
+		assert.ok(fs.existsSync(path.join(dir, "content/other.html")));
+	}
+	assert.equal(fs.readFileSync(path.join(destination, "content", id, "latest.json"), "utf8"), "private");
+	assert.equal(fs.readFileSync(path.join(source, id, "latest.html"), "utf8"), "private");
 });
 
 test("report dates prefer report titles over filenames or import times", () => {

@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 
+import path from "node:path";
 import { cleanupSVG, isEmptyColor, parseColors, runSVGO, SVG } from "@iconify/tools";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -10,9 +11,11 @@ import Icons from "unplugin-icons/vite";
 import { defineConfig } from "vite";
 import { checker } from "vite-plugin-checker";
 import { vitePluginFakeServer } from "vite-plugin-fake-server";
-import svgrPlugin from "vite-plugin-svgr";
 
+import svgrPlugin from "vite-plugin-svgr";
 import { author, dependencies, devDependencies, license, name, version } from "./package.json";
+import { retiredPath } from "./public/research-library/_ui/catalog.js";
+import { copyPublicSnapshot, filteredAsset } from "./scripts/public-research-snapshot.mjs";
 
 const __APP_INFO__ = {
 	pkg: { dependencies, devDependencies, name, version, license, author },
@@ -24,6 +27,36 @@ export default defineConfig({
 
 	base: "/",
 	plugins: [
+		{
+			name: "public-research-snapshot",
+			// Release packaging supplies its own allowlist and disables publicDir.
+			apply: config => config.publicDir !== false && config.build?.copyPublicDir !== false,
+			config: () => ({ build: { copyPublicDir: false } }),
+			configureServer(server) {
+				const root = path.join(server.config.publicDir, "research-library");
+				server.middlewares.use("/research-library", (req, res, next) => {
+					let relative;
+					try {
+						relative = decodeURIComponent((req.url || "").split("?")[0]).replace(/^\/+/, "");
+					}
+					catch { return next(); }
+					if (retiredPath(relative) || relative.includes("..") || relative.includes("\\")) {
+						res.statusCode = 404;
+						res.end();
+						return;
+					}
+					const body = filteredAsset(root, relative);
+					if (body == null)
+						return next();
+					res.setHeader("Content-Type", relative.endsWith(".json") ? "application/json" : "text/html; charset=utf-8");
+					res.end(body);
+				});
+			},
+			writeBundle(options) {
+				if (options.dir)
+					copyPublicSnapshot(path.resolve("public"), path.resolve(options.dir));
+			},
+		},
 		tailwindcss(),
 		react(),
 		vitePluginFakeServer({

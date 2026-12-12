@@ -29,13 +29,26 @@ corepack pnpm research:sync --source "D:/another-report-root"
 
 每日自动化统一写 `D:\Evan\html`。报告、JSON、归档验证完成后运行 `node scripts/publish-research-library.mjs`；该命令合并保留所有来源，验证正文与链接，只上传变化的静态文件，切换内容发布指针并核验公网。无需重建或重启前端、后端。`--check` 仅同步并验证本地文件。当前 Windows 运行目录为 `D:\Evan\Codes\.codex-release-worktrees\ai-stock-web-20260919-research-publish`；该目录也是自动化使用的持久发布工作区，不要作为临时目录清理。
 
-五个在用报告任务在报告成功生成后执行发布收尾；每30分钟的心跳检查用于漏跑补偿。无变化不上传、不通知；失败保留上一版并报告错误。财报公告追踪保持用户要求的暂停状态。机器及 Codex 需在线才能运行本地生成与补偿，网页过期提示独立按北京时间计算。
+在用报告任务在报告成功生成后执行发布收尾。每 30 分钟的心跳检查用于漏跑补偿。无变化时不上传、不通知。失败时保留上一版并报告错误。财报公告追踪保持用户要求的暂停状态。机器及 Codex 需在线才能运行本地生成与补偿，网页过期提示独立按北京时间计算。
 
 生产内容目录 `/var/www/html/financial-data-platform-main/research-library` 指向 `/data/research-library-publisher/current`。哈希不匹配、来源并发变化、漏掉线上专题或线上探测失败时，发布中止或回滚。锁文件防止并发发布。后续整站 `deploy-main.sh` 会保留此独立内容指针。首次安装只上传 `scripts/activate-research-library.py` 到专用发布目录，SSH 使用现有密钥。
 
 每次线上探测通过并写入发布记录后，发布器保留当前版和最近 5 个可回滚版本。直接上一版优先保留，其余名额优先选目录内容不同的较新版本。目录内容不同的版本不足时，用最近的完整版本补足。清理前逐版检查目录引用的页面、附件及已有同步清单。`last-publish.json` 的 `retention.rollbacks` 记录保留的回滚点。若清理失败，已发布的内容继续服务，记录中的 `retention.warning` 给出原因，下次成功发布时重试。
 
 报告日期优先读取对应 `latest.json` 的生成时间，行情日期单独显示；历史页不会套用今天的日期。每日模块显示当前、等待新一期或暂停状态；周末不误报工作日晨报过期，节假日请结合报告说明。页面每分钟检查是否有新一期并提示刷新，不在阅读时强制跳转。
+
+## 持仓晨报归档
+
+个人首页负责展示持仓隔夜变化。旧专题 `automation-2-holdings` 的原始历史继续留在本地，公开构建、目录、搜索、资料附件和服务器增量发布均排除该专题。仓库内仍含历史快照，请勿直接托管整个 `public/` 目录。
+
+首次升级独立发布器或恢复早期快照后，在发布器目录执行预演。核对只涉及持仓晨报、相关导航和索引，再用已推送的发布器提交号切换版本。
+
+```sh
+python3 activate-research-library.py retire-holdings --dry-run
+python3 activate-research-library.py retire-holdings --revision "$PUBLISHER_COMMIT"
+```
+
+命令沿用发布锁、并发版本检查、上线探测和失败回滚。原始文件另存至发布器目录下的 `private-holdings/<校验值>/`，逐文件校验后保留，独立于滚动回滚版本。旧发布客户端提交的持仓晨报会被服务器过滤。新版客户端按服务器返回的 `catalogSha256` 核验实际公开目录。
 
 ## 文件与边界
 

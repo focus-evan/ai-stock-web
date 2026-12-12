@@ -68,6 +68,25 @@ test("search and report deep links go straight to the full catalog", async (t) =
 	assert.equal(select('[data-view="reports"]').getAttribute("aria-selected"), "true");
 });
 
+test("retired holdings cannot surface through stale overview, search or attachments", async (t) => {
+	const id = "automation-2-holdings";
+	const collections = [...full.collections, { id, title: "持仓晨报", pageCount: 1, attachmentCount: 1 }];
+	const legacy = { ...full, collections, entries: [...full.entries, { id: id + "/latest.html", title: "持仓晨报", collection: id }],
+		attachments: [...full.attachments, { id: id + "/latest.json", title: "持仓晨报", collection: id }] };
+	const { select } = page(t, "", file => ok(file === "catalog-overview.json"
+		? { ...overview, reportCount: 2, attachmentCount: 2, collections } : legacy));
+	await startLibrary();
+	assert.doesNotMatch(select("#results").textContent, /持仓晨报/);
+	assert.doesNotMatch(select("#library-stats").textContent, /2/);
+	select('[data-view="reports"]').click();
+	await wait(0);
+	assert.match(select("#results").textContent, /报告标题/);
+	assert.doesNotMatch(select("#results").textContent, /持仓晨报/);
+	select('[data-view="attachments"]').click();
+	assert.match(select("#results").textContent, /附件标题/);
+	assert.doesNotMatch(select("#results").textContent, /持仓晨报/);
+});
+
 test("a legacy release without an overview loads the full catalog and revalidates it conditionally", async (t) => {
 	const { calls, select, poll } = page(t, "", (file, options) => {
 		if (file === "catalog-overview.json") return new Response(null, { status: 404 });

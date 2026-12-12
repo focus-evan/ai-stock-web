@@ -86,7 +86,10 @@ jobs:
 
       - name: Deploy main frontend
         run: |
+          # Research has its own publisher and release pointer. Never replace it with a build snapshot.
+          ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} 'test -s /var/www/html/financial-data-platform-main/research-library/catalog.json'
           rsync -avz --delete \
+            --exclude='/research-library' \
             -e "ssh" \
             build/ \
             ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:/var/www/html/financial-data-platform-main/

@@ -1,6 +1,36 @@
 import { reportStatus } from "./freshness.js?v=20260919";
 
 const PAGE_SIZE = 24;
+export const retiredCollection = "automation-2-holdings";
+export function retiredPath(path) {
+	if (!path)
+		return false;
+	try {
+		path = decodeURIComponent(path);
+	}
+	catch { /* Plain filenames may contain %. */ }
+	return path.replaceAll("\\", "/").split(/[/?#]/).some(part => part.toLowerCase() === retiredCollection);
+}
+export const retiredItem = item => retiredPath(item.collection) || retiredPath(item.id) || retiredPath(item.href);
+// Old snapshots and cached overviews can outlive a deployment. Filter both
+// representations before rendering any counts, search results or attachment URLs.
+export function publicCatalog(data) {
+	const privateGroups = data.collections.filter(retiredItem);
+	data.collections = data.collections.filter(item => !retiredItem(item));
+	for (const [list, total, field] of [["entries", "reportCount", "pageCount"], ["attachments", "attachmentCount", "attachmentCount"]]) {
+		if (data[list])
+			data[list] = data[list].filter(item => !retiredItem(item));
+		if (Number.isInteger(data[total]))
+			data[total] = data[list]?.length ?? Math.max(0, data[total] - privateGroups.reduce((sum, group) => sum + (group[field] || 0), 0));
+	}
+	for (const item of data.entries || []) {
+		for (const key of ["searchText", "description"]) {
+			if (item[key]?.includes("当前持仓利多利空晨报"))
+				item[key] = item[key].replace(/当前持仓利多利空晨报\s*(?:根据持仓扫描早间利多、利空、风险级别和重点关注个股。)?\s*/g, "");
+		}
+	}
+	return data;
+}
 const html = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&#39;");
 export const safeHref = value => typeof value === "string" && value.startsWith("content/") && !/\.\.|[<>"'\\]|%2e|%2f|%5c/i.test(value) ? value : "#";
 export const matches = (entry, query) => query.toLowerCase().trim().split(/\s+/).filter(Boolean).every(word => `${entry.title} ${entry.description || ""} ${entry.searchText || ""} ${entry.id}`.toLowerCase().includes(word));
@@ -52,7 +82,7 @@ export async function startLibrary() {
 		if (!Array.isArray(data.collections) || !Array.isArray(data.categories) || (file === overviewFile ? !hasCounts : !hasLists))
 			throw new Error("invalid catalog");
 		validators.set(file, next);
-		return data;
+		return publicCatalog(data);
 	}
 	async function readOverview(revalidate = false) {
 		if (probeFile === overviewFile) {

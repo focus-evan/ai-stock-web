@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { load } from "cheerio";
-import { defaultSource } from "./sync-research-library.mjs";
+import { defaultSource, removeRetiredLinks } from "./sync-research-library.mjs";
 
 const root = fileURLToPath(new URL("../public/research-library/", import.meta.url));
 const contentRoot = path.join(root, "content");
@@ -31,6 +31,7 @@ for (const entry of catalog.entries) {
 	}
 	if (fs.existsSync(path.join(source, entry.id))) {
 		const original = load(fs.readFileSync(path.join(source, entry.id), "utf8"));
+		removeRetiredLinks(original);
 		document(".rl-reader-toolbar, .rl-report-freshness").remove();
 		const text = document("body").text().replace(/\s+/g, " ").trim();
 		const originalText = original("body").text().replace(/\s+/g, " ").trim();

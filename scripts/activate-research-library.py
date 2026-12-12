@@ -13,6 +13,7 @@ import re
 import shutil
 import sys
 import tarfile
+import tempfile
 import urllib.parse
 import urllib.request
 import uuid
@@ -21,6 +22,8 @@ ROOT = Path('/data/research-library-publisher')
 WEB = Path('/var/www/html/financial-data-platform-main/research-library')
 RELEASE_ID = re.compile(r'[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}')
 ROLLBACK_LIMIT = 5
+HOLDINGS = 'automation-2-holdings'
+HOLDINGS_PATH = 'content/' + HOLDINGS
 
 
 def digest(data):
@@ -50,7 +53,7 @@ def fingerprint(files):
 
 def status(web=WEB):
     files = file_hashes(web.resolve(strict=True))
-    catalog = json.loads((web / 'catalog.json').read_text())
+    catalog = json.loads((web / 'catalog.json').read_bytes())
     return {'base': fingerprint(files), 'files': files,
             'collections': [g['id'] for g in catalog['collections']],
             'fingerprint': catalog['fingerprint']}
@@ -63,7 +66,7 @@ def replace_link(link, target):
 
 
 def validate_catalog(directory, previous, files=None):
-    catalog = json.loads((directory / 'catalog.json').read_text())
+    catalog = json.loads((directory / 'catalog.json').read_bytes())
     if not set(previous).issubset({g['id'] for g in catalog['collections']}):
         raise ValueError('Collection loss')
     for entry in catalog['entries'] + catalog['attachments']:
@@ -221,6 +224,111 @@ def write_catalog_overview(directory, catalog):
         path.chmod(0o644)
 
 
+def holdings_path(name):
+    parts = urllib.parse.unquote(name or '').replace('\\', '/').strip('/').lower().split('/')
+    return parts[0] == HOLDINGS or parts[:2] == ['content', HOLDINGS]
+
+
+def private_entry(item):
+    return any(holdings_path(item.get(k)) for k in ('id', 'collection', 'href'))
+
+
+def public_portal(data):
+    # The source portal and historical copies contain both a card and a table row.
+    # Work on matched bytes only; don't reserialize unrelated sections of reports.
+    def keep(match):
+        block = match.group()
+        return b'' if re.search(rb'''href\s*=\s*["'][^"']*\bautomation-2-holdings/''', block, re.I) else block
+    for tag in (b'tr', b'a'):
+        data = re.sub(b'<' + tag + rb'\b[^>]*>.*?</' + tag + rb'\s*>', keep, data, flags=re.S | re.I)
+    return data
+
+
+def retirement_plan(directory):
+    """Return replacements without writing into a source snapshot or its hardlinks."""
+    catalog = json.loads((directory / 'catalog.json').read_bytes())
+    changes = {}
+    counts = {}
+    for key in ('collections', 'entries', 'attachments'):
+        before = catalog[key]
+        catalog[key] = [entry for entry in before if not private_entry(entry)]
+        counts[key] = len(before) - len(catalog[key])
+    edited = any(counts.values())
+    private = directory / HOLDINGS_PATH
+    archived = file_hashes(private) if private.is_dir() else {}
+    removed_bytes = sum((private / name).stat().st_size for name in archived)
+    manifest_path = directory / '.sync-manifest.json'
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_bytes())
+        files = [f for f in manifest['files'] if not holdings_path(f)]
+        hashes = {k: v for k, v in manifest.get('sourceHashes', {}).items() if not holdings_path(k)}
+        if files != manifest['files'] or hashes != manifest.get('sourceHashes', {}):
+            manifest.update(files=files, sourceHashes=hashes)
+            changes['.sync-manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=2).encode() + b'\n'
+    portals = {'content/index.html'}
+    for entry in catalog['entries']:
+        href = urllib.parse.unquote(entry['href'])
+        if re.search(r'/portal[-_]before\.html?$', href, re.I) or '当前持仓利多利空晨报' in entry.get('searchText', ''):
+            portals.add(href)
+            for key in ('searchText', 'description'):
+                if key in entry:
+                    cleaned = re.sub(r'当前持仓利多利空晨报\s*(?:根据持仓扫描早间利多、利空、风险级别和重点关注个股。)?\s*', '', entry[key])
+                    edited |= cleaned != entry[key]
+                    entry[key] = cleaned
+    # Historical mirrors might still be present but absent from the current catalog.
+    portals.update(p.relative_to(directory).as_posix() for p in (directory / 'content').rglob('portal?before.html'))
+    delta = -removed_bytes if any(counts.values()) else 0
+    for name in portals:
+        target = directory / safe_relative(name)
+        if not name.startswith('content/') or not target.is_file():
+            continue
+        original = target.read_bytes()
+        cleaned = public_portal(original)
+        if original != cleaned:
+            changes[name] = cleaned
+            delta += len(cleaned) - len(original)
+    if edited or changes:
+        if 'totalBytes' in catalog:
+            catalog['totalBytes'] = max(0, catalog['totalBytes'] + delta)
+        catalog['fingerprint'] = digest(('retire-holdings:' + catalog['fingerprint']).encode())
+        catalog['syncedAt'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        changes['catalog.json'] = json.dumps(catalog, ensure_ascii=False, separators=(',', ':')).encode() + b'\n'
+    summary_path = directory / 'catalog-overview.json'
+    stale = summary_path.exists() and any(private_entry(x) for x in json.loads(summary_path.read_bytes())['collections'])
+    info = {'removed': counts, 'privateFiles': len(archived), 'privateBytes': removed_bytes,
+            'changed': sorted(changes), 'updateOverview': bool(stale or changes)}
+    return changes, info
+
+
+def preserve_holdings(root, previous, baseline):
+    """Keep the last live copy outside both the served tree and rolling retention."""
+    source = previous / HOLDINGS_PATH
+    if not source.is_dir():
+        return None
+    if source.resolve() != source or root.resolve() != root:
+        raise ValueError('Unexpected private archive source or root')
+    store = root / 'private-holdings'
+    if store.resolve() != store or store.is_relative_to(previous):
+        raise ValueError('Invalid private holdings archive location')
+    store.mkdir(mode=0o700, exist_ok=True)
+    store.chmod(0o700)
+    expected = {name[len(HOLDINGS_PATH) + 1:]: value for name, value in baseline['files'].items()
+                if name.startswith(HOLDINGS_PATH + '/')}
+    destination = store / fingerprint(expected)
+    if destination.is_symlink():
+        raise ValueError('Invalid private holdings archive')
+    if not destination.exists():
+        with tempfile.TemporaryDirectory(dir=store) as temp:
+            copy = Path(temp) / HOLDINGS
+            shutil.copytree(source, copy)
+            if file_hashes(copy) != expected:
+                raise ValueError('Holdings archive verification failed')
+            copy.rename(destination)
+    elif file_hashes(destination) != expected:
+        raise ValueError('Existing holdings archive does not match')
+    return str(destination)
+
+
 def build_release(archive, members, request, baseline, web, release, staging):
     if release.exists() or release.is_symlink():
         raise FileExistsError(release)
@@ -238,10 +346,24 @@ def build_release(archive, members, request, baseline, web, release, staging):
             destination.chmod(0o644)
         for name, expected in request['files'].items():
             assert digest((staging / name).read_bytes()) == expected, 'Hash mismatch: ' + name
-        catalog = validate_catalog(staging, baseline['collections'])
+        # Older publishers still upload a merged copy of the retired collection.
+        # Validate every supplied byte first, then filter only the staged release.
+        changes, retirement = retirement_plan(staging)
+        for name, data in changes.items():
+            target = staging / name
+            target.unlink()
+            target.write_bytes(data)
+            target.chmod(0o644)
+        private = staging / HOLDINGS_PATH
+        if private.exists():
+            if private.resolve() != private or not private.is_dir():
+                raise ValueError('Invalid staged holdings path')
+            shutil.rmtree(private)
+        catalog = validate_catalog(staging, set(baseline['collections']) - {HOLDINGS})
         write_catalog_overview(staging, catalog)
+        retirement['archive'] = preserve_holdings(release.parent.parent, web.resolve(strict=True), baseline)
         staging.rename(release)
-        return catalog
+        return catalog, retirement
     except Exception:
         shutil.rmtree(staging)
         raise
@@ -276,7 +398,7 @@ def activate(bundle, root=ROOT, web=WEB, probe=probe_catalog):
             release.parent.mkdir(exist_ok=True)
             retired.mkdir(exist_ok=True)
             staging = retired / release_id
-            catalog = build_release(archive, members, request, baseline, web, release, staging)
+            catalog, retirement = build_release(archive, members, request, baseline, web, release, staging)
             current = root / 'current'
             previous_target = os.readlink(current) if current.is_symlink() else None
             bootstrap = None
@@ -289,12 +411,13 @@ def activate(bundle, root=ROOT, web=WEB, probe=probe_catalog):
                     replace_link(web, current)
                 elif web.resolve() != current.resolve():
                     replace_link(web, current)
-                probe(request['files']['catalog.json'])
+                served_digest = digest((release / 'catalog.json').read_bytes())
+                probe(served_digest)
                 result = {'status': 'published', 'release': str(release),
                           'rollback': str(bootstrap or previous_target), 'revision': request['revision'],
                           'fingerprint': catalog['fingerprint'], 'collections': len(catalog['collections']),
                           'pages': len(catalog['entries']), 'changedFiles': len(members) - 1,
-                          'retention': {'pending': True}}
+                          'retirement': retirement, 'catalogSha256': served_digest, 'retention': {'pending': True}}
                 if history is not None:
                     result['retention']['rollbacks'] = history
                 write_record(record, result)
@@ -325,13 +448,41 @@ def activate(bundle, root=ROOT, web=WEB, probe=probe_catalog):
             return result
 
 
+def retire_holdings(root=ROOT, web=WEB, *, revision=None, probe=probe_catalog):
+    previous = (root / 'current').resolve(strict=True)
+    if previous != web.resolve(strict=True) or previous.parent != root / 'releases':
+        raise ValueError('Expected the managed current library')
+    baseline = status(web)
+    _, info = retirement_plan(previous)
+    if not revision:
+        return {'status': 'dry-run', 'source': str(previous), **info}
+    if not re.fullmatch(r'[a-f0-9]{7,64}', revision):
+        raise ValueError('Use the published script commit as --revision')
+    if not info['updateOverview'] and not (previous / HOLDINGS_PATH).exists():
+        return {'status': 'unchanged', **info}
+    # No replacement payload. Reuse normal activation locking, baseline comparison,
+    # validation, atomic swap, probe, retention and rollback.
+    request = {'base': baseline['base'], 'revision': revision, 'files': {'catalog.json': baseline['files']['catalog.json']}}
+    with tempfile.TemporaryDirectory(dir=root) as temp:
+        request_file = Path(temp) / '_publish-request.json'
+        request_file.write_text(json.dumps(request))
+        bundle = Path(temp) / 'retire.tar.gz'
+        with tarfile.open(bundle, 'w:gz') as archive:
+            archive.add(request_file, arcname=request_file.name)
+        return activate(bundle, root, web, probe)
+
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['status']:
         print(json.dumps(status(), separators=(',', ':')))
+    elif sys.argv[1:] == ['retire-holdings', '--dry-run']:
+        print(json.dumps(retire_holdings()))
+    elif len(sys.argv) == 4 and sys.argv[1:3] == ['retire-holdings', '--revision']:
+        print(json.dumps(retire_holdings(revision=sys.argv[3])))
     elif len(sys.argv) == 3 and sys.argv[1] == 'activate':
         bundle = Path(sys.argv[2]).resolve(strict=True)
         assert bundle.parent == ROOT / 'incoming', 'Bundle must be in dedicated incoming directory'
         print(json.dumps(activate(bundle)))
         bundle.unlink()  # Only the successfully consumed transport bundle, never a release.
     else:
-        raise SystemExit('Usage: activate-research-library.py status | activate <bundle>')
+        raise SystemExit('Usage: activate-research-library.py status | activate <bundle> | retire-holdings (--dry-run | --revision <commit>)')

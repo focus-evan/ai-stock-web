@@ -1,0 +1,29 @@
+.ph-home .ph-news{margin-bottom:var(--ph-gap);border-top:3px solid var(--ph-red)}
+.ph-news button{border:1px solid var(--sa-border);background:var(--sa-bg);color:var(--sa-accent);padding:5px 12px;min-height:34px;border-radius:8px;font-size:14px;cursor:pointer}
+.ph-news button:disabled{color:var(--sa-muted);cursor:progress}
+.ph-news button:enabled:hover{border-color:var(--sa-accent)}
+.ph-news .ph-news-meta,.ph-news details>p{margin:5px 0 0;font-size:14px;color:var(--sa-muted)}
+.ph-news .ph-news-gap{font-size:14px;padding:8px 12px;margin-top:10px;border-left:3px solid var(--sa-warning);background:var(--sa-soft)}
+.ph-news .ph-news-quiet{font-weight:600;margin-top:8px}
+.ph-news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:12px;margin:14px 0}
+.ph-news-grid article{display:flex;flex-direction:column;gap:8px;min-width:0;padding:15px 17px;border:1px solid var(--sa-border);border-radius:12px}
+.ph-news-grid h3{font-size:16px;line-height:1.55}
+.ph-news-label,.ph-news article footer{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.ph-news-label b{font-size:17px}
+.ph-news-label span,.ph-news-label time{background:var(--sa-soft);padding:2px 8px;border-radius:5px;color:var(--sa-muted);font-size:13px}
+.ph-news article footer{margin-top:auto;padding-top:6px;justify-content:space-between}
+.ph-news-check b{display:inline-block;color:var(--sa-accent);margin-right:7px;font-size:14px}
+.ph-news-calendar{padding:14px 0 9px}
+.ph-news-calendar h3{margin-bottom:6px}
+.ph-news-calendar a{display:grid;grid-template-columns:52px minmax(13em,auto) 1fr;align-items:baseline;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--sa-border)}
+.ph-news-calendar a:last-child{border-bottom:none}
+.ph-news-calendar b{color:var(--sa-text)}
+.ph-news-calendar time{font-weight:600;font-variant-numeric:tabular-nums}
+.ph-news details{border-top:1px solid var(--sa-border);margin-top:10px;padding-top:10px}
+.ph-news summary{font-size:15px;cursor:pointer;font-weight:600}
+.ph-news .ph-news-method summary{font-weight:400;color:var(--sa-muted);font-size:14px}
+@media(max-width:680px){
+ .ph-news-grid article{padding:13px}
+ .ph-news-calendar a{grid-template-columns:48px 1fr}
+ .ph-news-calendar span{grid-column:2}
+}

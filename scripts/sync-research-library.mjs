@@ -5,6 +5,7 @@ import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { load } from "cheerio";
 import { reportMetadata } from "./research-metadata.mjs";
+import { publicCatalog, retiredPath } from "../public/research-library/_ui/catalog.js";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const categories = [
@@ -31,7 +32,6 @@ const collections = {
 	"theme-ignition-v231": ["热门叙事 · V2.3.1", "radar", "盘前叙事、点火扩散、核心受益标的与后续校准。"],
 	"global-tech-radar": ["全球科技与流动性", "radar", "全球大厂资本开支、科技催化与流动性变化。"],
 	"quarterly-disclosure-monitor": ["财报与公告追踪", "radar", "定期报告、业绩预告和官方披露的持续核验。"],
-	"automation-2-holdings": ["持仓晨报", "research", "持仓公司的利多、利空与风险跟踪。"],
 	"stock-reports": ["个股深度报告", "research", "V2.3.1、S40、估值比较与公司深度研究。"],
 	"v231-holdings-20260627": ["V2.3.1 持仓体检", "research", "分项报告、框架逻辑与组合诊断。"],
 	"ai-hardware-materials-beneficiaries": ["AI硬件材料地图", "research", "PCB、MLCC、先进封装、半导体与关键材料。"],
@@ -73,7 +73,7 @@ export const publishedPath = (relative) => {
 
 export function shouldInclude(relativePath) {
 	const parts = slash(relativePath).split("/");
-	return !parts.some(part => part.startsWith(".") || excludedDirs.has(part))
+	return !retiredPath(relativePath) && !parts.some(part => part.startsWith(".") || excludedDirs.has(part))
 		&& !/^(?:_tmp|tmp_|debug_|main-index-preview)/i.test(parts.at(-1))
 		&& (extensions.has(path.extname(relativePath).toLowerCase()) || isManualAttachment(slash(relativePath)));
 }
@@ -83,11 +83,26 @@ function walk(root, prefix = "") {
 		const relative = slash(path.join(prefix, item.name));
 		if (item.isSymbolicLink()) return [];
 		if (item.isDirectory()) {
-			if (item.name.startsWith(".") || excludedDirs.has(item.name)) return [];
+			if (item.name.startsWith(".") || excludedDirs.has(item.name) || retiredPath(relative)) return [];
 			return walk(root, relative);
 		}
 		return item.isFile() ? [relative] : [];
 	});
+}
+
+export function removeRetiredLinks($) {
+	for (const node of $("a[href]").toArray()) {
+		const link = $(node);
+		if (!retiredPath(link.attr("href"))) continue;
+		const row = link.closest("tr");
+		if (row.length && row.find("a").length === 1) row.remove();
+		else link.remove();
+	}
+}
+
+export function publicManifest(previous) {
+	return { ...previous, files: previous.files.filter(name => !retiredPath(name)),
+		sourceHashes: Object.fromEntries(Object.entries(previous.sourceHashes || {}).filter(([name]) => !retiredPath(name))) };
 }
 
 export function resolveLocalLink(value, from, files, sourceRoot = "D:/Evan/html") {
@@ -145,9 +160,10 @@ export async function syncLibrary({ merge = false, source = defaultSource(), des
 	if (destination === source || destination.startsWith(`${source}${path.sep}`) || source.startsWith(`${destination}${path.sep}`)) throw new Error("Source and destination must not overlap.");
 	const contentRoot = path.join(destination, "content");
 	const previousCatalogFile = path.join(destination, "catalog.json");
-	const previousCatalog = fs.existsSync(previousCatalogFile) ? JSON.parse(fs.readFileSync(previousCatalogFile, "utf8")) : {};
+	const previousCatalog = fs.existsSync(previousCatalogFile) ? publicCatalog(JSON.parse(fs.readFileSync(previousCatalogFile, "utf8"))) : {};
 	const previousFile = path.join(destination, ".sync-manifest.json");
-	const previous = fs.existsSync(previousFile) ? JSON.parse(fs.readFileSync(previousFile, "utf8")) : { files: [], sourceHashes: {} };
+	// Forget retired entries before computing removals. Local history is never deleted.
+	const previous = fs.existsSync(previousFile) ? publicManifest(JSON.parse(fs.readFileSync(previousFile, "utf8"))) : { files: [], sourceHashes: {} };
 	const versionOf = filename => fs.existsSync(path.join(destination, filename)) ? hash(fs.readFileSync(path.join(destination, filename))).slice(0, 12) : "1";
 	const readerCssVersion = versionOf("_ui/reader.css");
 	const readerJsVersion = versionOf("_ui/reader.js");
@@ -171,6 +187,7 @@ export async function syncLibrary({ merge = false, source = defaultSource(), des
 			const details = collections[group] || [group === "overview" ? "原始总入口" : group, "engineering", "专题报告与相关资料。"];
 			if (/\.html?$/i.test(relative)) {
 				const $ = load(input.toString("utf8").replace(/^\uFEFF/, ""));
+				removeRetiredLinks($);
 				const title = compact($("title").first().text() || $("h1").first().text() || path.basename(relative));
 				const text = compact($("h1, h2, h3, p, time, .meta, .subtitle").map((_, node) => $(node).text()).get().join(" "));
 				const description = compact($('meta[name="description"]').attr("content") || $("header p, .hero p, main > p, p").first().text() || details[2]).slice(0, 180);
