@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fetchUnwindPlans } from "#src/api/strategy";
 import { fetchWildmanHoldings } from "#src/api/wildman";
 import PersonalHome from "#src/pages/personal-home";
+import { brokerSummary } from "#src/pages/personal-home/broker";
+import type { Checked } from "#src/pages/personal-home/model";
 
 vi.mock("#src/store/user", () => ({ useUserStore: (fn: (x: object) => unknown) => fn({ id: "demo", roles: [] }) }));
 vi.mock("#src/api/strategy", () => ({ fetchUnwindPlans: vi.fn() }));
@@ -27,6 +29,27 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.resetAllMocks(); vi.unstubAllGlobals(); });
 describe("个人首页", () => {
+	it("券商合计按账户折算一次，变更股数、缺失账户和隐藏时不展示", async () => {
+		const active = items.map((item, i) => ({
+			...item,
+			latest_analysis: { ...item.latest_analysis, tracking_state: { broker_snapshot: {
+				v: 1, recorded: "2026-12-12", code: item.stock_code, shares: item.current_shares, cost: 20,
+				price: 11, pnl: -9 * item.current_shares, rate: -45,
+				account: i < 2 ? 1 : 2, accounts: 2, count: i < 2 ? 2 : 1, marketCny: i < 2 ? 9020 : 1100, pnlCny: i < 2 ? -7381 : -900,
+			} } },
+		}));
+		const book = { active, archived: [], issues: [] } as unknown as Checked;
+		expect(brokerSummary(book)).toMatchObject({ market: 10120, pnl: -8281, cost: 18401 });
+		expect(brokerSummary({ ...book, active: book.active.slice(0, 2) })).toBeNull();
+		expect(brokerSummary({ ...book, active: book.active.slice(1) })).toBeNull();
+		expect(brokerSummary({ ...book, active: [{ ...book.active[0], current_shares: 900 }, ...book.active.slice(1)] })).toBeNull();
+		vi.mocked(fetchUnwindPlans).mockResolvedValue({ ...plan, data: { ...plan.data, items: active } } as unknown as Awaited<ReturnType<typeof fetchUnwindPlans>>);
+		open();
+		expect(await screen.findByText("-8,281.00")).toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: /隐\s*藏/ }));
+		expect(screen.queryByText("-8,281.00")).toBeNull();
+	});
+
 	it("按登录数据加载、标示旧报告、折算且不合并模拟损益", async () => {
 		const { container } = open();
 		await screen.findByText(/A\/H 合并/);

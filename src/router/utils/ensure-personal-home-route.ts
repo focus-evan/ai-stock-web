@@ -5,6 +5,11 @@ import { addRouteIdByPath } from "./add-route-id-by-path";
 const analysis = "/short-term-strategy/stock-analysis";
 const personal = "/personal-home";
 
+/** Only use the final, permission-filtered routes. /home remains an explicit workspace. */
+export function defaultHome(flatRoutes: Record<string, AppRouteRecordRaw>) {
+	return flatRoutes[personal] ? personal : import.meta.env.VITE_BASE_HOME_PATH;
+}
+
 /** A wildcard or an external link is not an entitlement to the portfolio view. */
 function branchFor(routes: AppRouteRecordRaw[], path: string) {
 	const matches = matchRoutes(routes, path) ?? [];

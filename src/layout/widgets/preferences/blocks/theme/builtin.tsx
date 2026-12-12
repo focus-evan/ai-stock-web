@@ -20,7 +20,7 @@ export function BuiltinTheme() {
 
 	const builtinThemePresets = [
 		{
-			label: t("preferences.theme.builtin.red"),
+			label: <>{t("preferences.theme.builtin.red")} ({t("preferences.theme.builtin.title")})</>,
 			value: "red",
 			color: BRAND_PRIMARY,
 		},
@@ -60,17 +60,7 @@ export function BuiltinTheme() {
 			color: "#13c2c2",
 		},
 		{
-			label: (
-				<>
-					<span>{t("preferences.theme.builtin.blue")}</span>
-					<br className="zh-CN:hidden" />
-					<span>
-						(
-						{t("preferences.theme.builtin.title")}
-						)
-					</span>
-				</>
-			),
+			label: t("preferences.theme.builtin.blue"),
 			value: "blue",
 			color: "#1677ff",
 		},

@@ -237,13 +237,13 @@ export interface PreferencesState
 	/**
 	 * @zh 主题色
 	 * @en Theme color
-	 * @default "#1677ff" - blue
+	 * @default "#bf2036" - red
 	 */
 	themeColorPrimary: string
 	/**
 	 * @zh 内置主题
 	 * @en Builtin theme
-	 * @default "blue"
+	 * @default "red"
 	 */
 	builtinTheme: BuiltinThemeType
 	/* ================== Theme ================== */

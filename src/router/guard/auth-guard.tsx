@@ -11,7 +11,7 @@ import personalHomeRoutes from "#src/router/routes/modules/personal-home";
 import researchCenterRoutes from "#src/router/routes/modules/research-center";
 import { ensureInstitutionalResearchRoute } from "#src/router/utils/ensure-institutional-research-route";
 import { ensureMarketIntelligenceRoute } from "#src/router/utils/ensure-market-intelligence-route";
-import { ensurePersonalHomeRoute } from "#src/router/utils/ensure-personal-home-route";
+import { defaultHome, ensurePersonalHomeRoute } from "#src/router/utils/ensure-personal-home-route";
 import { ensureResearchCenterRoute } from "#src/router/utils/ensure-research-center-route";
 import { generateRoutesFromBackend } from "#src/router/utils/generate-routes-from-backend";
 import { generateRoutesByFrontend } from "#src/router/utils/generate-routes-from-frontend";
@@ -19,6 +19,7 @@ import { useAccessStore } from "#src/store/access";
 import { useAuthStore } from "#src/store/auth";
 import { usePreferencesStore } from "#src/store/preferences";
 import { useUserStore } from "#src/store/user";
+import { afterLogin, rememberRoute } from "#src/utils/remember-route";
 
 import { useEffect } from "react";
 import { matchRoutes, Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
@@ -44,12 +45,12 @@ export function AuthGuard({ children }: AuthGuardProps) {
 	const navigate = useNavigate();
 	const [searchParams] = useSearchParams();
 	const currentRoute = useCurrentRoute();
-	const { pathname, search } = useLocation();
+	const { pathname, search, hash } = useLocation();
 	const isLogin = useAuthStore(state => Boolean(state.token));
 	const isAuthorized = useUserStore(state => Boolean(state.id));
 	const getUserInfo = useUserStore(state => state.getUserInfo);
 	const userRoles = useUserStore(state => state.roles);
-	const { setAccessStore, isAccessChecked, routeList } = useAccessStore();
+	const { setAccessStore, isAccessChecked, routeList, flatRouteList } = useAccessStore();
 	const { enableBackendAccess } = usePreferencesStore(state => state);
 
 	const isPathInNoLoginWhiteList = noLoginWhiteList.includes(pathname);
@@ -147,7 +148,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 					// 清除过期 token + 用户信息 + 权限信息
 					useAuthStore.getState().reset();
 					hideLoading();
-					return navigate(loginPath, { replace: true });
+					return navigate(loginPath + rememberRoute(pathname + search + hash), { replace: true });
 				}
 
 				/**
@@ -172,7 +173,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 				 * 2. The dynamic route is not added to the route, so the address bar is still /system/user but the matched route is the fallback (path = "*") route
 				 * 3. After adding the dynamic route, use replace to replace the current route and trigger the program to match /system/user again
 				 */
-				navigate(`${pathname}${search}`, {
+				navigate(pathname + search + hash, {
 					replace: true,
 					/**
 					 * @zh 保证替换路由前不会显示 404 页面（登录页面，网速切换为 3G 会闪烁显示 404 页面）
@@ -222,8 +223,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 		hideLoading();
 		// 未登录且目标页不是登录页，则跳转到登录页
 		if (pathname !== loginPath) {
-			// pathname 长度大于 1，则携带当前路径跳转登录页，否则直接跳转登录页
-			const redirectPath = pathname.length > 1 ? `${loginPath}?redirect=${pathname}${search}` : loginPath;
+			const redirectPath = loginPath + rememberRoute(pathname + search + hash);
 			return (
 				<Navigate
 					to={redirectPath}
@@ -255,21 +255,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 		/**
 		 * @example login?redirect=/system/user
 		 */
-		const redirectPath = searchParams.get("redirect");
-		if (redirectPath?.length && redirectPath !== pathname) {
-			return (
-				<Navigate
-					to={redirectPath}
-					replace
-				/>
-			);
-		}
-		return (
-			<Navigate
-				to={import.meta.env.VITE_BASE_HOME_PATH}
-				replace
-			/>
-		);
+		return <Navigate to={afterLogin(searchParams.get("redirect"))} replace />;
 	}
 
 	/**
@@ -300,12 +286,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 	 * @en pathname returns the path relative to import.meta.env.BASE_URL, so here is the root route "/" relative to BASE_URL
 	 */
 	if (pathname === "/") {
-		return (
-			<Navigate
-				to={import.meta.env.VITE_BASE_HOME_PATH}
-				replace
-			/>
-		);
+		return <Navigate to={defaultHome(flatRouteList)} replace />;
 	}
 
 	/* --------------- End ------------------ */
@@ -381,7 +362,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
  * 4. 任选一个非 home 页面，使用开发者工具清除 localStorage，刷新页面之后进行登录
  * 5. 已登录情况下，输入 login 路由
  * 6. 已登录情况下，输入非 login 路由
- * 7. 已登录情况下，输入 http://localhost:3333 跳转到 /home 路由，用户接口发送一次
- * 8. 已登录情况下，输入 http://localhost:3333/ 跳转到 /home 路由，用户接口发送一次
+ * 7. 已登录且有个股分析权限时，根地址跳转到 /personal-home，用户接口发送一次
+ * 8. 已登录且无个人首页权限时，根地址仍进入系统首页
  * 9. 已登录情况下，输入 http://localhost:3333/home 跳转到 /home 路由，用户接口发送一次
  */

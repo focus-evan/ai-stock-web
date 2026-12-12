@@ -9,6 +9,7 @@ import { Alert, Button, Empty, Skeleton, theme } from "antd";
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { Link, useNavigate } from "react-router";
+import { brokerSummary } from "./broker";
 import { converted, market, prioritized, radarBase } from "./model";
 import { resFor, studyDisclaimer } from "./research";
 import { useHome } from "./useHome";
@@ -40,6 +41,36 @@ function Balance({ group }: { group: Totals }) {
 	</article>;
 }
 
+function BrokerSnapshot({ book }: { book: Checked }) {
+	const snap = brokerSummary(book);
+	if (!snap) return null;
+	return <section className="ph-box ph-broker" aria-label="券商持仓快照">
+		<div className="ph-between">
+			<h3>券商持仓快照 <span>· 人民币</span></h3>
+			<small>{snap.recorded} 整理 · {book.active.length} 只在持</small>
+		</div>
+		<div className="ph-numbers">
+			<div><small>持仓盈亏</small><b className={tone(snap.pnl)}>{signed(snap.pnl)}</b></div>
+			<div><small>持仓收益率</small><b className={tone(snap.pnl)}>{signed(snap.rate)}%</b></div>
+			<div><small>持仓市值</small><b>{cash(snap.market)}</b></div>
+			<div><small>持仓成本 · 反推</small><b>{cash(snap.cost)}</b></div>
+		</div>
+		<details>
+			<summary>查看分账户成本和盈亏</summary>
+			{snap.accounts.map(group => <article key={group.account}>
+				<h3>账户 {group.account} <span>· {group.count} 只 · 盈亏 {signed(group.pnlCny)} 元</span></h3>
+				{group.rows.map(row => <div key={row.code} className="ph-between">
+					<div><strong>{row.name}</strong> · {row.shares} 股
+						<small>成本 {cash(row.cost, 3)} · 截图价 {cash(row.price, 3)}</small></div>
+					<div className={tone(row.pnl)}>{signed(row.pnl)} {row.code.length === 5 ? "港元" : "元"}<small>{signed(row.rate)}%</small></div>
+				</div>)}
+			</article>)}
+			<p>按截图可见持仓和券商盈亏核算，港股采用账户人民币汇总。持仓成本为市值减持仓盈亏。未计现金或历史清仓，不与下方登记损益相加。</p>
+		</details>
+		<small>固定对账数据 · 下方为系统最新行情估值</small>
+	</section>;
+}
+
 function Balances({ book }: { book: Checked }) {
 	const a = market(book, "CNY");
 	const h = market(book, "HKD");
@@ -48,6 +79,7 @@ function Balances({ book }: { book: Checked }) {
 	const both = a.total > 0 && h.total > 0;
 	const canCombine = converted(a, h, 1).amount != null;
 	return <>
+		<BrokerSnapshot book={book} />
 		<div className="ph-grid">
 			{(a.total + a.archived > 0) && <Balance group={a} />}
 			{(h.total + h.archived > 0) && <Balance group={h} />}
@@ -199,7 +231,7 @@ function Dashboard({ shared }: { shared: boolean }) {
 		"--sa-bg": token.colorBgContainer, "--sa-border": token.colorBorderSecondary,
 		"--sa-canvas": token.colorBgLayout, "--sa-soft": token.colorFillAlter,
 		"--sa-muted": token.colorTextSecondary, "--sa-text": token.colorText,
-		"--sa-accent": token.colorPrimary, "--sa-danger": token.colorError,
+		"--sa-accent": token.colorLink, "--sa-danger": token.colorError, "--sa-warning": token.colorWarning,
 		"--ph-up": token.colorErrorText, "--ph-down": token.colorSuccessText,
 	} as CSSProperties;
 	const cards = book ? prioritized(book,now) : [];

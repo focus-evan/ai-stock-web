@@ -13,7 +13,6 @@ import {
 } from "antd";
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router";
 
 import { FormModeContext } from "../form-mode-context";
 
@@ -27,8 +26,6 @@ export function PasswordLogin() {
 	const [passwordLoginForm] = Form.useForm();
 	const { t } = useTranslation();
 	const [messageLoadingApi, contextLoadingHolder] = message.useMessage();
-	const [searchParams] = useSearchParams();
-	const navigate = useNavigate();
 	const login = useAuthStore(state => state.login);
 	const { setFormMode } = useContext(FormModeContext);
 
@@ -39,13 +36,7 @@ export function PasswordLogin() {
 		login(values).then(() => {
 			messageLoadingApi?.destroy();
 			window.$message?.success(t("authority.loginSuccess"));
-			const redirect = searchParams.get("redirect");
-			if (redirect) {
-				navigate(`/${redirect.slice(1)}`);
-			}
-			else {
-				navigate(import.meta.env.VITE_BASE_HOME_PATH);
-			}
+			// AuthGuard owns navigation for all login methods, including deep links.
 		}).finally(() => {
 			messageLoadingApi?.destroy();
 			// Prevent multiple requests from being made by clicking the login button

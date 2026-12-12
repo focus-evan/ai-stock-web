@@ -1,7 +1,8 @@
 import type { AppRouteRecordRaw } from "#src/router/types";
 import personalHome from "#src/router/routes/modules/personal-home";
 import { addRouteIdByPath } from "#src/router/utils/add-route-id-by-path";
-import { ensurePersonalHomeRoute } from "#src/router/utils/ensure-personal-home-route";
+import { defaultHome, ensurePersonalHomeRoute } from "#src/router/utils/ensure-personal-home-route";
+import { afterLogin, rememberRoute } from "#src/utils/remember-route";
 import { flattenRoutes } from "#src/router/utils/flatten-routes";
 import { generateMenuItemsFromRoutes } from "#src/router/utils/generate-menu-items-from-routes";
 import { generateRoutesByFrontend } from "#src/router/utils/generate-routes-from-frontend";
@@ -17,6 +18,22 @@ const analysis: AppRouteRecordRaw = { path: source, handle: { title: "个股分�
 const resolve = (routes: AppRouteRecordRaw[], roles: string[] = []) => ensurePersonalHomeRoute(routes, personalHome, roles);
 
 describe("个人首页访问与菜单", () => {
+	it("selects a landing page only after filtering routes", () => {
+		expect(defaultHome(flattenRoutes(resolve([home, analysis])))).toBe(entry);
+		expect(defaultHome(flattenRoutes(resolve([home])))).toBe("/home");
+		expect(defaultHome(flattenRoutes(resolve([home, { ...analysis, handle: { title: '分析', roles: ['staff'] } }])))).toBe("/home");
+	});
+
+	it("returns to the root by default and honors explicit local links after login", () => {
+		for (const target of [null, "", "/", "/login", "/login?redirect=/home", "//example.com", "/\\example.com", "https://example.com"])
+			expect(afterLogin(target)).toBe("/");
+		for (const path of [entry, "/home", source + "?tab=t-daily&symbol=a%2Bb#plan"]) {
+			const params = new URLSearchParams(rememberRoute(path));
+			expect(afterLogin(params.get("redirect"))).toBe(path);
+		}
+		expect(rememberRoute("/")).toBe("");
+	});
+
 	it("keeps the original home and adds one uncached index page for an authorized backend menu", () => {
 		const routes = resolve([home, {
 			path: "/short-term-strategy",

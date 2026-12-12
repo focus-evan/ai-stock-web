@@ -29,7 +29,7 @@ export const DEFAULT_PREFERENCES = {
 	colorBlindMode: false,
 	colorGrayMode: false,
 	themeRadius: BRAND_RADIUS,
-	builtinTheme: "blue",
+	builtinTheme: "red",
 	themeColorPrimary: BRAND_PRIMARY,
 
 	/* ================== Animation ================== */
@@ -72,14 +72,17 @@ export const DEFAULT_PREFERENCES = {
 } satisfies PreferencesState;
 
 /** Upgrade the visual defaults once without losing language, tabs or layout choices. */
-export function migrateBrandPreferences(persisted: unknown) {
+export function migrateBrandPreferences(persisted: unknown, version = 0) {
 	const previous = persisted && typeof persisted === "object" ? persisted as Partial<PreferencesState> : {};
-	const hasCustomAccent = previous.themeColorPrimary && !["#cf233e", "#1677ff"].includes(previous.themeColorPrimary);
+	const accent = previous.themeColorPrimary?.toLowerCase();
+	// Version 2 used #2563eb by default. #1677ff is an explicit Blue preset in that version.
+	const legacyDefault = !accent || accent === "#2563eb" || (version < 2 && ["#cf233e", "#1677ff"].includes(accent));
+	const hasCustomAccent = (previous.builtinTheme === "custom" && !!accent) || !legacyDefault;
 	return {
 		...previous,
-		builtinTheme: hasCustomAccent ? previous.builtinTheme ?? "custom" : "blue" as const,
-		themeColorPrimary: hasCustomAccent ? previous.themeColorPrimary : BRAND_PRIMARY,
-		themeRadius: previous.themeRadius === 6 || previous.themeRadius == null ? BRAND_RADIUS : previous.themeRadius,
+		builtinTheme: hasCustomAccent ? previous.builtinTheme ?? "custom" : "red" as const,
+		themeColorPrimary: hasCustomAccent ? previous.themeColorPrimary! : BRAND_PRIMARY,
+		themeRadius: (version < 2 && previous.themeRadius === 6) || previous.themeRadius == null ? BRAND_RADIUS : previous.themeRadius,
 		sidebarTheme: previous.sidebarTheme ?? "dark" as const,
 	};
 }
@@ -156,7 +159,7 @@ export const usePreferencesStore = create<
 		}),
 		{
 			name: getAppNamespace("preferences"),
-			version: 2,
+			version: 3,
 			migrate: migrateBrandPreferences,
 		},
 	),
