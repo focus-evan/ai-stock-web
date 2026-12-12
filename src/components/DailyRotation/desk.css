@@ -1,0 +1,94 @@
+.t-desk{--td-key:#08776b;max-width:1300px;margin:auto;font-size:15px;line-height:1.65;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.t-desk *{box-sizing:border-box}
+.t-desk h1,.t-desk h2,.t-desk h3,.t-desk p,.t-desk dl,.t-desk dd{margin:0}
+.t-desk h2{font-size:19px;letter-spacing:-.3px;color:var(--sa-text)}
+.t-desk h3{font-size:15px;color:var(--sa-text)}
+.t-desk small,.td-caption,.td-note,.td-item small,.td-trend>div,.td-fields label,.td-facts dt{font-size:13px;color:var(--sa-muted);font-weight:400}
+.t-desk button:not(.ant-btn){font:inherit;cursor:pointer;color:inherit;line-height:1.45;text-align:left}
+.t-desk button:focus-visible,.t-desk summary:focus-visible,.td-fields input:focus-visible{outline:2px solid var(--sa-accent);outline-offset:2px}
+.td-line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.td-hero{color:#fff;border-radius:18px;overflow:hidden;padding:24px 26px;background:radial-gradient(circle at 96% 0,#22596800 25%,#19394655 60%),linear-gradient(118deg,#102f46 15%,#0c665e)}
+.td-hero h1{font-size:27px;line-height:1.45;color:white;letter-spacing:.5px}
+.td-hero .ant-btn{background:#ffffff12;color:white;border-color:#ffffff57;border-radius:10px;height:40px}
+.td-day,.td-meta,.td-stats span{font-size:13px;color:#d8f1f1}
+.td-day{display:block;margin-bottom:3px}
+.td-callout{display:flex;align-items:center;gap:10px;margin:16px 0 3px;font-size:18px;font-weight:600}
+.td-callout:before{content:"";width:9px;height:9px;border-radius:50%;background:#a1f1d2;box-shadow:0 0 0 4px #a1f1d222}
+.td-stats{display:flex;gap:40px;border-top:1px solid #ffffff30;padding-top:14px;margin-top:16px}
+.td-stats b{display:block;font-size:23px;letter-spacing:.3px}
+.td-notice{padding:12px 2px;font-size:14px;color:var(--sa-muted)}
+.td-prompt{width:100%;background:var(--sa-soft);border:1px solid var(--sa-accent);border-radius:10px;padding:12px;margin-bottom:10px}
+.td-board{display:grid;grid-template-columns:minmax(290px,34%) minmax(0,1fr);gap:18px;align-items:start}
+.td-panel{min-width:0;background:var(--sa-bg);border:1px solid var(--sa-border);border-radius:16px;padding:21px}
+.td-focus{min-width:0;scroll-margin-top:90px}
+.td-filters{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.t-desk .td-filters button{border:1px solid var(--sa-border);background:transparent;font-size:13px;min-height:35px;border-radius:18px;padding:6px 10px}
+.t-desk .td-filters button[aria-pressed=true]{color:white;background:var(--td-key);border-color:var(--td-key)}
+.td-list{padding:16px}
+.td-item{background:transparent;display:grid;width:100%;align-items:center;grid-template-columns:minmax(0,1fr) auto 12px;gap:8px;padding:12px 8px;border:0;border-top:1px solid var(--sa-border)}
+.td-item[aria-pressed=true]{background:var(--sa-soft);border-radius:10px;box-shadow:inset 3px 0 var(--td-key)}
+.td-item b{font-size:16px}
+.td-item small{display:block;margin-top:3px}
+.td-item>.anticon{font-size:11px;color:var(--sa-muted)}
+.td-tag{font-size:13px;font-weight:600;padding:4px 9px;border-radius:7px;white-space:nowrap;background:var(--sa-soft);color:var(--sa-muted)}
+.td-buy,.td-sell{background:#d7f5e9;color:#086148}
+.td-risk,.td-pending{background:#fff0d5;color:#89400c}
+.td-wait{background:#e5effc;color:#285493}
+.td-verdict,.td-order,.td-plan{margin:15px 0;padding:14px 16px;border-radius:10px;background:var(--sa-soft)}
+.td-verdict b,.td-verdict strong{display:block;margin-bottom:4px}
+.td-verdict strong{font-size:18px}
+.td-lit{border-left:4px solid var(--td-key)}
+.td-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.td-facts dd{font-size:19px;font-weight:650}
+.td-plan .td-facts,.td-basis{margin-top:12px}
+.td-basis{padding:16px 0;border-top:1px solid var(--sa-border);display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
+.td-basis p,.td-method p,.td-fold p{margin-top:4px;color:var(--sa-muted)}
+.td-basis h3:not(:first-child){margin-top:12px}
+.td-trend{min-width:0}
+.td-trend svg{display:block;width:100%;overflow:visible;color:var(--sa-accent)}
+.td-trend>div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.td-trend b{color:var(--sa-text)}
+.td-fold{border-top:1px solid var(--sa-border);margin-top:10px}
+.td-fold summary{cursor:pointer;font-weight:600;padding:12px 0}
+.td-fold ol{padding-left:20px}
+.td-fold li{margin:9px 0}
+.td-fold[open]{padding-bottom:12px}
+.td-fields,.td-study{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:12px 0}
+.td-fields input{display:block;background:var(--sa-bg);color:var(--sa-text);font:inherit;font-size:16px;width:100%;min-height:42px;border:1px solid var(--sa-border);padding:8px;border-radius:7px}
+.td-trade{margin-top:6px;font-size:14px}
+.td-detail>.ant-btn{margin-top:12px;min-height:44px;height:auto;white-space:normal}
+.td-method{margin-top:18px}
+.td-sources{display:grid;gap:12px}
+.td-study div{background:var(--sa-soft);border-radius:10px;padding:12px;display:grid;gap:4px}
+.td-study span{font-size:13px;color:var(--sa-muted)}
+.td-study strong{font-size:16px}
+.td-picker{display:none}
+@media(max-width:1000px){.td-basis{grid-template-columns:1fr}.td-trend{max-width:380px}}
+@media(max-width:820px){
+.td-picker{display:flex;align-items:center;gap:10px;font-weight:600;margin:0 0 12px}
+.td-picker select{min-width:0;flex:1;font-size:16px;font-weight:500;border-radius:9px;padding:8px;height:44px;background:var(--sa-bg);border:1px solid var(--sa-border);color:var(--sa-text)}
+.td-board{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.td-list{padding:14px}
+.td-focus{order:-1}
+.td-hero,.td-panel{border-radius:13px;padding:16px}
+.td-hero h1{font-size:23px}
+.td-stats{gap:10px;display:grid;grid-template-columns:1fr 1fr}
+.td-stats span{font-size:12px}
+.td-stats b{font-size:20px}
+.td-meta{gap:2px 8px}
+.td-item{padding:12px 8px}
+.t-desk .td-filters button{min-height:40px}
+.td-callout{font-size:16px}
+.td-facts dd{font-size:17px}
+.td-plan .td-facts dd{font-size:15px}
+.td-facts{gap:10px}
+.td-fields{grid-template-columns:1fr 1fr}
+.td-hero>.td-line:first-child{flex-wrap:nowrap}
+.td-hero>.td-line:first-child .ant-btn{flex-shrink:0}
+.td-day{font-size:12px}
+.td-notice{font-size:13px}
+}
+@media(max-width:480px){
+.td-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.td-picker select{width:100%}
+}

@@ -1,0 +1,62 @@
+import { useState } from "react";
+import { cash } from "./plan";
+
+function RiskBudget() {
+	const [base, setBase] = useState("");
+	const [now, setNow] = useState("");
+	const [risk, setRisk] = useState("");
+	const diff = Number(base) - Number(now);
+	const limit = Number(risk);
+	const valid = Number(base) > 0 && now.trim() !== "" && Number(now) >= 0 && limit > 0 && [diff, limit].every(Number.isFinite);
+	return <details className="td-fold">
+		<summary>我还能承受多少波动</summary>
+		<p>按券商人民币总净值填写，含现金和港股。剔除出入金，保持同一口径。输入只用于本次计算，离开页面后不保存。</p>
+		<div className="td-fields">
+			<label>起始净值（元）<input inputMode="decimal" type="number" min="0" value={base} onChange={e => setBase(e.target.value)} /></label>
+			<label>当前净值（元）<input inputMode="decimal" type="number" min="0" value={now} onChange={e => setNow(e.target.value)} /></label>
+			<label>亏损预警金额（元）<input inputMode="decimal" type="number" min="0" value={risk} onChange={e => setRisk(e.target.value)} /></label>
+		</div>
+		{valid && <p aria-live="polite">净值变化 {cash(-diff)} 元 · {diff >= limit ? "已达预警，优先检查仓位和流动性。" : "距预警还差 " + cash(limit - diff) + " 元。"}预警无法保证损失上限。</p>}
+	</details>;
+}
+
+export default function Method() {
+	return <section className="td-panel td-method">
+		<h2>做 T 前，先和不动比较</h2>
+		<p>底仓已经占用资金时，只研究先卖旧仓再接回。单边上涨可能卖飞，持续下跌接回后仍有亏损。</p>
+		<RiskBudget />
+		<details className="td-fold">
+			<summary>从开盘到收盘，分四步核对</summary>
+			<ol>
+				<li><b>盘前</b> 核对昨收、复权、公告、仓位和券商可卖数量。没有可卖底仓或当日预案就等待。</li>
+				<li><b>先卖后买</b> 只有冲高后不再抬高、卖价区间有效、风险核验通过才复核。买一是能否卖出的参考。间隔 45 至 180 秒，两次有效报价确认。突破取消线就放弃。</li>
+				<li><b>已卖待接</b> 只用实际净回款，卖一不得超过回补上限。回落后还要连续止跌。跌破暂停线、报价过期或净回款不足就不接。不要强行在收盘前买回。</li>
+				<li><b>收盘</b> 记录成交价、股数和费用。未接回部分用净卖出款减去同股数收盘市值，单独看相对持有的得失。不能把卖出回款当作已赚的差价。</li>
+			</ol>
+			<p>先买后卖的正 T 需要额外现金和可卖旧仓。A 股当日买入部分不能当日卖出。港股的交易单位、费用和币种不同，分开核对。只要交易逻辑已破坏，先评估持有风险。</p>
+		</details>
+		<details className="td-fold">
+			<summary>实测三种反 T 方法 · 未见稳定优势</summary>
+			<p>2026 年 10 月 16 日至 12 月 11 日，四只 A 股的 41 个完整交易日。按新浪 5 分钟行情独立重演，每股每天至多一轮。以原仓不动为零，未接回也按收盘市值计入。</p>
+			<div className="td-study">
+				{[
+					["涨 2% 即卖", "39 / 99", "−34.98"],
+					["再等回落", "36 / 95", "−56.21"],
+					["偏离日内均价", "20 / 51", "−172.33"],
+				].map(([title, rate, bp]) => <div key={title}><b>{title}</b><span>{rate} 接回 / 卖出</span><strong>平均 {bp} 基点</strong></div>)}
+			</div>
+			<p>每笔相对收益按昨收参考价乘滚动股数计算本金，仅对模拟卖出日求平均。100 基点等于 1%。第一种在涨幅触及 2% 后下一根开盘模拟卖出，第二种再等另一根收盘跌破前一根低点。两者都等跌到卖价下方 2% 后再确认反弹。第三种用当日累计成交额除以成交量计算均价，偏离达到 1.5% 后等回落，并过滤强势走势。</p>
+			<p>假设单边佣金万 2.5、最低 5 元，过户费万 0.1，卖出印花税万 5，单边滑点万 5。每次 100 股，科创板样本 200 股。未模拟挂单队列和部分成交。这是固定样本的研究，未用于触发交易。</p>
+		</details>
+		<details className="td-fold">
+			<summary>交易规则与研究来源</summary>
+			<div className="td-sources">
+				<a target="_blank" rel="noopener noreferrer" href="https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml">上交所 · 回转交易限制和申报数量</a>
+				<a target="_blank" rel="noopener noreferrer" href="https://www.szse.cn/marketServices/deal/payFees/index.html">深交所 · 交易费用</a>
+				<a target="_blank" rel="noopener noreferrer" href="https://www.hkex.com.hk/services/rules-and-forms-and-fees/fees/securities-%28hong-kong%29/trading/transaction?sc_lang=en">港交所 · 港股费用</a>
+				<a target="_blank" rel="noopener noreferrer" href="https://www.szse.cn/aboutus/research/secuities/documents/P020180328493900861435.pdf">深交所研究 · T+1 下的典型日内账户</a>
+				<a target="_blank" rel="noopener noreferrer" href="https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/retail-trading-and-return-predictability-in-china/37449FE025B0DA87A92A9BF9D30ED0FF">JFQA · 中国个人交易者与交易成本</a>
+			</div>
+		</details>
+	</section>;
+}

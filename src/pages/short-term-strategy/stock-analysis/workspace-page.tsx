@@ -3,6 +3,7 @@ import type { ColumnsType } from "antd/es/table";
 import type { AnalysisData } from "./presentation";
 import { deleteAnalysisRecord, fetchAnalysisDetail, fetchAnalysisHistory, fetchStockAnalysis, retrySaveStockAnalysis } from "#src/api/strategy";
 import PortfolioAnalysisPanel from "#src/components/PortfolioAnalysisPanel";
+import DailyRotation from "#src/components/DailyRotation";
 import { StatusNotice } from "#src/components/status-notice";
 import StrategyPerformanceDashboard from "#src/components/StrategyPerformanceDashboard";
 import UnwindTrackingPanel from "#src/components/UnwindTrackingPanel";
@@ -25,9 +26,9 @@ type HistoryRecord = Omit<Partial<AnalysisData>, "llm_enhanced"> & {
 	llm_enhanced?: boolean | number
 	research_overview?: ResearchOverview
 };
-type TabKey = "analyze" | "history" | "performance" | "watchlist" | "portfolio" | "unwind" | "wildman";
+type TabKey = "analyze" | "history" | "performance" | "watchlist" | "portfolio" | "unwind" | "wildman" | "t-daily";
 const storageKey = "stock_analysis_active_tab";
-const validTabs: TabKey[] = ["analyze", "history", "performance", "watchlist", "portfolio", "unwind", "wildman"];
+const validTabs: TabKey[] = ["analyze", "history", "performance", "watchlist", "portfolio", "unwind", "wildman", "t-daily"];
 function workspaceQuery() {
 	const hashQuery = window.location.hash.indexOf("?");
 	return new URLSearchParams(hashQuery >= 0 ? window.location.hash.slice(hashQuery + 1) : window.location.search);
@@ -400,7 +401,7 @@ export default function StockAnalysisPage() {
 	const initialId = Number(query.get("analysis_id"));
 	const running = useRef(false);
 	const analysisRequest = useRef(0);
-	const workspace = activeTab === "performance" ? "performance" : ["watchlist", "portfolio", "unwind", "wildman"].includes(activeTab) ? "tracking" : "research";
+	const workspace = activeTab === "t-daily" ? "t-daily" : activeTab === "performance" ? "performance" : ["watchlist", "portfolio", "unwind", "wildman"].includes(activeTab) ? "tracking" : "research";
 	const selectTab = useCallback((key: TabKey) => {
 		setActiveTab(key);
 		try {
@@ -476,7 +477,7 @@ export default function StockAnalysisPage() {
 	};
 	return (
 		<AnalysisSurface className="sa-workspace">
-			<header className="sa-workspace-header app-page-hero">
+			{activeTab !== "t-daily" && <header className="sa-workspace-header app-page-hero">
 				<div>
 					<h1>个股分析</h1>
 				</div>
@@ -487,8 +488,9 @@ export default function StockAnalysisPage() {
 					</div>
 					<span>支持 A 股与港股 · 每次分析生成独立快照</span>
 				</div>
-			</header>
-			<Tabs className="sa-workspace-tabs" activeKey={workspace} onChange={key => selectTab(key === "tracking" ? "watchlist" : key === "performance" ? "performance" : data || loading ? "analyze" : "history")} items={[{ key: "research", label: "个股研究" }, { key: "tracking", label: "跟踪与持仓" }, { key: "performance", label: "战法复盘" }]} />
+			</header>}
+			<Tabs className="sa-workspace-tabs" activeKey={workspace} onChange={key => selectTab(key === "t-daily" ? "t-daily" : key === "tracking" ? "watchlist" : key === "performance" ? "performance" : data || loading ? "analyze" : "history")} items={[{ key: "research", label: "个股研究" }, { key: "t-daily", label: "每日做T" }, { key: "tracking", label: "跟踪与持仓" }, { key: "performance", label: "战法复盘" }]} />
+			{activeTab === "t-daily" && <DailyRotation onLedger={() => selectTab("unwind")} />}
 			{workspace === "research" && (
 				<div className="sa-subnav">
 					<Segmented value={activeTab} onChange={key => selectTab(key as TabKey)} options={[{ value: "analyze", label: "本次分析", icon: <SearchOutlined /> }, { value: "history", label: "历史记录", icon: <HistoryOutlined /> }]} />
