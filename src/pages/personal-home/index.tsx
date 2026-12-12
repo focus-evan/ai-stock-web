@@ -8,8 +8,9 @@ import { ArrowRightOutlined, EyeInvisibleOutlined, EyeOutlined, ReloadOutlined, 
 import { Alert, Button, Empty, Skeleton, theme } from "antd";
 import { useState } from "react";
 import type { CSSProperties } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { brokerSummary } from "./broker";
+import { DouyinFeed } from "./DouyinFeed";
 import { converted, market, prioritized, radarBase } from "./model";
 import { resFor, studyDisclaimer } from "./research";
 import { useHome } from "./useHome";
@@ -224,7 +225,9 @@ function Workspace({ book, cards }: { book: Checked, cards: Card[] }) {
 }
 
 function Dashboard({ shared }: { shared: boolean }) {
-	const { book, now, error, read, loading, refresh, radar, radarDone } = useHome();
+	const [query] = useSearchParams();
+	const feed = query.get("tab") === "douyin";
+	const { book, now, error, read, loading, refresh, radar, radarDone } = useHome(!feed);
 	const [hidden, hide] = useState(false);
 	const { token } = theme.useToken();
 	const vars = {
@@ -242,13 +245,17 @@ function Dashboard({ shared }: { shared: boolean }) {
 	const mood = pending ? "先核对已卖未接的仓位" : ready ? "有待复核的做 T 条件" : session(now,false)==="周末" ? "周末休市，先复盘" : "暂无有效做 T 确认";
 	return <main className="ph-home" style={vars}>
 		<header className="ph-top ph-between">
-			<div><h1>个人首页</h1><small>{day} · 北京时间{read && " · " + read.slice(11) + " 读取"}</small></div>
-			<div className="ph-controls">
+			<div><h1>个人首页</h1>{!feed && <small>{day} · 北京时间{read && " · " + read.slice(11) + " 读取"}</small>}</div>
+			{!feed && <div className="ph-controls">
 				<Button icon={hidden ? <EyeOutlined /> : <EyeInvisibleOutlined />} onClick={() => hide(!hidden)}>{hidden ? "显示" : "隐藏"}</Button>
 				<Button icon={<ReloadOutlined />} loading={loading} onClick={refresh}>刷新</Button>
-			</div>
+			</div>}
 		</header>
-		{hidden ? <section className="ph-box ph-private"><SafetyCertificateOutlined /> 持仓与个人数据已隐藏</section> : <>
+		<nav className="ph-navigation" aria-label="个人首页栏目">
+			<Link to="/personal-home" replace aria-current={!feed ? "page" : undefined}>持仓与做 T</Link>
+			<Link to="/personal-home?tab=douyin" replace aria-current={feed ? "page" : undefined}>抖音参考</Link>
+		</nav>
+		{feed ? <DouyinFeed /> : hidden ? <section className="ph-box ph-private"><SafetyCertificateOutlined /> 持仓与个人数据已隐藏</section> : <>
 			<section className="ph-top-grid">
 				<div className="ph-hero">
 					<small>{shared ? "管理员共享组合" : "我的登记组合"} · 不连接券商下单</small>

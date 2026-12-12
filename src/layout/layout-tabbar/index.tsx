@@ -11,7 +11,7 @@ import { isString } from "#src/utils/is";
 import { RedoOutlined } from "@ant-design/icons";
 import { Button, Tabs } from "antd";
 import { clsx } from "clsx";
-import { isValidElement, useCallback, useEffect, useMemo } from "react";
+import { isValidElement, useCallback, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 
@@ -126,32 +126,20 @@ export default function LayoutTabbar() {
 		),
 	}), [isRefresh, activeKey, onClickMenu, tabbarShowMore, tabbarShowMaximize]);
 
-	/**
-	 * 活动标签页被关闭，自动导航到合适路由
-	 *
-	 * Warning：除了初次进入系统（例如登录），项目中请统一使用 navigate(import.meta.env.VITE_BASE_HOME_PATH) 替代直接使用 navigate("/")，原因如下：
-	 * 1. 直接导航到根路径("/")会导致路由根组件重新渲染
-	 * 2. 此组件将无法正确监听到 location 变化
-	 * 3. 会造成 activeKey 状态保持为上一个活动标签页（显示异常）
-	 * 4. 结果 location.pathname 是新的，activeKey 状态却是上一个活动标签页，导致导航异常。
-	 */
+	// 路由重新挂载时以登录后的目标地址为准。只有原活动标签被移除时才由标签栏发起导航。
+	const previousActiveKey = useRef(activeKey);
 	useEffect(() => {
-		/**
-		 * 以下动作会触发活动标签页被关闭：
-		 * 1. 关闭当前标签页
-		 * 2. 当使用 关闭左边/右边/其他/所有标签页 功能，激活的标签页被关闭
-		 *
-		 * 此时 activeKey 是最新的，location.pathname 还未更新，使用 navigate 导航到最新的活动标签页，防止显示异常。
-		 *
-		 * 初次进入应用，activeKey 值为空，不触发自动导航
-		 */
+		const previous = previousActiveKey.current;
+		previousActiveKey.current = activeKey;
+		if (!previous || previous === activeKey || openTabs.has(previous))
+			return;
 		const historyState = openTabs.get(activeKey)?.historyState || { search: "", hash: "" };
 		const activeFullPath = activeKey + historyState.search + historyState.hash;
 		const currentFullpath = location.pathname + location.search + location.hash;
 		if (activeKey.length > 0 && activeFullPath !== currentFullpath) {
 			navigate(activeFullPath);
 		}
-	}, [activeKey]);
+	}, [activeKey, openTabs, location, navigate]);
 
 	/**
 	 * 用户刷新当前页面，但不是默认 Tab 页面时，需要添加默认 Tab
@@ -177,9 +165,10 @@ export default function LayoutTabbar() {
 	useEffect(() => {
 		const activePath = location.pathname;
 		const normalizedPath = removeTrailingSlash(activePath);
-		// tabbarEnable 变量会导致本组件挂载和卸载，normalizedPath 可能与 activeKey 相同，增加判断防止 addTab 重复添加
-		if (normalizedPath !== activeKey) {
-			setActiveKey(normalizedPath);
+		const saved = openTabs.get(normalizedPath)?.historyState;
+		if (normalizedPath !== activeKey || (saved?.search ?? "") !== location.search || (saved?.hash ?? "") !== location.hash) {
+			if (normalizedPath !== activeKey)
+				setActiveKey(normalizedPath);
 
 			const routeTitle = currentRoute.handle?.title;
 

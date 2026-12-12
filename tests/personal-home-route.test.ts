@@ -27,11 +27,21 @@ describe("个人首页访问与菜单", () => {
 	it("returns to the root by default and honors explicit local links after login", () => {
 		for (const target of [null, "", "/", "/login", "/login?redirect=/home", "//example.com", "/\\example.com", "https://example.com"])
 			expect(afterLogin(target)).toBe("/");
-		for (const path of [entry, "/home", source + "?tab=t-daily&symbol=a%2Bb#plan"]) {
+		for (const path of [entry, entry + "?tab=douyin", source + "?tab=t-daily&symbol=a%2Bb#plan"]) {
 			const params = new URLSearchParams(rememberRoute(path));
 			expect(afterLogin(params.get("redirect"))).toBe(path);
 		}
 		expect(rememberRoute("/")).toBe("");
+	});
+
+	it("treats saved system home URLs as default entry at login, without removing the system page", () => {
+		for (const old of ["/home", "/home/", "/HOME", "/home?from=bookmark", "/home#top"]) {
+			expect(rememberRoute(old)).toBe("");
+			expect(afterLogin(new URLSearchParams("redirect=" + encodeURIComponent(old)).get("redirect"))).toBe("/");
+		}
+		const routes = resolve([home, analysis]);
+		expect(defaultHome(flattenRoutes(routes))).toBe(entry);
+		expect(matchRoutes(routes, "/home")?.at(-1)?.route).toBe(home);
 	});
 
 	it("keeps the original home and adds one uncached index page for an authorized backend menu", () => {

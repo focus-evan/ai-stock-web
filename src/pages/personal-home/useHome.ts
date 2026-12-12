@@ -5,7 +5,7 @@ import { beijingTime, timestamp } from "#src/components/UnwindTrackingPanel/stra
 import { useEffect, useRef, useState } from "react";
 import { parseRadar, radarBase, reconcile } from "./model";
 
-export function useHome() {
+export function useHome(enabled = true) {
 	const [refresh, trigger] = useState(0);
 	const [clock, setClock] = useState(Date.now);
 	const [book, setBook] = useState<Checked | null>(null);
@@ -16,6 +16,15 @@ export function useHome() {
 	const [read, setRead] = useState("");
 	const offset = useRef(0);
 	useEffect(() => {
+		if (!enabled) {
+			setBook(null);
+			setRadar(null);
+			setRadarDone(false);
+			setRead("");
+			setError("");
+			setLoading(true);
+			return;
+		}
 		let version = 0;
 		let closed = false;
 		let busy = false;
@@ -82,6 +91,6 @@ export function useHome() {
 			window.clearInterval(ticker);
 			document.removeEventListener("visibilitychange", onVisible);
 		};
-	}, [refresh]);
+	}, [enabled, refresh]);
 	return { now: new Date(clock), book, read, loading, radar, radarDone, error, refresh: () => trigger(n => n + 1) };
 }
