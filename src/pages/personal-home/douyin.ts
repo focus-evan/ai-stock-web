@@ -10,6 +10,8 @@ export interface Clip {
 	date: string
 	points: string[]
 	text: string
+	transcriptSource: string
+	legacy?: unknown
 	article?: string
 }
 
@@ -36,7 +38,10 @@ export function parseClips(channel: Channel, source: string): Clip[] {
 		const index = Number.isSafeInteger(row.index) && row.index > 0 ? String(row.index).padStart(3, "0") : "";
 		const file = clean(row.html_file) || (index ? "videos/" + index + "_" + id + ".html" : "");
 		const valid = /^videos\/(?:new|\d{3,})_\d{19}\.html$/.test(file) && file.endsWith("_" + id + ".html");
-		clips.set(id, { id, date, title, text, points, article: valid ? archive(channel) + file : undefined });
+		clips.set(id, {
+			id, date, title, text, points, article: valid ? archive(channel) + file : undefined,
+			transcriptSource: clean(row.transcript_source), legacy: row.market_validation,
+		});
 	}
 	return [...clips.values()].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 }
