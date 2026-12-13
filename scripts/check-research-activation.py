@@ -59,6 +59,62 @@ class ActivationTests(unittest.TestCase):
         return {p for p in (self.root / 'releases').iterdir() if p.is_dir() and not p.is_symlink()
                 and p.name[:1].isdigit()}
 
+    def test_older_douyin_snapshot_cannot_hide_works_across_publishers(self):
+        for name in module.DY_ACCOUNTS:
+            with self.subTest(account=name), tempfile.TemporaryDirectory() as tmp:
+                base = Path(tmp)
+                live = base / 'live'
+                path = 'content/douyin/accounts/' + name + '/account_data.json'
+                slug = 'douyin/accounts/' + name + '/videos/new_123.html'
+                for rel in [path, 'content/' + slug, module.DY_BOARD, 'content/douyin/index.html', 'content/other/x']:
+                    (live / rel).parent.mkdir(parents=True, exist_ok=True)
+                    (live / rel).write_text('old')
+                data = {'account': {'slug': name, 'name': 'author'}, 'items': [
+                    {'aweme_id': '123', 'published_at': '2026-12-12 14:21'},
+                    {'aweme_id': '122', 'published_at': '2026-12-04 11:50'}],
+                    'sync': {'scanned_at': '2026-12-12 15:51'}}
+                board = {'generated_at': '2026-12-12', 'judgments': [{'id': '123:demo', 'kind': 'direction'}]}
+                catalog = {'entries': [{'id': slug, 'href': 'content/' + slug}], 'attachments': [],
+                           'collections': [{'id': 'douyin'}], 'fingerprint': 'fresh'}
+                manifest = {'files': [slug], 'sourceHashes': {slug: 'valid'}}
+                for rel, obj in [(path, data), (module.DY_BOARD, board), ('catalog.json', catalog),
+                                 ('.sync-manifest.json', manifest)]:
+                    (live / rel).write_text(json.dumps(obj))
+                original = module.file_hashes(live)
+
+                def replay(changes):
+                    stage = base / uuid.uuid4().hex
+                    shutil.copytree(live, stage, copy_function=module.os.link)
+                    for rel, obj in changes.items():
+                        (stage / rel).unlink(missing_ok=True)
+                        (stage / rel).write_text(json.dumps(obj))
+                    reasons = module.preserve_douyin(live, stage, [tarfile.TarInfo(x) for x in changes])
+                    self.assertEqual(module.file_hashes(live), original)
+                    return stage, reasons
+
+                older = dict(data, items=data['items'][1:])
+                stage, reasons = replay({path: older, module.DY_BOARD: dict(board, judgments=[]),
+                    'content/douyin/index.html': 'stale', 'content/other/x': 'new',
+                    '.sync-manifest.json': {'files': ['other/x'], 'sourceHashes': {'other/x': 'new'}},
+                    'catalog.json': dict(catalog, entries=[{'id': 'other/x', 'href': 'content/other/x'}])})
+                self.assertIn(name + ':missing-works', reasons)
+                self.assertIn('magician-review:stale', reasons)
+                self.assertEqual(json.loads((stage / path).read_bytes()), data)
+                self.assertEqual(json.loads((stage / module.DY_BOARD).read_bytes()), board)
+                self.assertEqual((stage / 'content/douyin/index.html').read_text(), 'old')
+                self.assertEqual(json.loads((stage / 'content/other/x').read_bytes()), 'new')
+                self.assertEqual(len(json.loads((stage / 'catalog.json').read_bytes())['entries']), 2)
+                self.assertEqual(json.loads((stage / '.sync-manifest.json').read_bytes())['sourceHashes'],
+                                 {slug: 'valid', 'other/x': 'new'})
+                self.assertTrue(replay({'catalog.json': dict(catalog, entries=[])})[1])
+                self.assertTrue(replay({path: dict(data, sync={'scanned_at': '2026-11-19'})})[1])
+                self.assertTrue(replay({module.DY_BOARD: dict(board, generated_at='2026-12-04')})[1])
+                newer = dict(data, items=data['items'] + [{'aweme_id': '124', 'published_at': '2026-12-13 12:00'}])
+                stage, reasons = replay({path: newer})
+                self.assertEqual(reasons, [])
+                self.assertEqual(json.loads((stage / path).read_bytes()), newer)
+                self.assertEqual(replay({'content/other/x': 'new'})[1], [])
+
     def test_success_keeps_previous_bytes_and_web_pointer(self):
         result = module.activate(self.bundle(), self.root, self.web, lambda _: None)
         self.assertEqual((self.web / 'content/report.html').read_text(), 'new')

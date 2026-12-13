@@ -329,6 +329,103 @@ def preserve_holdings(root, previous, baseline):
     return str(destination)
 
 
+DY_ACCOUNTS = ('ma-zong', 'quan-neng-ye-ren')
+DY_BOARD = 'content/douyin/magician-review/report.json'
+
+
+def dy_paths(value):
+    """Catalog IDs, hrefs and source manifests use two different path roots."""
+    path = urllib.parse.unquote(value or '').removeprefix('content/')
+    return path == 'douyin' or path.startswith('douyin/')
+
+
+def dy_row(row):
+    return any(dy_paths(row.get(key)) for key in ('collection', 'id', 'href'))
+
+
+def dy_regressions(previous, staging):
+    """The transport base verifies concurrent writes, not the age of the source."""
+    failures = []
+    for slug in DY_ACCOUNTS:
+        name = 'content/douyin/accounts/' + slug + '/account_data.json'
+        if not (previous / name).is_file() or (previous / name).samefile(staging / name):
+            continue
+        before, after = (json.loads((root / name).read_bytes()) for root in (previous, staging))
+        def ids(dataset):
+            return {str(item['aweme_id']) for item in dataset['items']}
+        def latest(dataset):
+            return max((item['published_at'][:16] for item in dataset['items']), default='')
+        def scanned(dataset):
+            return (dataset.get('sync', {}).get('scanned_at') or '')[:16].replace('T', ' ')
+        # Explicit tombstones remain records. A stale export cannot silently remove IDs.
+        if before['account']['slug'] != after['account']['slug'] or before['account']['name'] != after['account']['name']:
+            failures.append(slug + ':identity')
+        elif ids(before) - ids(after):
+            failures.append(slug + ':missing-works')
+        elif latest(after) < latest(before) or scanned(after) < scanned(before):
+            failures.append(slug + ':stale')
+    if (previous / DY_BOARD).is_file() and not (previous / DY_BOARD).samefile(staging / DY_BOARD):
+        before, after = (json.loads((root / DY_BOARD).read_bytes()) for root in (previous, staging))
+        def dated(report):
+            return {item['id'] for item in report['judgments'] if item.get('kind') == 'direction'}
+        if (after.get('generated_at', '') < before.get('generated_at', '') or dated(before) - dated(after)):
+            failures.append('magician-review:stale')
+    return failures
+
+
+def preserve_douyin(previous, staging, members):
+    """Keep one coherent Douyin snapshot while still publishing unrelated reports.
+
+    The HTML portal, transcripts, account pages, board ledger and manifests are
+    generated together. Never combine stale account lists with newer transcripts.
+    All edits are in staging, breaking links before writing to protect rollback.
+    """
+    if not (previous / 'content/douyin').is_dir():
+        return []
+    failures = dy_regressions(previous, staging)
+    metadata = ('.sync-manifest.json', 'catalog.json')
+    old_manifest, manifest = (json.loads((root / metadata[0]).read_bytes()) for root in (previous, staging))
+    old_catalog, catalog = (json.loads((root / metadata[1]).read_bytes()) for root in (previous, staging))
+    # Some publishers ship only a catalog, without the corresponding account data.
+    def references(obj):
+        return {row['href'] for group in ('entries', 'attachments') for row in obj[group] if dy_row(row)}
+    if references(old_catalog) - references(catalog):
+        failures.append('douyin:missing-links')
+    for key in ('files', 'sourceHashes'):
+        if any(dy_paths(k) for k in set(old_manifest[key]) - set(manifest[key])):
+            failures.append('douyin:missing-' + key)
+    if not failures:
+        return []
+    delta = 0
+    for member in members:
+        name = member.name
+        if not name.startswith('content/douyin/'):
+            continue
+        prior = previous / name
+        target = staging / name
+        delta -= target.stat().st_size
+        target.unlink()
+        if prior.is_file():
+            delta += prior.stat().st_size
+            os.link(prior, target)
+    for key in ('collections', 'entries', 'attachments'):
+        catalog[key] = [row for row in catalog[key] if not dy_row(row)] + [
+            row for row in old_catalog[key] if dy_row(row)]
+    manifest['files'] = sorted([k for k in manifest['files'] if not dy_paths(k)] +
+                               [k for k in old_manifest['files'] if dy_paths(k)])
+    manifest['sourceHashes'] = {k: v for k, v in manifest['sourceHashes'].items() if not dy_paths(k)}
+    manifest['sourceHashes'].update({k: v for k, v in old_manifest['sourceHashes'].items() if dy_paths(k)})
+    if 'totalBytes' in catalog:
+        catalog['totalBytes'] = max(0, catalog['totalBytes'] + delta)
+    catalog['fingerprint'] = fingerprint({'mergedSources': manifest['sourceHashes'], 'origin': catalog['fingerprint']})
+    for name, obj in zip(metadata, (manifest, catalog)):
+        target = staging / name
+        target.unlink()
+        target.write_bytes((json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '\n').encode())
+        target.chmod(0o644)
+    return failures
+
+
 def build_release(archive, members, request, baseline, web, release, staging):
     if release.exists() or release.is_symlink():
         raise FileExistsError(release)
@@ -346,6 +443,7 @@ def build_release(archive, members, request, baseline, web, release, staging):
             destination.chmod(0o644)
         for name, expected in request['files'].items():
             assert digest((staging / name).read_bytes()) == expected, 'Hash mismatch: ' + name
+        preserved = preserve_douyin(web.resolve(strict=True), staging, members)
         # Older publishers still upload a merged copy of the retired collection.
         # Validate every supplied byte first, then filter only the staged release.
         changes, retirement = retirement_plan(staging)
@@ -363,7 +461,7 @@ def build_release(archive, members, request, baseline, web, release, staging):
         write_catalog_overview(staging, catalog)
         retirement['archive'] = preserve_holdings(release.parent.parent, web.resolve(strict=True), baseline)
         staging.rename(release)
-        return catalog, retirement
+        return catalog, retirement, preserved
     except Exception:
         shutil.rmtree(staging)
         raise
@@ -398,7 +496,7 @@ def activate(bundle, root=ROOT, web=WEB, probe=probe_catalog):
             release.parent.mkdir(exist_ok=True)
             retired.mkdir(exist_ok=True)
             staging = retired / release_id
-            catalog, retirement = build_release(archive, members, request, baseline, web, release, staging)
+            catalog, retirement, preserved = build_release(archive, members, request, baseline, web, release, staging)
             current = root / 'current'
             previous_target = os.readlink(current) if current.is_symlink() else None
             bootstrap = None
@@ -418,6 +516,8 @@ def activate(bundle, root=ROOT, web=WEB, probe=probe_catalog):
                           'fingerprint': catalog['fingerprint'], 'collections': len(catalog['collections']),
                           'pages': len(catalog['entries']), 'changedFiles': len(members) - 1,
                           'retirement': retirement, 'catalogSha256': served_digest, 'retention': {'pending': True}}
+                if preserved:
+                    result['preservedDouyin'] = preserved
                 if history is not None:
                     result['retention']['rollbacks'] = history
                 write_record(record, result)
