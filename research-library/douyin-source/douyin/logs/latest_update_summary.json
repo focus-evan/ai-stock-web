@@ -1,7 +1,7 @@
 {
-  "run_id": "magician_20261212_sync",
-  "started": "2026-12-12 15:35:11",
-  "finished": "2026-12-12 15:57:47",
+  "run_id": "dual_20261213_am",
+  "started": "2026-12-13 10:18:39",
+  "finished": "2026-12-13 10:26:48",
   "sources": [
     {
       "name": "李一恩",
@@ -38,35 +38,36 @@
     {
       "name": "交易魔法师（马总）",
       "slug": "ma-zong",
-      "selected_new": 32,
-      "downloaded": 32,
-      "transcribed": 30,
-      "text_extracted": 2,
-      "merged_new": 32,
-      "added_this_invocation": 32,
-      "pending": 45,
-      "blocked": 0,
-      "excluded": 0,
-      "failed": 0,
-      "status": "processing_pending",
-      "scan_status": "complete",
-      "scanned_at": "2026-12-12 15:51:20"
-    },
-    {
-      "name": "全能的野人",
-      "slug": "quan-neng-ye-ren",
       "selected_new": 0,
       "downloaded": 0,
       "transcribed": 0,
       "text_extracted": 0,
       "merged_new": 0,
       "added_this_invocation": 0,
-      "pending": 43,
+      "pending": 45,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
       "status": "not_scanned",
       "scan_status": "not_scanned"
+    },
+    {
+      "name": "全能的野人",
+      "slug": "quan-neng-ye-ren",
+      "selected_new": 9,
+      "downloaded": 9,
+      "transcribed": 9,
+      "text_extracted": 0,
+      "merged_new": 9,
+      "added_this_invocation": 9,
+      "pending": 41,
+      "blocked": 0,
+      "excluded": 0,
+      "failed": 0,
+      "status": "partial",
+      "scan_status": "partial",
+      "scanned_at": "2026-12-13 10:18:39",
+      "note": "公开列表到达已收录边界，但提示登录后查看更多最新作品，不能确认近七天完整性。"
     },
     {
       "name": "宇菠萝",
@@ -86,14 +87,14 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/magician_20261212_sync.json",
+  "log": "logs/dual_20261213_am.json",
   "site": {
     "account_count": 5,
-    "account_records": 1402,
+    "account_records": 1411,
     "favorites_records": 298
   },
   "favorites": {
     "status": "not_scanned",
-    "note": "本轮仅同步交易魔法师公开作品，其他账号和收藏保留原有资料"
+    "note": "本轮修复和同步范围为五个公开账号，收藏保留旧资料"
   }
 }
