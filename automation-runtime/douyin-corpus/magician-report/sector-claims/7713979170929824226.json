@@ -1,0 +1,55 @@
+{
+  "work_id": "7713979170929824226",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "aeb9769cd800f0652e794ac17611316e8f62e2605c82df3e69da12854f0e6e96",
+  "judgments": [
+    {
+      "id": "7713979170929824226:ascend",
+      "kind": "watch",
+      "anchor": "华为昇腾国产算力链，明天是分歧的预期",
+      "statement": "预计次日华为昇腾内部会有分歧。",
+      "board": "ascend",
+      "reason": "分化不能等同于板块收跌。"
+    },
+    {
+      "id": "7713979170929824226:semiconductor",
+      "kind": "direction",
+      "anchor": "第二就是半导体板块，短期已经涨不少了，明天可能是有回调或者回踩",
+      "statement": "预计12月1日半导体可能回调。",
+      "board": "semiconductor",
+      "reason": "取次日收盘与前收比较，衡量方向，不验证盘中是否一度回踩。",
+      "date": "2026-12-01",
+      "expected": "down",
+      "window": "daily",
+      "benchmark_code": "90.BK1036"
+    },
+    {
+      "id": "7713979170929824226:robotics",
+      "kind": "direction",
+      "anchor": "明天就是看回调的预期",
+      "statement": "预计12月1日机器人板块回调。",
+      "board": "robotics",
+      "reason": "前文明确点名机器人，按次日收盘相对前收核对。",
+      "date": "2026-12-01",
+      "expected": "down",
+      "window": "daily",
+      "benchmark_code": "90.BK1090"
+    },
+    {
+      "id": "7713979170929824226:optical",
+      "kind": "watch",
+      "anchor": "光模块和 PCB 依旧值得关注，回调的话还是可以低吸布局",
+      "statement": "光模块回调时关注机会。",
+      "board": "optical",
+      "reason": "低吸是条件性安排。"
+    },
+    {
+      "id": "7713979170929824226:pcb",
+      "kind": "watch",
+      "anchor": "光模块和 PCB 依旧值得关注，回调的话还是可以低吸布局",
+      "statement": "PCB 回调时关注机会。",
+      "board": "pcb",
+      "reason": "有回调的前提，不给方向评分。"
+    }
+  ]
+}

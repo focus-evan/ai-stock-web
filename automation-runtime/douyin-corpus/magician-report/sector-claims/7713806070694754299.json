@@ -1,0 +1,42 @@
+{
+  "work_id": "7713806070694754299",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "87755fbb0d0e463ab98bc3b0e2cf9f5f226aa769d21e81333d151f89d86d07d7",
+  "judgments": [
+    {
+      "id": "7713806070694754299:ascend",
+      "kind": "watch",
+      "anchor": "最近一直给大家提示的华为链，今天是直接走加速",
+      "statement": "回顾上午华为昇腾链加速。",
+      "board": "ascend"
+    },
+    {
+      "id": "7713806070694754299:robotics",
+      "kind": "watch",
+      "anchor": "机器人今天完成了探底以后，跟随指数共振继续走高",
+      "statement": "回顾机器人早盘与指数共振。",
+      "board": "robotics"
+    },
+    {
+      "id": "7713806070694754299:semiconductor",
+      "kind": "watch",
+      "anchor": "科技还是围绕半导体和 AI 硬件",
+      "statement": "关注半导体方向。",
+      "board": "semiconductor"
+    },
+    {
+      "id": "7713806070694754299:optical",
+      "kind": "watch",
+      "anchor": "包括光模块、PCB 这类",
+      "statement": "关注光模块。",
+      "board": "optical"
+    },
+    {
+      "id": "7713806070694754299:pcb",
+      "kind": "watch",
+      "anchor": "包括光模块、PCB 这类",
+      "statement": "关注 PCB。",
+      "board": "pcb"
+    }
+  ]
+}

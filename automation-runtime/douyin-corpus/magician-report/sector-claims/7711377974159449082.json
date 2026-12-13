@@ -1,0 +1,51 @@
+{
+  "work_id": "7711377974159449082",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "f251c6080007d5ea9624f61d4f4af766d2d0b99215d7f335d04e54c3b2dfd058",
+  "judgments": [
+    {
+      "id": "7711377974159449082:semi-equipment",
+      "kind": "watch",
+      "anchor": "明天行情如果好，还会有一波补涨",
+      "statement": "认为市场走好时半导体设备可能补涨。",
+      "board": "semi-equipment",
+      "reason": "有行情向好前提。"
+    },
+    {
+      "id": "7711377974159449082:robotics",
+      "kind": "watch",
+      "anchor": "明天我感觉是冲高可能会回落的预期",
+      "statement": "机器人可能冲高回落。",
+      "board": "robotics",
+      "reason": "只描述走势路径，不能用单日收盘涨跌核验。"
+    },
+    {
+      "id": "7711377974159449082:topic2",
+      "kind": "watch",
+      "anchor": "反而明天冲高适合减肥了",
+      "statement": "传媒冲高后考虑兑现。",
+      "topic": "传媒"
+    },
+    {
+      "id": "7711377974159449082:pcb",
+      "kind": "watch",
+      "anchor": "包括 PCB、光模块、液冷这些细分赛道",
+      "statement": "关注 PCB 修复。",
+      "board": "pcb"
+    },
+    {
+      "id": "7711377974159449082:optical",
+      "kind": "watch",
+      "anchor": "包括 PCB、光模块、液冷这些细分赛道",
+      "statement": "关注光模块修复。",
+      "board": "optical"
+    },
+    {
+      "id": "7711377974159449082:topic5",
+      "kind": "watch",
+      "anchor": "包括 PCB、光模块、液冷这些细分赛道",
+      "statement": "关注液冷修复。",
+      "topic": "液冷"
+    }
+  ]
+}

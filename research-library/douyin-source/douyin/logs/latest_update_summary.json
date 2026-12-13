@@ -1,7 +1,7 @@
 {
-  "run_id": "dy_20261213_1038",
-  "started": "2026-12-13 10:40:15",
-  "finished": "2026-12-13 10:46:44",
+  "run_id": "dy_20261213_1255",
+  "started": "2026-12-13 13:00:58",
+  "finished": "2026-12-13 13:27:44",
   "sources": [
     {
       "name": "李一恩",
@@ -38,36 +38,38 @@
     {
       "name": "交易魔法师（马总）",
       "slug": "ma-zong",
-      "selected_new": 1,
-      "downloaded": 1,
-      "transcribed": 1,
-      "text_extracted": 0,
-      "merged_new": 1,
-      "added_this_invocation": 1,
-      "pending": 45,
+      "selected_new": 0,
+      "downloaded": 18,
+      "transcribed": 18,
+      "text_extracted": 1,
+      "merged_new": 19,
+      "added_this_invocation": 19,
+      "pending": 26,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-13 10:39:14"
+      "scanned_at": "2026-12-13 12:59:21",
+      "note": "已登录核对非置顶最新作品与本人发布时间，本轮补录先前待核作品。"
     },
     {
       "name": "全能的野人",
       "slug": "quan-neng-ye-ren",
-      "selected_new": 11,
-      "downloaded": 9,
-      "transcribed": 9,
-      "text_extracted": 2,
-      "merged_new": 11,
-      "added_this_invocation": 11,
-      "pending": 41,
+      "selected_new": 0,
+      "downloaded": 10,
+      "transcribed": 10,
+      "text_extracted": 0,
+      "merged_new": 10,
+      "added_this_invocation": 10,
+      "pending": 31,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-13 10:39:14"
+      "scanned_at": "2026-12-13 12:59:21",
+      "note": "已登录核对非置顶最新作品与本人发布时间，本轮补录先前待核作品。"
     },
     {
       "name": "宇菠萝",
@@ -87,10 +89,10 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/dy_20261213_1038.json",
+  "log": "logs/dy_20261213_1255.json",
   "site": {
     "account_count": 5,
-    "account_records": 1423,
+    "account_records": 1452,
     "favorites_records": 298
   },
   "favorites": {

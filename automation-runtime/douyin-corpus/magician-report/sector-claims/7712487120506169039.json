@@ -1,0 +1,38 @@
+{
+  "work_id": "7712487120506169039",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "f2344c764352a99debcd7d3eeb75841c1a90e4faf29c15ee536d3e6534ddf519",
+  "judgments": [
+    {
+      "id": "7712487120506169039:ascend",
+      "kind": "watch",
+      "anchor": "可能明天还会有直接晋级的",
+      "statement": "关注昇腾个股晋级。",
+      "board": "ascend",
+      "reason": "仅指个股，不能推导板块方向。"
+    },
+    {
+      "id": "7712487120506169039:semiconductor",
+      "kind": "watch",
+      "anchor": "第二就是半导体板块，有补跌的需求",
+      "statement": "提示半导体回踩前低的可能。",
+      "board": "semiconductor",
+      "reason": "没有限定具体在哪一天补跌。"
+    },
+    {
+      "id": "7712487120506169039:robotics",
+      "kind": "watch",
+      "anchor": "机器人板块，目前很难整体普涨",
+      "statement": "判断机器人内部可能分化。",
+      "board": "robotics",
+      "reason": "涨跌家数并非指数涨幅。"
+    },
+    {
+      "id": "7712487120506169039:chemicals",
+      "kind": "watch",
+      "anchor": "最近走得比较强，包括化工",
+      "statement": "关注化工，细分名称存疑。",
+      "board": "chemicals"
+    }
+  ]
+}

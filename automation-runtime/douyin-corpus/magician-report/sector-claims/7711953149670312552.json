@@ -1,0 +1,28 @@
+{
+  "work_id": "7711953149670312552",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "d556d3b6e0fe55980d5c608146a0c5e325e1294dbba7f7d75e9243038a597455",
+  "judgments": [
+    {
+      "id": "7711953149670312552:ascend",
+      "kind": "watch",
+      "anchor": "今天又开仓买了点华为昇腾链",
+      "statement": "自述新增华为昇腾仓位。",
+      "board": "ascend"
+    },
+    {
+      "id": "7711953149670312552:robotics",
+      "kind": "watch",
+      "anchor": "整体上机器人今天回调，我认为是个机会",
+      "statement": "关注机器人回调；提到做 T。",
+      "board": "robotics"
+    },
+    {
+      "id": "7711953149670312552:optical",
+      "kind": "watch",
+      "anchor": "光模块它一点脸不要了，这还敢上吗",
+      "statement": "对光模块反弹后追高存有疑问。",
+      "board": "optical"
+    }
+  ]
+}

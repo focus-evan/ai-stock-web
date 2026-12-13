@@ -1,0 +1,30 @@
+{
+  "work_id": "7712749164626605690",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "7b1d9fdf588805e0498a0dcecad0c896a1fea767cf93d72df6abd55a37694c1c",
+  "judgments": [
+    {
+      "id": "7712749164626605690:ascend",
+      "kind": "watch",
+      "anchor": "新题材华为昇腾国产算力链，上午率先表现",
+      "statement": "对周一华为昇腾仍有预期。",
+      "board": "ascend",
+      "reason": "未说明是普涨、冲高或个股延续。"
+    },
+    {
+      "id": "7712749164626605690:robotics",
+      "kind": "watch",
+      "anchor": "午后的机器人板块，跟随指数共振",
+      "statement": "回顾午后机器人共振修复。",
+      "board": "robotics"
+    },
+    {
+      "id": "7712749164626605690:topic2",
+      "kind": "watch",
+      "anchor": "传媒板块虽然也起飞了",
+      "statement": "认为传媒偏弱，谈及周一兑现。",
+      "topic": "传媒",
+      "reason": "操作倾向不判板块涨跌。"
+    }
+  ]
+}

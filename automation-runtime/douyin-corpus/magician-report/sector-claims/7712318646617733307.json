@@ -1,0 +1,35 @@
+{
+  "work_id": "7712318646617733307",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "fa2f06ff96e511f13cca24823e5a8be24fe74c086d6c2a6986d059d7c5f1f9be",
+  "judgments": [
+    {
+      "id": "7712318646617733307:robotics",
+      "kind": "watch",
+      "anchor": "今天机器人有修复的预期",
+      "statement": "回顾前日预期与当日上午表现。",
+      "board": "robotics"
+    },
+    {
+      "id": "7712318646617733307:ascend",
+      "kind": "watch",
+      "anchor": "华为昇腾产业链昨天我也提示了大家",
+      "statement": "讲述昇腾链操作。",
+      "board": "ascend"
+    },
+    {
+      "id": "7712318646617733307:pcb",
+      "kind": "watch",
+      "anchor": "不管是 PCB 还是光模块这一类的，又站出来扛大旗了",
+      "statement": "回顾 PCB 反弹，持续性待观察。",
+      "board": "pcb"
+    },
+    {
+      "id": "7712318646617733307:optical",
+      "kind": "watch",
+      "anchor": "不管是 PCB 还是光模块这一类的，又站出来扛大旗了",
+      "statement": "回顾光模块反弹，持续性待观察。",
+      "board": "optical"
+    }
+  ]
+}

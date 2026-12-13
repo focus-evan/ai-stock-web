@@ -1,0 +1,36 @@
+{
+  "work_id": "7712699242213637861",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "eb2c50a82100fa2fe197a6d7950b93ed69d161dc952ddb4c0f711d3b08910d67",
+  "judgments": [
+    {
+      "id": "7712699242213637861:robotics",
+      "kind": "watch",
+      "anchor": "只要指数继续修复，机器人板块还会持续走强",
+      "statement": "机器人走强取决于指数继续修复。",
+      "board": "robotics",
+      "reason": "带有前提，且未明确截至时间。"
+    },
+    {
+      "id": "7712699242213637861:ascend",
+      "kind": "watch",
+      "anchor": "新题材是华为昇腾国产算力链",
+      "statement": "关注华为昇腾热度提高后的风险。",
+      "board": "ascend"
+    },
+    {
+      "id": "7712699242213637861:semi-materials-equipment",
+      "kind": "watch",
+      "anchor": "半导体设备和半导体材料",
+      "statement": "认为设备、材料反弹较强。",
+      "board": "semi-materials-equipment"
+    },
+    {
+      "id": "7712699242213637861:topic3",
+      "kind": "watch",
+      "anchor": "传媒今天属于超跌反弹的修复",
+      "statement": "复盘传媒修复，持续性存疑。",
+      "topic": "传媒"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "work_id": "7712375941477978211",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "6062267061cf02cff4c61cd01ee62b08c9bcfdb403bdbe668fbc218f9cf812e3",
+  "judgments": [
+    {
+      "id": "7712375941477978211:robotics",
+      "kind": "watch",
+      "anchor": "明天还是值得看一看这个板块的强度的",
+      "statement": "观察次日机器人的强度。",
+      "board": "robotics"
+    },
+    {
+      "id": "7712375941477978211:ascend",
+      "kind": "watch",
+      "anchor": "另外今天表现比较好的就是华为昇腾",
+      "statement": "回顾华为昇腾和封测表现。",
+      "board": "ascend"
+    },
+    {
+      "id": "7712375941477978211:topic2",
+      "kind": "watch",
+      "anchor": "可能会出现一波反弹，带着创业板指数进行修复",
+      "statement": "认为通信可能带动创业板修复。",
+      "topic": "通信",
+      "reason": "没有指定交易日。"
+    },
+    {
+      "id": "7712375941477978211:topic3",
+      "kind": "watch",
+      "anchor": "重点关注一下煤炭和牛奶板块",
+      "statement": "提及煤炭、乳业防守思路。",
+      "topic": "防守方向"
+    }
+  ]
+}

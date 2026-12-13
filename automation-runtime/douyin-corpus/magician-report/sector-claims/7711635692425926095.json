@@ -1,0 +1,35 @@
+{
+  "work_id": "7711635692425926095",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "fccfb8c9a7dc1f16876769d9a449b0ea685e4e373c9c837286c459228d33ec70",
+  "judgments": [
+    {
+      "id": "7711635692425926095:topic0",
+      "kind": "watch",
+      "anchor": "物理 AI 今天冲高回落",
+      "statement": "盘后回顾物理 AI 冲高回落。",
+      "topic": "物理 AI"
+    },
+    {
+      "id": "7711635692425926095:topic1",
+      "kind": "watch",
+      "anchor": "第二就是 AI 硬件，今天高开低走",
+      "statement": "盘后回顾 AI 硬件走弱。",
+      "topic": "AI 硬件"
+    },
+    {
+      "id": "7711635692425926095:semiconductor",
+      "kind": "watch",
+      "anchor": "第三是半导体，高开低走",
+      "statement": "暂把半导体走弱看作震荡洗盘。",
+      "board": "semiconductor"
+    },
+    {
+      "id": "7711635692425926095:topic3",
+      "kind": "watch",
+      "anchor": "保险板块，今天低开高走又起来了",
+      "statement": "把保险当作观察防御行情的信号。",
+      "topic": "保险"
+    }
+  ]
+}

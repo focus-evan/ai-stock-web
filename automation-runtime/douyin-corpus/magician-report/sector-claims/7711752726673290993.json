@@ -1,0 +1,29 @@
+{
+  "work_id": "7711752726673290993",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "60a8d8c22b522f43282d7580bf902ecf5c03426e2389882f6c694a39db00b2ae",
+  "judgments": [
+    {
+      "id": "7711752726673290993:semi-equipment",
+      "kind": "watch",
+      "anchor": "包括半导体设备、光刻机、光刻胶这些方向",
+      "statement": "关注半导体设备、光刻机等。",
+      "board": "semi-equipment"
+    },
+    {
+      "id": "7711752726673290993:robotics",
+      "kind": "watch",
+      "anchor": "可能震荡休息调整两三天，然后再继续涨",
+      "statement": "认为机器人可能先调整两三天再走强。",
+      "board": "robotics",
+      "reason": "不是单日预期。"
+    },
+    {
+      "id": "7711752726673290993:topic2",
+      "kind": "watch",
+      "anchor": "传媒板块，昨天也提示大家要冲高减肥",
+      "statement": "回顾传媒冲高减仓。",
+      "topic": "传媒"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "work_id": "7712008372177907691",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "8a776ee0db490138dee54e1d529a32b6c83fe9f015c8add3db1b272158d89d44",
+  "judgments": [
+    {
+      "id": "7712008372177907691:robotics",
+      "kind": "watch",
+      "anchor": "明天最好能跟指数有一个共振的修复",
+      "statement": "希望机器人次日与指数共振修复。",
+      "board": "robotics",
+      "reason": "理想情形，不是无条件预测。"
+    },
+    {
+      "id": "7712008372177907691:semiconductor",
+      "kind": "watch",
+      "anchor": "半导体前面没跌，所以今天开始补跌",
+      "statement": "回顾当日半导体补跌。",
+      "board": "semiconductor"
+    },
+    {
+      "id": "7712008372177907691:topic2",
+      "kind": "watch",
+      "anchor": "今天涨得比较好的是消费板块",
+      "statement": "复盘当日消费方向。",
+      "topic": "消费"
+    }
+  ]
+}

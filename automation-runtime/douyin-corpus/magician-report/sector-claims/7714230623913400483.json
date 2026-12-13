@@ -1,0 +1,39 @@
+{
+  "work_id": "7714230623913400483",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "d12155e4af4fe05106eeea7abadd8014ac568e2b8f7ffb9c0626b533e821d1ee",
+  "judgments": [
+    {
+      "id": "7714230623913400483:robotics",
+      "kind": "watch",
+      "anchor": "明天如果整个盘面能修复的话，机器人肯定还是带头修复冲锋",
+      "statement": "认为盘面修复时机器人可能带头。",
+      "board": "robotics",
+      "reason": "有全市场修复的前提，不能独立按板块涨跌评分。"
+    },
+    {
+      "id": "7714230623913400483:semiconductor",
+      "kind": "watch",
+      "anchor": "比如半导体、AI 硬件这些最近涨多的，会回调得比较多",
+      "statement": "担心次日上午半导体回落。",
+      "board": "semiconductor",
+      "reason": "只指上午，不能用全天收盘结果代替。"
+    },
+    {
+      "id": "7714230623913400483:topic2",
+      "kind": "watch",
+      "anchor": "比如半导体、AI 硬件这些最近涨多的，会回调得比较多",
+      "statement": "担心次日上午 AI 硬件有回调压力。",
+      "topic": "AI 硬件",
+      "reason": "没有明确单独的基准和完整区间。"
+    },
+    {
+      "id": "7714230623913400483:ascend",
+      "kind": "watch",
+      "anchor": "华为昇腾链，前排今天也都在加速",
+      "statement": "回顾强势股加速，主张去弱留强。",
+      "board": "ascend",
+      "reason": "个股持有计划不等于次日板块方向。"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "work_id": "7713531074118353231",
+  "recorded_at": "2026-12-13T13:30:02.171819+08:00",
+  "transcript_sha256": "d175ad75294eed248ecfdfe8226443c467e2986b3de0e0658b10914fbe5b8f71",
+  "judgments": [
+    {
+      "id": "7713531074118353231:ascend",
+      "kind": "watch",
+      "anchor": "华为昇腾国产算力链",
+      "statement": "认为行情未走完，提醒追高风险。",
+      "board": "ascend"
+    },
+    {
+      "id": "7713531074118353231:semi-materials-equipment",
+      "kind": "watch",
+      "anchor": "重点要观察半导体设备、材料相关的",
+      "statement": "短期关注设备和材料。",
+      "board": "semi-materials-equipment"
+    },
+    {
+      "id": "7713531074118353231:robotics",
+      "kind": "watch",
+      "anchor": "明天冲高我会选择落袋一部分",
+      "statement": "机器人冲高后计划部分兑现。",
+      "board": "robotics",
+      "reason": "属于有条件的操作，不推定次日收跌。"
+    },
+    {
+      "id": "7713531074118353231:optical",
+      "kind": "watch",
+      "anchor": "主要包括光模块和 PCB，依旧值得关注",
+      "statement": "光模块的超跌反弹机会。",
+      "board": "optical"
+    },
+    {
+      "id": "7713531074118353231:pcb",
+      "kind": "watch",
+      "anchor": "主要包括光模块和 PCB，依旧值得关注",
+      "statement": "PCB 的超跌反弹机会。",
+      "board": "pcb"
+    }
+  ]
+}
