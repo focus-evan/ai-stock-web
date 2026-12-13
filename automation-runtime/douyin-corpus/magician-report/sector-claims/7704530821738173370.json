@@ -1,0 +1,39 @@
+{
+  "work_id": "7704530821738173370",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "09cdd7a797e604f69f9d4e242af9caf0d4cbc33ef6707dbba3ae42f7706574e7",
+  "judgments": [
+    {
+      "id": "7704530821738173370:semi-equipment",
+      "kind": "watch",
+      "anchor": "今天半导体设备呢我也进货了一点",
+      "statement": "自述低吸设备。",
+      "board": "semi-equipment",
+      "reason": "上午操作已发生。"
+    },
+    {
+      "id": "7704530821738173370:topic2",
+      "kind": "watch",
+      "anchor": "那么新能源光伏呢",
+      "statement": "回顾上午光伏表现。",
+      "topic": "新能源、光伏",
+      "reason": "未预测午后方向。"
+    },
+    {
+      "id": "7704530821738173370:robotics",
+      "kind": "watch",
+      "anchor": "机器人呢是走指数共振的题材",
+      "statement": "称跟随指数做了日内交易。",
+      "board": "robotics",
+      "reason": "无独立前瞻判断。"
+    },
+    {
+      "id": "7704530821738173370:topic4",
+      "kind": "watch",
+      "anchor": "这个消费、零售、白酒保险这些防守板块",
+      "statement": "将消费视作防守仓位。",
+      "topic": "消费、零售",
+      "reason": "讨论仓位用途。"
+    }
+  ]
+}

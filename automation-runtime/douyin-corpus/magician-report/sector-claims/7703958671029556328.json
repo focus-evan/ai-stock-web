@@ -1,0 +1,50 @@
+{
+  "work_id": "7703958671029556328",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "babd7223ed80e8ffd1a627257c77a08106431e3867a5226a38b0028ecd4d789f",
+  "judgments": [
+    {
+      "id": "7703958671029556328:robotics",
+      "kind": "watch",
+      "anchor": "如果明天指数继续修复，机器人板块预期就继续向上",
+      "statement": "看机器人跟随指数修复。",
+      "board": "robotics",
+      "reason": "原话限定指数继续修复。"
+    },
+    {
+      "id": "7703958671029556328:semi-equipment",
+      "kind": "direction",
+      "anchor": "明天可能会反弹一下啊，但是还没有企稳",
+      "statement": "预计次日设备板块可能反弹，操作仍观望。",
+      "board": "semi-equipment",
+      "expected": "up",
+      "date": "2026-11-04",
+      "window": "daily",
+      "benchmark_code": "90.BK1326"
+    },
+    {
+      "id": "7703958671029556328:topic3",
+      "kind": "watch",
+      "anchor": "明天早晨冲高啊，我就要给今天低吸的减肥掉",
+      "statement": "次日上午冲高时打算减仓。",
+      "topic": "消费零售",
+      "reason": "只谈操作。"
+    },
+    {
+      "id": "7703958671029556328:optical",
+      "kind": "watch",
+      "anchor": "光模块板块，目前啊仍然看不到企稳的态势",
+      "statement": "保持底仓等待止跌。",
+      "board": "optical",
+      "reason": "描述当前状态。"
+    },
+    {
+      "id": "7703958671029556328:topic5",
+      "kind": "watch",
+      "anchor": "如果明天有修复可以跟随",
+      "statement": "修复后才考虑跟随。",
+      "topic": "疫苗",
+      "reason": "条件式表述。"
+    }
+  ]
+}

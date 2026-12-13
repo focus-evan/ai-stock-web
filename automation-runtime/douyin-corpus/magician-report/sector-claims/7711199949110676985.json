@@ -1,0 +1,39 @@
+{
+  "work_id": "7711199949110676985",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "f6b38ec4c6a0cae0e97417c83a7467760d2dc912509f97a5b963dbe6347d7638",
+  "judgments": [
+    {
+      "id": "7711199949110676985:robotics",
+      "kind": "watch",
+      "anchor": "机器人板块我觉得可能还会有一波行情",
+      "statement": "认为指数稳住后机器人还有机会。",
+      "board": "robotics",
+      "reason": "条件未确定，未指定时段。"
+    },
+    {
+      "id": "7711199949110676985:topic2",
+      "kind": "watch",
+      "anchor": "机器人和传媒这两个板块就借着这股东风",
+      "statement": "回顾上午传媒和机器人延续修复。",
+      "topic": "传媒",
+      "reason": "发布时已经发生。"
+    },
+    {
+      "id": "7711199949110676985:semi-equipment",
+      "kind": "watch",
+      "anchor": "半导体设备啊，科创指数",
+      "statement": "担心先前较强的半导体设备补跌。",
+      "board": "semi-equipment",
+      "reason": "未给出具体验证期限。"
+    },
+    {
+      "id": "7711199949110676985:topic4",
+      "kind": "watch",
+      "anchor": "在逐渐缩量，值得留意",
+      "statement": "关注前期跌幅较大、成交缩量的硬件。",
+      "topic": "AI 硬件",
+      "reason": "只表达关注。"
+    }
+  ]
+}

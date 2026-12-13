@@ -1,0 +1,71 @@
+{
+  "work_id": "7708255732202636721",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "52abcdbc97e963e93411cb6c6d7a91f04ec637d55cd3944ebd1439c7f806a874",
+  "judgments": [
+    {
+      "id": "7708255732202636721:topic1",
+      "kind": "watch",
+      "anchor": "跨境运输航运板块",
+      "statement": "将航商大会与跨境运输联系起来。",
+      "topic": "航运",
+      "reason": "会议线索。"
+    },
+    {
+      "id": "7708255732202636721:topic2",
+      "kind": "watch",
+      "anchor": "重点关注金融科技，还有跨境支付",
+      "statement": "关注金融会议消息。",
+      "topic": "金融科技、跨境支付",
+      "reason": "仅为关注。"
+    },
+    {
+      "id": "7708255732202636721:topic3",
+      "kind": "watch",
+      "anchor": "光伏储能板块有望迎来消息的催化",
+      "statement": "提到大会可能带来催化。",
+      "topic": "光伏、储能",
+      "reason": "未给独立方向。"
+    },
+    {
+      "id": "7708255732202636721:topic4",
+      "kind": "watch",
+      "anchor": "英伟达要公布财报了",
+      "statement": "关注财报对科技产业链的影响。",
+      "topic": "AI 产业链",
+      "reason": "结果有两种可能。"
+    },
+    {
+      "id": "7708255732202636721:topic5",
+      "kind": "watch",
+      "anchor": "工业互联网大会将召开",
+      "statement": "提到工业互联网主题会议。",
+      "topic": "工业互联网",
+      "reason": "仅列举事件。"
+    },
+    {
+      "id": "7708255732202636721:topic6",
+      "kind": "watch",
+      "anchor": "数字经济数据中心方向也值得留意",
+      "statement": "提到数据中心。",
+      "topic": "数字经济",
+      "reason": "仅为关注。"
+    },
+    {
+      "id": "7708255732202636721:topic7",
+      "kind": "watch",
+      "anchor": "游戏开发者大会",
+      "statement": "关注游戏与 AI 游戏。",
+      "topic": "游戏",
+      "reason": "会议线索。"
+    },
+    {
+      "id": "7708255732202636721:topic8",
+      "kind": "watch",
+      "anchor": "硬质合金，还有光伏钨丝",
+      "statement": "留意钨工业相关资源与材料。",
+      "topic": "钨材料",
+      "reason": "仅为关注。"
+    }
+  ]
+}

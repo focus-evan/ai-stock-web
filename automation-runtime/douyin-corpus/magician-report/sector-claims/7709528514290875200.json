@@ -1,0 +1,31 @@
+{
+  "work_id": "7709528514290875200",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "d89296f6e52a9568862f884161551a0c5ce3fe706e6a6274835b3878f8a59c78",
+  "judgments": [
+    {
+      "id": "7709528514290875200:semi-equipment",
+      "kind": "watch",
+      "anchor": "还是要重视半导体设备",
+      "statement": "关注半导体设备，偏向用 ETF 参与。",
+      "board": "semi-equipment",
+      "reason": "表达选择偏好。"
+    },
+    {
+      "id": "7709528514290875200:robotics",
+      "kind": "watch",
+      "anchor": "指数修复它就是修复，指数继续下挫，它还会继续下挫",
+      "statement": "把机器人的方向与指数走势挂钩。",
+      "board": "robotics",
+      "reason": "同时给出上涨和下跌两种条件。"
+    },
+    {
+      "id": "7709528514290875200:topic3",
+      "kind": "watch",
+      "anchor": "包括里边的AI硬件",
+      "statement": "认为硬件有反弹需求，提到先等企稳。",
+      "topic": "AI 硬件",
+      "reason": "未给出独立判断或时间。"
+    }
+  ]
+}

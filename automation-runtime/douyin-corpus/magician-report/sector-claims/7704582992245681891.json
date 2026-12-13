@@ -1,0 +1,39 @@
+{
+  "work_id": "7704582992245681891",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "cdda5244408e10a68b812c035a104cdf24ca2904ee651fa7eabf651f1ba2af58",
+  "judgments": [
+    {
+      "id": "7704582992245681891:semiconductor",
+      "kind": "watch",
+      "anchor": "半导体和科创方向啊，即便今天是冲高回落，但是我依然看好后市的行情",
+      "statement": "看好半导体后市。",
+      "board": "semiconductor",
+      "reason": "未定验证时点。"
+    },
+    {
+      "id": "7704582992245681891:robotics",
+      "kind": "watch",
+      "anchor": "机器人板块短期我持续性看好",
+      "statement": "短期偏好机器人。",
+      "board": "robotics",
+      "reason": "没有指定哪天或哪一段。"
+    },
+    {
+      "id": "7704582992245681891:topic3",
+      "kind": "watch",
+      "anchor": "明天我觉得创新药冲高，该减肥的就得减肥了",
+      "statement": "提及冲高时考虑减仓。",
+      "topic": "创新药",
+      "reason": "条件式交易计划。"
+    },
+    {
+      "id": "7704582992245681891:topic4",
+      "kind": "watch",
+      "anchor": "和AI硬件相关的，最近是抗压的",
+      "statement": "认为硬件与外围走势有关。",
+      "topic": "AI 硬件",
+      "reason": "未给出独立板块预测。"
+    }
+  ]
+}

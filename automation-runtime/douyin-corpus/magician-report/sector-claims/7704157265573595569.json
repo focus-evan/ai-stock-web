@@ -1,0 +1,31 @@
+{
+  "work_id": "7704157265573595569",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "4e2b28a3a5a66548205f0a8c325b5d63a373fda912f85f72814c7ed80cfaf724",
+  "judgments": [
+    {
+      "id": "7704157265573595569:robotics",
+      "kind": "watch",
+      "anchor": "机器人板块应该还能带着指数进行向上修复",
+      "statement": "午评中重现前一日谈机器人修复的片段。",
+      "board": "robotics",
+      "reason": "与 11 月 3 日收盘原话重复，不作为另一天的新判断。"
+    },
+    {
+      "id": "7704157265573595569:topic2",
+      "kind": "watch",
+      "anchor": "那么消费零售呢",
+      "statement": "提到减仓。",
+      "topic": "消费零售",
+      "reason": "作者操作回顾。"
+    },
+    {
+      "id": "7704157265573595569:topic3",
+      "kind": "watch",
+      "anchor": "商业航天盘中又这个异动",
+      "statement": "认为异动持续性有限。",
+      "topic": "商业航天",
+      "reason": "已经发生，未给出收盘方向。"
+    }
+  ]
+}

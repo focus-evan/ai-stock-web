@@ -1,0 +1,31 @@
+{
+  "work_id": "7708602152201530481",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "e59e23803b49f04d32d00566b0033186fab08b5a52a6de8bd98ce47044d8f0cb",
+  "judgments": [
+    {
+      "id": "7708602152201530481:optical",
+      "kind": "watch",
+      "anchor": "光模块海外链不止跌",
+      "statement": "认为光模块走弱拖累创业板。",
+      "board": "optical",
+      "reason": "解释当时盘面。"
+    },
+    {
+      "id": "7708602152201530481:semiconductor",
+      "kind": "watch",
+      "anchor": "半导体就受影响",
+      "statement": "提及科技的弱势传导。",
+      "board": "semiconductor",
+      "reason": "没有指定验证时段。"
+    },
+    {
+      "id": "7708602152201530481:topic3",
+      "kind": "watch",
+      "anchor": "利好银行和保险",
+      "statement": "认为指数承压有利于防守方向。",
+      "topic": "银行、保险",
+      "reason": "对资金去向的解释。"
+    }
+  ]
+}

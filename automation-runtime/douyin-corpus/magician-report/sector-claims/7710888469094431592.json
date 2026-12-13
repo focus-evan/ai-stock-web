@@ -1,0 +1,23 @@
+{
+  "work_id": "7710888469094431592",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "175a58ba6dd2976dcfdd040af39d7d56058b8f07798a03722705c1ee20d970c9",
+  "judgments": [
+    {
+      "id": "7710888469094431592:topic1",
+      "kind": "watch",
+      "anchor": "就是传媒和机器人这两个板块",
+      "statement": "回顾尝试低吸时关注传媒的原因。",
+      "topic": "传媒",
+      "reason": "解释此前行为。"
+    },
+    {
+      "id": "7710888469094431592:robotics",
+      "kind": "watch",
+      "anchor": "周五的时候就想要做修复了",
+      "statement": "提到机器人周五曾尝试修复。",
+      "board": "robotics",
+      "reason": "没有明确下个交易日的收盘方向。"
+    }
+  ]
+}

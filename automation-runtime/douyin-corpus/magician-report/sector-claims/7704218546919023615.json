@@ -1,0 +1,39 @@
+{
+  "work_id": "7704218546919023615",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "a510a249f7fc9a608a3e0ac302d76554cd64b7697823ca5d0032b763c686dfae",
+  "judgments": [
+    {
+      "id": "7704218546919023615:semiconductor",
+      "kind": "watch",
+      "anchor": "明天回踩，我一定去说到做到",
+      "statement": "打算回踩时参与半导体。",
+      "board": "semiconductor",
+      "reason": "交易意向。"
+    },
+    {
+      "id": "7704218546919023615:semi-equipment",
+      "kind": "watch",
+      "anchor": "今天半导体设备真是涨疯了",
+      "statement": "复述设备板块收复跌幅。",
+      "board": "semi-equipment",
+      "reason": "当天回顾。"
+    },
+    {
+      "id": "7704218546919023615:robotics",
+      "kind": "watch",
+      "anchor": "机器人板块还是跟指数进行共振的",
+      "statement": "强调板块与指数的联动。",
+      "board": "robotics",
+      "reason": "没有独立涨跌判断。"
+    },
+    {
+      "id": "7704218546919023615:topic4",
+      "kind": "watch",
+      "anchor": "大盘如果好起来，整体回暖起来啊，消费板块啊，不能再玩了",
+      "statement": "回暖时降低消费偏好。",
+      "topic": "消费",
+      "reason": "取决于大盘。"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "work_id": "7703840548080312682",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "39c6e078492585d094448a6998049c2090229d1f892529527885b32da820769f",
+  "judgments": [
+    {
+      "id": "7703840548080312682:robotics",
+      "kind": "direction",
+      "anchor": "明天按照道理来讲，机器人板块应该还能带着指数进行向上修复",
+      "statement": "预计 11 月 4 日机器人板块向上修复。",
+      "board": "robotics",
+      "expected": "up",
+      "date": "2026-11-04",
+      "window": "daily",
+      "benchmark_code": "90.BK1090"
+    },
+    {
+      "id": "7703840548080312682:topic2",
+      "kind": "watch",
+      "anchor": "明天冲高啊，我就跑掉",
+      "statement": "若冲高则考虑卖出。",
+      "topic": "消费",
+      "reason": "交易计划。"
+    },
+    {
+      "id": "7703840548080312682:optical",
+      "kind": "watch",
+      "anchor": "光模块和半导体跌的非常的惨",
+      "statement": "回顾光模块下跌。",
+      "board": "optical",
+      "reason": "此前走势。"
+    },
+    {
+      "id": "7703840548080312682:semiconductor",
+      "kind": "watch",
+      "anchor": "光模块和半导体跌的非常的惨",
+      "statement": "回顾半导体下跌。",
+      "board": "semiconductor",
+      "reason": "此前走势。"
+    }
+  ]
+}

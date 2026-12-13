@@ -1,0 +1,58 @@
+{
+  "work_id": "7709904158891002595",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "df1b5c3782fff8bc787d8fbfd573c9f6f682b2112316f5da6abc39e136cbaeed",
+  "judgments": [
+    {
+      "id": "7709904158891002595:topic1",
+      "kind": "watch",
+      "anchor": "折叠方向盘",
+      "statement": "借产品消息关注智能驾驶和零部件。",
+      "topic": "智能驾驶、汽车零部件",
+      "reason": "等待市场反馈。"
+    },
+    {
+      "id": "7709904158891002595:semi-equipment",
+      "kind": "watch",
+      "anchor": "还是要重视半导体设备和科创指数",
+      "statement": "企稳后再考虑加仓。",
+      "board": "semi-equipment",
+      "reason": "有企稳前提。"
+    },
+    {
+      "id": "7709904158891002595:robotics",
+      "kind": "direction",
+      "anchor": "机器人板块作为和指数强绑定的这种题材会有一定程度的修复",
+      "statement": "预计次日机器人板块修复。",
+      "board": "robotics",
+      "expected": "up",
+      "date": "2026-11-20",
+      "window": "daily",
+      "benchmark_code": "90.BK1090"
+    },
+    {
+      "id": "7709904158891002595:optical",
+      "kind": "watch",
+      "anchor": "主要还是光模块PCB液冷这些方向",
+      "statement": "把光模块列作反弹观察方向。",
+      "board": "optical",
+      "reason": "没有单独判断收盘涨跌。"
+    },
+    {
+      "id": "7709904158891002595:pcb",
+      "kind": "watch",
+      "anchor": "主要还是光模块PCB液冷这些方向",
+      "statement": "将 PCB 列入硬件反弹观察范围。",
+      "board": "pcb",
+      "reason": "没有单独判断收盘涨跌。"
+    },
+    {
+      "id": "7709904158891002595:topic6",
+      "kind": "watch",
+      "anchor": "主要还是光模块PCB液冷这些方向",
+      "statement": "留意液冷方向反弹。",
+      "topic": "液冷",
+      "reason": "仅列为观察对象。"
+    }
+  ]
+}

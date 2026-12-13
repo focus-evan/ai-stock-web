@@ -1,7 +1,7 @@
 {
-  "run_id": "dy_20261213_1255",
-  "started": "2026-12-13 13:00:58",
-  "finished": "2026-12-13 13:27:44",
+  "run_id": "dy_20261213_1555",
+  "started": "2026-12-13 16:05:35",
+  "finished": "2026-12-13 16:28:22",
   "sources": [
     {
       "name": "李一恩",
@@ -38,38 +38,38 @@
     {
       "name": "交易魔法师（马总）",
       "slug": "ma-zong",
-      "selected_new": 0,
-      "downloaded": 18,
-      "transcribed": 18,
-      "text_extracted": 1,
-      "merged_new": 19,
-      "added_this_invocation": 19,
-      "pending": 26,
+      "selected_new": 1,
+      "downloaded": 26,
+      "transcribed": 26,
+      "text_extracted": 0,
+      "merged_new": 26,
+      "added_this_invocation": 26,
+      "pending": 1,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-13 12:59:21",
-      "note": "已登录核对非置顶最新作品与本人发布时间，本轮补录先前待核作品。"
+      "scanned_at": "2026-12-13 16:05:35",
+      "note": "已登录核对非置顶最新作品与本人发布时间，本轮仅覆盖近期增量及可核验的历史缺口。"
     },
     {
       "name": "全能的野人",
       "slug": "quan-neng-ye-ren",
       "selected_new": 0,
-      "downloaded": 10,
-      "transcribed": 10,
+      "downloaded": 23,
+      "transcribed": 23,
       "text_extracted": 0,
-      "merged_new": 10,
-      "added_this_invocation": 10,
-      "pending": 31,
+      "merged_new": 23,
+      "added_this_invocation": 23,
+      "pending": 8,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-13 12:59:21",
-      "note": "已登录核对非置顶最新作品与本人发布时间，本轮补录先前待核作品。"
+      "scanned_at": "2026-12-13 16:05:35",
+      "note": "已登录核对非置顶最新作品与本人发布时间，本轮仅覆盖近期增量及可核验的历史缺口。"
     },
     {
       "name": "宇菠萝",
@@ -89,10 +89,10 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/dy_20261213_1255.json",
+  "log": "logs/dy_20261213_1555.json",
   "site": {
     "account_count": 5,
-    "account_records": 1452,
+    "account_records": 1501,
     "favorites_records": 298
   },
   "favorites": {

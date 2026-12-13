@@ -1,0 +1,39 @@
+{
+  "work_id": "7708375796490018664",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "9a2803d28e269eb3c13c75d64057d75d4eb7a720be7b5aab20dcebe8357943d6",
+  "judgments": [
+    {
+      "id": "7708375796490018664:semiconductor",
+      "kind": "watch",
+      "anchor": "到3600点附近考虑把之前减肥的陆续接回来",
+      "statement": "考虑在指数接近 3600 点时接回部分半导体。",
+      "board": "semiconductor",
+      "reason": "条件式的仓位计划。"
+    },
+    {
+      "id": "7708375796490018664:robotics",
+      "kind": "watch",
+      "anchor": "如果指数低开的多，我觉得机器人板块会跟着指数一起修复起来的",
+      "statement": "认为指数低开较多时机器人可能一同修复。",
+      "board": "robotics",
+      "reason": "需满足指数低开条件。"
+    },
+    {
+      "id": "7708375796490018664:topic3",
+      "kind": "watch",
+      "anchor": "AI硬件短期呢仍然先企稳再说吧",
+      "statement": "等硬件企稳。",
+      "topic": "AI 硬件",
+      "reason": "暂时观望。"
+    },
+    {
+      "id": "7708375796490018664:pcb",
+      "kind": "watch",
+      "anchor": "PCB板块。如果前期这个低点那个支撑不住",
+      "statement": "强调跌破前低时的风险控制。",
+      "board": "pcb",
+      "reason": "止损情景不代表预测下跌。"
+    }
+  ]
+}

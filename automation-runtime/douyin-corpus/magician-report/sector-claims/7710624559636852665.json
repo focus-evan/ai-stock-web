@@ -1,0 +1,47 @@
+{
+  "work_id": "7710624559636852665",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "06f9399db5ff896d4937e3f62f6a517cf7a5fb0149ab925a40f41146190f7f48",
+  "judgments": [
+    {
+      "id": "7710624559636852665:topic1",
+      "kind": "watch",
+      "anchor": "工程机械板块可以留意",
+      "statement": "留意工程机械展。",
+      "topic": "工程机械",
+      "reason": "会展线索。"
+    },
+    {
+      "id": "7710624559636852665:topic2",
+      "kind": "watch",
+      "anchor": "6G通信这条主线",
+      "statement": "关注 6G 发展大会。",
+      "topic": "6G 通信",
+      "reason": "会议信息不直接等于行情判断。"
+    },
+    {
+      "id": "7710624559636852665:topic3",
+      "kind": "watch",
+      "anchor": "碳化硅功率半导体方向",
+      "statement": "提及功率半导体产业会议。",
+      "topic": "碳化硅",
+      "reason": "未给出具体涨跌判断。"
+    },
+    {
+      "id": "7710624559636852665:topic4",
+      "kind": "watch",
+      "anchor": "储能和锂电池技术展",
+      "statement": "留意锂矿资源和电池、储能题材。",
+      "topic": "锂电、储能",
+      "reason": "事件线索。"
+    },
+    {
+      "id": "7710624559636852665:topic5",
+      "kind": "watch",
+      "anchor": "智慧养老银发经济",
+      "statement": "关注康养展相关题材。",
+      "topic": "智慧养老",
+      "reason": "会展线索。"
+    }
+  ]
+}

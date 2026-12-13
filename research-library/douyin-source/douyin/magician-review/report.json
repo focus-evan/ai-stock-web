@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-13T13:30:02.750352+08:00",
-  "scanned_at": "2026-12-13T12:59:21+08:00",
+  "generated_at": "2026-12-13T16:28:25.007684+08:00",
+  "scanned_at": "2026-12-13T16:05:35+08:00",
   "totals": {
     "live": {
       "hit": 0,
@@ -269,6 +269,99 @@
       "recorded_at": "2026-12-13T13:30:02.171819+08:00",
       "status": "unverified",
       "actual": "",
+      "scope": "replay"
+    },
+    {
+      "id": "7709904158891002595:robotics",
+      "kind": "direction",
+      "anchor": "机器人板块作为和指数强绑定的这种题材会有一定程度的修复",
+      "statement": "预计次日机器人板块修复。",
+      "board": "robotics",
+      "expected": "up",
+      "date": "2026-11-20",
+      "window": "daily",
+      "benchmark_code": "90.BK1090",
+      "source": {
+        "id": "7709904158891002595",
+        "title": "11.20盘前预测",
+        "published_at": "2026-11-19T23:25:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7709904158891002595"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "unverified",
+      "actual": "",
+      "reason": "该板块的收盘行情待核验。",
+      "scope": "replay"
+    },
+    {
+      "id": "7703958671029556328:semi-equipment",
+      "kind": "direction",
+      "anchor": "明天可能会反弹一下啊，但是还没有企稳",
+      "statement": "预计次日设备板块可能反弹，操作仍观望。",
+      "board": "semi-equipment",
+      "expected": "up",
+      "date": "2026-11-04",
+      "window": "daily",
+      "benchmark_code": "90.BK1326",
+      "source": {
+        "id": "7703958671029556328",
+        "title": "11.4盘前预测",
+        "published_at": "2026-11-03T22:54:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7703958671029556328"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "unverified",
+      "actual": "",
+      "reason": "该板块的收盘行情待核验。",
+      "scope": "replay"
+    },
+    {
+      "id": "7703840548080312682:robotics",
+      "kind": "direction",
+      "anchor": "明天按照道理来讲，机器人板块应该还能带着指数进行向上修复",
+      "statement": "预计 11 月 4 日机器人板块向上修复。",
+      "board": "robotics",
+      "expected": "up",
+      "date": "2026-11-04",
+      "window": "daily",
+      "benchmark_code": "90.BK1090",
+      "source": {
+        "id": "7703840548080312682",
+        "title": "十一月三日收盘总结",
+        "published_at": "2026-11-03T15:15:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7703840548080312682"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "unverified",
+      "actual": "",
+      "reason": "该板块的收盘行情待核验。",
       "scope": "replay"
     },
     {
@@ -3678,9 +3771,1777 @@
       "status": "context",
       "actual": "",
       "reason": ""
+    },
+    {
+      "id": "7711199949110676985:topic4",
+      "kind": "watch",
+      "anchor": "在逐渐缩量，值得留意",
+      "statement": "关注前期跌幅较大、成交缩量的硬件。",
+      "topic": "AI 硬件",
+      "reason": "只表达关注。",
+      "source": {
+        "id": "7711199949110676985",
+        "title": "11.23午评",
+        "published_at": "2026-11-23T11:14:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7711199949110676985"
+      },
+      "benchmark": null,
+      "board_label": "AI 硬件",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7711199949110676985:topic2",
+      "kind": "watch",
+      "anchor": "机器人和传媒这两个板块就借着这股东风",
+      "statement": "回顾上午传媒和机器人延续修复。",
+      "topic": "传媒",
+      "reason": "发布时已经发生。",
+      "source": {
+        "id": "7711199949110676985",
+        "title": "11.23午评",
+        "published_at": "2026-11-23T11:14:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7711199949110676985"
+      },
+      "benchmark": null,
+      "board_label": "传媒",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7711199949110676985:semi-equipment",
+      "kind": "watch",
+      "anchor": "半导体设备啊，科创指数",
+      "statement": "担心先前较强的半导体设备补跌。",
+      "board": "semi-equipment",
+      "reason": "未给出具体验证期限。",
+      "source": {
+        "id": "7711199949110676985",
+        "title": "11.23午评",
+        "published_at": "2026-11-23T11:14:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7711199949110676985"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7711199949110676985:robotics",
+      "kind": "watch",
+      "anchor": "机器人板块我觉得可能还会有一波行情",
+      "statement": "认为指数稳住后机器人还有机会。",
+      "board": "robotics",
+      "reason": "条件未确定，未指定时段。",
+      "source": {
+        "id": "7711199949110676985",
+        "title": "11.23午评",
+        "published_at": "2026-11-23T11:14:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7711199949110676985"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710963509894623205:topic5",
+      "kind": "watch",
+      "anchor": "可能还会有资金反复的去捣鼓这个银行保险",
+      "statement": "认为护盘资金可能反复参与。",
+      "topic": "银行、保险",
+      "reason": "资金偏好不代表收盘涨跌。",
+      "source": {
+        "id": "7710963509894623205",
+        "title": "11.23盘前预测",
+        "published_at": "2026-11-22T19:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7710963509894623205"
+      },
+      "benchmark": null,
+      "board_label": "银行、保险",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710963509894623205:topic3",
+      "kind": "watch",
+      "anchor": "传媒板块，它和机器人是一样的",
+      "statement": "将传媒与机器人并列为短线超跌修复题材。",
+      "topic": "传媒",
+      "reason": "只谈短期机会，未指定收盘时点。",
+      "source": {
+        "id": "7710963509894623205",
+        "title": "11.23盘前预测",
+        "published_at": "2026-11-22T19:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7710963509894623205"
+      },
+      "benchmark": null,
+      "board_label": "传媒",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710963509894623205:semi-equipment",
+      "kind": "watch",
+      "anchor": "细分赛道呢就是半导体设备",
+      "statement": "半导体重在看权重，细分看设备。",
+      "board": "semi-equipment",
+      "reason": "重点观察，没有明确收盘方向。",
+      "source": {
+        "id": "7710963509894623205",
+        "title": "11.23盘前预测",
+        "published_at": "2026-11-22T19:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7710963509894623205"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710963509894623205:robotics",
+      "kind": "watch",
+      "anchor": "明天看能否有资金持续注入吧",
+      "statement": "周一观察机器人是否有资金接力修复。",
+      "board": "robotics",
+      "reason": "以资金流入为条件。",
+      "source": {
+        "id": "7710963509894623205",
+        "title": "11.23盘前预测",
+        "published_at": "2026-11-22T19:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7710963509894623205"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710963509894623205:pcb",
+      "kind": "watch",
+      "anchor": "像PCB是吧？周五那都属于很抗跌的品种",
+      "statement": "回顾 PCB 抗跌，关注硬件底部放量。",
+      "board": "pcb",
+      "reason": "描述上周表现。",
+      "source": {
+        "id": "7710963509894623205",
+        "title": "11.23盘前预测",
+        "published_at": "2026-11-22T19:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7710963509894623205"
+      },
+      "benchmark": {
+        "code": "90.BK0877",
+        "name": "PCB",
+        "label": "PCB",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0877.html"
+      },
+      "board_label": "PCB",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710888469094431592:topic1",
+      "kind": "watch",
+      "anchor": "就是传媒和机器人这两个板块",
+      "statement": "回顾尝试低吸时关注传媒的原因。",
+      "topic": "传媒",
+      "reason": "解释此前行为。",
+      "source": {
+        "id": "7710888469094431592",
+        "title": "下周很关键",
+        "published_at": "2026-11-22T15:05:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7710888469094431592"
+      },
+      "benchmark": null,
+      "board_label": "传媒",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710888469094431592:robotics",
+      "kind": "watch",
+      "anchor": "周五的时候就想要做修复了",
+      "statement": "提到机器人周五曾尝试修复。",
+      "board": "robotics",
+      "reason": "没有明确下个交易日的收盘方向。",
+      "source": {
+        "id": "7710888469094431592",
+        "title": "下周很关键",
+        "published_at": "2026-11-22T15:05:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7710888469094431592"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710624559636852665:topic5",
+      "kind": "watch",
+      "anchor": "智慧养老银发经济",
+      "statement": "关注康养展相关题材。",
+      "topic": "智慧养老",
+      "reason": "会展线索。",
+      "source": {
+        "id": "7710624559636852665",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-21T22:01:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7710624559636852665"
+      },
+      "benchmark": null,
+      "board_label": "智慧养老",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710624559636852665:topic4",
+      "kind": "watch",
+      "anchor": "储能和锂电池技术展",
+      "statement": "留意锂矿资源和电池、储能题材。",
+      "topic": "锂电、储能",
+      "reason": "事件线索。",
+      "source": {
+        "id": "7710624559636852665",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-21T22:01:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7710624559636852665"
+      },
+      "benchmark": null,
+      "board_label": "锂电、储能",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710624559636852665:topic3",
+      "kind": "watch",
+      "anchor": "碳化硅功率半导体方向",
+      "statement": "提及功率半导体产业会议。",
+      "topic": "碳化硅",
+      "reason": "未给出具体涨跌判断。",
+      "source": {
+        "id": "7710624559636852665",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-21T22:01:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7710624559636852665"
+      },
+      "benchmark": null,
+      "board_label": "碳化硅",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710624559636852665:topic2",
+      "kind": "watch",
+      "anchor": "6G通信这条主线",
+      "statement": "关注 6G 发展大会。",
+      "topic": "6G 通信",
+      "reason": "会议信息不直接等于行情判断。",
+      "source": {
+        "id": "7710624559636852665",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-21T22:01:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7710624559636852665"
+      },
+      "benchmark": null,
+      "board_label": "6G 通信",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710624559636852665:topic1",
+      "kind": "watch",
+      "anchor": "工程机械板块可以留意",
+      "statement": "留意工程机械展。",
+      "topic": "工程机械",
+      "reason": "会展线索。",
+      "source": {
+        "id": "7710624559636852665",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-21T22:01:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7710624559636852665"
+      },
+      "benchmark": null,
+      "board_label": "工程机械",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7710152209736913299:topic1",
+      "kind": "watch",
+      "anchor": "拉的是银行和保险",
+      "statement": "称午后金融板块起了护盘作用。",
+      "topic": "银行、保险",
+      "reason": "复述当天行情，未预测下一个交易时段。",
+      "source": {
+        "id": "7710152209736913299",
+        "title": "11.20收盘总结",
+        "published_at": "2026-11-20T15:28:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7710152209736913299"
+      },
+      "benchmark": null,
+      "board_label": "银行、保险",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709904158891002595:topic6",
+      "kind": "watch",
+      "anchor": "主要还是光模块PCB液冷这些方向",
+      "statement": "留意液冷方向反弹。",
+      "topic": "液冷",
+      "reason": "仅列为观察对象。",
+      "source": {
+        "id": "7709904158891002595",
+        "title": "11.20盘前预测",
+        "published_at": "2026-11-19T23:25:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7709904158891002595"
+      },
+      "benchmark": null,
+      "board_label": "液冷",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709904158891002595:topic1",
+      "kind": "watch",
+      "anchor": "折叠方向盘",
+      "statement": "借产品消息关注智能驾驶和零部件。",
+      "topic": "智能驾驶、汽车零部件",
+      "reason": "等待市场反馈。",
+      "source": {
+        "id": "7709904158891002595",
+        "title": "11.20盘前预测",
+        "published_at": "2026-11-19T23:25:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7709904158891002595"
+      },
+      "benchmark": null,
+      "board_label": "智能驾驶、汽车零部件",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709904158891002595:semi-equipment",
+      "kind": "watch",
+      "anchor": "还是要重视半导体设备和科创指数",
+      "statement": "企稳后再考虑加仓。",
+      "board": "semi-equipment",
+      "reason": "有企稳前提。",
+      "source": {
+        "id": "7709904158891002595",
+        "title": "11.20盘前预测",
+        "published_at": "2026-11-19T23:25:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7709904158891002595"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709904158891002595:pcb",
+      "kind": "watch",
+      "anchor": "主要还是光模块PCB液冷这些方向",
+      "statement": "将 PCB 列入硬件反弹观察范围。",
+      "board": "pcb",
+      "reason": "没有单独判断收盘涨跌。",
+      "source": {
+        "id": "7709904158891002595",
+        "title": "11.20盘前预测",
+        "published_at": "2026-11-19T23:25:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7709904158891002595"
+      },
+      "benchmark": {
+        "code": "90.BK0877",
+        "name": "PCB",
+        "label": "PCB",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0877.html"
+      },
+      "board_label": "PCB",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709904158891002595:optical",
+      "kind": "watch",
+      "anchor": "主要还是光模块PCB液冷这些方向",
+      "statement": "把光模块列作反弹观察方向。",
+      "board": "optical",
+      "reason": "没有单独判断收盘涨跌。",
+      "source": {
+        "id": "7709904158891002595",
+        "title": "11.20盘前预测",
+        "published_at": "2026-11-19T23:25:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7709904158891002595"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709778154685331961:semiconductor",
+      "kind": "watch",
+      "anchor": "这波反弹我比较看好的方向呢还是科创指数、半导体方向",
+      "statement": "预期市场反弹时更看好半导体。",
+      "board": "semiconductor",
+      "reason": "板块偏好与对整体市场的次日判断分开记录。",
+      "source": {
+        "id": "7709778154685331961",
+        "title": "11.19收盘总结 明天很关键",
+        "published_at": "2026-11-19T15:16:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7709778154685331961"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709778154685331961:semi-equipment",
+      "kind": "watch",
+      "anchor": "半导体设备里边的光刻机、光刻胶",
+      "statement": "点到光刻机和光刻胶。",
+      "board": "semi-equipment",
+      "reason": "偏好细分领域，未给板块具体收盘方向。",
+      "source": {
+        "id": "7709778154685331961",
+        "title": "11.19收盘总结 明天很关键",
+        "published_at": "2026-11-19T15:16:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7709778154685331961"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709778154685331961:robotics",
+      "kind": "watch",
+      "anchor": "等指数起来的时候，我觉得还是会跟",
+      "statement": "指数走强后看机器人跟随。",
+      "board": "robotics",
+      "reason": "取决于指数。",
+      "source": {
+        "id": "7709778154685331961",
+        "title": "11.19收盘总结 明天很关键",
+        "published_at": "2026-11-19T15:16:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7709778154685331961"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709725058915533775:semi-equipment",
+      "kind": "watch",
+      "anchor": "半导体设备整体这个板块还是值得大家关注的",
+      "statement": "提到光刻机、光刻胶的变化，关注设备板块。",
+      "board": "semi-equipment",
+      "reason": "回顾强弱，未给明确区间。",
+      "source": {
+        "id": "7709725058915533775",
+        "title": "11.19午评 无需悲观",
+        "published_at": "2026-11-19T11:50:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7709725058915533775"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709725058915533775:robotics",
+      "kind": "watch",
+      "anchor": "机器人目前我看一个反弹修复的预期",
+      "statement": "将机器人修复力度作为是否继续持有的条件。",
+      "board": "robotics",
+      "reason": "未指定验证区间。",
+      "source": {
+        "id": "7709725058915533775",
+        "title": "11.19午评 无需悲观",
+        "published_at": "2026-11-19T11:50:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7709725058915533775"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709702872547837937:semiconductor",
+      "kind": "watch",
+      "anchor": "市场回暖以后，还是要重点关注科创半导体方向",
+      "statement": "等待市场回暖后看科创、半导体。",
+      "board": "semiconductor",
+      "reason": "时点不确定，带有前提。",
+      "source": {
+        "id": "7709702872547837937",
+        "title": "动心忍性，曾益其所不能",
+        "published_at": "2026-11-19T10:24:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7709702872547837937"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709528514290875200:topic3",
+      "kind": "watch",
+      "anchor": "包括里边的AI硬件",
+      "statement": "认为硬件有反弹需求，提到先等企稳。",
+      "topic": "AI 硬件",
+      "reason": "未给出独立判断或时间。",
+      "source": {
+        "id": "7709528514290875200",
+        "title": "11.19盘前预测",
+        "published_at": "2026-11-18T23:08:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7709528514290875200"
+      },
+      "benchmark": null,
+      "board_label": "AI 硬件",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709528514290875200:semi-equipment",
+      "kind": "watch",
+      "anchor": "还是要重视半导体设备",
+      "statement": "关注半导体设备，偏向用 ETF 参与。",
+      "board": "semi-equipment",
+      "reason": "表达选择偏好。",
+      "source": {
+        "id": "7709528514290875200",
+        "title": "11.19盘前预测",
+        "published_at": "2026-11-18T23:08:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7709528514290875200"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7709528514290875200:robotics",
+      "kind": "watch",
+      "anchor": "指数修复它就是修复，指数继续下挫，它还会继续下挫",
+      "statement": "把机器人的方向与指数走势挂钩。",
+      "board": "robotics",
+      "reason": "同时给出上涨和下跌两种条件。",
+      "source": {
+        "id": "7709528514290875200",
+        "title": "11.19盘前预测",
+        "published_at": "2026-11-18T23:08:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7709528514290875200"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708602152201530481:topic3",
+      "kind": "watch",
+      "anchor": "利好银行和保险",
+      "statement": "认为指数承压有利于防守方向。",
+      "topic": "银行、保险",
+      "reason": "对资金去向的解释。",
+      "source": {
+        "id": "7708602152201530481",
+        "title": "当下格局需要了解",
+        "published_at": "2026-11-16T11:13:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708602152201530481"
+      },
+      "benchmark": null,
+      "board_label": "银行、保险",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708602152201530481:semiconductor",
+      "kind": "watch",
+      "anchor": "半导体就受影响",
+      "statement": "提及科技的弱势传导。",
+      "board": "semiconductor",
+      "reason": "没有指定验证时段。",
+      "source": {
+        "id": "7708602152201530481",
+        "title": "当下格局需要了解",
+        "published_at": "2026-11-16T11:13:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708602152201530481"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708602152201530481:optical",
+      "kind": "watch",
+      "anchor": "光模块海外链不止跌",
+      "statement": "认为光模块走弱拖累创业板。",
+      "board": "optical",
+      "reason": "解释当时盘面。",
+      "source": {
+        "id": "7708602152201530481",
+        "title": "当下格局需要了解",
+        "published_at": "2026-11-16T11:13:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708602152201530481"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708375796490018664:topic3",
+      "kind": "watch",
+      "anchor": "AI硬件短期呢仍然先企稳再说吧",
+      "statement": "等硬件企稳。",
+      "topic": "AI 硬件",
+      "reason": "暂时观望。",
+      "source": {
+        "id": "7708375796490018664",
+        "title": "11.16盘前预测",
+        "published_at": "2026-11-15T20:34:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7708375796490018664"
+      },
+      "benchmark": null,
+      "board_label": "AI 硬件",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708375796490018664:semiconductor",
+      "kind": "watch",
+      "anchor": "到3600点附近考虑把之前减肥的陆续接回来",
+      "statement": "考虑在指数接近 3600 点时接回部分半导体。",
+      "board": "semiconductor",
+      "reason": "条件式的仓位计划。",
+      "source": {
+        "id": "7708375796490018664",
+        "title": "11.16盘前预测",
+        "published_at": "2026-11-15T20:34:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7708375796490018664"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708375796490018664:robotics",
+      "kind": "watch",
+      "anchor": "如果指数低开的多，我觉得机器人板块会跟着指数一起修复起来的",
+      "statement": "认为指数低开较多时机器人可能一同修复。",
+      "board": "robotics",
+      "reason": "需满足指数低开条件。",
+      "source": {
+        "id": "7708375796490018664",
+        "title": "11.16盘前预测",
+        "published_at": "2026-11-15T20:34:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7708375796490018664"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708375796490018664:pcb",
+      "kind": "watch",
+      "anchor": "PCB板块。如果前期这个低点那个支撑不住",
+      "statement": "强调跌破前低时的风险控制。",
+      "board": "pcb",
+      "reason": "止损情景不代表预测下跌。",
+      "source": {
+        "id": "7708375796490018664",
+        "title": "11.16盘前预测",
+        "published_at": "2026-11-15T20:34:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7708375796490018664"
+      },
+      "benchmark": {
+        "code": "90.BK0877",
+        "name": "PCB",
+        "label": "PCB",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0877.html"
+      },
+      "board_label": "PCB",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708255732202636721:topic8",
+      "kind": "watch",
+      "anchor": "硬质合金，还有光伏钨丝",
+      "statement": "留意钨工业相关资源与材料。",
+      "topic": "钨材料",
+      "reason": "仅为关注。",
+      "source": {
+        "id": "7708255732202636721",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-15T12:49:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708255732202636721"
+      },
+      "benchmark": null,
+      "board_label": "钨材料",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708255732202636721:topic7",
+      "kind": "watch",
+      "anchor": "游戏开发者大会",
+      "statement": "关注游戏与 AI 游戏。",
+      "topic": "游戏",
+      "reason": "会议线索。",
+      "source": {
+        "id": "7708255732202636721",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-15T12:49:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708255732202636721"
+      },
+      "benchmark": null,
+      "board_label": "游戏",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708255732202636721:topic6",
+      "kind": "watch",
+      "anchor": "数字经济数据中心方向也值得留意",
+      "statement": "提到数据中心。",
+      "topic": "数字经济",
+      "reason": "仅为关注。",
+      "source": {
+        "id": "7708255732202636721",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-15T12:49:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708255732202636721"
+      },
+      "benchmark": null,
+      "board_label": "数字经济",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708255732202636721:topic5",
+      "kind": "watch",
+      "anchor": "工业互联网大会将召开",
+      "statement": "提到工业互联网主题会议。",
+      "topic": "工业互联网",
+      "reason": "仅列举事件。",
+      "source": {
+        "id": "7708255732202636721",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-15T12:49:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708255732202636721"
+      },
+      "benchmark": null,
+      "board_label": "工业互联网",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708255732202636721:topic4",
+      "kind": "watch",
+      "anchor": "英伟达要公布财报了",
+      "statement": "关注财报对科技产业链的影响。",
+      "topic": "AI 产业链",
+      "reason": "结果有两种可能。",
+      "source": {
+        "id": "7708255732202636721",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-15T12:49:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708255732202636721"
+      },
+      "benchmark": null,
+      "board_label": "AI 产业链",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708255732202636721:topic3",
+      "kind": "watch",
+      "anchor": "光伏储能板块有望迎来消息的催化",
+      "statement": "提到大会可能带来催化。",
+      "topic": "光伏、储能",
+      "reason": "未给独立方向。",
+      "source": {
+        "id": "7708255732202636721",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-15T12:49:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708255732202636721"
+      },
+      "benchmark": null,
+      "board_label": "光伏、储能",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708255732202636721:topic2",
+      "kind": "watch",
+      "anchor": "重点关注金融科技，还有跨境支付",
+      "statement": "关注金融会议消息。",
+      "topic": "金融科技、跨境支付",
+      "reason": "仅为关注。",
+      "source": {
+        "id": "7708255732202636721",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-15T12:49:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708255732202636721"
+      },
+      "benchmark": null,
+      "board_label": "金融科技、跨境支付",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7708255732202636721:topic1",
+      "kind": "watch",
+      "anchor": "跨境运输航运板块",
+      "statement": "将航商大会与跨境运输联系起来。",
+      "topic": "航运",
+      "reason": "会议线索。",
+      "source": {
+        "id": "7708255732202636721",
+        "title": "A股大事件汇总",
+        "published_at": "2026-11-15T12:49:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7708255732202636721"
+      },
+      "benchmark": null,
+      "board_label": "航运",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704954239206605711:topic2",
+      "kind": "watch",
+      "anchor": "短期可能会有反弹反弹啊还得减仓",
+      "statement": "考虑趁反弹减仓。",
+      "topic": "AI 硬件",
+      "reason": "没有具体时段。",
+      "source": {
+        "id": "7704954239206605711",
+        "title": "11.6收盘总结",
+        "published_at": "2026-11-06T15:17:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704954239206605711"
+      },
+      "benchmark": null,
+      "board_label": "AI 硬件",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704954239206605711:semi-equipment",
+      "kind": "watch",
+      "anchor": "周一啊半导体设备还会有一个低吸的机会",
+      "statement": "关注周一设备板块回踩后的机会。",
+      "board": "semi-equipment",
+      "reason": "预期盘中路径，不等于收盘涨跌。",
+      "source": {
+        "id": "7704954239206605711",
+        "title": "11.6收盘总结",
+        "published_at": "2026-11-06T15:17:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704954239206605711"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704954239206605711:robotics",
+      "kind": "watch",
+      "anchor": "机器人今天表现呢也一般",
+      "statement": "称根据指数波动做 T。",
+      "board": "robotics",
+      "reason": "个人操作回顾。",
+      "source": {
+        "id": "7704954239206605711",
+        "title": "11.6收盘总结",
+        "published_at": "2026-11-06T15:17:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704954239206605711"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704582992245681891:topic4",
+      "kind": "watch",
+      "anchor": "和AI硬件相关的，最近是抗压的",
+      "statement": "认为硬件与外围走势有关。",
+      "topic": "AI 硬件",
+      "reason": "未给出独立板块预测。",
+      "source": {
+        "id": "7704582992245681891",
+        "title": "11.5收盘总结",
+        "published_at": "2026-11-05T15:16:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704582992245681891"
+      },
+      "benchmark": null,
+      "board_label": "AI 硬件",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704582992245681891:topic3",
+      "kind": "watch",
+      "anchor": "明天我觉得创新药冲高，该减肥的就得减肥了",
+      "statement": "提及冲高时考虑减仓。",
+      "topic": "创新药",
+      "reason": "条件式交易计划。",
+      "source": {
+        "id": "7704582992245681891",
+        "title": "11.5收盘总结",
+        "published_at": "2026-11-05T15:16:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704582992245681891"
+      },
+      "benchmark": null,
+      "board_label": "创新药",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704582992245681891:semiconductor",
+      "kind": "watch",
+      "anchor": "半导体和科创方向啊，即便今天是冲高回落，但是我依然看好后市的行情",
+      "statement": "看好半导体后市。",
+      "board": "semiconductor",
+      "reason": "未定验证时点。",
+      "source": {
+        "id": "7704582992245681891",
+        "title": "11.5收盘总结",
+        "published_at": "2026-11-05T15:16:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704582992245681891"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704582992245681891:robotics",
+      "kind": "watch",
+      "anchor": "机器人板块短期我持续性看好",
+      "statement": "短期偏好机器人。",
+      "board": "robotics",
+      "reason": "没有指定哪天或哪一段。",
+      "source": {
+        "id": "7704582992245681891",
+        "title": "11.5收盘总结",
+        "published_at": "2026-11-05T15:16:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704582992245681891"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704530821738173370:topic4",
+      "kind": "watch",
+      "anchor": "这个消费、零售、白酒保险这些防守板块",
+      "statement": "将消费视作防守仓位。",
+      "topic": "消费、零售",
+      "reason": "讨论仓位用途。",
+      "source": {
+        "id": "7704530821738173370",
+        "title": "11.5午评",
+        "published_at": "2026-11-05T11:54:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7704530821738173370"
+      },
+      "benchmark": null,
+      "board_label": "消费、零售",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704530821738173370:topic2",
+      "kind": "watch",
+      "anchor": "那么新能源光伏呢",
+      "statement": "回顾上午光伏表现。",
+      "topic": "新能源、光伏",
+      "reason": "未预测午后方向。",
+      "source": {
+        "id": "7704530821738173370",
+        "title": "11.5午评",
+        "published_at": "2026-11-05T11:54:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7704530821738173370"
+      },
+      "benchmark": null,
+      "board_label": "新能源、光伏",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704530821738173370:semi-equipment",
+      "kind": "watch",
+      "anchor": "今天半导体设备呢我也进货了一点",
+      "statement": "自述低吸设备。",
+      "board": "semi-equipment",
+      "reason": "上午操作已发生。",
+      "source": {
+        "id": "7704530821738173370",
+        "title": "11.5午评",
+        "published_at": "2026-11-05T11:54:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7704530821738173370"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704530821738173370:robotics",
+      "kind": "watch",
+      "anchor": "机器人呢是走指数共振的题材",
+      "statement": "称跟随指数做了日内交易。",
+      "board": "robotics",
+      "reason": "无独立前瞻判断。",
+      "source": {
+        "id": "7704530821738173370",
+        "title": "11.5午评",
+        "published_at": "2026-11-05T11:54:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7704530821738173370"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704330918665047781:topic5",
+      "kind": "watch",
+      "anchor": "互联网金融啊，最近一直在放量的拉升",
+      "statement": "关注放量持续性。",
+      "topic": "互联网金融",
+      "reason": "描述近期走势。",
+      "source": {
+        "id": "7704330918665047781",
+        "title": "11.5盘前预测",
+        "published_at": "2026-11-04T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7704330918665047781"
+      },
+      "benchmark": null,
+      "board_label": "互联网金融",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704330918665047781:topic3",
+      "kind": "watch",
+      "anchor": "明天板块内部啊会出现分歧",
+      "statement": "预期内部会有分化。",
+      "topic": "创新药",
+      "reason": "分化不能用整体涨跌判定。",
+      "source": {
+        "id": "7704330918665047781",
+        "title": "11.5盘前预测",
+        "published_at": "2026-11-04T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7704330918665047781"
+      },
+      "benchmark": null,
+      "board_label": "创新药",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704330918665047781:semi-equipment",
+      "kind": "watch",
+      "anchor": "明天看能不能维持住能维持住多少",
+      "statement": "观察设备板块大涨后能守住多少。",
+      "board": "semi-equipment",
+      "reason": "没有指定明确结果。",
+      "source": {
+        "id": "7704330918665047781",
+        "title": "11.5盘前预测",
+        "published_at": "2026-11-04T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7704330918665047781"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704330918665047781:robotics",
+      "kind": "watch",
+      "anchor": "如果明天指数回调啊，那么机器人板块也会回调",
+      "statement": "机器人走势依赖指数。",
+      "board": "robotics",
+      "reason": "有明确前提。",
+      "source": {
+        "id": "7704330918665047781",
+        "title": "11.5盘前预测",
+        "published_at": "2026-11-04T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7704330918665047781"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704330918665047781:optical",
+      "kind": "watch",
+      "anchor": "光模块板块，短期也是看反弹",
+      "statement": "关注光模块站上 5 日线后的反弹。",
+      "board": "optical",
+      "reason": "未给出独立日涨跌预测。",
+      "source": {
+        "id": "7704330918665047781",
+        "title": "11.5盘前预测",
+        "published_at": "2026-11-04T22:58:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7704330918665047781"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704218546919023615:topic4",
+      "kind": "watch",
+      "anchor": "大盘如果好起来，整体回暖起来啊，消费板块啊，不能再玩了",
+      "statement": "回暖时降低消费偏好。",
+      "topic": "消费",
+      "reason": "取决于大盘。",
+      "source": {
+        "id": "7704218546919023615",
+        "title": "11.4收盘总结",
+        "published_at": "2026-11-04T15:42:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704218546919023615"
+      },
+      "benchmark": null,
+      "board_label": "消费",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704218546919023615:semiconductor",
+      "kind": "watch",
+      "anchor": "明天回踩，我一定去说到做到",
+      "statement": "打算回踩时参与半导体。",
+      "board": "semiconductor",
+      "reason": "交易意向。",
+      "source": {
+        "id": "7704218546919023615",
+        "title": "11.4收盘总结",
+        "published_at": "2026-11-04T15:42:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704218546919023615"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704218546919023615:semi-equipment",
+      "kind": "watch",
+      "anchor": "今天半导体设备真是涨疯了",
+      "statement": "复述设备板块收复跌幅。",
+      "board": "semi-equipment",
+      "reason": "当天回顾。",
+      "source": {
+        "id": "7704218546919023615",
+        "title": "11.4收盘总结",
+        "published_at": "2026-11-04T15:42:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704218546919023615"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704218546919023615:robotics",
+      "kind": "watch",
+      "anchor": "机器人板块还是跟指数进行共振的",
+      "statement": "强调板块与指数的联动。",
+      "board": "robotics",
+      "reason": "没有独立涨跌判断。",
+      "source": {
+        "id": "7704218546919023615",
+        "title": "11.4收盘总结",
+        "published_at": "2026-11-04T15:42:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7704218546919023615"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704157265573595569:topic3",
+      "kind": "watch",
+      "anchor": "商业航天盘中又这个异动",
+      "statement": "认为异动持续性有限。",
+      "topic": "商业航天",
+      "reason": "已经发生，未给出收盘方向。",
+      "source": {
+        "id": "7704157265573595569",
+        "title": "11月4日午评",
+        "published_at": "2026-11-04T11:44:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7704157265573595569"
+      },
+      "benchmark": null,
+      "board_label": "商业航天",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704157265573595569:topic2",
+      "kind": "watch",
+      "anchor": "那么消费零售呢",
+      "statement": "提到减仓。",
+      "topic": "消费零售",
+      "reason": "作者操作回顾。",
+      "source": {
+        "id": "7704157265573595569",
+        "title": "11月4日午评",
+        "published_at": "2026-11-04T11:44:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7704157265573595569"
+      },
+      "benchmark": null,
+      "board_label": "消费零售",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7704157265573595569:robotics",
+      "kind": "watch",
+      "anchor": "机器人板块应该还能带着指数进行向上修复",
+      "statement": "午评中重现前一日谈机器人修复的片段。",
+      "board": "robotics",
+      "reason": "与 11 月 3 日收盘原话重复，不作为另一天的新判断。",
+      "source": {
+        "id": "7704157265573595569",
+        "title": "11月4日午评",
+        "published_at": "2026-11-04T11:44:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7704157265573595569"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7703958671029556328:topic5",
+      "kind": "watch",
+      "anchor": "如果明天有修复可以跟随",
+      "statement": "修复后才考虑跟随。",
+      "topic": "疫苗",
+      "reason": "条件式表述。",
+      "source": {
+        "id": "7703958671029556328",
+        "title": "11.4盘前预测",
+        "published_at": "2026-11-03T22:54:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7703958671029556328"
+      },
+      "benchmark": null,
+      "board_label": "疫苗",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7703958671029556328:topic3",
+      "kind": "watch",
+      "anchor": "明天早晨冲高啊，我就要给今天低吸的减肥掉",
+      "statement": "次日上午冲高时打算减仓。",
+      "topic": "消费零售",
+      "reason": "只谈操作。",
+      "source": {
+        "id": "7703958671029556328",
+        "title": "11.4盘前预测",
+        "published_at": "2026-11-03T22:54:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7703958671029556328"
+      },
+      "benchmark": null,
+      "board_label": "消费零售",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7703958671029556328:robotics",
+      "kind": "watch",
+      "anchor": "如果明天指数继续修复，机器人板块预期就继续向上",
+      "statement": "看机器人跟随指数修复。",
+      "board": "robotics",
+      "reason": "原话限定指数继续修复。",
+      "source": {
+        "id": "7703958671029556328",
+        "title": "11.4盘前预测",
+        "published_at": "2026-11-03T22:54:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7703958671029556328"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7703958671029556328:optical",
+      "kind": "watch",
+      "anchor": "光模块板块，目前啊仍然看不到企稳的态势",
+      "statement": "保持底仓等待止跌。",
+      "board": "optical",
+      "reason": "描述当前状态。",
+      "source": {
+        "id": "7703958671029556328",
+        "title": "11.4盘前预测",
+        "published_at": "2026-11-03T22:54:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7703958671029556328"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7703840548080312682:topic2",
+      "kind": "watch",
+      "anchor": "明天冲高啊，我就跑掉",
+      "statement": "若冲高则考虑卖出。",
+      "topic": "消费",
+      "reason": "交易计划。",
+      "source": {
+        "id": "7703840548080312682",
+        "title": "十一月三日收盘总结",
+        "published_at": "2026-11-03T15:15:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7703840548080312682"
+      },
+      "benchmark": null,
+      "board_label": "消费",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7703840548080312682:semiconductor",
+      "kind": "watch",
+      "anchor": "光模块和半导体跌的非常的惨",
+      "statement": "回顾半导体下跌。",
+      "board": "semiconductor",
+      "reason": "此前走势。",
+      "source": {
+        "id": "7703840548080312682",
+        "title": "十一月三日收盘总结",
+        "published_at": "2026-11-03T15:15:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7703840548080312682"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7703840548080312682:optical",
+      "kind": "watch",
+      "anchor": "光模块和半导体跌的非常的惨",
+      "statement": "回顾光模块下跌。",
+      "board": "optical",
+      "reason": "此前走势。",
+      "source": {
+        "id": "7703840548080312682",
+        "title": "十一月三日收盘总结",
+        "published_at": "2026-11-03T15:15:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7703840548080312682"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+      "status": "context",
+      "actual": ""
     }
   ],
   "works": [
+    {
+      "id": "7718662717724706531",
+      "title": "为什么",
+      "published_at": "2026-12-13T13:53:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7718662717724706531",
+      "points": [
+        "马总用“欲买桂花同载酒，终不似，少年游”引出一个问题。6 月争抢的龙头股，打折后为什么反而没了当初的看涨热情？",
+        "他邀请观众谈感受。折扣是口播中的举例，没有点名个股，也没有预测板块涨跌。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-13 16:28:21",
+      "observed_at": "2026-12-13T16:05:35+08:00"
+    },
     {
       "id": "7717957561547433378",
       "title": "机器人后续",
@@ -4086,20 +5947,6 @@
         "作者称早盘与韩国市场同步走V，临近午盘再度跳水。他自述当天小幅买入后浮亏，认为反弹尚未结束。",
         "他关注半导体设备与材料、交换机，不打算追已上涨的国产GPU。稳定币若午后未涨停，他准备退出。",
         "他将机器人反弹视为离场机会，同时提到可少量配置防守板块。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-12 15:57:42",
-      "observed_at": "2026-12-12T15:51:20+08:00"
-    },
-    {
-      "id": "7716150239568534888",
-      "title": "12.7盘前预测",
-      "published_at": "2026-12-06T19:23:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7716150239568534888",
-      "points": [
-        "作者预计次日大概率低开，若低开较深，可能低开高走。若低开较浅，早盘或先回踩。他关注3570至3590点区间和上午量能，上方压力看3630点。",
-        "他继续关注量子科技、网络安全、抗量子密码和稳定币，提醒留意半导体补跌风险。海外链AI硬件要看低开幅度再决定是否做T。"
       ],
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-12 15:57:42",

@@ -1,0 +1,23 @@
+{
+  "work_id": "7709725058915533775",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "5a40e06fbae57976ef15519fd0ab9768f2c4cde1773e62d94e8413efd7cce8b6",
+  "judgments": [
+    {
+      "id": "7709725058915533775:semi-equipment",
+      "kind": "watch",
+      "anchor": "半导体设备整体这个板块还是值得大家关注的",
+      "statement": "提到光刻机、光刻胶的变化，关注设备板块。",
+      "board": "semi-equipment",
+      "reason": "回顾强弱，未给明确区间。"
+    },
+    {
+      "id": "7709725058915533775:robotics",
+      "kind": "watch",
+      "anchor": "机器人目前我看一个反弹修复的预期",
+      "statement": "将机器人修复力度作为是否继续持有的条件。",
+      "board": "robotics",
+      "reason": "未指定验证区间。"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "work_id": "7704330918665047781",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "4afb079c3ee99c0b874cffa6cfef43792bbf0d546607d023ea590ced8be4bf6b",
+  "judgments": [
+    {
+      "id": "7704330918665047781:robotics",
+      "kind": "watch",
+      "anchor": "如果明天指数回调啊，那么机器人板块也会回调",
+      "statement": "机器人走势依赖指数。",
+      "board": "robotics",
+      "reason": "有明确前提。"
+    },
+    {
+      "id": "7704330918665047781:semi-equipment",
+      "kind": "watch",
+      "anchor": "明天看能不能维持住能维持住多少",
+      "statement": "观察设备板块大涨后能守住多少。",
+      "board": "semi-equipment",
+      "reason": "没有指定明确结果。"
+    },
+    {
+      "id": "7704330918665047781:topic3",
+      "kind": "watch",
+      "anchor": "明天板块内部啊会出现分歧",
+      "statement": "预期内部会有分化。",
+      "topic": "创新药",
+      "reason": "分化不能用整体涨跌判定。"
+    },
+    {
+      "id": "7704330918665047781:optical",
+      "kind": "watch",
+      "anchor": "光模块板块，短期也是看反弹",
+      "statement": "关注光模块站上 5 日线后的反弹。",
+      "board": "optical",
+      "reason": "未给出独立日涨跌预测。"
+    },
+    {
+      "id": "7704330918665047781:topic5",
+      "kind": "watch",
+      "anchor": "互联网金融啊，最近一直在放量的拉升",
+      "statement": "关注放量持续性。",
+      "topic": "互联网金融",
+      "reason": "描述近期走势。"
+    }
+  ]
+}

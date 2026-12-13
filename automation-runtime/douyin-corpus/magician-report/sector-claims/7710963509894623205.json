@@ -1,0 +1,47 @@
+{
+  "work_id": "7710963509894623205",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "245823e55294ad3e798af298cc5eb637c6d5feeddede43e89f62ad0aca076450",
+  "judgments": [
+    {
+      "id": "7710963509894623205:semi-equipment",
+      "kind": "watch",
+      "anchor": "细分赛道呢就是半导体设备",
+      "statement": "半导体重在看权重，细分看设备。",
+      "board": "semi-equipment",
+      "reason": "重点观察，没有明确收盘方向。"
+    },
+    {
+      "id": "7710963509894623205:robotics",
+      "kind": "watch",
+      "anchor": "明天看能否有资金持续注入吧",
+      "statement": "周一观察机器人是否有资金接力修复。",
+      "board": "robotics",
+      "reason": "以资金流入为条件。"
+    },
+    {
+      "id": "7710963509894623205:topic3",
+      "kind": "watch",
+      "anchor": "传媒板块，它和机器人是一样的",
+      "statement": "将传媒与机器人并列为短线超跌修复题材。",
+      "topic": "传媒",
+      "reason": "只谈短期机会，未指定收盘时点。"
+    },
+    {
+      "id": "7710963509894623205:pcb",
+      "kind": "watch",
+      "anchor": "像PCB是吧？周五那都属于很抗跌的品种",
+      "statement": "回顾 PCB 抗跌，关注硬件底部放量。",
+      "board": "pcb",
+      "reason": "描述上周表现。"
+    },
+    {
+      "id": "7710963509894623205:topic5",
+      "kind": "watch",
+      "anchor": "可能还会有资金反复的去捣鼓这个银行保险",
+      "statement": "认为护盘资金可能反复参与。",
+      "topic": "银行、保险",
+      "reason": "资金偏好不代表收盘涨跌。"
+    }
+  ]
+}

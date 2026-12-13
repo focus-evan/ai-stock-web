@@ -1,0 +1,15 @@
+{
+  "work_id": "7709702872547837937",
+  "recorded_at": "2026-12-13T16:28:24.383968+08:00",
+  "transcript_sha256": "39e4315356536e7879df234bfcb296524219985b6eba8a73c47652c1627af403",
+  "judgments": [
+    {
+      "id": "7709702872547837937:semiconductor",
+      "kind": "watch",
+      "anchor": "市场回暖以后，还是要重点关注科创半导体方向",
+      "statement": "等待市场回暖后看科创、半导体。",
+      "board": "semiconductor",
+      "reason": "时点不确定，带有前提。"
+    }
+  ]
+}
