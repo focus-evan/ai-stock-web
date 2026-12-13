@@ -1,7 +1,7 @@
 {
-  "run_id": "dual_20261213_am",
-  "started": "2026-12-13 10:18:39",
-  "finished": "2026-12-13 10:26:48",
+  "run_id": "dy_20261213_1038",
+  "started": "2026-12-13 10:40:15",
+  "finished": "2026-12-13 10:46:44",
   "sources": [
     {
       "name": "李一恩",
@@ -38,36 +38,36 @@
     {
       "name": "交易魔法师（马总）",
       "slug": "ma-zong",
-      "selected_new": 0,
-      "downloaded": 0,
-      "transcribed": 0,
+      "selected_new": 1,
+      "downloaded": 1,
+      "transcribed": 1,
       "text_extracted": 0,
-      "merged_new": 0,
-      "added_this_invocation": 0,
+      "merged_new": 1,
+      "added_this_invocation": 1,
       "pending": 45,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
-      "status": "not_scanned",
-      "scan_status": "not_scanned"
+      "status": "processing_pending",
+      "scan_status": "complete",
+      "scanned_at": "2026-12-13 10:39:14"
     },
     {
       "name": "全能的野人",
       "slug": "quan-neng-ye-ren",
-      "selected_new": 9,
+      "selected_new": 11,
       "downloaded": 9,
       "transcribed": 9,
-      "text_extracted": 0,
-      "merged_new": 9,
-      "added_this_invocation": 9,
+      "text_extracted": 2,
+      "merged_new": 11,
+      "added_this_invocation": 11,
       "pending": 41,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
-      "status": "partial",
-      "scan_status": "partial",
-      "scanned_at": "2026-12-13 10:18:39",
-      "note": "公开列表到达已收录边界，但提示登录后查看更多最新作品，不能确认近七天完整性。"
+      "status": "processing_pending",
+      "scan_status": "complete",
+      "scanned_at": "2026-12-13 10:39:14"
     },
     {
       "name": "宇菠萝",
@@ -87,10 +87,10 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/dual_20261213_am.json",
+  "log": "logs/dy_20261213_1038.json",
   "site": {
     "account_count": 5,
-    "account_records": 1411,
+    "account_records": 1423,
     "favorites_records": 298
   },
   "favorites": {

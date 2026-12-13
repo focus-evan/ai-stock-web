@@ -380,6 +380,36 @@
   },
   "items": [
     {
+      "aweme_id": "7717957561547433378",
+      "display_title": "12月13日｜在商场问机器人，机器人板块还会涨吗",
+      "title": "机器人后续 #股票 #股民 #马总 #财经 #同花顺",
+      "published_at": "2026-12-13 09:30",
+      "create_time": 1797125400,
+      "duration_seconds": 35.466667,
+      "author": "交易魔法师（马总）",
+      "share_url": "https://www.douyin.com/video/7717957561547433378",
+      "raw_transcript": "今天在商场逛街看见个机器人 马总替大家问一问 机器人之后的行情会怎么样\n期待 期待 机器人接下来的行情走势会怎么样 还会不会长啊\n机器人板块接下来的走势和涨跌 我看看机器人板块终成期看量产验证\n短期受情绪影响波动大\n建议关注核心灵物件和业绩对线情况\n理性布局 别追高\n我的妈呀 这机器人还挺智能的\n但是具体情况 机器人他也说不出来是啥\n还得大家关注马总 马总给大家介绍",
+      "transcript": "【马总】今天在商场逛街，看见个机器人。马总替大家问一问，机器人之后的行情会怎么样。〔唤醒词待听辨〕机器人接下来的行情走势会怎么样，还会不会涨啊？\n\n【现场机器人回答】机器人板块接下来的走势和涨跌，我看看。机器人板块中长期看量产验证，短期受情绪影响波动大，建议关注核心零部件和业绩兑现情况。理性布局，别追高。\n\n【马总】我的妈呀，这机器人还挺智能的。但是具体情况机器人也说不出来个啥，还得大家关注马总，马总给大家介绍。",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": true
+      },
+      "points": [
+        "马总在商场向机器人提问，询问机器人板块之后的走势。",
+        "现场机器人回应称中长期看量产验证、短期受情绪影响，提到核心零部件和业绩兑现。马总没有给出新的涨跌方向或验证时点。"
+      ],
+      "category": "板块观察",
+      "ai_related": false,
+      "html_file": "videos/new_7717957561547433378.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-13 10:46:43",
+      "sync_run_id": "dy_20261213_1038"
+    },
+    {
       "aweme_id": "7718298767070150373",
       "display_title": "12月12日当下适合的模式：短线节奏与机器人预期",
       "title": "当下适合的模式 #股票 #股民 #马总 #财经 #同花顺",
@@ -46187,11 +46217,11 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "magician_20261212_sync",
+    "run_id": "dy_20261213_1038",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-12 15:51:20",
-    "latest_observed_id": "7718298767070150373",
+    "scanned_at": "2026-12-13 10:39:14",
+    "latest_observed_id": "7717957561547433378",
     "pending_ids": [
       "7704330918665047781",
       "7704218546919023615",
@@ -46242,7 +46272,7 @@
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 32,
+    "merged_new": 1,
     "failed": 0
   }
 }
