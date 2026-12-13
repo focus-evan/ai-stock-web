@@ -1,0 +1,66 @@
+{
+  "work_id": "7718739070876488616",
+  "recorded_at": "2026-12-14T00:03:37.865159+08:00",
+  "transcript_sha256": "559243be0a7e8f7acf709300053e5719819129afe5c293aef6eb553ae50456f6",
+  "judgments": [
+    {
+      "id": "7718739070876488616:retail",
+      "kind": "watch",
+      "anchor": "但是明天，我感觉板块是要回调的啊",
+      "statement": "预计 12 月 14 日零售百货回调，仍看好大消费后续行情。",
+      "reason": "盘前已记录方向。现有行情库没有与零售百货范围一致的基准，暂不计分。",
+      "topic": "零售百货",
+      "date": "2026-12-14",
+      "expected": "down",
+      "window": "daily"
+    },
+    {
+      "id": "7718739070876488616:robotics",
+      "kind": "watch",
+      "anchor": "周一如果涨了，周二还涨，那就考虑止盈了",
+      "statement": "周一、周二若连续上涨，考虑止盈。",
+      "reason": "这是条件式持仓计划。12 月 12 日已记录的周一方向判断继续独立验证。",
+      "board": "robotics"
+    },
+    {
+      "id": "7718739070876488616:semiconductor",
+      "kind": "watch",
+      "anchor": "半导体板块的趋势还在。我估计啊，短期以震荡行情为主",
+      "statement": "认为半导体趋势还在，短期可能震荡。",
+      "reason": "未指定单日涨跌。",
+      "board": "semiconductor"
+    },
+    {
+      "id": "7718739070876488616:quantum",
+      "kind": "watch",
+      "anchor": "量子科技、网络安全，包括延伸出来的抗量子密码、稳定币",
+      "statement": "提醒量子科技内部强弱分化，也提到抗量子密码。",
+      "reason": "讨论板块内部选择，未预判整体涨跌。",
+      "board": "quantum"
+    },
+    {
+      "id": "7718739070876488616:cybersecurity",
+      "kind": "watch",
+      "anchor": "网络安全，包括延伸出来的抗量子密码、稳定币",
+      "statement": "将网络安全列在近期已有涨幅的题材中。",
+      "reason": "只讨论内部强弱。",
+      "board": "cybersecurity"
+    },
+    {
+      "id": "7718739070876488616:stablecoin",
+      "kind": "watch",
+      "anchor": "包括延伸出来的抗量子密码、稳定币",
+      "statement": "将稳定币列为延伸题材。",
+      "reason": "未给出独立方向。",
+      "topic": "稳定币"
+    },
+    {
+      "id": "7718739070876488616:defensive",
+      "kind": "watch",
+      "anchor": "那就看煤炭，还有牛奶",
+      "statement": "将煤炭、乳业列作防守选择。",
+      "reason": "配置偏好不代表次日收盘方向。",
+      "topic": "煤炭、乳业"
+    }
+  ]
+}

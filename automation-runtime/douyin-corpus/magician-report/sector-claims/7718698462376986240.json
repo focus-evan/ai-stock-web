@@ -1,0 +1,79 @@
+{
+  "work_id": "7718698462376986240",
+  "recorded_at": "2026-12-14T00:03:37.865159+08:00",
+  "transcript_sha256": "6bf5b68e7ec649badcbbab5d332a4b661492e978310e1bab861b517b937d471c",
+  "judgments": [
+    {
+      "id": "7718698462376986240:ai-energy",
+      "kind": "watch",
+      "anchor": "方向上可以重点关注人工智能，还有能源资源这条主线",
+      "statement": "留意周一的人工智能与资源题材。",
+      "reason": "事件线索，未判断收盘方向。",
+      "topic": "人工智能、能源资源"
+    },
+    {
+      "id": "7718698462376986240:low-altitude",
+      "kind": "watch",
+      "anchor": "低空经济板块也会迎来相关的消息催化",
+      "statement": "提及海南低空经济相关活动。",
+      "reason": "仅谈消息影响。",
+      "topic": "低空经济"
+    },
+    {
+      "id": "7718698462376986240:iot",
+      "kind": "watch",
+      "anchor": "物联网产业大会将要召开，对应的就是物理 AI 这个方向",
+      "statement": "将物联网产业会议与物理 AI 联系起来。",
+      "reason": "事件线索。",
+      "topic": "物联网、物理 AI"
+    },
+    {
+      "id": "7718698462376986240:liquid",
+      "kind": "watch",
+      "anchor": "全国液冷技术与热管理论坛，利好 AI 算力液冷赛道",
+      "statement": "认为相关论坛有利于算力液冷方向。",
+      "reason": "未指定行情幅度或时段。",
+      "topic": "液冷"
+    },
+    {
+      "id": "7718698462376986240:medtech",
+      "kind": "watch",
+      "anchor": "大家可以关注 AI 制药、智慧医疗相关方向",
+      "statement": "提到医药领域产业会议。",
+      "reason": "未给涨跌判断。",
+      "topic": "AI 制药、智慧医疗"
+    },
+    {
+      "id": "7718698462376986240:chips",
+      "kind": "watch",
+      "anchor": "它指向的就是算力的基础设施、AI 芯片",
+      "statement": "关注智能计算相关产业。",
+      "reason": "事件线索。",
+      "topic": "算力基础设施、AI 芯片"
+    },
+    {
+      "id": "7718698462376986240:sensors",
+      "kind": "watch",
+      "anchor": "智能感知产业峰会，对应的就是传感器相关的赛道",
+      "statement": "关注智能感知产业活动。",
+      "reason": "没有明确预测。",
+      "topic": "传感器"
+    },
+    {
+      "id": "7718698462376986240:semiconductor",
+      "kind": "watch",
+      "anchor": "重点就是看半导体相关方向",
+      "statement": "提及半导体产业会议线索。",
+      "reason": "没有明确方向。",
+      "board": "semiconductor"
+    },
+    {
+      "id": "7718698462376986240:optical",
+      "kind": "watch",
+      "anchor": "光通信年度论坛将要召开，光模块板块值得留意",
+      "statement": "留意周五光通信论坛相关的光模块板块。",
+      "reason": "只表达关注。",
+      "board": "optical"
+    }
+  ]
+}
