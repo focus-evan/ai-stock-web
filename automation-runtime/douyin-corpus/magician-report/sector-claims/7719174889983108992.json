@@ -1,0 +1,67 @@
+{
+  "work_id": "7719174889983108992",
+  "recorded_at": "2026-12-15T00:07:09.579641+08:00",
+  "transcript_sha256": "a571e043de413c5e74485c23771d0b67b21d8b73702b99a10950d1dbe3123846",
+  "judgments": [
+    {
+      "id": "7719174889983108992:robotics",
+      "kind": "direction",
+      "anchor": "第三就是机器人，今天是高开低走，对吧？明天有预期，我觉得是能反包的",
+      "statement": "预计 12 月 15 日机器人板块向上反包。",
+      "reason": "12 月 14 日夜间发言。按既定口径仅核对机器人概念板块收盘涨跌方向，收涨本身不能证明完成反包。",
+      "board": "robotics",
+      "date": "2026-12-15",
+      "expected": "up",
+      "window": "daily",
+      "benchmark_code": "90.BK1090"
+    },
+    {
+      "id": "7719174889983108992:semiconductor",
+      "kind": "watch",
+      "anchor": "如果能够给今天的这个跌幅反包了，那就还是强",
+      "statement": "观察半导体能否收复前一日跌幅。",
+      "reason": "原话同时考虑反包与未反包两种结果，未独立判断次日涨跌。",
+      "board": "semiconductor"
+    },
+    {
+      "id": "7719174889983108992:quantum",
+      "kind": "watch",
+      "anchor": "量子科技、网络安全，包括延伸出来的抗量子密码、稳定币方向",
+      "statement": "低开时才考虑量子科技的反抽机会。",
+      "reason": "有低开前提，反抽也未必收涨。",
+      "board": "quantum"
+    },
+    {
+      "id": "7719174889983108992:cybersecurity",
+      "kind": "watch",
+      "anchor": "量子科技、网络安全，包括延伸出来的抗量子密码、稳定币方向",
+      "statement": "将网络安全、抗量子密码列为低开时的观察对象。",
+      "reason": "若高开则放弃，属于条件计划。",
+      "board": "cybersecurity"
+    },
+    {
+      "id": "7719174889983108992:stablecoin",
+      "kind": "watch",
+      "anchor": "包括延伸出来的抗量子密码、稳定币方向",
+      "statement": "关注稳定币相关题材的开盘表现。",
+      "reason": "只讨论低开后的机会。",
+      "topic": "稳定币"
+    },
+    {
+      "id": "7719174889983108992:retail",
+      "kind": "watch",
+      "anchor": "明天有预期，我觉得还是这个震荡为主吧",
+      "statement": "预计零售百货 12 月 15 日以震荡为主。",
+      "reason": "未判断收盘涨跌。",
+      "topic": "零售百货"
+    },
+    {
+      "id": "7719174889983108992:defense",
+      "kind": "watch",
+      "anchor": "防守板块，主要就看煤炭、牛奶",
+      "statement": "将煤炭和乳业列作防守方向。",
+      "reason": "仅表达配置偏好。",
+      "topic": "煤炭、乳业"
+    }
+  ]
+}

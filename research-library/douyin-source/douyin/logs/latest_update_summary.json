@@ -1,7 +1,7 @@
 {
-  "run_id": "dy_20261214_1555",
-  "started": "2026-12-14 16:01:45",
-  "finished": "2026-12-14 16:03:39",
+  "run_id": "dy_20261214_2355",
+  "started": "2026-12-15 00:01:53",
+  "finished": "2026-12-15 00:07:05",
   "sources": [
     {
       "name": "李一恩",
@@ -50,26 +50,26 @@
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-14 16:00:40",
-      "note": "已登录核对公开非置顶作品及详情页，核到前次收录边界。旧待补编号继续单独核验。"
+      "scanned_at": "2026-12-15 00:00:48",
+      "note": "已登录核对公开非置顶本人作品与详情页，核到前次收录边界。此前待补作品未在本次公开列表中出现，保留待核。"
     },
     {
       "name": "全能的野人",
       "slug": "quan-neng-ye-ren",
-      "selected_new": 0,
-      "downloaded": 0,
-      "transcribed": 0,
+      "selected_new": 2,
+      "downloaded": 2,
+      "transcribed": 2,
       "text_extracted": 0,
-      "merged_new": 0,
-      "added_this_invocation": 0,
+      "merged_new": 2,
+      "added_this_invocation": 2,
       "pending": 8,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-14 16:00:40",
-      "note": "已登录核对公开非置顶作品及详情页，核到前次收录边界。旧待补编号继续单独核验。"
+      "scanned_at": "2026-12-15 00:00:48",
+      "note": "已登录核对公开非置顶本人作品与详情页，核到前次收录边界。此前待补作品未在本次公开列表中出现，保留待核。"
     },
     {
       "name": "宇菠萝",
@@ -89,10 +89,10 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/dy_20261214_1555.json",
+  "log": "logs/dy_20261214_2355.json",
   "site": {
     "account_count": 5,
-    "account_records": 1505,
+    "account_records": 1508,
     "favorites_records": 298
   },
   "favorites": {
