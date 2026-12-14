@@ -1,10 +1,10 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-14T13:01:45.807116+08:00",
-  "scanned_at": "2026-12-14T12:59:08+08:00",
+  "generated_at": "2026-12-14T16:03:43.054789+08:00",
+  "scanned_at": "2026-12-14T16:00:40+08:00",
   "totals": {
     "live": {
-      "hit": 0,
+      "hit": 1,
       "miss": 0
     },
     "replay": {
@@ -40,9 +40,11 @@
       },
       "board_label": "机器人",
       "recorded_at": "2026-12-12T15:57:51.683881+08:00",
-      "status": "pending",
-      "actual": "",
-      "scope": "live"
+      "status": "hit",
+      "actual": "当日上涨 +1.11%",
+      "scope": "live",
+      "change_pct": 1.11,
+      "actual_direction": "up"
     },
     {
       "id": "7717320076072514213:quantum",
@@ -373,6 +375,124 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7719049027258405541:robotics",
+      "kind": "watch",
+      "anchor": "今天机器人，我今天高抛低吸做了个T",
+      "statement": "自述在机器人方向做了 T，次日再观察一天。",
+      "reason": "尾盘操作回顾，未披露成交价格和数量。12 月 12 日的事前预测按原定板块和时段单独验证。",
+      "board": "robotics",
+      "source": {
+        "id": "7719049027258405541",
+        "title": "12.14复盘总结",
+        "published_at": "2026-12-14T14:52:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7719049027258405541"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-14T16:03:42.330895+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7719049027258405541:retail",
+      "kind": "watch",
+      "anchor": "我今天给周五兑现出去的低吸回来了一点",
+      "statement": "称接回部分消费百货仓位，中线仍然看好。",
+      "reason": "个人操作与中线观点，次日是否参与取决于价格。",
+      "topic": "消费百货",
+      "source": {
+        "id": "7719049027258405541",
+        "title": "12.14复盘总结",
+        "published_at": "2026-12-14T14:52:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7719049027258405541"
+      },
+      "benchmark": null,
+      "board_label": "消费百货",
+      "recorded_at": "2026-12-14T16:03:42.330895+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7719049027258405541:optical",
+      "kind": "watch",
+      "anchor": "我是看着止跌企稳了，短期看看机会",
+      "statement": "认为光模块出现止跌迹象。",
+      "reason": "描述当前状态，没有明确次日收盘涨跌。",
+      "board": "optical",
+      "source": {
+        "id": "7719049027258405541",
+        "title": "12.14复盘总结",
+        "published_at": "2026-12-14T14:52:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7719049027258405541"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-14T16:03:42.330895+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7719049027258405541:equipment",
+      "kind": "watch",
+      "anchor": "半导体设备的话，短期注意风险啊，控制一下仓位",
+      "statement": "提示半导体设备短期风险，强调控制仓位。",
+      "reason": "未给出独立的涨跌方向和核验日期。",
+      "board": "semi-equipment",
+      "source": {
+        "id": "7719049027258405541",
+        "title": "12.14复盘总结",
+        "published_at": "2026-12-14T14:52:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7719049027258405541"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-14T16:03:42.330895+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7719049027258405541:defense",
+      "kind": "watch",
+      "anchor": "防守板块的话，主要看煤炭、牛奶",
+      "statement": "把煤炭和乳业列作防守选择。",
+      "reason": "配置偏好，不作为涨跌判断。",
+      "topic": "煤炭、乳业",
+      "source": {
+        "id": "7719049027258405541",
+        "title": "12.14复盘总结",
+        "published_at": "2026-12-14T14:52:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7719049027258405541"
+      },
+      "benchmark": null,
+      "board_label": "煤炭、乳业",
+      "recorded_at": "2026-12-14T16:03:42.330895+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7718998297189085049:semiconductor",
@@ -5996,6 +6116,21 @@
   ],
   "works": [
     {
+      "id": "7719049027258405541",
+      "title": "12.14复盘总结",
+      "published_at": "2026-12-14T14:52:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7719049027258405541",
+      "points": [
+        "这条复盘发布于 14:52，当时尚未收盘。马总认为沪指处在箱体中间，次日可能选择方向，但没有明确看涨或看跌。",
+        "他称当天在机器人方向高抛低吸，消费百货也接回了上周五卖出的一部分。未提供可核对的成交记录，无法验证做 T 收益。",
+        "他认为光模块出现止跌迹象，提醒留意半导体设备的短期风险，并表示会继续观察消费百货的机会。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-14 16:03:38",
+      "observed_at": "2026-12-14T16:00:40+08:00"
+    },
+    {
       "id": "7718998297189085049",
       "title": "12.14午评",
       "published_at": "2026-12-14T11:35:00+08:00",
@@ -6404,24 +6539,24 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-12 15:57:42",
       "observed_at": "2026-12-12T15:51:20+08:00"
-    },
-    {
-      "id": "7716576735047716480",
-      "title": "12.8盘前预测",
-      "published_at": "2026-12-07T22:58:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7716576735047716480",
-      "points": [
-        "作者预计若外围持续偏弱，沪指可能再试3574点平台支撑。上方压力看3620点，下方支撑看3560点。",
-        "他继续关注量子科技、网络安全、抗量子密码和稳定币，认为半导体设备若反弹可能较强，但也担心半导体补跌。",
-        "交换机被列为短期观察方向，海外链AI硬件暂时观望。防守方面，他认为牛奶行情已走到后段，留意消费和百货。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-12 15:57:42",
-      "observed_at": "2026-12-12T15:51:20+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7719049027258405541",
+      "title": "12.14复盘总结",
+      "published_at": "2026-12-14T14:52:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7719049027258405541",
+      "points": [
+        "这条复盘发布于 14:52，当时尚未收盘。马总认为沪指处在箱体中间，次日可能选择方向，但没有明确看涨或看跌。",
+        "他称当天在机器人方向高抛低吸，消费百货也接回了上周五卖出的一部分。未提供可核对的成交记录，无法验证做 T 收益。",
+        "他认为光模块出现止跌迹象，提醒留意半导体设备的短期风险，并表示会继续观察消费百货的机会。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-14 16:03:38",
+      "observed_at": "2026-12-14T16:00:40+08:00"
+    },
     {
       "id": "7718998297189085049",
       "title": "12.14午评",
@@ -6531,20 +6666,6 @@
       "points": [
         "作者给出两种午后情景。若资金回流、收出光头阳线，次日仍有预期。若冲高后持续回落，他倾向适当减仓，次日看调整。",
         "他回顾了上午半导体设备和零售百货的强势表现，认为普涨后需观察午后能否延续。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-12 15:57:42",
-      "observed_at": "2026-12-12T15:51:20+08:00"
-    },
-    {
-      "id": "7717320076072514213",
-      "title": "12.10盘前预测",
-      "published_at": "2026-12-09T23:03:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7717320076072514213",
-      "points": [
-        "作者预计量子科技、网络安全等新题材次日可能回调，倾向减仓。他短期仍看好半导体设备和交换机，预计AI硬件可能小幅反弹。",
-        "零售百货若低开，他会考虑分批布局。指数上方压力看3690点，下方支撑看3620点，关注美联储点阵图和市场成交量。"
       ],
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-12 15:57:42",

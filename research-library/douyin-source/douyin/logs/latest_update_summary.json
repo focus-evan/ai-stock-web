@@ -1,7 +1,7 @@
 {
-  "run_id": "dy_20261214_1255",
-  "started": "2026-12-14 12:59:42",
-  "finished": "2026-12-14 13:01:43",
+  "run_id": "dy_20261214_1555",
+  "started": "2026-12-14 16:01:45",
+  "finished": "2026-12-14 16:03:39",
   "sources": [
     {
       "name": "李一恩",
@@ -50,7 +50,7 @@
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-14 12:59:08",
+      "scanned_at": "2026-12-14 16:00:40",
       "note": "已登录核对公开非置顶作品及详情页，核到前次收录边界。旧待补编号继续单独核验。"
     },
     {
@@ -68,7 +68,7 @@
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-14 12:59:08",
+      "scanned_at": "2026-12-14 16:00:40",
       "note": "已登录核对公开非置顶作品及详情页，核到前次收录边界。旧待补编号继续单独核验。"
     },
     {
@@ -89,10 +89,10 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/dy_20261214_1255.json",
+  "log": "logs/dy_20261214_1555.json",
   "site": {
     "account_count": 5,
-    "account_records": 1504,
+    "account_records": 1505,
     "favorites_records": 298
   },
   "favorites": {
