@@ -1,0 +1,39 @@
+{
+  "work_id": "7718998297189085049",
+  "recorded_at": "2026-12-14T13:01:45.319704+08:00",
+  "transcript_sha256": "7654ec0cd64f77b5b95b339f3a75be6141624fab6e1c55917854e3ad7bf00e7f",
+  "judgments": [
+    {
+      "id": "7718998297189085049:robotics",
+      "kind": "watch",
+      "anchor": "我今天机器人是高抛低吸了一下",
+      "statement": "自述早盘先卖，回落后接回，做了一次 T。",
+      "reason": "回顾个人操作，缺少可核验的成交明细。12 月 12 日所作的全天方向判断按原窗口验证。",
+      "board": "robotics"
+    },
+    {
+      "id": "7718998297189085049:retail",
+      "kind": "watch",
+      "anchor": "今天如果回调多的时候，还是看机会，可以低吸",
+      "statement": "若百货零售回调较多，再考虑低吸。",
+      "reason": "附有回调条件，未预测午后收盘方向。",
+      "topic": "百货零售"
+    },
+    {
+      "id": "7718998297189085049:semiconductor",
+      "kind": "watch",
+      "anchor": "半导体上周的这个上影线，短期啊很难立刻反包",
+      "statement": "认为半导体短期难以立刻收复上周上影线。",
+      "reason": "没有给出明确验证日或收盘方向。",
+      "board": "semiconductor"
+    },
+    {
+      "id": "7718998297189085049:optical",
+      "kind": "watch",
+      "anchor": "海外链的光模块，短期是有企稳的态势了啊",
+      "statement": "认为海外链光模块出现企稳迹象。",
+      "reason": "描述当前走势，未判断午后涨跌。",
+      "board": "optical"
+    }
+  ]
+}
