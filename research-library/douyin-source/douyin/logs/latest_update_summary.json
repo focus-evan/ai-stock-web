@@ -1,7 +1,7 @@
 {
-  "run_id": "dy_20261213_2355",
-  "started": "2026-12-13 23:59:26",
-  "finished": "2026-12-14 00:03:35",
+  "run_id": "dy_20261214_1010",
+  "started": "2026-12-14 10:14:55",
+  "finished": "2026-12-14 10:15:40",
   "sources": [
     {
       "name": "李一恩",
@@ -38,20 +38,20 @@
     {
       "name": "交易魔法师（马总）",
       "slug": "ma-zong",
-      "selected_new": 2,
-      "downloaded": 2,
-      "transcribed": 2,
+      "selected_new": 0,
+      "downloaded": 0,
+      "transcribed": 0,
       "text_extracted": 0,
-      "merged_new": 2,
-      "added_this_invocation": 2,
+      "merged_new": 0,
+      "added_this_invocation": 0,
       "pending": 1,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-13 23:59:02",
-      "note": "已登录核对公开非置顶作品，核到前次已收录作品。旧待补编号本次未出现在公开作品列表中，保留待核。"
+      "scanned_at": "2026-12-14 10:14:11",
+      "note": "已登录核对近期非置顶本人作品及详情页，核到上次收录边界。历史待补作品本次在公开列表中仍未找到，保留待核。"
     },
     {
       "name": "全能的野人",
@@ -68,8 +68,8 @@
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-13 23:59:02",
-      "note": "已登录核对公开非置顶作品，核到前次已收录作品。旧待补编号本次未出现在公开作品列表中，保留待核。"
+      "scanned_at": "2026-12-14 10:14:11",
+      "note": "已登录核对近期非置顶本人作品及详情页，核到上次收录边界。历史待补作品本次在公开列表中仍未找到，保留待核。"
     },
     {
       "name": "宇菠萝",
@@ -89,7 +89,7 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/dy_20261213_2355.json",
+  "log": "logs/dy_20261214_1010.json",
   "site": {
     "account_count": 5,
     "account_records": 1503,

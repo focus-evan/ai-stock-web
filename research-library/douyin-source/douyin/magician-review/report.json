@@ -1,15 +1,15 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-14T00:03:38.553660+08:00",
-  "scanned_at": "2026-12-13T23:59:02+08:00",
+  "generated_at": "2026-12-14T10:15:42.210025+08:00",
+  "scanned_at": "2026-12-14T10:14:11+08:00",
   "totals": {
     "live": {
       "hit": 0,
       "miss": 0
     },
     "replay": {
-      "hit": 0,
-      "miss": 5
+      "hit": 4,
+      "miss": 6
     }
   },
   "judgments": [
@@ -215,7 +215,7 @@
       "anchor": "第二就是半导体板块，短期已经涨不少了，明天可能是有回调或者回踩",
       "statement": "预计12月1日半导体可能回调。",
       "board": "semiconductor",
-      "reason": "该板块的收盘行情待核验。",
+      "reason": "取次日收盘与前收比较，衡量方向，不验证盘中是否一度回踩。",
       "date": "2026-12-01",
       "expected": "down",
       "window": "daily",
@@ -236,9 +236,11 @@
       },
       "board_label": "半导体",
       "recorded_at": "2026-12-13T13:30:02.171819+08:00",
-      "status": "unverified",
-      "actual": "",
-      "scope": "replay"
+      "status": "hit",
+      "actual": "当日下跌 -2.36%",
+      "scope": "replay",
+      "change_pct": -2.36,
+      "actual_direction": "down"
     },
     {
       "id": "7713979170929824226:robotics",
@@ -246,7 +248,7 @@
       "anchor": "明天就是看回调的预期",
       "statement": "预计12月1日机器人板块回调。",
       "board": "robotics",
-      "reason": "该板块的收盘行情待核验。",
+      "reason": "前文明确点名机器人，按次日收盘相对前收核对。",
       "date": "2026-12-01",
       "expected": "down",
       "window": "daily",
@@ -267,9 +269,11 @@
       },
       "board_label": "机器人",
       "recorded_at": "2026-12-13T13:30:02.171819+08:00",
-      "status": "unverified",
-      "actual": "",
-      "scope": "replay"
+      "status": "hit",
+      "actual": "当日下跌 -1.71%",
+      "scope": "replay",
+      "change_pct": -1.71,
+      "actual_direction": "down"
     },
     {
       "id": "7709904158891002595:robotics",
@@ -297,10 +301,12 @@
       },
       "board_label": "机器人",
       "recorded_at": "2026-12-13T16:28:24.383968+08:00",
-      "status": "unverified",
-      "actual": "",
-      "reason": "该板块的收盘行情待核验。",
-      "scope": "replay"
+      "status": "miss",
+      "actual": "当日下跌 -5.32%",
+      "reason": "",
+      "scope": "replay",
+      "change_pct": -5.32,
+      "actual_direction": "down"
     },
     {
       "id": "7703958671029556328:semi-equipment",
@@ -328,10 +334,12 @@
       },
       "board_label": "半导体设备",
       "recorded_at": "2026-12-13T16:28:24.383968+08:00",
-      "status": "unverified",
-      "actual": "",
-      "reason": "该板块的收盘行情待核验。",
-      "scope": "replay"
+      "status": "hit",
+      "actual": "当日上涨 +15.22%",
+      "reason": "",
+      "scope": "replay",
+      "change_pct": 15.22,
+      "actual_direction": "up"
     },
     {
       "id": "7703840548080312682:robotics",
@@ -359,10 +367,12 @@
       },
       "board_label": "机器人",
       "recorded_at": "2026-12-13T16:28:24.383968+08:00",
-      "status": "unverified",
-      "actual": "",
-      "reason": "该板块的收盘行情待核验。",
-      "scope": "replay"
+      "status": "hit",
+      "actual": "当日上涨 +3.73%",
+      "reason": "",
+      "scope": "replay",
+      "change_pct": 3.73,
+      "actual_direction": "up"
     },
     {
       "id": "7718739070876488616:stablecoin",

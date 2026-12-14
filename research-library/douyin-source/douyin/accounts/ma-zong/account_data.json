@@ -47634,10 +47634,10 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "dy_20261213_2355",
+    "run_id": "dy_20261214_1010",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-13 23:59:02",
+    "scanned_at": "2026-12-14 10:14:11",
     "latest_observed_id": "7718739070876488616",
     "pending_ids": [
       "7712688886908056250"
@@ -47645,8 +47645,8 @@
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 2,
+    "merged_new": 0,
     "failed": 0,
-    "note": "已登录核对公开非置顶作品，核到前次已收录作品。旧待补编号本次未出现在公开作品列表中，保留待核。"
+    "note": "已登录核对近期非置顶本人作品及详情页，核到上次收录边界。历史待补作品本次在公开列表中仍未找到，保留待核。"
   }
 }
