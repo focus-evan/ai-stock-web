@@ -38926,10 +38926,10 @@
     "methodology_note": "准确率只统计含明确方向和可核验期限的观点；条件策略、复盘陈述、长期观点和观察期不足项目不强行计分。行业判断使用公开ETF作宽口径代理。"
   },
   "sync": {
-    "run_id": "dy_20261214_2355",
+    "run_id": "dy_20261215_0955",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-15 00:00:48",
+    "scanned_at": "2026-12-15 09:59:34",
     "latest_observed_id": "7719169881191631778",
     "pending_ids": [
       "7704481450201367395",
@@ -38944,8 +38944,8 @@
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 2,
+    "merged_new": 0,
     "failed": 0,
-    "note": "已登录核对公开非置顶本人作品与详情页，核到前次收录边界。此前待补作品未在本次公开列表中出现，保留待核。"
+    "note": "已登录核对公开非置顶本人作品及详情页，核到前次收录边界。此前待补编号单独核验。"
   }
 }

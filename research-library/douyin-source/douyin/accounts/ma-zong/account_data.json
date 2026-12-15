@@ -380,6 +380,36 @@
   },
   "items": [
     {
+      "aweme_id": "7719343674425444793",
+      "display_title": "12月15日早盘｜临时提醒，机器人冲高时考虑减仓",
+      "title": "临时 #股票 #股民 #马总 #财经 #同花顺",
+      "published_at": "2026-12-15 09:55",
+      "create_time": 1797299700,
+      "duration_seconds": 8.706009,
+      "author": "交易魔法师（马总）",
+      "share_url": "https://www.douyin.com/video/7719343674425444793",
+      "raw_transcript": "注意一下市场节奏 今天红路步道1000家\n看电影 逛超市 吃零食 喝牛奶\n其他的官网为主 机器人今年冲高可以减肥",
+      "transcript": "注意一下市场节奏，今天红了不到一千家。看电影、逛超市、吃零食、喝牛奶啊，其他的观望为主。机器人今天冲高可以减肥。",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "马总在 09:55 提醒留意市场节奏，称当时上涨的股票不到一千家。这个数字是盘中口述，未作独立核实。",
+        "他提到看电影、逛超市、吃零食和喝牛奶，其他方向以观望为主。对机器人，他说若冲高可考虑减仓。"
+      ],
+      "category": "盘中观察",
+      "ai_related": false,
+      "html_file": "videos/new_7719343674425444793.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-15 10:03:51",
+      "sync_run_id": "dy_20261215_0955"
+    },
+    {
       "aweme_id": "7719174889983108992",
       "display_title": "12月15日盘前｜机器人反包预期与半导体的两种走法",
       "title": "12.15盘前预测 #股票 #股民 #马总 #财经 #同花顺",
@@ -47727,11 +47757,11 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "dy_20261214_2355",
+    "run_id": "dy_20261215_0955",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-15 00:00:48",
-    "latest_observed_id": "7719174889983108992",
+    "scanned_at": "2026-12-15 09:59:34",
+    "latest_observed_id": "7719343674425444793",
     "pending_ids": [
       "7712688886908056250"
     ],
@@ -47740,6 +47770,6 @@
     "exceptions": [],
     "merged_new": 1,
     "failed": 0,
-    "note": "已登录核对公开非置顶本人作品与详情页，核到前次收录边界。此前待补作品未在本次公开列表中出现，保留待核。"
+    "note": "已登录核对公开非置顶本人作品及详情页，核到前次收录边界。此前待补编号单独核验。"
   }
 }
