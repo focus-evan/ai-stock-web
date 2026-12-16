@@ -5,6 +5,7 @@ import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
 import { GuideButton } from "#src/components/strategy-audit-notice";
 import { screeningLabel } from "#src/components/strategy-audit-notice/guides";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { BankOutlined, DollarOutlined, ReloadOutlined } from "@ant-design/icons";
 
@@ -295,6 +296,7 @@ const NorthboundPage: React.FC = () => {
 					label: "北向资金",
 					children: (
 						<div className="strategy-workspace" style={{ padding: 24 }}>
+							<LiveBoard strategy="northbound" stocks={data?.recommendations} day={data?.trading_date} version={data?.generated_at} />
 							<Card
 								className="app-page-hero strategy-page-hero"
 								bordered={false}

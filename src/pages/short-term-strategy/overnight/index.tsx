@@ -6,6 +6,7 @@ import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
 import { GuideButton } from "#src/components/strategy-audit-notice";
 import { getGuide } from "#src/components/strategy-audit-notice/guides";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { AlertOutlined, LineChartOutlined, MoonOutlined, ReloadOutlined, RiseOutlined, SafetyOutlined, StockOutlined } from "@ant-design/icons";
 
@@ -339,6 +340,7 @@ const OvernightPage: React.FC = () => {
 		return (
 			<BasicContent>
 				<div className="strategy-workspace" style={{ padding: 24 }}>
+					<LiveBoard strategy="overnight" stocks={payload?.recommendations} day={payload?.trading_date} version={payload?.generated_at} />
 					<Card className="app-page-hero strategy-page-hero" bordered={false} style={{ marginBottom: 24, background: "var(--app-hero)", borderRadius: 12 }}>
 						<Row gutter={[24, 16]} align="middle">
 							<Col xs={24} xl={12}>

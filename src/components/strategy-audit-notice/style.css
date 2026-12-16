@@ -140,3 +140,18 @@
 		min-height: 36px;
 	}
 }
+
+.strategy-rules > summary {
+	padding: 9px 14px;
+	border: 1px solid var(--app-border);
+	border-radius: 10px;
+	font-size: 14px;
+	background: var(--app-surface);
+	color: var(--app-accent-text);
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.strategy-rules[open] > summary {
+	margin-bottom: 8px;
+}

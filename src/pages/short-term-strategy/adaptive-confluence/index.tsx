@@ -4,6 +4,7 @@ import { BasicContent } from "#src/components/basic-content";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { GuideButton } from "#src/components/strategy-audit-notice";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { Button, Card, Col, Descriptions, Empty, message, Row, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
 import { useCallback, useEffect, useState } from "react";
@@ -50,6 +51,7 @@ export default function AdaptiveConfluence() {
 	const market = data.market_gate;
 	return (
 		<BasicContent>
+			<LiveBoard strategy="adaptive_confluence" stocks={data?.recommendations} day={data?.trading_date} version={data?.generated_at} />
 			<Space direction="vertical" size="large" style={{ width: "100%" }}>
 				<Row className="app-page-hero strategy-heading" gutter={[16, 16]} justify="space-between" align="middle">
 					<Col>

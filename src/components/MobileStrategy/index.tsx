@@ -260,19 +260,19 @@ export function MobileStockCard({ stock, strategyType, extraContent }: MobileSto
 				>
 					{bp && (
 						<div style={{ textAlign: "center", flex: 1, minWidth: 70 }}>
-							<Text style={{ fontSize: 11, color: "#8c8c8c", display: "block" }}>计划参考价</Text>
+							<Text style={{ fontSize: 11, color: "#8c8c8c", display: "block" }}>筛选时的价格</Text>
 							<Text style={{ fontSize: 15, fontWeight: 700, color: "#389e0d" }}>{fmtPrice(bp)}</Text>
 						</div>
 					)}
 					{sp && (
 						<div style={{ textAlign: "center", flex: 1, minWidth: 70 }}>
-							<Text style={{ fontSize: 11, color: "#8c8c8c", display: "block" }}>目标价</Text>
+							<Text style={{ fontSize: 11, color: "#8c8c8c", display: "block" }}>当时目标价</Text>
 							<Text style={{ fontSize: 15, fontWeight: 700, color: "#cf1322" }}>{fmtPrice(sp)}</Text>
 						</div>
 					)}
 					{sl && (
 						<div style={{ textAlign: "center", flex: 1, minWidth: 70 }}>
-							<Text style={{ fontSize: 11, color: "#8c8c8c", display: "block" }}>止损价</Text>
+							<Text style={{ fontSize: 11, color: "#8c8c8c", display: "block" }}>当时止损价</Text>
 							<Text style={{ fontSize: 15, fontWeight: 700, color: "#8c8c8c" }}>{fmtPrice(sl)}</Text>
 						</div>
 					)}
@@ -308,11 +308,10 @@ export function MobileStockCard({ stock, strategyType, extraContent }: MobileSto
 					background: "var(--app-accent-soft)",
 				}}
 				>
-					<Text style={{ fontSize: 12, color: "var(--app-accent-text)", lineHeight: "18px", display: "block" }}>
-						📋
-						{" "}
+					<details style={{ fontSize: 13, color: "var(--app-accent-text)", lineHeight: "20px" }}>
+						<summary>查看筛选时的分析</summary>
 						{advice}
-					</Text>
+					</details>
 				</div>
 			)}
 

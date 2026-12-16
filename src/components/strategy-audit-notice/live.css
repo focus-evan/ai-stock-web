@@ -1,0 +1,176 @@
+.live-decisions {
+	container-type: inline-size;
+	margin: 0 0 18px;
+	color: var(--app-text);
+	font-size: 14px;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+.live-toolbar, .live-toolbar > div, .live-stock-heading, .live-stock-price {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+}
+
+.live-toolbar, .live-stock-heading, .live-stock-price {
+	justify-content: space-between;
+}
+
+.live-toolbar h2 {
+	margin: 0;
+	font-size: 19px;
+	color: var(--app-text);
+	font-weight: 650;
+}
+
+.live-decisions button, .live-decisions select {
+	padding: 5px 12px;
+	font-size: 14px;
+	border-radius: 8px;
+	background: var(--app-surface);
+	color: var(--app-accent-text);
+	border: 1px solid var(--app-border);
+	cursor: pointer;
+}
+
+.live-decisions button:hover:not(:disabled) {
+	background: var(--app-accent-soft);
+}
+
+.live-decisions button:disabled {
+	color: var(--app-muted);
+	cursor: default;
+}
+
+.live-decisions select {
+	max-width: min(68cqw, 310px);
+	text-overflow: ellipsis;
+	color: var(--app-text);
+}
+
+.live-toolbar span, .live-context, .live-original, .live-stock-heading small {
+	color: var(--app-muted);
+	font-size: 13px;
+}
+
+.live-context {
+	margin: 5px 0 11px;
+}
+
+.live-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.live-decision-card {
+	padding: 14px;
+	border: 1px solid var(--app-border);
+	border-radius: 12px;
+	background: var(--app-surface);
+	font-variant-numeric: tabular-nums;
+}
+
+.live-stock-heading strong {
+	font-size: 16px;
+	margin-right: 8px;
+}
+
+.live-stock-heading b {
+	font-size: 13px;
+	padding: 3px 8px;
+	background: var(--app-surface-alt);
+	border-radius: 6px;
+}
+
+.live-decision-card[data-state="consider"] {
+	border-color: var(--app-accent-text);
+}
+
+.live-decision-card[data-state="consider"] .live-size {
+	color: var(--app-accent-text);
+}
+
+.live-decision-card[data-state="consider"] b {
+	background: var(--app-accent-soft);
+	color: var(--app-accent-text);
+}
+
+.live-decision-card[data-state="held"] b {
+	color: #134b80;
+	background: #e1effc;
+}
+
+.live-decision-card[data-state="wait"] b {
+	background: #fff1cc;
+	color: #813d05;
+}
+
+.live-stock-price {
+	font-size: 13px;
+	margin-top: 6px;
+}
+
+.live-decision-card p {
+	margin: 8px 0;
+}
+
+.live-decision-card dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 12px;
+	padding: 10px 0 0;
+	margin: 0;
+	border-top: 1px solid var(--app-border);
+}
+
+.live-decision-card dt {
+	color: var(--app-muted);
+}
+
+.live-decision-card dd {
+	margin: 0;
+}
+
+.live-size {
+	font-weight: 600;
+}
+
+.live-original {
+	margin-top: 9px;
+}
+
+.live-expand {
+	display: block;
+	margin: 12px auto 0;
+}
+
+@container (max-width: 1010px) {
+	.live-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@container (max-width: 665px) {
+	.live-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.live-toolbar > div {
+		gap: 5px 8px;
+	}
+
+	.live-decisions button, .live-decisions select {
+		min-height: 38px;
+	}
+
+	.live-decision-card {
+		padding: 12px;
+	}
+}
+
+.mobile-live-list {
+	margin: 12px;
+}

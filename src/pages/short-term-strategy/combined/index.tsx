@@ -5,6 +5,7 @@ import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
 import { GuideButton } from "#src/components/strategy-audit-notice";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import WatchlistModal from "#src/components/WatchlistModal";
 import WatchlistPanel from "#src/components/WatchlistPanel";
@@ -368,6 +369,7 @@ const CombinedPage: React.FC = () => {
 
 	return (
 		<div className="strategy-workspace" style={{ padding: 24 }}>
+			<LiveBoard strategy="combined" stocks={recs} day={data?.trading_date} version={data?.generated_at} />
 			{/* 顶部 Banner */}
 			<Card
 				className="app-page-hero strategy-page-hero"

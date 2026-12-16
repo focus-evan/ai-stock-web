@@ -9,6 +9,7 @@ import {
 	MobileStrategyContainer,
 	SectionTitle,
 } from "#src/components/MobileStrategy";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import { Tag, Typography } from "antd";
 import { useCallback, useEffect, useState } from "react";
 
@@ -77,6 +78,7 @@ export default function MobileDragonHead() {
 				? <MobileEmpty description="暂无龙头推荐数据" />
 				: (
 					<div style={{ paddingBottom: 24 }}>
+						<div className="mobile-live-list"><LiveBoard strategy="dragon_head" stocks={data.recommendations} day={data.trading_date} version={data.generated_at} suspended={data.data_quality?.degraded} /></div>
 						{/* 统计 */}
 						<div style={{ marginTop: 12 }}>
 							<MobileStatRow items={[

@@ -1,7 +1,3 @@
-/**
- * 通用移动端战法页面 - 接受配置参数，复用相同布局
- * Used by all simple strategies that return a recommendations[] list
- */
 import {
 	MobileEmpty,
 	MobilePageHeader,
@@ -11,6 +7,11 @@ import {
 	SectionTitle,
 } from "#src/components/MobileStrategy";
 import { getGuide } from "#src/components/strategy-audit-notice/guides";
+/**
+ * 通用移动端战法页面 - 接受配置参数，复用相同布局
+ * Used by all simple strategies that return a recommendations[] list
+ */
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import { Spin } from "antd";
 import React, { useCallback, useEffect, useState } from "react";
 
@@ -111,6 +112,7 @@ export function MobileStrategyPage({ config }: Props) {
 				? <MobileEmpty description="暂时没有符合条件的股票" />
 				: (
 					<div style={{ paddingBottom: 24 }}>
+						<div className="mobile-live-list"><LiveBoard strategy={config.strategyType} stocks={stocks} day={data.trading_date} version={data.generated_at} /></div>
 						<div style={{ marginTop: 12 }}>
 							<MobileStatRow items={stats} />
 						</div>

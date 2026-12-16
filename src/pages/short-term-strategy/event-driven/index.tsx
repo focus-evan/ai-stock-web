@@ -1,12 +1,13 @@
 import type { EventDrivenData, EventStockRecommendation } from "#src/api/strategy";
 import type { ColumnsType } from "antd/es/table";
-
 import { fetchEventDrivenRecommendations } from "#src/api/strategy";
+
 import { BasicContent } from "#src/components/basic-content";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
 import { GuideButton } from "#src/components/strategy-audit-notice";
 import { screeningLabel } from "#src/components/strategy-audit-notice/guides";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import {
 	AlertOutlined,
@@ -554,6 +555,7 @@ export default function EventDriven() {
 					children: (
 						<BasicContent>
 							<div style={{ padding: "0 0 24px 0" }}>
+								<LiveBoard strategy="event_driven" stocks={data?.recommendations} day={data?.trading_date} version={data?.generated_at} />
 								{/* Header */}
 								<div
 									className="app-page-hero strategy-heading"

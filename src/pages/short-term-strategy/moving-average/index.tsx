@@ -5,6 +5,7 @@ import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
 import { GuideButton } from "#src/components/strategy-audit-notice";
 import { screeningLabel } from "#src/components/strategy-audit-notice/guides";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { CheckCircleOutlined, LineChartOutlined, ReloadOutlined, SwapOutlined } from "@ant-design/icons";
 import { Badge, Button, Card, Col, Empty, message, Row, Skeleton, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
@@ -344,6 +345,7 @@ const MovingAveragePage: React.FC = () => {
 					label: "均线战法",
 					children: (
 						<div className="strategy-workspace" style={{ padding: 24 }}>
+							<LiveBoard strategy="moving_average" stocks={data?.recommendations} day={data?.trading_date} version={data?.generated_at} />
 							<Card
 								className="app-page-hero strategy-page-hero"
 								bordered={false}

@@ -1,5 +1,6 @@
 import type { AIEvidence, AIJudgment, AIResearchState, IndustryAIStrategy } from "#src/api/industry-ai";
 import { fetchIndustryAI, fetchIndustryAIStrategy, refreshIndustryAI } from "#src/api/industry-ai";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import { Alert, Button, Card, Collapse, Empty, Space, Statistic, Table, Tag, Typography } from "antd";
 import { useCallback, useEffect, useState } from "react";
 import { decisionLabels, safeEvidenceUrl } from "./research-model";
@@ -183,6 +184,7 @@ export function AIEvolutionPanel({ data, strategy, chain }: { data: AIResearchSt
 				{output?.learning_applied.length ? <ul className="industry-research-list">{output.learning_applied.map(item => <li key={item}>{item}</li>)}</ul> : <Text type="secondary">尚无可用于本轮的成熟历史教训，后续会持续积累。</Text>}
 			</Card>
 			<Card title="本产业候选与模拟执行" extra={<a href="#/short-term-strategy/portfolio">查看模拟组合</a>}>
+				<LiveBoard strategy="industry_ai" stocks={strategy?.recommendations.filter(c => c.chain_code === chain)} version={strategy?.generated_at} />
 				<Table
 					size="small"
 					rowKey="code"

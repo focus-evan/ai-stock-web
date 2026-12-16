@@ -4,6 +4,7 @@ import { BasicContent } from "#src/components/basic-content";
 import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { GuideButton } from "#src/components/strategy-audit-notice";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { EmotionRelayFollowExecutionTab } from "#src/pages/short-term-strategy/dragon-head-follow";
 import {
@@ -239,6 +240,7 @@ export default function EmotionRelayPage() {
 					label: "今日重点",
 					children: (
 						<BasicContent>
+							<LiveBoard strategy="emotion_relay" stocks={[...coreCandidates, ...entrySignals, ...(data.recommendations || []), ...watchCandidates, ...avoidCandidates]} day={data?.trading_date} version={data?.generated_at} />
 							<div className="app-page-hero strategy-heading" style={{ marginBottom: 16, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
 								<Space>
 									<HeartOutlined style={{ fontSize: 24, color: "#f5222d" }} />
@@ -302,10 +304,10 @@ export default function EmotionRelayPage() {
 														{primaryCandidate.display_board_tag ? <Tag color={getBoardColor(primaryCandidate)}>{primaryCandidate.display_board_tag}</Tag> : null}
 													</Space>
 													<Descriptions bordered size="small" column={{ xs: 1, md: 2 }}>
-														<Descriptions.Item label="计划价或检查时间">{primarySignal?.entry_plan?.buy_price_range || primarySignal?.entry_window || primaryCandidate.entry_timing || "等股价止跌后重新涨起来"}</Descriptions.Item>
-														<Descriptions.Item label="计划投入比例">{primarySignal?.entry_plan?.position_advice || data.market_regime?.position_advice || "暂无投入计划"}</Descriptions.Item>
-														<Descriptions.Item label="目标价">{primarySignal?.entry_plan?.target_price ? `¥${Number(primarySignal.entry_plan.target_price).toFixed(2)}` : primaryCandidate.target_price ? `¥${Number(primaryCandidate.target_price).toFixed(2)}` : "-"}</Descriptions.Item>
-														<Descriptions.Item label="止损价">{primarySignal?.entry_plan?.stop_loss_price ? `¥${Number(primarySignal.entry_plan.stop_loss_price).toFixed(2)}` : primaryCandidate.stop_loss_price ? `¥${Number(primaryCandidate.stop_loss_price).toFixed(2)}` : "-"}</Descriptions.Item>
+														<Descriptions.Item label="筛选时的计划价或时间">{primarySignal?.entry_plan?.buy_price_range || primarySignal?.entry_window || primaryCandidate.entry_timing || "等股价止跌后重新涨起来"}</Descriptions.Item>
+														<Descriptions.Item label="筛选时的投入设想">{primarySignal?.entry_plan?.position_advice || data.market_regime?.position_advice || "暂无投入计划"}</Descriptions.Item>
+														<Descriptions.Item label="当时的目标价">{primarySignal?.entry_plan?.target_price ? `¥${Number(primarySignal.entry_plan.target_price).toFixed(2)}` : primaryCandidate.target_price ? `¥${Number(primaryCandidate.target_price).toFixed(2)}` : "-"}</Descriptions.Item>
+														<Descriptions.Item label="当时的止损价">{primarySignal?.entry_plan?.stop_loss_price ? `¥${Number(primarySignal.entry_plan.stop_loss_price).toFixed(2)}` : primaryCandidate.stop_loss_price ? `¥${Number(primaryCandidate.stop_loss_price).toFixed(2)}` : "-"}</Descriptions.Item>
 														<Descriptions.Item label="什么时候放弃" span={2}>{primarySignal?.invalid_condition || primaryCandidate.risk_warning || "热门股普遍下跌，或这只股票不再领涨"}</Descriptions.Item>
 													</Descriptions>
 													<Paragraph style={{ marginTop: 12, marginBottom: 0 }}>

@@ -3,14 +3,17 @@ import { afterEach, expect, it } from "vitest";
 import StrategyAuditNotice from "../src/components/strategy-audit-notice";
 
 afterEach(cleanup);
-it("shows the pause and next-day exits without requiring a click", () => {
+it("keeps the pause visible and shows next-day exits when opening the rules", () => {
 	render(<StrategyAuditNotice pathname="/short-term-strategy/overnight" />);
-	expect(screen.getByText("暂停买入")).toBeVisible();
+	const rules = screen.getByText(/暂停买入，查看已有持仓怎么卖/);
+	expect(rules).toBeVisible();
+	fireEvent.click(rules);
 	expect(screen.getByText(/已有持仓在下个交易日/)).toHaveTextContent("09:35");
 	expect(screen.queryByText(/什么时候可以买/)).not.toBeInTheDocument();
 });
-it("shows the market rule up front and explains simulated fills in details", () => {
+it("keeps the strategy and fill rules available alongside live checks", () => {
 	render(<StrategyAuditNotice pathname="/short-term-strategy/breakthrough" />);
+	fireEvent.click(screen.getByText(/查看选股依据和买卖规则/));
 	expect(screen.getByText(/沪深300指数上个交易日/)).toBeVisible();
 	expect(screen.getByText(/上榜只供观察/)).toBeVisible();
 	const summary = screen.getByText(/怎么看止损价/);

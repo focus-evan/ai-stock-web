@@ -50,7 +50,7 @@ function StockPlan({ strategy, stock, observeOnly }: GuideProps & { stock: objec
 	const fact = stockFact(strategy, row);
 	return (
 		<div className="strategy-stock-plan">
-			<strong>{blocked ? "这次只观察，不买入" : "先看这次记录，还要等系统确认"}</strong>
+			<strong>{blocked ? "这次只观察，不买入" : "这是筛选时的记录，当前判断看“现在能买吗”"}</strong>
 			{fact && <p>{fact}</p>}
 			{!blocked && (valid
 				? (
@@ -159,5 +159,18 @@ export function GuideButton(props: GuideProps) {
 
 export default function StrategyAuditNotice({ pathname }: { pathname: string }) {
 	const strategy = strategyFromPath(pathname);
-	return getGuide(strategy) ? <div className="strategy-guide-page"><StrategyGuide key={strategy} strategy={strategy} /></div> : null;
+	const guide = getGuide(strategy);
+	if (!guide)
+		return null;
+	return (
+		<div className="strategy-guide-page">
+			<details className="strategy-rules" key={strategy}>
+				<summary>
+					{guide.name}
+					{guide.paused ? " · 暂停买入，查看已有持仓怎么卖" : " · 查看选股依据和买卖规则"}
+				</summary>
+				<StrategyGuide strategy={strategy} />
+			</details>
+		</div>
+	);
 }

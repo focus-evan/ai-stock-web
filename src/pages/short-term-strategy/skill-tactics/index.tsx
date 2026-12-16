@@ -17,6 +17,7 @@ import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { DetailsButton, StatusNotice } from "#src/components/status-notice";
 import { GuideButton, StrategyGuide } from "#src/components/strategy-audit-notice";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import {
 	BarChartOutlined,
@@ -684,6 +685,15 @@ export default function SkillTacticsPage() {
 						),
 						children: (
 							<>
+								{activeType === tactic.type && report && (
+									<LiveBoard
+										strategy={tactic.type}
+										stocks={report.candidates}
+										day={report.trading_date}
+										version={report.generated_at || report.timestamp}
+										suspended={!report.session_policy?.can_open_new_position || (!!report.cache_status && report.cache_status !== "hit")}
+									/>
+								)}
 								<StrategyGuide strategy={tactic.type} />
 								{report
 									? <SkillTacticPanel report={report} />

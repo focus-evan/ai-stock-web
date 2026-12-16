@@ -4,6 +4,7 @@ import { fetchTrendMomentumRecommendations, refreshTrendMomentumRecommendations 
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
 import { GuideButton } from "#src/components/strategy-audit-notice";
+import { LiveBoard } from "#src/components/strategy-audit-notice/live";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { ArrowUpOutlined, ReloadOutlined, RiseOutlined, StockOutlined } from "@ant-design/icons";
 import { Badge, Button, Card, Col, Empty, message, Row, Skeleton, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
@@ -295,6 +296,7 @@ const TrendMomentumPage: React.FC = () => {
 					label: "趋势动量",
 					children: (
 						<div className="strategy-workspace" style={{ padding: 24 }}>
+							<LiveBoard strategy="trend_momentum" stocks={data?.recommendations} day={data?.trading_date} version={data?.generated_at} />
 							<Card
 								className="app-page-hero strategy-page-hero"
 								bordered={false}
