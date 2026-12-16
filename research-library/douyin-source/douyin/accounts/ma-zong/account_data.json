@@ -47972,7 +47972,7 @@
     "run_id": "magician_20261216_1255",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-16T04:59:42.275Z",
+    "scanned_at": "2026-12-16T12:59:42.275+08:00",
     "latest_observed_id": "7719751913671897969",
     "pending_ids": [
       "7712688886908056250"
