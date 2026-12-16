@@ -1,0 +1,92 @@
+.rotation-readout {
+	--rr-muted: var(--sa-muted, var(--ant-color-text-secondary, #576676));
+	--rr-line: var(--sa-border, var(--ant-color-border-secondary, #dce3e9));
+	--rr-soft: var(--sa-soft, var(--ant-color-fill-quaternary, #f4f7fa));
+	margin: 12px 0;
+	font-size: 14px;
+	line-height: 1.55;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+.rotation-readout header, .rotation-watch > div:first-child {
+	display: flex;
+	align-items: baseline;
+	gap: 4px 10px;
+	flex-wrap: wrap;
+}
+.rotation-readout header {
+	justify-content: space-between;
+	margin: 14px 0 8px;
+}
+.rotation-watch {
+	padding: 10px 14px;
+	border: 1px solid var(--rr-line);
+	border-radius: 8px;
+}
+.rotation-watch strong {
+	margin-left: auto;
+	font-weight: 600;
+}
+.rotation-watch > div + div, .rotation-foot, .rotation-readout header span,
+.rotation-readout small, .rotation-readout dt {
+	color: var(--rr-muted);
+	font-size: 13px;
+}
+.rotation-watch > div + div, .rotation-foot {
+	margin-top: 5px;
+}
+.rotation-readout dl {
+	display: grid;
+	margin: 0;
+	gap: 1px;
+}
+.rotation-readout .rotation-trends {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	background: var(--rr-soft);
+	border-radius: 8px;
+}
+.rotation-trends .rotation-factor {
+	padding: 10px 12px;
+}
+.rotation-market .rotation-factor {
+	display: grid;
+	grid-template-columns: 5.1em minmax(0, 1fr);
+	align-items: baseline;
+	padding: 7px 4px;
+	border-bottom: 1px solid var(--rr-line);
+}
+.rotation-readout dd {
+	margin: 0;
+}
+.rotation-market dd {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 10px;
+}
+.rotation-market dd small:nth-child(3) {
+	margin-left: auto;
+	font-size: 12px;
+}
+.rotation-trends dd small {
+	display: block;
+}
+.rotation-readout summary {
+	cursor: pointer;
+	padding: 9px 0;
+	color: var(--sa-accent, var(--ant-color-link, #155995));
+}
+@media (max-width: 600px) {
+	.rotation-readout .rotation-trends {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.rotation-trends .rotation-factor {
+		display: grid;
+		grid-template-columns: 3em minmax(0, 1fr);
+		padding: 6px 10px;
+	}
+	.rotation-trends dd b { margin-right: 8px; }
+	.rotation-trends dd small { display: inline; }
+	.rotation-watch strong, .rotation-market dd small:nth-child(3) { margin-left: 0; }
+	.rotation-market dd small:nth-child(3) { flex-basis: 100%; }
+}

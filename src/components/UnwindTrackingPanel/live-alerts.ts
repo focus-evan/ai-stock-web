@@ -1,4 +1,5 @@
 import type { UnwindAlertEvent } from "#src/api/strategy";
+import { rotationClear } from "./execution-signal";
 import { quoteTimestamp } from "./price-alerts";
 import { beijingTime, timestamp } from "./strategy-time";
 
@@ -17,5 +18,6 @@ export function isLiveUnwindAlert(event: UnwindAlertEvent, now: Date) {
 		return true;
 	const quote = quoteTimestamp(signal.quote?.as_of);
 	const instruction = event.stage === "confirmed" && signal.validation_status !== "shadow" && !signal.invalidated && ["SELL", "BUY_BACK"].includes(signal.action) && Number(signal.shares) > 0 && Number(signal.limit_price) > 0;
-	return instruction && Boolean(quote && now.getTime() - quote.getTime() >= -5000 && now.getTime() - quote.getTime() <= 120000);
+	const eligible = rotationClear(signal, now.getTime()) && !signal.review_v2?.pending && !signal.risk_event && signal.risk_status !== "blocked";
+	return instruction && eligible && Boolean(quote && now.getTime() - quote.getTime() >= -5000 && now.getTime() - quote.getTime() < 120000);
 }

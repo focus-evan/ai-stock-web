@@ -1384,6 +1384,8 @@ export interface UnwindExecutionStep {
 }
 
 export interface UnwindAnalysis {
+	version?: string
+	rotation?: RotationEvidence
 	trading_date?: string
 	basis_date?: string
 	valid_until?: string
@@ -1490,7 +1492,25 @@ export interface UnwindPlan {
 	execution?: UnwindExecution
 }
 
+export interface RotationEvidence {
+	version: string
+	side: "BUY_BACK" | "SELL"
+	as_of: string
+	valid_until?: string | null
+	archived?: boolean
+	source?: string | null
+	requires_turn: boolean
+	factors: Array<{ key: string, label: string, value: string, detail: string, as_of?: string | null }>
+	blocks: Array<{ reason: string, next: string }>
+	watch?: { low: number, high: number, book: number, fees?: number, net_after_fees?: number } | null
+}
+
 export interface UnwindSignal {
+	rotation?: RotationEvidence
+	next_check?: string | null
+	activity?: { observed?: number, sell_zone?: number, buy_zone?: number, confirmed?: number, last_wait?: string }
+	risk_status?: string
+	risk_event?: boolean
 	action: "WAIT" | "SELL" | "BUY_BACK"
 	suggested_action?: "SELL" | "BUY_BACK"
 	validation_status?: "shadow" | "auto_assessed"
