@@ -10,6 +10,7 @@ import {
 	MobileStrategyContainer,
 	SectionTitle,
 } from "#src/components/MobileStrategy";
+import { getGuide } from "#src/components/strategy-audit-notice/guides";
 import { Spin } from "antd";
 import React, { useCallback, useEffect, useState } from "react";
 
@@ -78,12 +79,13 @@ export function MobileStrategyPage({ config }: Props) {
 	const stocks = data ? config.getStocks(data) : [];
 
 	const defaultStats = (d: any) => [
-		{ label: "推荐总数", value: d?.total ?? stocks.length, color: "var(--app-text)" },
-		{ label: "强烈推荐", value: stocks.filter((s: any) => s.recommendation_level === "强烈推荐").length, color: "#ff4d4f" },
+		{ label: "上榜数量", value: d?.total ?? stocks.length, color: "var(--app-text)" },
+		{ label: "重点观察", value: stocks.filter((s: any) => s.recommendation_level === "强烈推荐").length, color: "#ff4d4f" },
 		{ label: "AI增强", value: d?.llm_enhanced ? "✅" : "●", color: "#52c41a" },
 	];
 
-	const stats = config.getStats ? config.getStats(data) : defaultStats(data);
+	const paused = getGuide(config.strategyType)?.paused;
+	const stats = paused ? [{ label: "观察名单", value: stocks.length, color: "var(--app-text)" }] : config.getStats ? config.getStats(data) : defaultStats(data);
 
 	if (loading) {
 		return (
@@ -106,19 +108,20 @@ export function MobileStrategyPage({ config }: Props) {
 			/>
 
 			{!data || !stocks.length
-				? <MobileEmpty description="暂无推荐数据" />
+				? <MobileEmpty description="暂时没有符合条件的股票" />
 				: (
 					<div style={{ paddingBottom: 24 }}>
 						<div style={{ marginTop: 12 }}>
 							<MobileStatRow items={stats} />
 						</div>
 
-						{config.renderAlert && config.renderAlert(data)}
+						{!paused && config.renderAlert && config.renderAlert(data)}
 
-						<SectionTitle>📊 推荐个股</SectionTitle>
+						<SectionTitle>📊 本次筛选结果</SectionTitle>
 						<div style={{ padding: "0 16px" }}>
 							{stocks.map((stock: any, i: number) => (
 								<MobileStockCard
+									strategyType={config.strategyType}
 									key={stock.code || stock.stock_code || i}
 									stock={stock}
 								/>

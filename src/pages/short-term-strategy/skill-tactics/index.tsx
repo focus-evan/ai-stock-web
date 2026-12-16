@@ -16,6 +16,7 @@ import { BasicContent } from "#src/components/basic-content";
 import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { DetailsButton, StatusNotice } from "#src/components/status-notice";
+import { GuideButton, StrategyGuide } from "#src/components/strategy-audit-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import {
 	BarChartOutlined,
@@ -44,7 +45,7 @@ import {
 	Tag,
 	Typography,
 } from "antd";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import FollowPriceTrialPanel from "./follow-price-trial";
 import "#src/pages/short-term-strategy/strategy-visuals.css";
 
@@ -54,7 +55,6 @@ interface TacticConfig {
 	type: SkillTacticsStrategyType
 	label: string
 	color: string
-	description: string
 }
 
 const TACTICS: TacticConfig[] = [
@@ -62,25 +62,21 @@ const TACTICS: TacticConfig[] = [
 		type: "yangjia_emotion_cycle",
 		label: "炒股养家情绪周期",
 		color: "red",
-		description: "先判断赚钱效应和亏钱效应，只做情绪确认后的核心标的。",
 	},
 	{
 		type: "kobe92_cycle_speculation",
 		label: "92科比周期投机",
 		color: "purple",
-		description: "围绕低位试错、主升、高位震荡、主跌做龙头和补涨切换。",
 	},
 	{
 		type: "a_share_leader_tactics",
 		label: "陈小群龙头战法",
 		color: "volcano",
-		description: "筛选市场辨识度、题材正宗度、资金合力同时成立的龙头样本。",
 	},
 	{
 		type: "beijing_chaogu_first_board",
 		label: "北京炒家首板",
 		color: "orange",
-		description: "只跟踪有板块效应、封板质量和回封确认的前排首板样本。",
 	},
 ];
 
@@ -130,11 +126,11 @@ function findReport(reports: SkillTacticsReport[], type: SkillTacticsStrategyTyp
 
 function signalStateLabel(state?: string) {
 	return ({
-		buy_now: "当前可执行",
-		wait_trigger: "只等触发",
+		buy_now: "初选通过，待核实",
+		wait_trigger: "等条件满足",
 		premarket_plan: "盘前计划",
 		review_only: "收盘复盘",
-		seal_validation: "封板复核",
+		seal_validation: "再看能否保持涨停",
 		no_buy: "不买",
 	} as Record<string, string>)[state || ""] || state || "待确认";
 }
@@ -206,7 +202,7 @@ function SkillTacticsPerformancePanel({ strategyType }: { strategyType: SkillTac
 				</DetailsButton>
 			</Space>
 			<Row gutter={[12, 12]}>
-				<Col xs={12} md={6}><Card size="small"><Statistic title="成熟买入样本" value={item.trade.sample_count || 0} /></Card></Col>
+				<Col xs={12} md={6}><Card size="small"><Statistic title="已到期的买入记录" value={item.trade.sample_count || 0} /></Card></Col>
 				<Col xs={12} md={6}><Card size="small"><Statistic title="固定周期推荐胜率" value={item.trade.win_rate_pct ?? "未验证"} suffix={item.trade.win_rate_pct == null ? undefined : "%"} precision={1} /></Card></Col>
 				<Col xs={12} md={6}><Card size="small"><Statistic title="信号平均收益" value={item.trade.avg_return_pct ?? "未验证"} suffix={item.trade.avg_return_pct == null ? undefined : "%"} precision={2} /></Card></Col>
 				<Col xs={12} md={6}><Card size="small"><Statistic title="最近10笔平均" value={item.trade.recent_avg_return_pct ?? "未验证"} suffix={item.trade.recent_avg_return_pct == null ? undefined : "%"} precision={2} /></Card></Col>
@@ -260,20 +256,22 @@ function SkillTacticsPerformancePanel({ strategyType }: { strategyType: SkillTac
 }
 
 function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
+	const isCacheWarning = ["stale_logic_version", "missing_cache", "data_source_fallback", "data_source_unavailable"].includes(report.cache_status || "");
 	const candidateColumns: ColumnsType<SkillTacticsCandidate> = [
 		{
-			title: "标的",
+			title: "股票",
 			key: "stock",
 			width: 150,
 			render: (_, record) => (
 				<Space direction="vertical" size={0}>
 					<Text strong>{record.name}</Text>
 					<Text type="secondary">{record.code}</Text>
+					<GuideButton strategy={report.strategy_type} stock={record} observeOnly={isCacheWarning || !report.session_policy?.can_open_new_position} />
 				</Space>
 			),
 		},
 		{
-			title: "角色/赛道",
+			title: "特点和行业",
 			key: "role",
 			width: 260,
 			render: (_, record) => (
@@ -303,7 +301,7 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 			),
 		},
 		{
-			title: "战法动作",
+			title: "筛选时的判断",
 			key: "action",
 			width: 150,
 			render: (_, record) => (
@@ -317,7 +315,7 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 			),
 		},
 		{
-			title: "观察转买",
+			title: "还要等什么",
 			key: "execution",
 			width: 420,
 			render: (_, record) => (
@@ -329,18 +327,18 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 						{(record.buy_price || record.execution_plan?.buy_price) && (record.buy_price || record.execution_plan?.buy_price) !== "-"
 							? (
 								<Tag color="red">
-									转买价
+									计划价
 									{(record.buy_price || record.execution_plan?.buy_price)}
 								</Tag>
 							)
 							: null}
 					</Space>
 					<Text>
-						<Text strong>观察：</Text>
+						<Text strong>先看</Text>
 						{record.observation_focus || record.execution_plan?.observation_focus || "-"}
 					</Text>
 					<Text>
-						<Text strong>转买：</Text>
+						<Text strong>等这些条件满足</Text>
 						{record.buy_signal || record.execution_plan?.buy_signal || record.price_trigger || "-"}
 					</Text>
 					{(record.trigger_checklist || record.execution_plan?.trigger_checklist || []).length > 0
@@ -355,7 +353,7 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 					{record.invalid_condition
 						? (
 							<Text type="warning">
-								失效：
+								出现这些情况就放弃
 								{record.invalid_condition}
 							</Text>
 						)
@@ -386,8 +384,7 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 			? report.candidates.reduce((sum, item) => sum + (item.score || 0), 0) / report.candidates.length
 			: 0
 	);
-	const isCacheWarning = ["stale_logic_version", "missing_cache", "data_source_fallback", "data_source_unavailable"].includes(report.cache_status || "");
-	const missingCacheWarning = report.cache_status === "missing_cache" ? "MySQL 暂无本战法缓存，页面不会实时生成，请等待定时任务或点击刷新。" : "";
+	const missingCacheWarning = report.cache_status === "missing_cache" ? "还没有这套战法的结果，请稍后再看或点“刷新当前”。" : "";
 	const cacheWarning = report.source?.cache_warning || missingCacheWarning;
 	const alertType = isCacheWarning ? "warning" : "info";
 
@@ -411,7 +408,7 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 										</Text>
 									)
 									: null}
-								<Text>{report.source?.note || "候选池来自原始行情事实，再按四个本地 skill 规则分别评分和映射动作。"}</Text>
+								<Text>{report.source?.note || "四种方法用了同一批行情，筛选条件各不相同。"}</Text>
 							</Space>
 						)}
 					/>
@@ -422,12 +419,12 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 				<Col xs={24} lg={8}>
 					<Card size="small">
 						<Space direction="vertical" size={4}>
-							<Text type="secondary">底座更新</Text>
+							<Text type="secondary">行情更新时间</Text>
 							<Text>{report.source?.base_generated_at || report.generated_at || report.timestamp}</Text>
-							<Text type="secondary">下一检查点</Text>
+							<Text type="secondary">下次检查</Text>
 							<Text>{report.next_checkpoint || "-"}</Text>
-							<Text type="secondary">新仓权限</Text>
-							<Text>{report.session_policy?.can_open_new_position ? `允许，最多${report.session_policy.max_direct_buys || 1}席` : "禁止，只做计划/复核"}</Text>
+							<Text type="secondary">这次能买吗</Text>
+							<Text>{!isCacheWarning && report.session_policy?.can_open_new_position ? "允许检查买入条件，成交还要再确认" : "只观察，暂不买入"}</Text>
 						</Space>
 					</Card>
 				</Col>
@@ -435,10 +432,10 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 
 			<Row gutter={[16, 16]}>
 				<Col xs={12} md={6}>
-					<Card size="small"><Statistic title="当前检查点" value={report.checkpoint || "-"} prefix={<ClockCircleOutlined />} /></Card>
+					<Card size="small"><Statistic title="本次检查" value={report.checkpoint || "-"} prefix={<ClockCircleOutlined />} /></Card>
 				</Col>
 				<Col xs={12} md={6}>
-					<Card size="small"><Statistic title="直接可做" value={report.direct_buy_count || 0} prefix={<CheckCircleOutlined />} /></Card>
+					<Card size="small"><Statistic title="初选通过" value={report.direct_buy_count || 0} prefix={<CheckCircleOutlined />} /></Card>
 				</Col>
 				<Col xs={12} md={6}>
 					<Card size="small"><Statistic title="平均评分" value={avgScore.toFixed(1)} prefix={<BarChartOutlined />} /></Card>
@@ -446,7 +443,7 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 				<Col xs={12} md={6}>
 					<Card size="small">
 						<Statistic
-							title="风险阀门"
+							title="风险检查"
 							value={report.risk_gate || "-"}
 							prefix={<SafetyCertificateOutlined />}
 							valueStyle={{ color: riskColor(report.risk_gate) === "red" ? "#cf1322" : undefined }}
@@ -510,7 +507,7 @@ function SkillTacticPanel({ report }: { report: SkillTacticsReport }) {
 														dataSource={yieldRows}
 														pagination={false}
 														columns={[
-															{ title: "标的", key: "stock", render: (_, record: any) => `${record.name || "-"} ${record.code || ""}` },
+															{ title: "股票", key: "stock", render: (_, record: any) => `${record.name || "-"} ${record.code || ""}` },
 															{ title: "动作", dataIndex: "native_action", key: "native_action" },
 															{ title: "评分", dataIndex: "score", key: "score" },
 															{ title: "状态", dataIndex: "status", key: "status" },
@@ -605,7 +602,7 @@ export default function SkillTacticsPage() {
 
 	const handleRefreshAll = useCallback(async () => {
 		setRefreshing(true);
-		message.loading({ content: "正在刷新四个短线 skill 战法...", key: "skill-tactics-refresh", duration: 0 });
+		message.loading({ content: "正在刷新四种战法…", key: "skill-tactics-refresh", duration: 0 });
 		try {
 			const res = await refreshAllSkillTactics(5);
 			if (res.status === "success") {
@@ -624,8 +621,6 @@ export default function SkillTacticsPage() {
 			setRefreshing(false);
 		}
 	}, []);
-
-	const activeReport = useMemo(() => findReport(reports, activeType), [reports, activeType]);
 
 	if (loading && reports.length === 0)
 		return <BasicContent><Skeleton active paragraph={{ rows: 12 }} /></BasicContent>;
@@ -650,7 +645,7 @@ export default function SkillTacticsPage() {
 					<ThunderboltOutlined style={{ color: "#ffb0c0", fontSize: 24 }} />
 					<div>
 						<Title level={4} style={{ margin: 0 }}>短线四法跟踪</Title>
-						<Text type="secondary">读取 MySQL 中最近一次任务结果；只有定时任务或刷新按钮会重新生成并写入缓存。</Text>
+						<Text type="secondary">选择下方战法看买卖条件。名单按最近一次筛选展示，请先看更新时间。</Text>
 					</div>
 				</Space>
 				<Space>
@@ -679,35 +674,25 @@ export default function SkillTacticsPage() {
 						label: (
 							<Space>
 								<Tag color={tactic.color}>
-									买
+									初选
 									{buyCount}
-									/待触
+									/观察
 									{watchCount}
 								</Tag>
 								<span>{tactic.label}</span>
 							</Space>
 						),
-						children: report
-							? <SkillTacticPanel report={report} />
-							: (
-								<Card>
-									<Empty description={`${tactic.label} 暂无数据`} />
-								</Card>
-							),
+						children: (
+							<>
+								<StrategyGuide strategy={tactic.type} />
+								{report
+									? <SkillTacticPanel report={report} />
+									: <Card><Empty description="暂时没有符合条件的股票" /></Card>}
+							</>
+						),
 					};
 				})}
 			/>
-
-			{activeReport
-				? (
-					<Card size="small" style={{ marginTop: 16 }}>
-						<Space direction="vertical" size={4}>
-							<Text strong>{activeReport.strategy_name}</Text>
-							<Text type="secondary">{TACTICS.find(item => item.type === activeReport.strategy_type)?.description}</Text>
-						</Space>
-					</Card>
-				)
-				: null}
 		</BasicContent>
 	);
 }

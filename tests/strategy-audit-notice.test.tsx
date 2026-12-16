@@ -3,22 +3,22 @@ import { afterEach, expect, it } from "vitest";
 import StrategyAuditNotice from "../src/components/strategy-audit-notice";
 
 afterEach(cleanup);
-it("shows paused entries while keeping the exit rule in details", async () => {
+it("shows the pause and next-day exits without requiring a click", () => {
 	render(<StrategyAuditNotice pathname="/short-term-strategy/overnight" />);
-	expect(screen.getByText("暂停新开仓")).toBeVisible();
-	expect(screen.queryByText(/管理已有持仓退出/)).not.toBeInTheDocument();
-	const details = screen.getByRole("button", { name: "查看详情" });
-	expect(details).toHaveAttribute("aria-expanded", "false");
-	fireEvent.click(details);
-	expect(details).toHaveAttribute("aria-expanded", "true");
-	expect(await screen.findByText(/管理已有持仓退出/)).toBeInTheDocument();
+	expect(screen.getByText("暂停买入")).toBeVisible();
+	expect(screen.getByText(/已有持仓在下个交易日/)).toHaveTextContent("09:35");
+	expect(screen.queryByText(/什么时候可以买/)).not.toBeInTheDocument();
 });
-it("shows opening rules and price methodology on request", async () => {
+it("shows the market rule up front and explains simulated fills in details", () => {
 	render(<StrategyAuditNotice pathname="/short-term-strategy/breakthrough" />);
-	expect(screen.queryByText(/上一交易日沪深300/)).not.toBeInTheDocument();
-	fireEvent.click(screen.getByRole("button", { name: "开仓规则" }));
-	expect(await screen.findByText(/上一交易日沪深300/)).toBeInTheDocument();
-	expect(screen.getByText(/推荐价供观察/)).toBeInTheDocument();
+	expect(screen.getByText(/沪深300指数上个交易日/)).toBeVisible();
+	expect(screen.getByText(/上榜只供观察/)).toBeVisible();
+	const summary = screen.getByText(/怎么看止损价/);
+	const details = summary.closest("details");
+	expect(details).not.toHaveAttribute("open");
+	fireEvent.click(summary);
+	expect(details).toHaveAttribute("open");
+	expect(details).toHaveTextContent(/信号发出后的买卖报价和数量/);
 });
 it("does not apply unrelated policy to other products", () => {
 	const { container } = render(<StrategyAuditNotice pathname="/short-term-strategy/stock-analysis" />);

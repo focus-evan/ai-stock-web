@@ -264,7 +264,7 @@ function DragonHeadExtraSections({ latest }: { latest: DragonHeadFollowItem }) {
 						<Descriptions.Item label="风险等级">
 							<Tag color={getRiskColor(dragonRiskLevel)}>{dragonRiskLevel || "待确认"}</Tag>
 						</Descriptions.Item>
-						<Descriptions.Item label="动作偏好">主做龙头确认，分歧看承接</Descriptions.Item>
+						<Descriptions.Item label="动作偏好">先看领涨股回落后还有没有人愿意买</Descriptions.Item>
 						<Descriptions.Item label="题材聚焦">{industries.length > 0 ? industries.join(" / ") : "待确认"}</Descriptions.Item>
 					</Descriptions>
 					{themeTags.length > 0 && (
@@ -371,7 +371,7 @@ function RelayExtraSections({ latest }: { latest: DragonHeadFollowItem }) {
 							<Descriptions.Item label="情绪阶段">{marketRegime?.phase || "-"}</Descriptions.Item>
 							<Descriptions.Item label="风险等级"><Tag color={getRiskColor(marketRegime?.risk_level)}>{marketRegime?.risk_level || "-"}</Tag></Descriptions.Item>
 							<Descriptions.Item label="动作偏好">{marketRegime?.action_bias || "观察"}</Descriptions.Item>
-							<Descriptions.Item label="仓位建议">{marketRegime?.position_advice || "20%-40%"}</Descriptions.Item>
+							<Descriptions.Item label="仓位建议">{marketRegime?.position_advice || "暂无投入计划"}</Descriptions.Item>
 						</Descriptions>
 						{marketRegime?.description ? <div style={{ marginTop: 12, color: "#595959", lineHeight: 1.7 }}>{marketRegime.description}</div> : null}
 					</Card>
@@ -824,14 +824,14 @@ export function FollowPanel({
 export const dragonHeadSteps = [
 	{ title: "08:30 盘前候选池", description: "昨日涨停数据生成观察池", status: "finish" as const },
 	{ title: "09:35 竞价确认", description: "开盘5分钟后确认主线龙头", status: "finish" as const },
-	{ title: "09:36 ★跟投指导", description: "竞价确认后立即生成操作指令", status: "process" as const },
-	{ title: "14:30 调仓(T+1)", description: "仅卖昨日持仓", status: "finish" as const },
+	{ title: "09:36 更新观察名单", description: "先列出候选，等买卖条件确认", status: "process" as const },
+	{ title: "14:30 检查持仓", description: "检查之前买入的股票能否卖出", status: "finish" as const },
 	{ title: "15:30 盘后复盘", description: "次日预判（非实盘）", status: "wait" as const },
 ];
 
 const emotionRelaySteps = [
-	{ title: "情绪择时", description: "结合情绪周期判断试错、主做或空仓", status: "finish" as const },
-	{ title: "主线梯队", description: "融合接力候选与主线板块梯队", status: "finish" as const },
+	{ title: "情绪择时", description: "看看热门股是否还在涨，再决定要不要继续等", status: "finish" as const },
+	{ title: "主线梯队", description: "对照同一热点里哪些股票在领涨", status: "finish" as const },
 	{ title: "候选分层", description: "输出核心、观察、回避三类推荐池", status: "process" as const },
 	{ title: "盘后刷新", description: "手动刷新后同步最新情绪接力推荐", status: "wait" as const },
 ];

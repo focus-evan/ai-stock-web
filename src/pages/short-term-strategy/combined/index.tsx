@@ -4,21 +4,18 @@ import { fetchCombinedRecommendations, refreshCombinedRecommendations } from "#s
 import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import WatchlistModal from "#src/components/WatchlistModal";
 import WatchlistPanel from "#src/components/WatchlistPanel";
 import {
-	ArrowDownOutlined,
-	ArrowUpOutlined,
 	CheckCircleFilled,
-	DollarOutlined,
 	MergeCellsOutlined,
 	ReloadOutlined,
 	StarFilled,
 	TrophyOutlined,
 } from "@ant-design/icons";
 import {
-	Alert,
 	Badge,
 	Button,
 	Card,
@@ -95,7 +92,7 @@ const CombinedPage: React.FC = () => {
 	const handleRefresh = async () => {
 		setRefreshing(true);
 		setRefreshSeconds(0);
-		message.loading({ content: "正在刷新推荐，需要2-3分钟（AI逐股分析中）...", key: "refresh", duration: 0 });
+		message.loading({ content: "正在刷新名单，需要2-3分钟（AI逐股分析中）...", key: "refresh", duration: 0 });
 
 		// 计时器
 		const timer = setInterval(() => {
@@ -106,7 +103,7 @@ const CombinedPage: React.FC = () => {
 			const response = await refreshCombinedRecommendations(13, 2);
 			if (response.status === "success") {
 				setData(response.data);
-				message.success({ content: `刷新完成，共 ${response.data?.recommendations?.length || 0} 只推荐股`, key: "refresh" });
+				message.success({ content: `刷新完成，共 ${response.data?.recommendations?.length || 0} 只观察股`, key: "refresh" });
 			}
 			else {
 				message.error({ content: "刷新失败", key: "refresh" });
@@ -151,6 +148,14 @@ const CombinedPage: React.FC = () => {
 				<Space direction="vertical" size={0}>
 					<Text strong>{record.name}</Text>
 					<Text type="secondary" style={{ fontSize: 12 }}>{record.code}</Text>
+					{Number(record.current_price) > 0 && (
+						<Text type="secondary">
+							{Number(record.current_price).toFixed(2)}
+							{" "}
+							元
+						</Text>
+					)}
+					<GuideButton strategy="combined" stock={record} />
 					<CompanyBasicInfo
 						summary={record.company_basic_info}
 						mainBusiness={record.main_business}
@@ -308,146 +313,6 @@ const CombinedPage: React.FC = () => {
 			),
 		},
 		{
-			title: "操作指导",
-			key: "operation_guide",
-			width: 280,
-			render: (_: any, record: CombinedStock) => {
-				const cp = record.current_price || 0;
-				const bp = record.suggested_buy_price || 0;
-				const sp = record.suggested_sell_price || 0;
-				const sl = record.stop_loss_price || 0;
-				const changePct = record.change_pct || 0;
-				const riskColor = record.risk_level === "低" ? "#52c41a" : record.risk_level === "高" ? "#f5222d" : "#faad14";
-				if (!cp) {
-					return <Text type="secondary" style={{ fontSize: 12 }}>加载中...</Text>;
-				}
-				return (
-					<Space direction="vertical" size={3} style={{ width: "100%" }}>
-						<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-							<Text style={{ fontSize: 12, color: "#8c8c8c" }}>现价</Text>
-							<Space size={4}>
-								<Text strong style={{ fontSize: 15, color: "#262626" }}>
-									¥
-									{cp.toFixed(2)}
-								</Text>
-								<Tag
-									color={changePct >= 0 ? "red" : "green"}
-									style={{ margin: 0, fontSize: 11, lineHeight: "18px" }}
-								>
-									{changePct >= 0 ? "+" : ""}
-									{changePct.toFixed(2)}
-									%
-								</Tag>
-							</Space>
-						</div>
-						<Tooltip title={record.buy_reason || "多战法交叉验证"} placement="left">
-							<div style={{
-								display: "flex",
-								justifyContent: "space-between",
-								alignItems: "center",
-								background: "#f6ffed",
-								padding: "3px 8px",
-								borderRadius: 4,
-								border: "1px solid #b7eb8f",
-								cursor: "pointer",
-							}}
-							>
-								<Space size={4}>
-									<ArrowDownOutlined style={{ color: "#52c41a", fontSize: 11 }} />
-									<Text style={{ fontSize: 12, color: "#52c41a" }}>买入</Text>
-								</Space>
-								<Text strong style={{ fontSize: 14, color: "#389e0d" }}>
-									¥
-									{bp.toFixed(2)}
-								</Text>
-							</div>
-						</Tooltip>
-						<Tooltip title={record.sell_reason || "短线目标价位"} placement="left">
-							<div style={{
-								display: "flex",
-								justifyContent: "space-between",
-								alignItems: "center",
-								background: "#fff1f0",
-								padding: "3px 8px",
-								borderRadius: 4,
-								border: "1px solid #ffa39e",
-								cursor: "pointer",
-							}}
-							>
-								<Space size={4}>
-									<ArrowUpOutlined style={{ color: "#f5222d", fontSize: 11 }} />
-									<Text style={{ fontSize: 12, color: "#f5222d" }}>目标</Text>
-								</Space>
-								<Text strong style={{ fontSize: 14, color: "#cf1322" }}>
-									¥
-									{sp.toFixed(2)}
-								</Text>
-							</div>
-						</Tooltip>
-						<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1px 8px" }}>
-							<Text style={{ fontSize: 11, color: "#8c8c8c" }}>⛔ 止损</Text>
-							<Text style={{ fontSize: 12, color: "#8c8c8c" }}>
-								¥
-								{sl.toFixed(2)}
-							</Text>
-						</div>
-						<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-							<Tag color={riskColor} style={{ margin: 0, fontSize: 11 }}>
-								风险:
-								{record.risk_level || "中"}
-							</Tag>
-							{(record.confidence ?? 0) > 0 && (
-								<Text style={{ fontSize: 11, color: "#8c8c8c" }}>
-									信心:
-									{record.confidence}
-									/100
-								</Text>
-							)}
-						</div>
-					</Space>
-				);
-			},
-		},
-		{
-			title: "操作建议",
-			key: "operation_advice",
-			width: 220,
-			render: (_: any, record: CombinedStock) => {
-				if (!record.operation_advice && !record.buy_reason) {
-					return <Text type="secondary" style={{ fontSize: 12 }}>加载中...</Text>;
-				}
-				return (
-					<Space direction="vertical" size={2} style={{ width: "100%" }}>
-						{record.buy_reason && (
-							<div>
-								<Text style={{ fontSize: 11, color: "#389e0d", fontWeight: 600 }}>📈 买入理由</Text>
-								<div>
-									<Text style={{ fontSize: 12, lineHeight: "18px" }}>{record.buy_reason}</Text>
-								</div>
-							</div>
-						)}
-						{record.operation_advice && (
-							<div style={{
-								background: "#f0f5ff",
-								padding: "4px 8px",
-								borderRadius: 4,
-								border: "1px solid #adc6ff",
-								marginTop: 4,
-							}}
-							>
-								<Text style={{ fontSize: 11, color: "#2f54eb", fontWeight: 600 }}>📋 操作建议</Text>
-								<div>
-									<Text style={{ fontSize: 12, lineHeight: "18px" }}>
-										{record.operation_advice}
-									</Text>
-								</div>
-							</div>
-						)}
-					</Space>
-				);
-			},
-		},
-		{
 			title: "自选",
 			key: "watchlist",
 			width: 80,
@@ -520,7 +385,7 @@ const CombinedPage: React.FC = () => {
 							<div>
 								<Title level={3} style={{ margin: 0, color: "#fff" }}>综合战法</Title>
 								<Text style={{ color: "rgba(255,255,255,0.85)" }}>
-									当前激活战法推荐交集 · 按信号簇去重 · 共识待验证
+									只观察被多个战法同时选中的股票，暂停买入
 								</Text>
 							</div>
 							<Button
@@ -535,7 +400,7 @@ const CombinedPage: React.FC = () => {
 									marginLeft: 12,
 								}}
 							>
-								{refreshing ? `AI分析中 ${refreshSeconds}s...` : "刷新推荐"}
+								{refreshing ? `AI分析中 ${refreshSeconds}s...` : "刷新名单"}
 							</Button>
 						</Space>
 					</Col>
@@ -582,9 +447,9 @@ const CombinedPage: React.FC = () => {
 			{isEmpty
 				? (
 					<Card bordered={false} style={{ borderRadius: 12 }}>
-						<Empty description="暂无综合推荐" image={Empty.PRESENTED_IMAGE_SIMPLE}>
+						<Empty description="暂无共同关注的股票" image={Empty.PRESENTED_IMAGE_SIMPLE}>
 							<Text type="secondary">
-								当前没有被 2 个及以上战法同时推荐的股票，点击上方「刷新推荐」重新生成
+								当前没有被 2 个及以上战法同时推荐的股票，点击上方「刷新名单」重新生成
 							</Text>
 						</Empty>
 					</Card>
@@ -685,7 +550,7 @@ const CombinedPage: React.FC = () => {
 													>
 														{stock.overlap_count}
 														{" "}
-														个战法推荐
+														个战法选中
 													</Tag>
 													<Text strong style={{ fontSize: 16, color: "#f5222d" }}>
 														综合评分:
@@ -705,84 +570,17 @@ const CombinedPage: React.FC = () => {
 														</Tag>
 													))}
 												</Space>
-												{/* 操作指导价格区 */}
-												{(stock.current_price ?? 0) > 0 && (
-													<div style={{
-														marginTop: 8,
-														padding: "8px 12px",
-														background: "rgba(255,255,255,0.85)",
-														borderRadius: 8,
-														border: "1px solid rgba(0,0,0,0.06)",
-													}}
-													>
-														<Text strong style={{ fontSize: 12, color: "#8c8c8c", display: "block", marginBottom: 4 }}>
-															<DollarOutlined />
+												{stock.current_price && stock.current_price > 0
+													? (
+														<Text>
+															筛选时股价
+															{Number(stock.current_price).toFixed(2)}
 															{" "}
-															次日操作指导
+															元
 														</Text>
-														<div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-															<Text strong style={{ fontSize: 15 }}>
-																¥
-																{(stock.current_price || 0).toFixed(2)}
-															</Text>
-															<Tag
-																color={(stock.change_pct ?? 0) >= 0 ? "red" : "green"}
-																style={{ margin: 0, fontSize: 11 }}
-															>
-																{(stock.change_pct ?? 0) >= 0 ? "+" : ""}
-																{(stock.change_pct ?? 0).toFixed(2)}
-																%
-															</Tag>
-														</div>
-														<Row gutter={8}>
-															<Col span={8}>
-																<div style={{ textAlign: "center" }}>
-																	<Text style={{ fontSize: 11, color: "#52c41a" }}>买入 ↓</Text>
-																	<div>
-																		<Text strong style={{ fontSize: 14, color: "#389e0d" }}>
-																			{(stock.suggested_buy_price || 0).toFixed(2)}
-																		</Text>
-																	</div>
-																</div>
-															</Col>
-															<Col span={8}>
-																<div style={{ textAlign: "center" }}>
-																	<Text style={{ fontSize: 11, color: "#f5222d" }}>目标 ↑</Text>
-																	<div>
-																		<Text strong style={{ fontSize: 14, color: "#cf1322" }}>
-																			{(stock.suggested_sell_price || 0).toFixed(2)}
-																		</Text>
-																	</div>
-																</div>
-															</Col>
-															<Col span={8}>
-																<div style={{ textAlign: "center" }}>
-																	<Text style={{ fontSize: 11, color: "#8c8c8c" }}>止损 ⛔</Text>
-																	<div>
-																		<Text style={{ fontSize: 14, color: "#8c8c8c" }}>
-																			{(stock.stop_loss_price || 0).toFixed(2)}
-																		</Text>
-																	</div>
-																</div>
-															</Col>
-														</Row>
-														{stock.operation_advice && (
-															<div style={{
-																marginTop: 6,
-																padding: "3px 6px",
-																background: "#f0f5ff",
-																borderRadius: 4,
-																fontSize: 11,
-																color: "#2f54eb",
-															}}
-															>
-																📋
-																{" "}
-																{stock.operation_advice}
-															</div>
-														)}
-													</div>
-												)}
+													)
+													: null}
+												<GuideButton strategy="combined" stock={stock} />
 											</Space>
 										</Card>
 									</Col>
@@ -797,7 +595,7 @@ const CombinedPage: React.FC = () => {
 							title={(
 								<Space>
 									<MergeCellsOutlined style={{ color: "#722ed1" }} />
-									<Text strong>多战法交集推荐股</Text>
+									<Text strong>多个战法共同关注的股票</Text>
 									<Tag color="purple">
 										{data.recommendations.length}
 										{" "}
@@ -830,34 +628,6 @@ const CombinedPage: React.FC = () => {
 							/>
 						</Card>
 
-						{/* 操作说明 */}
-						<Alert
-							style={{ marginTop: 16, borderRadius: 8 }}
-							type="info"
-							showIcon
-							icon={<DollarOutlined />}
-							message="操作指导说明"
-							description={(
-								<Space direction="vertical" size={4}>
-									<Text style={{ fontSize: 13 }}>
-										<Text strong style={{ color: "#389e0d" }}>建议买入价</Text>
-										：当前价 × 98%，次日开盘回调时低吸，不追高。
-									</Text>
-									<Text style={{ fontSize: 13 }}>
-										<Text strong style={{ color: "#cf1322" }}>目标卖出价</Text>
-										：当前价 × 105%，短线目标 5% 收益。到达后分批止盈。
-									</Text>
-									<Text style={{ fontSize: 13 }}>
-										<Text strong style={{ color: "#8c8c8c" }}>止损价</Text>
-										：当前价 × 95%，跌破止损线果断离场，控制风险。
-									</Text>
-									<Text type="secondary" style={{ fontSize: 12 }}>
-										⚠️ 以上价格为算法参考值，实际操作请结合盘面情况。遵循 T+1 规则，当天买入次日方可卖出。
-									</Text>
-								</Space>
-							)}
-						/>
-
 						<style>
 							{`
 				.row-highlight-red {
@@ -883,7 +653,7 @@ const CombinedPage: React.FC = () => {
 			<RecommendationHistory strategyType="combined" />
 
 			<Card bordered={false} style={{ marginTop: 16, borderRadius: 12 }}>
-				<StrategyFollowTab strategyType="combined" title="综合战法推荐跟进" />
+				<StrategyFollowTab strategyType="combined" title="综合战法跟进" />
 			</Card>
 
 			{/* 加入自选弹窗 */}

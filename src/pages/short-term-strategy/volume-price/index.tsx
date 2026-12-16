@@ -3,6 +3,8 @@ import type { ColumnsType } from "antd/es/table";
 import { fetchVolumePriceRecommendations, refreshVolumePriceRecommendations } from "#src/api/strategy";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
+import { screeningLabel } from "#src/components/strategy-audit-notice/guides";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { BarChartOutlined, FireOutlined, ReloadOutlined } from "@ant-design/icons";
 import { Badge, Button, Card, Col, Empty, message, Row, Skeleton, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
@@ -117,6 +119,7 @@ const VolumePricePage: React.FC = () => {
 				<Space direction="vertical" size={0}>
 					<Text strong>{record.name}</Text>
 					<Text type="secondary" style={{ fontSize: 12 }}>{record.code}</Text>
+					<GuideButton strategy="volume_price" stock={record} />
 				</Space>
 			),
 		},
@@ -159,10 +162,10 @@ const VolumePricePage: React.FC = () => {
 			),
 		},
 		{
-			title: "5日量比",
+			title: "成交量与近 5 日均值比",
 			dataIndex: "vol_ratio_5",
 			key: "vol_ratio_5",
-			width: 80,
+			width: 125,
 			align: "right",
 			render: (v: number) => (
 				<Text style={{ color: v >= 2 ? "#f5222d" : v >= 1.5 ? "#fa8c16" : "#1890ff", fontWeight: "bold" }}>
@@ -172,7 +175,7 @@ const VolumePricePage: React.FC = () => {
 			),
 		},
 		{
-			title: "5日价格趋势",
+			title: "近 5 日股价变化",
 			dataIndex: "price_trend_5d",
 			key: "price_trend_5d",
 			width: 100,
@@ -187,7 +190,7 @@ const VolumePricePage: React.FC = () => {
 			),
 		},
 		{
-			title: "5日量能趋势",
+			title: "近 5 日成交量变化",
 			dataIndex: "vol_trend_5d",
 			key: "vol_trend_5d",
 			width: 100,
@@ -220,7 +223,7 @@ const VolumePricePage: React.FC = () => {
 			),
 		},
 		{
-			title: "推荐级别",
+			title: "筛选结果",
 			dataIndex: "recommendation_level",
 			key: "level",
 			width: 90,
@@ -234,12 +237,12 @@ const VolumePricePage: React.FC = () => {
 						fontWeight: "bold",
 					}}
 				>
-					{level}
+					{screeningLabel(level)}
 				</Tag>
 			),
 		},
 		{
-			title: "推荐理由",
+			title: "为什么上榜",
 			dataIndex: "reasons",
 			key: "reasons",
 			width: 280,
@@ -340,7 +343,7 @@ const VolumePricePage: React.FC = () => {
 											<div>
 												<Title level={3} style={{ margin: 0, color: "#fff" }}>量价关系</Title>
 												<Text style={{ color: "rgba(255,255,255,0.85)" }}>
-													量为价先，通过量价异动捕捉主力动向
+													股价上涨时，看看成交的股票有没有变多
 												</Text>
 											</div>
 											<Button

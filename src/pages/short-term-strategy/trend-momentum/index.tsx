@@ -3,6 +3,7 @@ import type { ColumnsType } from "antd/es/table";
 import { fetchTrendMomentumRecommendations, refreshTrendMomentumRecommendations } from "#src/api/strategy";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { ArrowUpOutlined, ReloadOutlined, RiseOutlined, StockOutlined } from "@ant-design/icons";
 import { Badge, Button, Card, Col, Empty, message, Row, Skeleton, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
@@ -11,20 +12,6 @@ import React, { useEffect, useState } from "react";
 import "#src/pages/short-term-strategy/strategy-visuals.css";
 
 const { Title, Text, Paragraph } = Typography;
-
-const levelColors: Record<string, string> = {
-	强烈推荐: "#f5222d",
-	推荐: "#fa8c16",
-	关注: "#1890ff",
-	回避: "#8c8c8c",
-};
-
-const levelBg: Record<string, string> = {
-	强烈推荐: "#fff1f0",
-	推荐: "#fff7e6",
-	关注: "#e6f7ff",
-	回避: "#f5f5f5",
-};
 
 const signalColors: Record<string, string> = {
 	"强趋势动量": "red",
@@ -66,7 +53,7 @@ const TrendMomentumPage: React.FC = () => {
 	const handleRefresh = async () => {
 		setRefreshing(true);
 		setRefreshSeconds(0);
-		message.loading({ content: "正在刷新推荐，需要2-3分钟（AI逐股分析中）...", key: "refresh", duration: 0 });
+		message.loading({ content: "正在刷新名单，需要2-3分钟（AI逐股分析中）...", key: "refresh", duration: 0 });
 		const timer = setInterval(() => {
 			setRefreshSeconds(prev => prev + 1);
 		}, 1000);
@@ -74,7 +61,7 @@ const TrendMomentumPage: React.FC = () => {
 			const response = await refreshTrendMomentumRecommendations(13);
 			if (response.status === "success") {
 				setData(response.data);
-				message.success({ content: `刷新完成，共 ${response.data?.recommendations?.length || 0} 只推荐股`, key: "refresh" });
+				message.success({ content: `刷新完成，共 ${response.data?.recommendations?.length || 0} 只观察股`, key: "refresh" });
 			}
 			else {
 				message.error({ content: "刷新失败", key: "refresh" });
@@ -119,6 +106,7 @@ const TrendMomentumPage: React.FC = () => {
 				<Space direction="vertical" size={0}>
 					<Text strong>{record.name}</Text>
 					<Text type="secondary" style={{ fontSize: 12 }}>{record.code}</Text>
+					<GuideButton strategy="trend_momentum" stock={record} />
 				</Space>
 			),
 		},
@@ -250,26 +238,13 @@ const TrendMomentumPage: React.FC = () => {
 			),
 		},
 		{
-			title: "推荐级别",
-			dataIndex: "recommendation_level",
+			title: "当前状态",
 			key: "level",
-			width: 90,
-			align: "center",
-			render: (level: string) => (
-				<Tag
-					style={{
-						color: levelColors[level] || "#1890ff",
-						backgroundColor: levelBg[level] || "#e6f7ff",
-						border: `1px solid ${levelColors[level] || "#1890ff"}`,
-						fontWeight: "bold",
-					}}
-				>
-					{level}
-				</Tag>
-			),
+			width: 100,
+			render: () => <Tag>只观察</Tag>,
 		},
 		{
-			title: "推荐理由",
+			title: "为什么上榜",
 			dataIndex: "reasons",
 			key: "reasons",
 			width: 280,
@@ -336,7 +311,7 @@ const TrendMomentumPage: React.FC = () => {
 											<div>
 												<Title level={3} style={{ margin: 0, color: "#fff" }}>趋势动量</Title>
 												<Text style={{ color: "rgba(255,255,255,0.85)" }}>
-													捕捉中期趋势确立+动量加速的个股
+													看哪些股票越涨越快，当前只观察
 												</Text>
 											</div>
 											<Button
@@ -351,7 +326,7 @@ const TrendMomentumPage: React.FC = () => {
 													marginLeft: 12,
 												}}
 											>
-												{refreshing ? `AI分析中 ${refreshSeconds}s...` : "刷新推荐"}
+												{refreshing ? `AI分析中 ${refreshSeconds}s...` : "刷新名单"}
 											</Button>
 										</Space>
 									</Col>
@@ -375,7 +350,7 @@ const TrendMomentumPage: React.FC = () => {
 											{data?.generated_at && (
 												<Col>
 													<div>
-														<span style={{ color: "rgba(255,255,255,0.65)", fontSize: 14 }}>推荐时间</span>
+														<span style={{ color: "rgba(255,255,255,0.65)", fontSize: 14 }}>筛选时间</span>
 														<div style={{ color: "#fff", fontSize: 14, fontWeight: "bold", marginTop: 4 }}>{data.generated_at}</div>
 													</div>
 												</Col>
@@ -389,7 +364,7 @@ const TrendMomentumPage: React.FC = () => {
 								? (
 									<Card bordered={false} style={{ borderRadius: 12 }}>
 										<Empty description="暂无趋势动量信号" image={Empty.PRESENTED_IMAGE_SIMPLE}>
-											<Text type="secondary">当前暂无符合条件的趋势动量信号股，点击上方「刷新推荐」手动触发分析</Text>
+											<Text type="secondary">当前暂无符合条件的趋势动量信号股，点击上方「刷新名单」手动触发分析</Text>
 										</Empty>
 									</Card>
 								)
@@ -458,11 +433,14 @@ const TrendMomentumPage: React.FC = () => {
 											<Card
 												bordered={false}
 												style={{ marginTop: 16, borderRadius: 12, background: "#fafafa" }}
-												title="📊 策略分析报告"
+												title="筛选时的分析"
 											>
-												<Paragraph style={{ whiteSpace: "pre-wrap" }}>
-													{data!.strategy_report}
-												</Paragraph>
+												<details>
+													<summary>查看当时的报告，当前已暂停买入</summary>
+													<Paragraph style={{ whiteSpace: "pre-wrap" }}>
+														{data!.strategy_report}
+													</Paragraph>
+												</details>
 											</Card>
 										)}
 

@@ -3,6 +3,8 @@ import type { ColumnsType } from "antd/es/table";
 import { fetchNorthboundRecommendations, refreshNorthboundRecommendations } from "#src/api/strategy";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
+import { screeningLabel } from "#src/components/strategy-audit-notice/guides";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { BankOutlined, DollarOutlined, ReloadOutlined } from "@ant-design/icons";
 
@@ -117,6 +119,7 @@ const NorthboundPage: React.FC = () => {
 				<Space direction="vertical" size={0}>
 					<Text strong>{record.name}</Text>
 					<Text type="secondary" style={{ fontSize: 12 }}>{record.code}</Text>
+					<GuideButton strategy="northbound" stock={record} />
 				</Space>
 			),
 		},
@@ -160,7 +163,7 @@ const NorthboundPage: React.FC = () => {
 			),
 		},
 		{
-			title: "主力净流入",
+			title: "大额买入减卖出",
 			dataIndex: "main_net_inflow",
 			key: "main_net_inflow",
 			width: 100,
@@ -203,7 +206,7 @@ const NorthboundPage: React.FC = () => {
 			),
 		},
 		{
-			title: "推荐级别",
+			title: "筛选结果",
 			dataIndex: "recommendation_level",
 			key: "level",
 			width: 90,
@@ -217,12 +220,12 @@ const NorthboundPage: React.FC = () => {
 						fontWeight: "bold",
 					}}
 				>
-					{level}
+					{screeningLabel(level)}
 				</Tag>
 			),
 		},
 		{
-			title: "推荐理由",
+			title: "为什么上榜",
 			dataIndex: "reasons",
 			key: "reasons",
 			width: 280,
@@ -308,7 +311,7 @@ const NorthboundPage: React.FC = () => {
 											<div>
 												<Title level={3} style={{ margin: 0, color: "#fff" }}>北向资金</Title>
 												<Text style={{ color: "rgba(255,255,255,0.85)" }}>
-													季度北向持仓锚 + 当日主力资金代理
+													先查上季度谁持有，再看今天资金往哪里走
 												</Text>
 											</div>
 											<Button

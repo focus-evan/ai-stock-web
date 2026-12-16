@@ -11,6 +11,7 @@ import { BasicContent } from "#src/components/basic-content";
 import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { DragonHeadFollowExecutionTab } from "#src/pages/short-term-strategy/dragon-head-follow";
 import {
@@ -90,11 +91,11 @@ function getSignalAction(signal: DragonEntrySignal): { label: string, color: str
 	const type = String(signal?.signal_type || "");
 
 	if (verdict === "可排板")
-		return { label: "可排板", color: "red" };
+		return { label: "涨停排队，成交待确认", color: "red" };
 	if (verdict === "竞价确认买入")
-		return { label: "竞价确认买入", color: "orange" };
+		return { label: "开盘前初选通过", color: "orange" };
 	if (verdict === "仅分歧回封")
-		return { label: "仅分歧回封", color: "blue" };
+		return { label: "等回落后再涨停", color: "blue" };
 	if (verdict === "放弃")
 		return { label: "放弃", color: "default" };
 	if (verdict === "观察")
@@ -102,8 +103,8 @@ function getSignalAction(signal: DragonEntrySignal): { label: string, color: str
 
 	if (pool === "core") {
 		if (risk === "高")
-			return { label: "谨慎买入", color: "orange" };
-		return { label: "建议买入", color: "red" };
+			return { label: "风险高，先观察", color: "orange" };
+		return { label: "等待买入确认", color: "red" };
 	}
 	if (pool === "avoid")
 		return { label: "回避", color: "default" };
@@ -114,13 +115,13 @@ function getSignalAction(signal: DragonEntrySignal): { label: string, color: str
 
 function getSignalActionText(signal: DragonEntrySignal): string {
 	if (signal.action)
-		return signal.action;
+		return signal.action === "买入" ? "买入条件待核实" : signal.action;
 	const verdict = signal.action_verdict || "";
 	if (verdict === "放弃")
 		return "跳过";
 	if (verdict === "观察")
 		return "观望";
-	return "买入";
+	return "等待确认";
 }
 
 function isThemeV2(theme: DragonHeadData["main_themes"][number]): theme is DragonThemeV2 {
@@ -234,7 +235,7 @@ function SignalList({ entrySignals }: { entrySignals: DragonEntrySignal[] }) {
 			renderItem={(signal) => {
 				const action = getSignalAction(signal);
 				const actionText = getSignalActionText(signal);
-				const canChaseText = signal.can_chase_limit_up ? "允许直接挂涨停价" : "不可直接挂涨停价";
+				const canChaseText = signal.can_chase_limit_up ? "可按涨停价排队，可能买不到" : "不可直接挂涨停价";
 				return (
 					<List.Item>
 						<Card size="small" style={{ height: "100%", borderLeft: `4px solid ${action.color === "red" ? "#f5222d" : action.color === "orange" ? "#fa8c16" : action.color === "blue" ? "#1677ff" : "#8c8c8c"}` }}>
@@ -248,7 +249,7 @@ function SignalList({ entrySignals }: { entrySignals: DragonEntrySignal[] }) {
 									<Tag color={getRiskColor(signal.risk_level)}>{signal.risk_level}</Tag>
 								</Space>
 								<Text>
-									最终动作：
+									筛选时的判断
 									<Text strong style={{ marginLeft: 4 }}>{actionText}</Text>
 								</Text>
 								{signal.reason_short ? <Text style={{ color: "#595959" }}>{signal.reason_short}</Text> : null}
@@ -406,7 +407,7 @@ export default function DragonHead() {
 	const primaryAction = primarySignal
 		? getSignalAction(primarySignal)
 		: primaryStock?.candidate_pool === "core" || primaryStock?.recommendation_level === "强烈推荐"
-			? { label: "条件买入", color: "red" }
+			? { label: "等待买入确认", color: "red" }
 			: { label: primaryStock ? "重点观察" : "今日空仓", color: primaryStock ? "blue" : "default" };
 
 	const coreColumns: ColumnsType<StockRecommendation> = [
@@ -417,6 +418,7 @@ export default function DragonHead() {
 				<Space direction="vertical" size={0}>
 					<Text strong>{record.name}</Text>
 					<Text type="secondary">{record.code}</Text>
+					<GuideButton strategy="dragon_head" stock={record} />
 					<CompanyBasicInfo
 						summary={record.company_basic_info}
 						mainBusiness={record.main_business}
@@ -535,7 +537,7 @@ export default function DragonHead() {
 											</Tag>
 										</Space>
 									)}
-									description={`市场处于${marketPhase}，只聚焦主线“${mainTheme}”的第一名；没有确认信号就空仓。`}
+									description={`市场处于${marketPhase}，先看“${mainTheme}”中领涨的股票。条件没满足就先不买。`}
 								/>
 
 								<Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
@@ -544,7 +546,7 @@ export default function DragonHead() {
 											title={(
 												<Space wrap>
 													<CrownOutlined style={{ color: "#f5222d" }} />
-													<span>第一选择</span>
+													<span>重点观察</span>
 													<Tag color={primaryAction.color}>{primaryAction.label}</Tag>
 												</Space>
 											)}
@@ -556,19 +558,20 @@ export default function DragonHead() {
 														<Space wrap style={{ marginBottom: 12 }}>
 															<Title level={3} style={{ margin: 0 }}>{primarySignal?.name || primaryStock?.name}</Title>
 															<Text type="secondary">{primarySignal?.code || primaryStock?.code}</Text>
+															<GuideButton strategy="dragon_head" stock={primarySignal || primaryStock} />
 															<Tag color="volcano">{primaryStock?.theme_name || mainTheme}</Tag>
 															{primaryStock?.ladder_role ? <Tag color="purple">{primaryStock.ladder_role}</Tag> : null}
 														</Space>
 														<Descriptions bordered size="small" column={{ xs: 1, md: 2 }}>
-															<Descriptions.Item label="买入条件">{String(primarySignal?.entry_plan?.buy_price_range || primaryStock?.buy_price_range || primarySignal?.entry_window || "等待确认")}</Descriptions.Item>
-															<Descriptions.Item label="仓位">{primarySignal?.entry_plan?.position_advice || primaryStock?.position_advice || "轻仓试错"}</Descriptions.Item>
+															<Descriptions.Item label="计划价或检查时间">{String(primarySignal?.entry_plan?.buy_price_range || primaryStock?.buy_price_range || primarySignal?.entry_window || "等待确认")}</Descriptions.Item>
+															<Descriptions.Item label="计划投入比例">{primarySignal?.entry_plan?.position_advice || primaryStock?.position_advice || "暂无投入计划"}</Descriptions.Item>
 															<Descriptions.Item label="目标价">{primarySignal?.entry_plan?.target_price ? `¥${Number(primarySignal.entry_plan.target_price).toFixed(2)}` : primaryStock?.target_price ? `¥${Number(primaryStock.target_price).toFixed(2)}` : "-"}</Descriptions.Item>
 															<Descriptions.Item label="止损价">{primarySignal?.entry_plan?.stop_loss_price ? `¥${Number(primarySignal.entry_plan.stop_loss_price).toFixed(2)}` : primaryStock?.stop_loss_price ? `¥${Number(primaryStock.stop_loss_price).toFixed(2)}` : "-"}</Descriptions.Item>
-															<Descriptions.Item label="失效条件" span={2}>{primarySignal?.invalid_condition || primaryStock?.risk_warning || "主线退潮或个股不再保持前排"}</Descriptions.Item>
+															<Descriptions.Item label="什么时候放弃" span={2}>{primarySignal?.invalid_condition || primaryStock?.risk_warning || "同类股票开始普遍下跌，或这只股票不再领涨"}</Descriptions.Item>
 														</Descriptions>
 														<Paragraph style={{ marginTop: 12, marginBottom: 0 }}>
-															<Text strong>只看这一条理由：</Text>
-															{primarySignal?.reason_short || primaryStock?.reasons?.[0] || primaryStock?.operation_suggestion || "等待龙头确认"}
+															<Text strong>为什么关注它？</Text>
+															{primarySignal?.reason_short || primaryStock?.reasons?.[0] || primaryStock?.operation_suggestion || "还需要确认它能否继续领涨"}
 														</Paragraph>
 													</>
 												)
@@ -608,7 +611,8 @@ export default function DragonHead() {
 																	<Space wrap>
 																		<Text strong>{stock.name}</Text>
 																		<Text type="secondary">{stock.code}</Text>
-																		<Tag color={stock.candidate_pool === "core" ? "red" : "blue"}>{stock.candidate_pool === "core" ? "条件买入" : "观察"}</Tag>
+																		<GuideButton strategy="dragon_head" stock={stock} />
+																		<Tag color={stock.candidate_pool === "core" ? "red" : "blue"}>{stock.candidate_pool === "core" ? "等待买入确认" : "观察"}</Tag>
 																	</Space>
 																	<Text type="secondary">{stock.reasons?.[0] || stock.operation_suggestion || "等待确认"}</Text>
 																</Space>

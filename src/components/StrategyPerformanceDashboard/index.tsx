@@ -6,6 +6,7 @@ import type {
 import type { ColumnsType } from "antd/es/table";
 import { fetchStrategyPerformanceDashboard } from "#src/api/strategy";
 import { DetailsButton, StatusNotice } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
 import {
 	ArrowDownOutlined,
 	ArrowUpOutlined,
@@ -428,6 +429,7 @@ export default function StrategyPerformanceDashboard() {
 						<Text strong>{item.strategy_name}</Text>
 						{item.trust_status === "trusted" && <TrophyFilled style={{ color: "#faad14" }} />}
 					</Space>
+					<GuideButton strategy={item.strategy_type} />
 					<Text type="secondary" style={{ fontSize: 12 }}>{item.settlement_rule.label}</Text>
 				</Space>
 			),
@@ -752,9 +754,9 @@ export default function StrategyPerformanceDashboard() {
 			<Space direction="vertical" size={16} style={{ width: "100%" }}>
 				<div className="strategy-panel-heading" style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
 					<div>
-						<Title level={4} style={{ margin: 0 }}>战法胜率与周度自进化</Title>
+						<Title level={4} style={{ margin: 0 }}>各战法的胜率和每周调整</Title>
 						<Text type="secondary">
-							统计排名与跟投资格分离；没有战法达标时明确保持现金
+							点战法名下的“看买卖条件”，了解什么时候买卖。排名靠前也要通过风险检查，没有战法达标就先不买。
 						</Text>
 					</div>
 					<Space wrap>
@@ -884,7 +886,7 @@ export default function StrategyPerformanceDashboard() {
 						</Card>
 
 						<Card
-							title="全部战法表现与进化状态"
+							title="全部战法的成绩和调整情况"
 							extra={(
 								<Text type="secondary">
 									数据更新：

@@ -21,6 +21,7 @@ import { BasicContent } from "#src/components/basic-content";
 import OptimizationComparison from "#src/components/optimization-comparison";
 import PortfolioAuditPanel from "#src/components/portfolio-audit";
 import { DetailsButton, StatusNotice } from "#src/components/status-notice";
+import { StrategyGuide } from "#src/components/strategy-audit-notice";
 import StrategyOperationsPanel from "#src/components/strategy-operations";
 import {
 	ArrowDownOutlined,
@@ -996,6 +997,8 @@ export default function PortfolioDashboard() {
 									</Col>
 								</Row>
 
+								<StrategyGuide strategy={portfolio.strategy_type} />
+
 								{/* ==================== 操作按钮栏 ==================== */}
 								<Alert
 									style={{ marginBottom: 16, borderRadius: 8 }}
@@ -1005,29 +1008,11 @@ export default function PortfolioDashboard() {
 									message={(
 										<Space>
 											<Text strong>
-												自动交易:
+												模拟交易任务
 												{" "}
 												{portfolio.auto_trade === 1 ? "运行中" : "已暂停"}
 											</Text>
 											<Tag>{strategyName(portfolio.strategy_type)}</Tag>
-											<Text type="secondary" style={{ fontSize: 12 }}>
-												{({
-													dragon_head: "推荐 10:00,13:05 | 交易 10:15",
-													emotion_relay: "推荐 09:40 | 交易 09:55",
-													event_driven: "推荐 09:40,13:00 | 交易 09:55",
-													breakthrough: "凌晨预生成 01:00 | 交易 10:20",
-													volume_price: "凌晨预生成 02:30 | 交易 10:50",
-													overnight: "盘前扫描 09:25 | 尾盘交易 14:50",
-													moving_average: "凌晨预生成 04:00 | 交易 11:15",
-													northbound: "推荐 10:15,13:30 | 交易 13:35",
-													trend_momentum: "凌晨预生成 05:30 | 交易 09:45",
-													combined: "上午聚合 09:00 | 下午聚合 14:36 | 交易 14:50",
-													yangjia_emotion_cycle: "短线四法刷新后 | 手动跟进",
-													kobe92_cycle_speculation: "短线四法刷新后 | 手动跟进",
-													a_share_leader_tactics: "短线四法刷新后 | 手动跟进",
-													beijing_chaogu_first_board: "短线四法刷新后 | 手动跟进",
-												} as Record<string, string>)[portfolio.strategy_type] || "每个交易日自动执行推荐与交易"}
-											</Text>
 										</Space>
 									)}
 									action={(

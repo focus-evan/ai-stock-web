@@ -1,5 +1,7 @@
 import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import { DetailsButton } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
+import { getGuide, observationOnly, screeningLabel } from "#src/components/strategy-audit-notice/guides";
 import { ReloadOutlined } from "@ant-design/icons";
 import {
 	Badge,
@@ -140,7 +142,7 @@ export function LevelBadge({ level }: LevelBadgeProps) {
 	const { tag } = getLevelStyle(level);
 	return (
 		<Tag color={tag} style={{ margin: 0, fontSize: 11, fontWeight: 600 }}>
-			{level}
+			{screeningLabel(level)}
 		</Tag>
 	);
 }
@@ -166,23 +168,25 @@ export function ChangePct({ value, prefix = "" }: ChangePctProps) {
 // ===== 单个股票移动端卡片 =====
 interface MobileStockCardProps {
 	stock: any
+	strategyType: string
 	extraContent?: React.ReactNode
 }
 
-export function MobileStockCard({ stock, extraContent }: MobileStockCardProps) {
+export function MobileStockCard({ stock, strategyType, extraContent }: MobileStockCardProps) {
 	const code = stock.code || stock.stock_code || stock.symbol || "";
 	const name = stock.name || stock.stock_name || "未知";
 	const changePct: number = stock.change_pct ?? 0;
+	const paused = getGuide(strategyType)?.paused || observationOnly(stock);
 	const bp = stock.suggested_buy_price || stock.buy_price_range || "";
 	const sp = stock.suggested_sell_price || stock.target_price || "";
 	const sl = stock.stop_loss_price || "";
-	const advice = stock.operation_advice || stock.operation_suggestion || stock.llm_operation || "";
+	const advice = paused ? "" : stock.operation_advice || stock.operation_suggestion || stock.llm_operation || "";
 	const allReasons: string[] = Array.isArray(stock.reasons) ? stock.reasons : [];
 	const companyReason = allReasons.find(item => item.startsWith("公司基本说明："));
 	const strategyReasons = allReasons.filter(item => !item.startsWith("公司基本说明："));
 	const companySummary = stock.company_basic_info || companyReason?.replace(/^公司基本说明：/, "") || "";
-	const reason = stock.buy_reason || stock.llm_reason || strategyReasons.join("；") || "";
-	const level: string = stock.recommendation_level || "";
+	const reason = paused ? "" : stock.buy_reason || stock.llm_reason || strategyReasons.join("；") || "";
+	const level: string = paused ? "只观察" : stock.recommendation_level || "";
 	const ls = getLevelStyle(level);
 
 	return (
@@ -208,7 +212,7 @@ export function MobileStockCard({ stock, extraContent }: MobileStockCardProps) {
 						<Text type="secondary" style={{ fontSize: 12, marginLeft: 8 }}>{code}</Text>
 					</div>
 					<div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-						{level && <LevelBadge level={level} />}
+						{level && <LevelBadge level={screeningLabel(level)} />}
 						{changePct !== 0 && <ChangePct value={changePct} prefix="涨" />}
 					</div>
 				</div>
@@ -240,8 +244,12 @@ export function MobileStockCard({ stock, extraContent }: MobileStockCardProps) {
 				</div>
 			</div>
 
+			<div style={{ padding: "0 14px" }}>
+				<GuideButton strategy={strategyType} stock={stock} />
+			</div>
+
 			{/* 价格区 */}
-			{(bp || sp || sl) && (
+			{!paused && (bp || sp || sl) && (
 				<div style={{
 					padding: "10px 14px",
 					display: "flex",
@@ -252,7 +260,7 @@ export function MobileStockCard({ stock, extraContent }: MobileStockCardProps) {
 				>
 					{bp && (
 						<div style={{ textAlign: "center", flex: 1, minWidth: 70 }}>
-							<Text style={{ fontSize: 11, color: "#8c8c8c", display: "block" }}>买入价</Text>
+							<Text style={{ fontSize: 11, color: "#8c8c8c", display: "block" }}>计划参考价</Text>
 							<Text style={{ fontSize: 15, fontWeight: 700, color: "#389e0d" }}>{fmtPrice(bp)}</Text>
 						</div>
 					)}

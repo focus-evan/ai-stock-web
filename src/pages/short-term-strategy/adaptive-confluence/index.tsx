@@ -3,6 +3,7 @@ import { analyzeAdaptiveEvolution, fetchAdaptiveConfluence, freezeAdaptiveEvolut
 import { BasicContent } from "#src/components/basic-content";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { DetailsButton, StatusNotice } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { Button, Card, Col, Descriptions, Empty, message, Row, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
 import { useCallback, useEffect, useState } from "react";
@@ -53,7 +54,7 @@ export default function AdaptiveConfluence() {
 				<Row className="app-page-hero strategy-heading" gutter={[16, 16]} justify="space-between" align="middle">
 					<Col>
 						<Title level={3} style={{ margin: 0 }}>情绪催化自适应</Title>
-						<Text type="secondary">市场情绪 → 消息催化 → 缩量回撤转强 → 可成交确认 → 完整交易复盘</Text>
+						<Text type="secondary">大盘稳定、有好消息，再看股价回落后能不能涨回来</Text>
 					</Col>
 					<Col>
 						<Space>
@@ -95,7 +96,7 @@ export default function AdaptiveConfluence() {
 					<Col xs={12} lg={6}>
 						<Card>
 							<Statistic title="本轮总仓上限" value={market?.position_cap_pct ?? 0} suffix="%" />
-							<Text type="secondary">单票≤5% · 同题材≤10% · 不摊低成本</Text>
+							<Text type="secondary">每只股票最多用 5% 的资金，同类合计最多 10%，下跌时不加买</Text>
 						</Card>
 					</Col>
 					<Col xs={12} lg={6}>
@@ -132,7 +133,7 @@ export default function AdaptiveConfluence() {
 							scroll={{ x: 1000 }}
 							locale={{ emptyText: <Empty description="本轮没有合格候选，保留现金并等待下一次扫描" /> }}
 							columns={[
-								{ title: "股票 / 题材", key: "stock", render: (_, r) => (
+								{ title: "股票 / 相关热点", key: "stock", render: (_, r) => (
 									<>
 										<Text strong>
 											{r.name}
@@ -141,13 +142,14 @@ export default function AdaptiveConfluence() {
 										</Text>
 										<br />
 										<Text type="secondary">{r.theme || "待核对"}</Text>
+										<GuideButton strategy={STRATEGY} stock={r} observeOnly={liveDecision(r) !== "模拟买入候选"} />
 									</>
 								) },
 								{ title: "决策", key: "decision", render: (_, r) => <Tag color={liveDecision(r) === "模拟买入候选" ? "green" : "default"}>{liveDecision(r)}</Tag> },
 								{ title: "质量分", dataIndex: "score" },
-								{ title: "入场区间", key: "entry", render: (_, r) => `${money(r.entry_min)}—${money(r.entry_max)}` },
-								{ title: "结构止损 / 前高目标", key: "exit", render: (_, r) => `${money(r.stop_loss_price)} / ${money(r.target_price)}` },
-								{ title: "未通过的条件", key: "blockers", render: (_, r) => r.blocking_reasons?.join("；") || "全部确认条件通过；成交仍需新鲜盘口复核" },
+								{ title: "计划买入范围", key: "entry", render: (_, r) => `${money(r.entry_min)}—${money(r.entry_max)}` },
+								{ title: "止损价 / 目标价", key: "exit", render: (_, r) => `${money(r.stop_loss_price)} / ${money(r.target_price)}` },
+								{ title: "未通过的条件", key: "blockers", render: (_, r) => r.blocking_reasons?.join("；") || "初步通过，还要核对最新买卖报价" },
 							]}
 							expandable={{ expandedRowRender: r => (
 								<Space direction="vertical" style={{ width: "100%" }}>

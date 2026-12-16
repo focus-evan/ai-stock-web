@@ -3,6 +3,7 @@ import { fetchEmotionRelayRecommendations, refreshEmotionRelayRecommendations } 
 import { BasicContent } from "#src/components/basic-content";
 import { CompanyBasicInfo } from "#src/components/CompanyBasicInfo";
 import RecommendationHistory from "#src/components/RecommendationHistory";
+import { GuideButton } from "#src/components/strategy-audit-notice";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { EmotionRelayFollowExecutionTab } from "#src/pages/short-term-strategy/dragon-head-follow";
 import {
@@ -183,13 +184,14 @@ export default function EmotionRelayPage() {
 	const riskLevel = data?.market_regime?.risk_level || "中";
 	const actionBias = data?.market_regime?.action_bias || (hasCoreCandidates ? "只做最强核心" : "等待转强");
 	const mainTheme = data?.main_themes?.[0]?.name || primaryCandidate?.industry || "暂无明确主线";
-	const primaryAction = primaryCandidate?.candidate_pool === "core" ? "条件买入" : "只观察";
+	const primaryAction = primaryCandidate?.candidate_pool === "core" ? "等待买入确认" : "只观察";
 
 	const columns: ColumnsType<any> = [
 		{ title: "股票", key: "stock", render: (_, record) => (
 			<Space direction="vertical" size={0}>
 				<Text strong>{record.name}</Text>
 				<Text type="secondary">{record.code}</Text>
+				<GuideButton strategy="emotion_relay" stock={record} />
 			</Space>
 		) },
 		{ title: "板块", dataIndex: "industry", key: "industry", render: (val: string) => (val ? <Tag color="cyan">{val}</Tag> : <Text type="secondary">未归类</Text>) },
@@ -272,7 +274,7 @@ export default function EmotionRelayPage() {
 										</Tag>
 									</Space>
 								)}
-								description={`情绪处于${phase}，只聚焦主线“${mainTheme}”的最强核心；不满足转强条件就空仓。`}
+								description={`情绪处于${phase}，先看“${mainTheme}”里的热门股。没有重新涨起来就继续等。`}
 								type={riskLevel === "高" ? "warning" : "info"}
 								showIcon
 							/>
@@ -283,8 +285,8 @@ export default function EmotionRelayPage() {
 										title={(
 											<Space wrap>
 												<TrophyOutlined style={{ color: "#faad14" }} />
-												<span>第一选择</span>
-												<Tag color={primaryAction === "条件买入" ? "red" : "blue"}>{primaryAction}</Tag>
+												<span>重点观察</span>
+												<Tag color={primaryAction === "等待买入确认" ? "red" : "blue"}>{primaryAction}</Tag>
 											</Space>
 										)}
 										style={{ height: "100%", borderTop: "3px solid #fa8c16" }}
@@ -295,19 +297,20 @@ export default function EmotionRelayPage() {
 													<Space wrap style={{ marginBottom: 12 }}>
 														<Title level={3} style={{ margin: 0 }}>{primaryCandidate.name}</Title>
 														<Text type="secondary">{primaryCandidate.code}</Text>
+														<GuideButton strategy="emotion_relay" stock={primarySignal || primaryCandidate} />
 														<Tag color="volcano">{primaryCandidate.industry || mainTheme}</Tag>
 														{primaryCandidate.display_board_tag ? <Tag color={getBoardColor(primaryCandidate)}>{primaryCandidate.display_board_tag}</Tag> : null}
 													</Space>
 													<Descriptions bordered size="small" column={{ xs: 1, md: 2 }}>
-														<Descriptions.Item label="买入条件">{primarySignal?.entry_plan?.buy_price_range || primarySignal?.entry_window || primaryCandidate.entry_timing || "等待弱转强确认"}</Descriptions.Item>
-														<Descriptions.Item label="仓位">{primarySignal?.entry_plan?.position_advice || data.market_regime?.position_advice || "20%-40%"}</Descriptions.Item>
+														<Descriptions.Item label="计划价或检查时间">{primarySignal?.entry_plan?.buy_price_range || primarySignal?.entry_window || primaryCandidate.entry_timing || "等股价止跌后重新涨起来"}</Descriptions.Item>
+														<Descriptions.Item label="计划投入比例">{primarySignal?.entry_plan?.position_advice || data.market_regime?.position_advice || "暂无投入计划"}</Descriptions.Item>
 														<Descriptions.Item label="目标价">{primarySignal?.entry_plan?.target_price ? `¥${Number(primarySignal.entry_plan.target_price).toFixed(2)}` : primaryCandidate.target_price ? `¥${Number(primaryCandidate.target_price).toFixed(2)}` : "-"}</Descriptions.Item>
 														<Descriptions.Item label="止损价">{primarySignal?.entry_plan?.stop_loss_price ? `¥${Number(primarySignal.entry_plan.stop_loss_price).toFixed(2)}` : primaryCandidate.stop_loss_price ? `¥${Number(primaryCandidate.stop_loss_price).toFixed(2)}` : "-"}</Descriptions.Item>
-														<Descriptions.Item label="失效条件" span={2}>{primarySignal?.invalid_condition || primaryCandidate.risk_warning || "情绪退潮、主线瓦解或个股失去前排地位"}</Descriptions.Item>
+														<Descriptions.Item label="什么时候放弃" span={2}>{primarySignal?.invalid_condition || primaryCandidate.risk_warning || "热门股普遍下跌，或这只股票不再领涨"}</Descriptions.Item>
 													</Descriptions>
 													<Paragraph style={{ marginTop: 12, marginBottom: 0 }}>
-														<Text strong>只看这一条理由：</Text>
-														{primarySignal?.reason_short || primaryCandidate.buy_reason || primaryCandidate.reasons?.[0] || "等待最强核心确认"}
+														<Text strong>为什么关注它？</Text>
+														{primarySignal?.reason_short || primaryCandidate.buy_reason || primaryCandidate.reasons?.[0] || "还需要确认它能否继续领涨"}
 													</Paragraph>
 												</>
 											)
@@ -325,7 +328,8 @@ export default function EmotionRelayPage() {
 														<Space wrap>
 															<Text strong>{candidate.name}</Text>
 															<Text type="secondary">{candidate.code}</Text>
-															<Tag color={candidate.candidate_pool === "core" ? "red" : "blue"}>{candidate.candidate_pool === "core" ? "条件买入" : "观察"}</Tag>
+															<GuideButton strategy="emotion_relay" stock={candidate} />
+															<Tag color={candidate.candidate_pool === "core" ? "red" : "blue"}>{candidate.candidate_pool === "core" ? "等待买入确认" : "观察"}</Tag>
 														</Space>
 														<Text type="secondary">{candidate.buy_reason || candidate.reasons?.[0] || candidate.theory_tag || "等待转强"}</Text>
 													</Space>

@@ -80,8 +80,8 @@ export default function MobileDragonHead() {
 						{/* 统计 */}
 						<div style={{ marginTop: 12 }}>
 							<MobileStatRow items={[
-								{ label: "推荐总数", value: data.total || data.recommendations.length, color: "var(--app-text)" },
-								{ label: "强烈推荐", value: strongCount, color: "#ff4d4f" },
+								{ label: "上榜数量", value: data.total || data.recommendations.length, color: "var(--app-text)" },
+								{ label: "重点观察", value: strongCount, color: "#ff4d4f" },
 								{ label: "最高连板", value: `${maxDays}天`, color: "#fa541c" },
 							]}
 							/>
@@ -132,6 +132,7 @@ export default function MobileDragonHead() {
 						<div style={{ padding: "0 16px" }}>
 							{data.recommendations.map((stock: StockRecommendation, i: number) => (
 								<MobileStockCard
+									strategyType="dragon_head"
 									key={stock.code || i}
 									stock={stock}
 									extraContent={stock.amount

@@ -3,6 +3,8 @@ import type { ColumnsType } from "antd/es/table";
 import { fetchBreakthroughRecommendations, refreshBreakthroughRecommendations } from "#src/api/strategy";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
+import { screeningLabel } from "#src/components/strategy-audit-notice/guides";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { ReloadOutlined, RiseOutlined, RocketOutlined, ThunderboltOutlined } from "@ant-design/icons";
 import { Badge, Button, Card, Col, Empty, message, Row, Skeleton, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
@@ -109,6 +111,7 @@ const BreakthroughPage: React.FC = () => {
 				<Space direction="vertical" size={0}>
 					<Text strong>{record.name}</Text>
 					<Text type="secondary" style={{ fontSize: 12 }}>{record.code}</Text>
+					<GuideButton strategy="breakthrough" stock={record} />
 				</Space>
 			),
 		},
@@ -205,7 +208,7 @@ const BreakthroughPage: React.FC = () => {
 			),
 		},
 		{
-			title: "推荐级别",
+			title: "筛选结果",
 			dataIndex: "recommendation_level",
 			key: "level",
 			width: 90,
@@ -219,12 +222,12 @@ const BreakthroughPage: React.FC = () => {
 						fontWeight: "bold",
 					}}
 				>
-					{level}
+					{screeningLabel(level)}
 				</Tag>
 			),
 		},
 		{
-			title: "推荐理由",
+			title: "为什么上榜",
 			dataIndex: "reasons",
 			key: "reasons",
 			width: 280,
@@ -325,7 +328,7 @@ const BreakthroughPage: React.FC = () => {
 											<div>
 												<Title level={3} style={{ margin: 0, color: "#fff" }}>突破战法</Title>
 												<Text style={{ color: "rgba(255,255,255,0.85)" }}>
-													关注关键阻力位突破 + 放量确认信号
+													涨过前期高点，再看回落时能不能守住
 												</Text>
 											</div>
 											<Button

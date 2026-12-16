@@ -3,6 +3,8 @@ import type { ColumnsType } from "antd/es/table";
 import { fetchMovingAverageRecommendations, refreshMovingAverageRecommendations } from "#src/api/strategy";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
+import { screeningLabel } from "#src/components/strategy-audit-notice/guides";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import { CheckCircleOutlined, LineChartOutlined, ReloadOutlined, SwapOutlined } from "@ant-design/icons";
 import { Badge, Button, Card, Col, Empty, message, Row, Skeleton, Space, Statistic, Table, Tabs, Tag, Typography } from "antd";
@@ -117,6 +119,7 @@ const MovingAveragePage: React.FC = () => {
 				<Space direction="vertical" size={0}>
 					<Text strong>{record.name}</Text>
 					<Text type="secondary" style={{ fontSize: 12 }}>{record.code}</Text>
+					<GuideButton strategy="moving_average" stock={record} />
 				</Space>
 			),
 		},
@@ -237,7 +240,7 @@ const MovingAveragePage: React.FC = () => {
 			),
 		},
 		{
-			title: "推荐级别",
+			title: "筛选结果",
 			dataIndex: "recommendation_level",
 			key: "level",
 			width: 90,
@@ -251,12 +254,12 @@ const MovingAveragePage: React.FC = () => {
 						fontWeight: "bold",
 					}}
 				>
-					{level}
+					{screeningLabel(level)}
 				</Tag>
 			),
 		},
 		{
-			title: "推荐理由",
+			title: "为什么上榜",
 			dataIndex: "reasons",
 			key: "reasons",
 			width: 280,
@@ -357,7 +360,7 @@ const MovingAveragePage: React.FC = () => {
 											<div>
 												<Title level={3} style={{ margin: 0, color: "#fff" }}>均线战法</Title>
 												<Text style={{ color: "rgba(255,255,255,0.85)" }}>
-													均线多头排列 · 金叉突破 · 回踩支撑 · 粘合突破
+													对照最近的平均价，看股价回落后能不能重新涨起来
 												</Text>
 											</div>
 											<Button

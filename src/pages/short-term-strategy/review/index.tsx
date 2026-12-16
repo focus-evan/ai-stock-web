@@ -4,6 +4,7 @@ import {
 	fetchReviews,
 	triggerReview,
 } from "#src/api/portfolio";
+import { GuideButton } from "#src/components/strategy-audit-notice";
 import {
 	BookOutlined,
 	BulbOutlined,
@@ -548,6 +549,7 @@ function StrategyGroup({
 		>
 			{/* 复盘时间线 */}
 			<div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+				<GuideButton strategy={strategyType} />
 				{reviews.map((review) => {
 					const key = `${review.portfolio_id}-${review.trading_date}`;
 					const isExpanded = expandedKeys.has(key);

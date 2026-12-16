@@ -5,6 +5,8 @@ import { fetchEventDrivenRecommendations } from "#src/api/strategy";
 import { BasicContent } from "#src/components/basic-content";
 import RecommendationHistory from "#src/components/RecommendationHistory";
 import { StatusNotice } from "#src/components/status-notice";
+import { GuideButton } from "#src/components/strategy-audit-notice";
+import { screeningLabel } from "#src/components/strategy-audit-notice/guides";
 import StrategyFollowTab from "#src/components/strategy-follow-tab";
 import {
 	AlertOutlined,
@@ -62,7 +64,7 @@ function formatAmount(val: number): string {
 	return val.toFixed(2);
 }
 
-/** 推荐等级颜色 */
+/** 筛选结果颜色 */
 function getLevelColor(level: string): string {
 	switch (level) {
 		case "强烈推荐": return "red";
@@ -72,7 +74,7 @@ function getLevelColor(level: string): string {
 	}
 }
 
-/** 推荐等级图标 */
+/** 筛选结果图标 */
 function getLevelIcon(level: string) {
 	switch (level) {
 		case "强烈推荐": return <FireOutlined />;
@@ -227,10 +229,11 @@ export default function EventDriven() {
 			title: "股票名称",
 			dataIndex: "name",
 			key: "name",
-			width: 100,
+			width: 139,
 			render: (name: string, record: EventStockRecommendation) => (
-				<Space>
+				<Space direction="vertical" size={2}>
 					<Text strong>{name}</Text>
+					<GuideButton strategy="event_driven" stock={record} />
 					{record.concept_count >= 3 && (
 						<Tag color="volcano" icon={<ThunderboltOutlined />}>
 							多概念
@@ -267,7 +270,7 @@ export default function EventDriven() {
 			),
 		},
 		{
-			title: "ENOS评分",
+			title: "事件评分",
 			dataIndex: "event_score",
 			key: "event_score",
 			width: 108,
@@ -388,14 +391,14 @@ export default function EventDriven() {
 			render: (val: number) => <Text>{formatAmount(val)}</Text>,
 		},
 		{
-			title: "推荐等级",
+			title: "筛选结果",
 			dataIndex: "recommendation_level",
 			key: "recommendation_level",
 			width: 110,
 			align: "center",
 			filters: [
-				{ text: "强烈推荐", value: "强烈推荐" },
-				{ text: "推荐", value: "推荐" },
+				{ text: "重点观察", value: "强烈推荐" },
+				{ text: "入选", value: "推荐" },
 				{ text: "关注", value: "关注" },
 				{ text: "回避", value: "回避" },
 			],
@@ -406,7 +409,7 @@ export default function EventDriven() {
 					icon={getLevelIcon(level)}
 					style={{ fontWeight: 600 }}
 				>
-					{level}
+					{screeningLabel(level)}
 				</Tag>
 			),
 		},
@@ -564,7 +567,7 @@ export default function EventDriven() {
 									<Space align="center">
 										<RadarChartOutlined style={{ fontSize: 24, color: "#ffb0c0" }} />
 										<Title level={4} style={{ margin: 0 }}>
-											事件驱动推荐 V1.1
+											事件驱动 · 哪些公司可能受益
 										</Title>
 										{data.llm_enhanced && (
 											<Tag color="purple" icon={<ExperimentOutlined />}>
