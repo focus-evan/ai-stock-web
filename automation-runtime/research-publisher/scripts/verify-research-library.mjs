@@ -11,6 +11,10 @@ const contentRoot = path.join(root, "content");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "catalog.json"), "utf8"));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, ".sync-manifest.json"), "utf8"));
 const source = defaultSource();
+const scopes = (process.env.RESEARCH_SOURCE_SCOPE || "").split(",").map(value => value.trim()).filter(Boolean);
+// A scoped merge retains the live overview and other modules, whose source
+// versions can differ from the snapshot bundled with this publisher.
+const inScope = relative => !scopes.length || scopes.includes(relative.split("/")[0]);
 const portableBaseline = process.env.RESEARCH_PORTABLE_BASELINE === "1";
 const missing = [];
 const alteredText = [];
@@ -38,7 +42,7 @@ for (const entry of catalog.entries) {
 		localLinks++;
 		if (!target.startsWith(path.resolve(root) + path.sep) || !fs.existsSync(target)) missing.push({ file: entry.id, value });
 	}
-	if (fs.existsSync(sourceFilename)) {
+	if (inScope(entry.id) && fs.existsSync(sourceFilename)) {
 		const original = load(fs.readFileSync(sourceFilename, "utf8"));
 		document(".rl-reader-toolbar, .rl-report-freshness").remove();
 		const text = document("body").text().replace(/\s+/g, " ").trim();
@@ -53,7 +57,7 @@ for (const attachment of catalog.attachments) {
 	missing.push({ file: attachment.id, value: attachment.href });
 }
 for (const [relative, expected] of Object.entries(manifest.sourceHashes)) {
-	if (fs.existsSync(path.join(source, relative))) {
+	if (inScope(relative) && fs.existsSync(path.join(source, relative))) {
 		const actual = createHash("sha256").update(fs.readFileSync(path.join(source, relative))).digest("hex");
 		if (actual !== expected) sourceChanged.push(relative);
 	}
