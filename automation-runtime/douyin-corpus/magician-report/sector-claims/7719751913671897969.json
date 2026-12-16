@@ -1,0 +1,23 @@
+{
+  "work_id": "7719751913671897969",
+  "recorded_at": "2026-12-16T13:01:06.343014+08:00",
+  "transcript_sha256": "f3330e9f97cb66fe7c956e994ae0aa996a5f595f82823d78dafc931cacbbbe6e",
+  "judgments": [
+    {
+      "id": "7719751913671897969:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "涨百分之二十开始减肥",
+      "statement": "光模块从今日低点涨约两成后考虑减仓，明日更倾向分化调整。",
+      "reason": "幅度无截止日，明日分化没有明确收盘方向。"
+    },
+    {
+      "id": "7719751913671897969:tech",
+      "kind": "watch",
+      "topic": "科技与题材",
+      "anchor": "短期可能就是科技反弹，题材退潮",
+      "statement": "短期看科技反弹、题材退潮。",
+      "reason": "未指定单日和唯一对应板块。"
+    }
+  ]
+}
