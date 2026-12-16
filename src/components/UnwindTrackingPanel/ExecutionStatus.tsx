@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { beijingClock, executionMoney, executionSummary, executionTime, priceRangeNote, regularPriceBand } from "./execution-presentation";
 import { effectiveSignal } from "./execution-signal";
 import ExecutionDetails from "./ExecutionDetails";
+import RotationReadout from "./RotationReadout";
 import "./execution-status.css";
 
 export default function ExecutionStatus({ data, currency, stockCode, stockName }: { data?: UnwindExecution, currency: string, stockCode?: string, stockName?: string }) {
@@ -50,6 +51,11 @@ export default function ExecutionStatus({ data, currency, stockCode, stockName }
 								</Typography.Text>
 							</div>
 						)}
+						<div>
+							{summary.reason}
+							{summary.reason === signal.reason ? "" : "。"}
+						</div>
+						{signal.next_check && <div>{signal.next_check}</div>}
 						<div className="unwind-execution-quote">
 							{signal.quote?.price != null && signal.quote.price > 0
 								? (
@@ -76,14 +82,12 @@ export default function ExecutionStatus({ data, currency, stockCode, stockName }
 					</Space>
 				)}
 			/>
+			<RotationReadout data={data} currency={currency} live={summary.quoteFresh && signal === data?.signal && signal.phase === "intraday" && executionTime(signal.valid_until) > serverNow} confirmed={summary.executable} />
 			<Collapse
 				style={{ marginTop: 10 }}
 				items={[
 					{ key: "basis", label: outOfRange ? "复核与价位依据（卖出观察价超出今日常规范围）" : "复核与价位依据", children: (
-						<>
-							<Typography.Paragraph>{summary.reason}</Typography.Paragraph>
-							<ExecutionDetails data={data} signal={signal} band={band} currency={currency} />
-						</>
+						<ExecutionDetails data={data} signal={signal} band={band} currency={currency} />
 					) },
 					{ key: "events", label: `盘中状态记录（${data?.events?.length || 0}）`, children: (
 						<Table

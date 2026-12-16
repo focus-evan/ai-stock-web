@@ -594,9 +594,9 @@ export default function UnwindTrackingPanel() {
 													预案
 												</Tag>
 											)}
-											{analysis && (
-												<Tag color={time.current && !unavailable ? decisionColors[analysis.decision] || "blue" : "default"}>
-													{!time.current || unavailable ? "快照判断：" : ""}
+											{analysis && !plan.execution?.signal && (
+												<Tag color="default">
+													快照判断：
 													{analysis.decision_label}
 												</Tag>
 											)}

@@ -303,7 +303,7 @@ function ResearchView({ card }: { card: Card }) {
 				股
 			</small>
 			<p>{report.note}</p>
-			<div className="ph-switch">{report.rows.map(v => <button key={v.key} aria-pressed={row.key === v.key} onClick={() => setPicked(v.key)}>{v.label}</button>)}</div>
+			<div className="ph-switch">{report.rows.map(v => <button type="button" key={v.key} aria-pressed={row.key === v.key} onClick={() => setPicked(v.key)}>{v.label}</button>)}</div>
 			<div className="ph-numbers">
 				<div>
 					<small>模拟卖出</small>
@@ -457,11 +457,13 @@ function Workspace({ book, cards }: { book: Checked, cards: Card[] }) {
 			{primary.length > 0 && (
 				<div className="ph-priority">
 					{primary.map(c => (
-						<button key={c.item.watchlist_id} onClick={() => focus(c.item.watchlist_id)}>
+						<button type="button" key={c.item.watchlist_id} onClick={() => focus(c.item.watchlist_id)}>
 							{c.item.stock_name}
 							{" "}
 							·
-							{c.open ? `待接 ${c.item.open_sold_shares} 股` : titles[c.stage]}
+							{c.confirmed
+								? `${c.open ? "买回" : "卖出"} ${c.confirmed.shares} 股 · ${c.open ? "≤" : "≥"} ${c.hk ? "HK$" : "¥"}${cash(c.confirmed.price, c.hk ? 3 : 2)}`
+								: `待接 ${c.item.open_sold_shares} 股 · 暂不买回`}
 							{" "}
 							<ArrowRightOutlined />
 						</button>
@@ -484,6 +486,7 @@ function Workspace({ book, cards }: { book: Checked, cards: Card[] }) {
 					<div className="ph-switch">
 						{["全部", "A股", "港股", "有回测", "待接回"].map(k => (
 							<button
+								type="button"
 								key={k}
 								aria-pressed={filter === k}
 								onClick={() => {
@@ -518,7 +521,7 @@ function Workspace({ book, cards }: { book: Checked, cards: Card[] }) {
 					)}
 					<div className="ph-lines">
 						{group.map(c => (
-							<button key={c.item.watchlist_id} aria-pressed={current === c} onClick={() => choose(c.item.watchlist_id)}>
+							<button type="button" key={c.item.watchlist_id} aria-pressed={current === c} onClick={() => choose(c.item.watchlist_id)}>
 								<span>
 									<b>{c.item.stock_name}</b>
 									<small>
@@ -548,7 +551,7 @@ function Workspace({ book, cards }: { book: Checked, cards: Card[] }) {
 				{current && (
 					<div className="ph-content t-desk">
 						<div className="ph-switch ph-tabs">
-							{["今日计划", "持仓盈亏", "卖飞研究"].map(k => <button key={k} aria-pressed={section === k} onClick={() => go(k)}>{k}</button>)}
+							{["今日计划", "持仓盈亏", "卖飞研究"].map(k => <button type="button" key={k} aria-pressed={section === k} onClick={() => go(k)}>{k}</button>)}
 						</div>
 						{section === "今日计划" && <Detail key={current.item.watchlist_id} row={current} onLedger={() => navigate(`${analysis}unwind`)} />}
 						{section === "持仓盈亏" && <PositionView card={current} book={book} />}
@@ -584,7 +587,8 @@ function Dashboard({ shared }: { shared: boolean }) {
 	const ready = cards.filter(c => c.confirmed).length;
 	const research = cards.filter(c => resFor(c.item.stock_code)).length;
 	const day = beijingTime(now).slice(0, 10);
-	const mood = pending ? "先核对已卖未接的仓位" : ready ? "有待复核的做 T 条件" : session(now, false) === "周末" ? "周末休市，先复盘" : "暂无有效做 T 确认";
+	const buys = cards.filter(c => c.confirmed && c.open).length;
+	const mood = ready ? `买回 ${buys} 只 · 卖出 ${ready - buys} 只` : pending ? "已有卖出待接回，暂不操作" : session(now, false) === "周末" ? "周末休市，先复盘" : "暂无有效做 T 确认";
 	return (
 		<main className="ph-home" style={vars}>
 			<header className="ph-top ph-between">

@@ -1,4 +1,5 @@
 import type { UnwindPlan } from "#src/api/strategy";
+import { rotationClear } from "./execution-signal";
 import { beijingTime, strategyTime, timestamp } from "./strategy-time";
 
 export const MONITOR_INTERVAL = 30 * 1000;
@@ -33,7 +34,7 @@ export function freshUnwindQuote(plan: UnwindPlan, now: Date) {
 	if (!at || !until || !Number.isFinite(price) || !(price! > 0) || signal?.phase !== "intraday")
 		return null;
 	const age = now.getTime() - at.getTime();
-	if (age < -5000 || age > 120000 || now.getTime() > until.getTime())
+	if (age < -5000 || age >= 120000 || now.getTime() >= until.getTime())
 		return null;
 	if (beijingTime(at).slice(0, 10) !== beijingTime(now).slice(0, 10))
 		return null;
@@ -44,13 +45,19 @@ export function freshUnwindQuote(plan: UnwindPlan, now: Date) {
 export function priceAlertForPlan(plan: UnwindPlan, now: Date): UnwindPriceAlert | null {
 	const analysis = plan.execution?.plan;
 	const signal = plan.execution?.signal;
-	if (!analysis?.trading_date || !strategyTime(analysis, now).current || !signal || signal.invalidated)
+	const blocked = signal?.rotation?.blocks?.length || signal?.rotation?.archived || signal?.risk_event || signal?.review_v2?.pending;
+	if (!analysis?.trading_date || !strategyTime(analysis, now).current || !signal || signal.invalidated || blocked) {
 		return null;
+	}
 	const quote = freshUnwindQuote(plan, now);
 	const target = signal.target_price;
 	if (!quote || !Number.isFinite(target) || !(target! > 0) || !(Number(signal.planned_shares) > 0))
 		return null;
 	const side = plan.open_sold_shares > 0 ? "buy" : "sell";
+	if (signal.action !== "WAIT" && !rotationClear(signal, now.getTime(), analysis.version))
+		return null;
+	if (analysis.version === "unwind-execution-v3" && signal.action === "WAIT" && !signal.candidate)
+		return null;
 	const pause = Number(analysis.pause_buy_below);
 	const cancel = Number(analysis.cancel_sell_above);
 	if (!Number.isFinite(pause) || !Number.isFinite(cancel) || quote.price < pause || quote.price > cancel)
