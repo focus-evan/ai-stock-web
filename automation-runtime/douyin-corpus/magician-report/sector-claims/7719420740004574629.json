@@ -1,0 +1,39 @@
+{
+  "work_id": "7719420740004574629",
+  "recorded_at": "2026-12-16T11:43:39.200387+08:00",
+  "transcript_sha256": "8eaf46518f7c8f265cb8ff831f8c42bf520d00a85991f4a614b87def5e26f35e",
+  "judgments": [
+    {
+      "id": "7719420740004574629:robotics",
+      "kind": "watch",
+      "anchor": "明天如果有继续冲高，那我可能继续减肥",
+      "statement": "若次日机器人继续冲高，考虑再减仓。",
+      "reason": "原话以冲高为前提。",
+      "board": "robotics"
+    },
+    {
+      "id": "7719420740004574629:retail",
+      "kind": "watch",
+      "anchor": "第一就是零售百货，今天上午咱们减肥了",
+      "statement": "回顾早盘减仓零售百货。",
+      "reason": "只描述当日操作。",
+      "topic": "零售百货"
+    },
+    {
+      "id": "7719420740004574629:semi-equipment",
+      "kind": "watch",
+      "anchor": "第一就是半导体设备，今天依旧非常强势",
+      "statement": "认为半导体设备收复跌幅，继续持有。",
+      "reason": "属于尾盘观察。",
+      "board": "semi-equipment"
+    },
+    {
+      "id": "7719420740004574629:optical",
+      "kind": "watch",
+      "anchor": "光模块、海外链，最近止跌企稳了",
+      "statement": "观察海外市场能否带动光模块走强。",
+      "reason": "未指定单日收盘方向。",
+      "board": "optical"
+    }
+  ]
+}

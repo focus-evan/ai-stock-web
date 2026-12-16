@@ -1,0 +1,47 @@
+{
+  "work_id": "7719731205240322277",
+  "recorded_at": "2026-12-16T11:43:39.200387+08:00",
+  "transcript_sha256": "4dacb909bab0114d65940e9170f8498dd7d666d7ef195aa8808196cd57188111",
+  "judgments": [
+    {
+      "id": "7719731205240322277:optical",
+      "kind": "watch",
+      "anchor": "那么光模块能否再次伟大呢？我感觉短期是有反弹的",
+      "statement": "认为光模块止跌企稳，短期有反弹机会。",
+      "reason": "原话涉及一段行情，未指定单日收盘。",
+      "board": "optical"
+    },
+    {
+      "id": "7719731205240322277:chip",
+      "kind": "watch",
+      "anchor": "包括光模块、光芯片、PCB，那么短期都是看反弹的",
+      "statement": "延续对光芯片短期反弹的预期。",
+      "reason": "未指定截止日期。",
+      "topic": "光芯片"
+    },
+    {
+      "id": "7719731205240322277:pcb",
+      "kind": "watch",
+      "anchor": "包括光模块、光芯片、PCB，那么短期都是看反弹的",
+      "statement": "延续对 PCB 短期反弹的预期。",
+      "reason": "未指定截止日期。",
+      "board": "pcb"
+    },
+    {
+      "id": "7719731205240322277:robotics",
+      "kind": "watch",
+      "anchor": "早晨机器人我提示大家跑路了",
+      "statement": "回顾早盘对机器人的止盈提醒。",
+      "reason": "属于已发生的操作回顾。",
+      "board": "robotics"
+    },
+    {
+      "id": "7719731205240322277:semiconductor",
+      "kind": "watch",
+      "anchor": "今天半导体、光模块上涨的原因",
+      "statement": "把半导体走强与短线题材退潮联系起来。",
+      "reason": "属于盘中归因。",
+      "board": "semiconductor"
+    }
+  ]
+}

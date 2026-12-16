@@ -15,6 +15,10 @@
 
 ## 运转
 
+每轮在本目录执行 `python -X utf8 sync_published.py --intake <状态目录>/intake.json`，再运行 `corpus.mjs plan`。这一步从发布分支快进，同步本机仍与上次提交一致的语料并保留原观察时间。遇到并发写入时核对冲突涉及的作品 ID，合并后再发布。板块判断以当前发布分支的 `sector-claims/` 为准。
+
+每次重新检查浏览器是否可用，使用本轮实际打开的抖音主页扫描至已收录作品。扫描受阻时记录最近一次成功时间，单独核验到期的板块行情。公开语料、板块报告和首页读取的账号首屏需要在主备站逐一核对。
+
 1. 午间和收盘时段开始时先执行 `freeze.py quotes --state <intake.json 同目录的 sector-quotes.json>`，留下当天对应板块行情。按已安装的 `douyin-corpus` 手册，通过相同账户浏览器会话读取马总主页和公开原作品。优先当日和前夜与板块有关的内容。保留作品实际时刻，下载已观测的媒体，完成真实转写和来源复核后执行该批次的 `render` 与 `validate`。无新增时仍可核验到期的板块方向。
 2. 执行 `freeze.py intake --batch <批次 JSON> --state <intake.json>`。只保留公开作品信息和查看时间。媒体地址、凭据和视频缓存留在运行时本机。
 3. 对新作品中明确的板块方向，按仓库 `sector-claims/` 拟写草稿，用 `board` 绑定 market.py 中与作者说法范围一致的板块，日期和时段由原话决定。每条需要能在已转录文稿定位的短语。只有关注、分歧或仓位话题，或范围尚无法对应行情时，用 `watch` 记录。执行 `freeze.py freeze --account <account_data.json> --state <intake.json> --draft <草稿> --judgments <sector-claims>`。实际记录时间由程序生成，已冻结判断及其板块代码不可覆盖。后补的历史记录显示为历史回放。原先的指数样本保留在旧目录。

@@ -1,7 +1,7 @@
 {
-  "run_id": "dy_20261215_0955",
-  "started": "2026-12-15 10:00:23",
-  "finished": "2026-12-15 10:03:54",
+  "run_id": "dy_20261216_ma_repair",
+  "started": "2026-12-16 11:33:58",
+  "finished": "2026-12-16 11:42:56",
   "sources": [
     {
       "name": "李一恩",
@@ -38,11 +38,11 @@
     {
       "name": "交易魔法师（马总）",
       "slug": "ma-zong",
-      "selected_new": 1,
-      "downloaded": 1,
-      "transcribed": 1,
+      "selected_new": 6,
+      "downloaded": 6,
+      "transcribed": 6,
       "text_extracted": 0,
-      "merged_new": 1,
+      "merged_new": 6,
       "added_this_invocation": 1,
       "pending": 1,
       "blocked": 0,
@@ -50,8 +50,7 @@
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-15 09:59:34",
-      "note": "已登录核对公开非置顶本人作品及详情页，核到前次收录边界。此前待补编号单独核验。"
+      "scanned_at": "2026-12-16 11:41:42"
     },
     {
       "name": "全能的野人",
@@ -66,10 +65,8 @@
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
-      "status": "processing_pending",
-      "scan_status": "complete",
-      "scanned_at": "2026-12-15 09:59:34",
-      "note": "已登录核对公开非置顶本人作品及详情页，核到前次收录边界。此前待补编号单独核验。"
+      "status": "not_scanned",
+      "scan_status": "not_scanned"
     },
     {
       "name": "宇菠萝",
@@ -89,14 +86,14 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/dy_20261215_0955.json",
+  "log": "logs/dy_20261216_ma_repair.json",
   "site": {
     "account_count": 5,
-    "account_records": 1509,
+    "account_records": 1515,
     "favorites_records": 298
   },
   "favorites": {
     "status": "not_scanned",
-    "note": "本轮修复和同步范围为五个公开账号，收藏保留旧资料"
+    "note": "本轮仅同步交易魔法师，收藏保留上次记录。"
   }
 }
