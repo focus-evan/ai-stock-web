@@ -6,6 +6,17 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {syncLibrary} from './sync-research-library.mjs';
+import {verifyCatalogDigest} from './verify-catalog-digest.mjs';
+
+test('catalog verification requires the activated bytes and a declared rewrite',()=>{
+ const receipt={catalogSha256:'served',retirement:{changed:['catalog.json']}};
+ verifyCatalogDigest('served','uploaded',receipt);
+ verifyCatalogDigest('served','served',{catalogSha256:'served'});
+ verifyCatalogDigest('served','uploaded',{catalogSha256:'served',preservedDouyin:{entries:1}});
+ assert.throws(()=>verifyCatalogDigest('stale','uploaded',receipt),/verification failed/);
+ assert.throws(()=>verifyCatalogDigest('uploaded','uploaded',receipt),/verification failed/);
+ assert.throws(()=>verifyCatalogDigest('served','uploaded',{catalogSha256:'served'}),/verification failed/);
+});
 
 test('a committed Douyin source snapshot preserves the live overview and peer collections',async()=>{
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'douyin-scoped-sync-'));
@@ -24,7 +35,8 @@ test('a committed Douyin source snapshot preserves the live overview and peer co
   write(scoped,'index.html','<html><body>source-root marker; must not replace overview</body></html>');
   write(scoped,'douyin/index.html','<html><head><title>Updated corpus</title></head><body><a href="../stock-reports/index.html">peer</a><a href="new.html">new</a></body></html>');
   write(scoped,'douyin/new.html','<html><head><title>New transcript</title></head><body>actual text</body></html>');
-  await syncLibrary({source:scoped,destination,reportFile,merge:true,scope:'douyin'});
+  const {scopedFiles}=await syncLibrary({source:scoped,destination,reportFile,merge:true,scope:'douyin'});
+  assert.deepEqual(scopedFiles,['catalog.json','.sync-manifest.json','content/douyin/index.html','content/douyin/new.html']);
   assert.equal(fs.readFileSync(path.join(destination,'content/index.html'),'utf8'),overview);
   assert.equal(fs.readFileSync(path.join(destination,'content/stock-reports/index.html'),'utf8'),peer);
   const body=fs.readFileSync(path.join(destination,'content/douyin/index.html'),'utf8');
@@ -39,6 +51,13 @@ test('a committed Douyin source snapshot preserves the live overview and peer co
   });
   const verified = verify();
   assert.equal(verified.status, 0, verified.stdout + verified.stderr);
+  const manifest=JSON.parse(fs.readFileSync(path.join(destination,'.sync-manifest.json'),'utf8'));
+  const sizes=Object.fromEntries(manifest.files.map(name=>[name,fs.statSync(path.join(destination,'content',name)).size]));
+  manifest.files.push('stock-reports/new-on-server.html');
+  sizes['stock-reports/new-on-server.html']=435;
+  const merged=await syncLibrary({source:scoped,destination,reportFile,merge:true,scope:'douyin',live:{manifest,sizes}});
+  assert.equal(merged.copiedBytes,catalog.totalBytes+435);
+  assert.deepEqual(merged.scopedFiles,scopedFiles);
   write(scoped, 'douyin/new.html', '<html><body>changed transcript</body></html>');
   const altered = verify();
   assert.notEqual(altered.status, 0);

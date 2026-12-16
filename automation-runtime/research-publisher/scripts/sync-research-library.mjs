@@ -138,7 +138,7 @@ function writeChanged(filename, contents) {
 
 export const defaultSource = () => process.env.RESEARCH_SOURCE_DIR || (process.platform === "win32" ? "D:/Evan/html" : path.join(os.homedir(), "html"));
 
-export async function syncLibrary({ merge = false, source = defaultSource(), destination = path.join(projectRoot, "public/research-library"), reportFile = path.join(projectRoot, "research-library/sync-report.json"), scope = process.env.RESEARCH_SOURCE_SCOPE || "" } = {}) {
+export async function syncLibrary({ merge = false, source = defaultSource(), destination = path.join(projectRoot, "public/research-library"), reportFile = path.join(projectRoot, "research-library/sync-report.json"), scope = process.env.RESEARCH_SOURCE_SCOPE || "", live } = {}) {
 	source = path.resolve(source);
 	destination = path.resolve(destination);
 	const scopes = String(scope).split(",").map(value => value.trim()).filter(Boolean);
@@ -150,7 +150,7 @@ export async function syncLibrary({ merge = false, source = defaultSource(), des
 	const previousCatalogFile = path.join(destination, "catalog.json");
 	const previousCatalog = fs.existsSync(previousCatalogFile) ? JSON.parse(fs.readFileSync(previousCatalogFile, "utf8")) : {};
 	const previousFile = path.join(destination, ".sync-manifest.json");
-	const previous = fs.existsSync(previousFile) ? JSON.parse(fs.readFileSync(previousFile, "utf8")) : { files: [], sourceHashes: {} };
+	const previous = live?.manifest ?? (fs.existsSync(previousFile) ? JSON.parse(fs.readFileSync(previousFile, "utf8")) : { files: [], sourceHashes: {} });
 	const versionOf = filename => fs.existsSync(path.join(destination, filename)) ? hash(fs.readFileSync(path.join(destination, filename))).slice(0, 12) : "1";
 	const readerCssVersion = versionOf("_ui/reader.css");
 	const readerJsVersion = versionOf("_ui/reader.js");
@@ -243,7 +243,9 @@ export async function syncLibrary({ merge = false, source = defaultSource(), des
 		if (!target.startsWith(`${contentRoot}${path.sep}`)) throw new Error("Invalid previous manifest path.");
 		if (fs.existsSync(target) && fs.lstatSync(target).isFile()) fs.unlinkSync(target);
 	}
-	totalBytes = managedFiles.reduce((sum, relative) => sum + fs.statSync(path.join(contentRoot, relative)).size, 0);
+	const written = new Set(included.map(publishedPath));
+	totalBytes = managedFiles.reduce((sum, relative) => sum + (live && !written.has(relative)
+		? live.sizes[relative] : fs.statSync(path.join(contentRoot, relative)).size), 0);
 	const fingerprint = hash(JSON.stringify(Object.entries(sourceHashes).sort(([a], [b]) => a.localeCompare(b))));
 	const syncedAt = previousCatalog.fingerprint === fingerprint ? previousCatalog.syncedAt : new Date().toISOString();
 	const catalog = { version: 1, fingerprint, syncedAt, categories, collections: grouped, entries, attachments, totalBytes };
@@ -256,7 +258,12 @@ export async function syncLibrary({ merge = false, source = defaultSource(), des
 	}
 	const report = { source, destination, syncedAt, htmlPages: entries.length, collections: grouped.length, attachments: attachments.length, copiedFiles: included.length, copiedBytes: totalBytes, changedFiles: changed, removedFiles: removed, excludedDirectories: ["hidden directories / browser profiles", ...excludedDirs], excludedFiles: allFiles.filter(file => !fileSet.has(file)), repairedLinks, unavailableLinks: issues, fingerprint };
 	writeChanged(reportFile, `${JSON.stringify(report, null, 2)}\n`);
-	return report;
+	// A scoped merge may share a cache with other publishers. Only send pages
+	// produced from this source and the two merged catalog files.
+	const scopedFiles = scopes.length
+		? ["catalog.json", ".sync-manifest.json", ...Array.from(written, relative => "content/" + relative)]
+		: null;
+	return { ...report, scopedFiles };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

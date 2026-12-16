@@ -144,7 +144,7 @@ def render(data):
 <section class="mag-insights" aria-label="判断兑现情况">
 <div class="panel accuracy"><h2>板块方向兑现</h2>{rail('live',data['totals']['live'])}{rail('replay',data['totals']['replay'])}{board_highlights(data['judgments'])}
 <details><summary>核验口径</summary><p>全天比较板块昨收与当日收盘，午后比较板块午盘与当日收盘。以对应板块涨跌幅的正负核验涨跌，持平不算命中。只统计时段开始前公开、板块和方向明确的判断。同一板块同一时段只统计首次明确判断。关注项和前提待核的情景保留在记录中。</p></details></div>
-<div class="panel schedule"><h2>每天更新</h2><div class="mag-clock">{schedule}</div>
+<div class="panel schedule"><h2>计划同步</h2><div class="mag-clock">{schedule}</div>
 <details><summary>实测发布时间</summary><div class="times">{evidence}</div></details></div></section>
 <div class="mag-layout"><section class="mag-cases">
 <div class="section-head"><h2>逐条板块判断</h2><div class="filters" role="group" aria-label="筛选判断">
@@ -168,6 +168,16 @@ for (const link of document.querySelectorAll(".spotlight")) {{
   link.addEventListener("click", () => document.querySelector('[data-filter="all"]').click());
 }}
 </script></body></html>'''
+
+
+def save_report(path, data):
+    """Keep the last build time when neither a scan nor a result changed."""
+    if path.exists():
+        previous = read_json(path)
+        if previous == {**data, 'generated_at': previous['generated_at']}:
+            return previous
+    atomic_json(path, data)
+    return data
 
 
 def main():
@@ -198,7 +208,7 @@ def main():
         'schedule_samples': [w for w in latest if w['slot'] in {'夜间', '盘前', '午间', '收盘'}][:9],
     }
     args.output.mkdir(parents=True, exist_ok=True)
-    atomic_json(args.output/'report.json', data)
+    data = save_report(args.output/'report.json', data)
     temporary = args.output/'index.tmp'
     temporary.write_text(render(data), encoding='utf-8', newline='\n')
     temporary.replace(args.output/'index.html')

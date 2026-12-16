@@ -24,7 +24,7 @@ body { margin: 0; background: #f4f6f9; }
 .spotlight.hit { background: #eaf6f2; }.spotlight.miss { background: #fbefef; }
 .spotlight span,.spotlight b { color: var(--muted); font-size: 12px; }.spotlight strong { font-size: 13px; }
 .call:target { outline: 2px solid var(--blue); scroll-margin-top: 24px; }
-.mag-clock { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; }
+.mag-clock { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
 .mag-clock div { display: grid; padding: 5px 7px; background: #edf3fa; border-radius: 6px; }
 .mag-clock span { font-size: 12px; color: var(--muted); }.mag-clock b { font-variant-numeric: tabular-nums; }.times { display: grid; gap: 3px; }
 .mag-report details { margin-top: 9px; font-size: 13px; color: var(--muted); }

@@ -6,7 +6,7 @@ import unittest
 from freeze import freeze
 from judgments import evaluate, validate_record
 from market import TZ, benchmark, match_quote
-from report import board_highlights, link_portal, summarize
+from report import board_highlights, link_portal, save_report, summarize
 
 
 DATE = '2026-12-04'
@@ -22,6 +22,21 @@ QUOTES = {DATE: {'close': {'optical': {'pct': -2.3, 'price': 97.7}}, 'midday': {
 
 
 class ReportTests(unittest.TestCase):
+    def test_no_new_scan_or_result_keeps_report_bytes(self):
+        with TemporaryDirectory() as folder:
+            file = Path(folder)/'report.json'
+            old = {'generated_at': RECORDED, 'scanned_at': RECORDED, 'judgments': ['pending']}
+            save_report(file, old)
+            before = file.read_bytes()
+            retry = {**old, 'generated_at': AFTER.isoformat()}
+            self.assertEqual(save_report(file, retry), old)
+            self.assertEqual(file.read_bytes(), before)
+            settled = {**retry, 'judgments': ['hit']}
+            self.assertEqual(save_report(file, settled), settled)
+            self.assertNotEqual(file.read_bytes(), before)
+            scanned = {**settled, 'scanned_at': AFTER.isoformat()}
+            self.assertEqual(save_report(file, scanned), scanned)
+
     def test_sector_return_controls_hit_or_miss(self):
         result = evaluate(CASE, WORK, RECORDED, QUOTES, AFTER)
         self.assertEqual(result['status'], 'miss')

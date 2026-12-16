@@ -10,7 +10,8 @@ from market import BOARDS, benchmark, move_for, stamp
 
 PROFILE = 'https://www.douyin.com/user/MS4wLjABAAAAnB-ki-s2qMUvIDbEQ9FqCn5_81kZL43qWKvUTVkQ9CQ'
 SCHEDULE = [
-    ('08:55', '盘前'), ('09:05', '盘前补扫'), ('12:05', '午间'), ('12:55', '午间补扫'),
+    ('08:55', '盘前'), ('09:05', '盘前补扫'), ('10:05', '早盘补扫'),
+    ('11:00', '账号同步'), ('12:05', '午间'), ('12:55', '午间补扫'),
     ('15:35', '收盘'), ('23:05', '夜间'), ('23:40', '夜间补扫'),
 ]
 WINDOWS = {'daily': ('09:30', '15:00'), 'afternoon': ('13:00', '15:00')}

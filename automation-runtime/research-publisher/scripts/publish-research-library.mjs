@@ -6,6 +6,7 @@ import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { syncLibrary } from "./sync-research-library.mjs";
 import { fetchBytesWithRetry } from "./fetch-with-retry.mjs";
+import { verifyCatalogDigest } from "./verify-catalog-digest.mjs";
 
 const project = fileURLToPath(new URL("../", import.meta.url));
 // Keep mutable scheduler state outside the deployed runtime tree. Windows
@@ -66,14 +67,30 @@ try {
 	console.log("[research] merging current reports and checking source consistency");
 	const bootstrap = await refreshLiveCatalog();
 	console.log(`[research] catalog bootstrap=${bootstrap.source} collections=${bootstrap.collections}`);
-	await syncLibrary({ merge: true, destination: library, reportFile: syncReport });
+	let live;
+	if (process.env.RESEARCH_SOURCE_SCOPE?.trim() && !process.argv.includes("--check")) {
+		// Peer collections can be newer than this machine's cache. Read their
+		// metadata from the same immutable release, without copying their pages.
+		live = JSON.parse(run("ssh", [...sshOptions, target, `cd ${remote}/current && python3 -`], { input: `
+import json, os
+with open(".sync-manifest.json", encoding="utf8") as file:
+    manifest = json.load(file)
+sizes = {name: os.path.getsize("content/" + name) for name in manifest["files"]}
+print(json.dumps(dict(manifest=manifest, sizes=sizes)))
+` }));
+		live.catalogHash = hash(fs.readFileSync(path.join(library, "catalog.json")));
+	}
+	const { scopedFiles } = await syncLibrary({ merge: true, destination: library, reportFile: syncReport, live });
 	run(process.execPath, ["scripts/verify-research-library.mjs"], { env: { ...process.env, RESEARCH_LIBRARY_DIR: library, RESEARCH_PORTABLE_BASELINE: "1" } });
 	const catalog = JSON.parse(fs.readFileSync(path.join(library, "catalog.json"), "utf8"));
 	if (process.argv.includes("--check")) {
 		console.log(JSON.stringify({ status: "validated", fingerprint: catalog.fingerprint, collections: catalog.collections.length }));
 	} else {
-		const all = Object.fromEntries(filesUnder(library).map(relative => [relative, hash(fs.readFileSync(path.join(library, relative)))]));
+		const scope = scopedFiles && new Set(scopedFiles);
+		const files = filesUnder(library).filter(name => !scope || scope.has(name));
+		const all = Object.fromEntries(files.map(relative => [relative, hash(fs.readFileSync(path.join(library, relative)))]));
 		const baseline = JSON.parse(run("ssh", [...sshOptions, target, `python3 ${remote}/activate-research-library.py status`]));
+		if (live && baseline.files["catalog.json"] !== live.catalogHash) throw new Error("Live catalog changed during build. Refresh and retry.");
 		const names = new Set(catalog.collections.map(item => item.id));
 		if (baseline.collections.some(id => !names.has(id))) throw new Error("Publish would omit a live collection; merge its source first.");
 		const changed = Object.keys(all).filter(name => all[name] !== baseline.files[name]);
@@ -96,7 +113,7 @@ try {
 			const result = JSON.parse(run("ssh", [...sshOptions, target, `python3 ${remote}/activate-research-library.py activate ${remote}/incoming/${id}.tar.gz`]));
 			fs.writeFileSync(path.join(state, "last-publish.json"), JSON.stringify({ ...result, verification: "pending", activatedAt: new Date().toISOString() }, null, 2));
 			const verifiedBytes = await fetchBytesWithRetry(`${publicCatalog}?verify=${id}`);
-			if (hash(verifiedBytes) !== all["catalog.json"]) throw new Error("Public catalog verification failed after activation; inspect last-publish.json before retrying.");
+			verifyCatalogDigest(hash(verifiedBytes), all["catalog.json"], result);
 			fs.writeFileSync(path.join(state, "last-publish.json"), JSON.stringify({ ...result, verifiedAt: new Date().toISOString() }, null, 2));
 			console.log(JSON.stringify(result));
 			// Only this run's transport files; release snapshots live on the server.
