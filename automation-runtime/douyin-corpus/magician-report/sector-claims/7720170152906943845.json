@@ -1,0 +1,47 @@
+{
+  "work_id": "7720170152906943845",
+  "recorded_at": "2026-12-17T15:39:37.006982+08:00",
+  "transcript_sha256": "11761d033f3c3437d52c5865c31646b40c3984fe129dd4f86f4c02b2b396b1ca",
+  "judgments": [
+    {
+      "id": "7720170152906943845:semi-equipment",
+      "kind": "watch",
+      "board": "semi-equipment",
+      "anchor": "那明天会不会反弹修复呢",
+      "statement": "半导体设备缩量，明天能否修复尚难判断。",
+      "reason": "未明确方向。"
+    },
+    {
+      "id": "7720170152906943845:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "包括光模块、光芯片、PCB，还有CCL覆铜板",
+      "statement": "看好光模块短期反弹。",
+      "reason": "未限定交易日。"
+    },
+    {
+      "id": "7720170152906943845:chip",
+      "kind": "watch",
+      "topic": "光芯片",
+      "anchor": "包括光模块、光芯片、PCB，还有CCL覆铜板",
+      "statement": "看好光芯片短期反弹。",
+      "reason": "未限定交易日。"
+    },
+    {
+      "id": "7720170152906943845:pcb",
+      "kind": "watch",
+      "board": "pcb",
+      "anchor": "包括光模块、光芯片、PCB，还有CCL覆铜板",
+      "statement": "看好PCB短期反弹。",
+      "reason": "未限定交易日。"
+    },
+    {
+      "id": "7720170152906943845:ccl",
+      "kind": "watch",
+      "topic": "覆铜板",
+      "anchor": "包括光模块、光芯片、PCB，还有CCL覆铜板",
+      "statement": "看好覆铜板短期反弹。",
+      "reason": "未限定交易日。"
+    }
+  ]
+}

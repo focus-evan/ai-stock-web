@@ -380,6 +380,64 @@
   },
   "items": [
     {
+      "aweme_id": "7720170152906943845",
+      "display_title": "12月17日收盘｜半导体个股分化，仍看好AI硬件短期反弹",
+      "title": "12.17下午 #股票 #股民 #马总 #财经 #同花顺",
+      "published_at": "2026-12-17 15:23",
+      "create_time": 1797492180,
+      "duration_seconds": 55.54068,
+      "author": "交易魔法师（马总）",
+      "share_url": "https://www.douyin.com/video/7720170152906943845",
+      "raw_transcript": "12月17号 收盘总监 这一下午都快睡着了\n今天整体也没太多操作\n上午充高减肥的下午做体接回来\n没做体的那就躺平\n半导体今天没有反包昨天的上运线\n那个股就生化行情了\n有的已经走弱了\n有的呢还在均限之上\n所以说你玩个股你就得学会去肉流墙\n整体上的半导体设备板块今天是缩量的\n那明天会不会反弹修复呢\n会不会像12月14号\n一样今天\n明天像15号一样的\n这都不好说 所以说 但你控制好仓位 就是可进可对 就非常舒服\n那么机器人呢 昨天也减肥了 这也没啥可提了\n那么整体啊 我觉得我还是看好这个AI硬件短期的这个反弹行情啊\n包括光模块 光芯片 PCB还有CCL复通版\n别的机会呢 目前也看不到啥啊 就先等待吧 控制控制仓位啊 大家点网特别关注 晚上再发视频哦",
+      "transcript": "12月17号收盘总结。这一下午都快睡着了。今天整体也没太多操作，上午冲高减肥的，下午做T接回来，没做T的那就躺平。半导体今天没有反包昨天的上影线，那个股就分化行情了，有的已经走弱了，有的呢还在均线之上。所以说你玩个股你就得学会去弱留强。整体上的半导体设备板块今天是缩量的，那明天会不会反弹修复呢？会不会像12月14号一样，今天，明天像15号一样的？这都不好说。所以说，但你控制好仓位，就是可进可退，就非常舒服。那么机器人呢，昨天也减肥了，这也没啥可提了。那么整体啊，我觉得我还是看好这个AI硬件短期的这个反弹行情啊，包括光模块、光芯片、PCB，还有CCL覆铜板。别的机会呢，目前也看不到啥啊，就先等待吧，控制控制仓位啊。大家点个特别关注，晚上再发视频哦。",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "马总称半导体设备缩量，明天能否修复尚难判断。",
+        "他看好光模块、光芯片、PCB和覆铜板短期反弹，未指定交易日。"
+      ],
+      "category": "收盘复盘",
+      "ai_related": false,
+      "html_file": "videos/new_7720170152906943845.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-17 15:39:35",
+      "sync_run_id": "magician_20261217_1535"
+    },
+    {
+      "aweme_id": "7720141198254385275",
+      "display_title": "谁会赢 我的账户赢",
+      "title": "谁会赢 我的账户赢 #股票 #股民 #马总 #财经 #同花顺",
+      "published_at": "2026-12-17 13:30",
+      "create_time": 1797485400,
+      "duration_seconds": 15.1,
+      "author": "交易魔法师（马总）",
+      "share_url": "https://www.douyin.com/video/7720141198254385275",
+      "raw_transcript": "谁会赢 我的账户赢#股票 #股民 #马总 #财经 #同花顺",
+      "transcript": "谁会赢 我的账户赢#股票 #股民 #马总 #财经 #同花顺",
+      "transcript_source": "published_caption",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "短片画面出现光模块字样。",
+        "发布正文没有给出板块方向或验证时段。"
+      ],
+      "category": "盘中随记",
+      "ai_related": false,
+      "html_file": "videos/new_7720141198254385275.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-17 15:39:35",
+      "sync_run_id": "magician_20261217_1535"
+    },
+    {
       "aweme_id": "7720115172962365864",
       "display_title": "12月17日午评｜PCB 冲高回落，机器人出现高低切换",
       "title": "12月17日午评",
@@ -48147,18 +48205,18 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "magician_20261217_1205",
+    "run_id": "magician_20261217_1535",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-17T12:08:12.987+08:00",
-    "latest_observed_id": "7720115172962365864",
+    "scanned_at": "2026-12-17T15:38:06.017+08:00",
+    "latest_observed_id": "7720170152906943845",
     "pending_ids": [
       "7712688886908056250"
     ],
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 3,
+    "merged_new": 2,
     "failed": 0
   }
 }
