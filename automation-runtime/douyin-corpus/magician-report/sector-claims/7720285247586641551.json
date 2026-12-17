@@ -1,0 +1,63 @@
+{
+  "work_id": "7720285247586641551",
+  "recorded_at": "2026-12-17T23:08:28.320432+08:00",
+  "transcript_sha256": "9f8e4235b4df4b523f4a09f0d6ffb9489547077cace77f1399e2a7b66e9c5c88",
+  "judgments": [
+    {
+      "id": "7720285247586641551:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "光模块、光芯片、PCB、CCL覆铜板、光纤这一类的",
+      "statement": "看好光模块短期反弹。",
+      "reason": "未限定交易日。"
+    },
+    {
+      "id": "7720285247586641551:chip",
+      "kind": "watch",
+      "topic": "光芯片",
+      "anchor": "光模块、光芯片、PCB、CCL覆铜板、光纤这一类的",
+      "statement": "看好光芯片短期反弹。",
+      "reason": "未限定交易日。"
+    },
+    {
+      "id": "7720285247586641551:pcb",
+      "kind": "watch",
+      "board": "pcb",
+      "anchor": "光模块、光芯片、PCB、CCL覆铜板、光纤这一类的",
+      "statement": "看好PCB短期反弹。",
+      "reason": "未限定交易日。"
+    },
+    {
+      "id": "7720285247586641551:ccl",
+      "kind": "watch",
+      "topic": "覆铜板",
+      "anchor": "光模块、光芯片、PCB、CCL覆铜板、光纤这一类的",
+      "statement": "看好覆铜板短期反弹。",
+      "reason": "未限定交易日。"
+    },
+    {
+      "id": "7720285247586641551:fiber",
+      "kind": "watch",
+      "topic": "光纤",
+      "anchor": "光模块、光芯片、PCB、CCL覆铜板、光纤这一类的",
+      "statement": "看好光纤短期反弹。",
+      "reason": "未限定交易日。"
+    },
+    {
+      "id": "7720285247586641551:semiconductor",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "半导体板块，目前属于一种被动的走势",
+      "statement": "半导体走势被动。",
+      "reason": "未给出次日涨跌方向。"
+    },
+    {
+      "id": "7720285247586641551:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "机器人，目前我是底仓观望观望",
+      "statement": "机器人底仓观望。",
+      "reason": "未给出次日涨跌方向。"
+    }
+  ]
+}
