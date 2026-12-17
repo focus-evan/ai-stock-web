@@ -1,7 +1,7 @@
 {
-  "run_id": "magician_20261217_1005",
-  "started": "2026-12-17 10:06:51",
-  "finished": "2026-12-17 10:08:50",
+  "run_id": "magician_20261217_1205",
+  "started": "2026-12-17 12:08:45",
+  "finished": "2026-12-17 12:10:25",
   "sources": [
     {
       "name": "李一恩",
@@ -38,19 +38,19 @@
     {
       "name": "交易魔法师（马总）",
       "slug": "ma-zong",
-      "selected_new": 2,
-      "downloaded": 1,
-      "transcribed": 1,
-      "text_extracted": 1,
-      "merged_new": 2,
-      "added_this_invocation": 2,
+      "selected_new": 3,
+      "downloaded": 3,
+      "transcribed": 3,
+      "text_extracted": 0,
+      "merged_new": 3,
+      "added_this_invocation": 3,
       "pending": 1,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-17T10:06:16.436+08:00"
+      "scanned_at": "2026-12-17T12:08:12.987+08:00"
     },
     {
       "name": "全能的野人",
@@ -86,10 +86,10 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/magician_20261217_1005.json",
+  "log": "logs/magician_20261217_1205.json",
   "site": {
     "account_count": 5,
-    "account_records": 1519,
+    "account_records": 1522,
     "favorites_records": 298
   },
   "favorites": {

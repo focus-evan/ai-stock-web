@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-17T10:09:00.409350+08:00",
-  "scanned_at": "2026-12-17T10:06:16.436000+08:00",
+  "generated_at": "2026-12-17T12:10:29.834564+08:00",
+  "scanned_at": "2026-12-17T12:08:12.987000+08:00",
   "totals": {
     "live": {
       "hit": 2,
@@ -439,6 +439,162 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7720115172962365864:semiconductor",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "半导体现在也处于一个很关键的时候",
+      "statement": "半导体风险与洗盘尚难区分。",
+      "reason": "未给出可独立核验的后续单日方向。",
+      "source": {
+        "id": "7720115172962365864",
+        "title": "12月17日午评",
+        "published_at": "2026-12-17T11:49:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7720115172962365864"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-17T12:10:25.827855+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720115172962365864:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "现在已经高低切了",
+      "statement": "机器人低位补涨，高位风险增加。",
+      "reason": "未给出可独立核验的后续单日方向。",
+      "source": {
+        "id": "7720115172962365864",
+        "title": "12月17日午评",
+        "published_at": "2026-12-17T11:49:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7720115172962365864"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-17T12:10:25.827855+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720115172962365864:pcb",
+      "kind": "watch",
+      "board": "pcb",
+      "anchor": "PCB、CCL覆铜板也是冲高回落",
+      "statement": "PCB早盘冲高回落。",
+      "reason": "未给出可独立核验的后续单日方向。",
+      "source": {
+        "id": "7720115172962365864",
+        "title": "12月17日午评",
+        "published_at": "2026-12-17T11:49:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7720115172962365864"
+      },
+      "benchmark": {
+        "code": "90.BK0877",
+        "name": "PCB",
+        "label": "PCB",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0877.html"
+      },
+      "board_label": "PCB",
+      "recorded_at": "2026-12-17T12:10:25.827855+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720097316389396985:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "赚20%就开始减肥",
+      "statement": "光模块达到预期幅度后考虑减仓。",
+      "reason": "未给出可独立核验的后续单日方向。",
+      "source": {
+        "id": "7720097316389396985",
+        "title": "我不是光模块之父2.0",
+        "published_at": "2026-12-17T10:40:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720097316389396985"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-17T12:10:25.827855+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720091593897792339:pcb",
+      "kind": "watch",
+      "board": "pcb",
+      "anchor": "昨天提示了PCB和CCL覆铜板的机会",
+      "statement": "回顾PCB与覆铜板机会。",
+      "reason": "未给出可独立核验的后续单日方向。",
+      "source": {
+        "id": "7720091593897792339",
+        "title": "从不马后炮",
+        "published_at": "2026-12-17T10:18:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720091593897792339"
+      },
+      "benchmark": {
+        "code": "90.BK0877",
+        "name": "PCB",
+        "label": "PCB",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0877.html"
+      },
+      "board_label": "PCB",
+      "recorded_at": "2026-12-17T12:10:25.827855+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720091593897792339:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "光模块今天继续突突突起飞",
+      "statement": "回顾光模块早盘表现。",
+      "reason": "未给出可独立核验的后续单日方向。",
+      "source": {
+        "id": "7720091593897792339",
+        "title": "从不马后炮",
+        "published_at": "2026-12-17T10:18:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720091593897792339"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-17T12:10:25.827855+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7719914331224470187:semi",
@@ -7181,6 +7337,48 @@
   ],
   "works": [
     {
+      "id": "7720115172962365864",
+      "title": "12月17日午评",
+      "published_at": "2026-12-17T11:49:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7720115172962365864",
+      "points": [
+        "马总称 PCB 和覆铜板早盘冲高回落，半导体方向仍需观察。他注意到机器人板块低位补涨、高位回落。",
+        "他预计外围平稳时午后延续震荡，未给出单一板块午后涨跌判断。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-17 12:10:24",
+      "observed_at": "2026-12-17T12:08:12.987000+08:00"
+    },
+    {
+      "id": "7720097316389396985",
+      "title": "我不是光模块之父2.0",
+      "published_at": "2026-12-17T10:40:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7720097316389396985",
+      "points": [
+        "马总重申光模块涨约两成后考虑减仓，称从昨日算起进度约一半。",
+        "他提醒场外不要追涨，未给出达到目标的期限。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-17 12:10:24",
+      "observed_at": "2026-12-17T12:08:12.987000+08:00"
+    },
+    {
+      "id": "7720091593897792339",
+      "title": "从不马后炮",
+      "published_at": "2026-12-17T10:18:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7720091593897792339",
+      "points": [
+        "马总回顾昨天对光模块、PCB 和覆铜板的看法，认为早盘表现不错。",
+        "这是盘中回顾，昨晚的 PCB 方向判断仍待收盘核验。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-17 12:10:24",
+      "observed_at": "2026-12-17T12:08:12.987000+08:00"
+    },
+    {
       "id": "7719914331224470187",
       "title": "12月17号盘前预测",
       "published_at": "2026-12-16T22:50:00+08:00",
@@ -7563,51 +7761,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-12 15:57:42",
       "observed_at": "2026-12-12T15:51:20+08:00"
-    },
-    {
-      "id": "7717578284418259961",
-      "title": "我咋仿佛一个小手办",
-      "published_at": "2026-12-10T18:05:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7717578284418259961",
-      "points": [
-        "配乐短片，作者与两个卡通形象一起跳舞。",
-        "没有可核对的行情口播。"
-      ],
-      "transcript_source": "published_caption",
-      "reviewed_at": "2026-12-12 15:57:42",
-      "observed_at": "2026-12-12T15:51:20+08:00"
-    },
-    {
-      "id": "7717569726571086287",
-      "title": "12.10复盘总结",
-      "published_at": "2026-12-10T15:12:00+08:00",
-      "slot": "收盘",
-      "url": "https://www.douyin.com/video/7717569726571086287",
-      "points": [
-        "作者认为指数在12月4日大阴线上沿遇阻，次日上午可能再试突破，预计消化抛压可能需要一至两周。",
-        "他继续留意零售百货，愿再等一天观察交换机。稳定币内部已分化，半导体和AI硬件冲高时他倾向减仓。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-12 15:57:42",
-      "observed_at": "2026-12-12T15:51:20+08:00"
-    },
-    {
-      "id": "7717561877459689634",
-      "title": "临时",
-      "published_at": "2026-12-10T14:41:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7717561877459689634",
-      "points": [
-        "上午冲高回落，下午未见明显回流，作者认为看多热情有限。",
-        "他认为次日较理想的情形是上午冲高、下午回落，提醒控制仓位。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-12 15:57:42",
-      "observed_at": "2026-12-12T15:51:20+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7720115172962365864",
+      "title": "12月17日午评",
+      "published_at": "2026-12-17T11:49:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7720115172962365864",
+      "points": [
+        "马总称 PCB 和覆铜板早盘冲高回落，半导体方向仍需观察。他注意到机器人板块低位补涨、高位回落。",
+        "他预计外围平稳时午后延续震荡，未给出单一板块午后涨跌判断。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-17 12:10:24",
+      "observed_at": "2026-12-17T12:08:12.987000+08:00"
+    },
     {
       "id": "7719914331224470187",
       "title": "12月17号盘前预测",
@@ -7723,21 +7893,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-14 16:03:38",
       "observed_at": "2026-12-14T16:00:40+08:00"
-    },
-    {
-      "id": "7718998297189085049",
-      "title": "12.14午评",
-      "published_at": "2026-12-14T11:35:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7718998297189085049",
-      "points": [
-        "马总认为上午盘面横盘，短期仍以宽幅震荡为主。他称早盘在机器人方向先卖后接，未披露具体标的、价格或股数，无法核算这笔收益。",
-        "他把百货零售回调较多作为考虑低吸的前提，认为半导体短期难以收复上周上影线，海外链光模块有企稳迹象。",
-        "午评未给出独立的午后涨跌判断。此前对机器人全天方向的判断仍按原定窗口核对，不用午间行情提前结算。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-14 13:01:42",
-      "observed_at": "2026-12-14T12:59:08+08:00"
     }
   ]
 }

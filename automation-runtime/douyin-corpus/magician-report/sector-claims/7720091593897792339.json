@@ -1,0 +1,23 @@
+{
+  "work_id": "7720091593897792339",
+  "recorded_at": "2026-12-17T12:10:25.827855+08:00",
+  "transcript_sha256": "86f4118ddec3569d1681f26ee821a312255214d9d533f43c4125e4ebc27c2ecc",
+  "judgments": [
+    {
+      "id": "7720091593897792339:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "光模块今天继续突突突起飞",
+      "statement": "回顾光模块早盘表现。",
+      "reason": "未给出可独立核验的后续单日方向。"
+    },
+    {
+      "id": "7720091593897792339:pcb",
+      "kind": "watch",
+      "board": "pcb",
+      "anchor": "昨天提示了PCB和CCL覆铜板的机会",
+      "statement": "回顾PCB与覆铜板机会。",
+      "reason": "未给出可独立核验的后续单日方向。"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "work_id": "7720115172962365864",
+  "recorded_at": "2026-12-17T12:10:25.827855+08:00",
+  "transcript_sha256": "8ec221396fc7164b479ba78735d741e4a2d6db95692f8f612b185e610f9954c4",
+  "judgments": [
+    {
+      "id": "7720115172962365864:pcb",
+      "kind": "watch",
+      "board": "pcb",
+      "anchor": "PCB、CCL覆铜板也是冲高回落",
+      "statement": "PCB早盘冲高回落。",
+      "reason": "未给出可独立核验的后续单日方向。"
+    },
+    {
+      "id": "7720115172962365864:semiconductor",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "半导体现在也处于一个很关键的时候",
+      "statement": "半导体风险与洗盘尚难区分。",
+      "reason": "未给出可独立核验的后续单日方向。"
+    },
+    {
+      "id": "7720115172962365864:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "现在已经高低切了",
+      "statement": "机器人低位补涨，高位风险增加。",
+      "reason": "未给出可独立核验的后续单日方向。"
+    }
+  ]
+}
