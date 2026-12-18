@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-18T12:58:02.018206+08:00",
-  "scanned_at": "2026-12-18T12:57:52.920000+08:00",
+  "generated_at": "2026-12-18T15:39:12.537962+08:00",
+  "scanned_at": "2026-12-18T15:37:06.180000+08:00",
   "totals": {
     "live": {
       "hit": 2,
@@ -13,6 +13,37 @@
     }
   },
   "judgments": [
+    {
+      "id": "7720537138949658597:robotics",
+      "kind": "direction",
+      "board": "robotics",
+      "anchor": "机器人板块今天是跌出了性价比，我觉得我适当地进货了一点，对吧，博弈一个周一的反抽",
+      "statement": "马总博弈12月21日机器人板块反抽，按全天涨跌核验。",
+      "date": "2026-12-21",
+      "expected": "up",
+      "window": "daily",
+      "benchmark_code": "90.BK1090",
+      "source": {
+        "id": "7720537138949658597",
+        "title": "12.18下午",
+        "published_at": "2026-12-18T15:07:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720537138949658597"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-18T15:39:03.141430+08:00",
+      "status": "pending",
+      "actual": "",
+      "reason": "",
+      "scope": "live"
+    },
     {
       "id": "7719914331224470187:pcb",
       "kind": "direction",
@@ -441,6 +472,52 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7720537138949658597:semiconductor",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "半导体今天也是个震荡行情",
+      "statement": "半导体继续观察。",
+      "reason": "没有明确后续涨跌方向。",
+      "source": {
+        "id": "7720537138949658597",
+        "title": "12.18下午",
+        "published_at": "2026-12-18T15:07:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720537138949658597"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-18T15:39:03.141430+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720537138949658597:overseas",
+      "kind": "watch",
+      "topic": "海外硬件",
+      "anchor": "海外硬件高开低走",
+      "statement": "认为海外硬件回踩5日线合理。",
+      "reason": "回顾当日行情。",
+      "source": {
+        "id": "7720537138949658597",
+        "title": "12.18下午",
+        "published_at": "2026-12-18T15:07:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720537138949658597"
+      },
+      "benchmark": null,
+      "board_label": "海外硬件",
+      "recorded_at": "2026-12-18T15:39:03.141430+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7720484196183699840:semiconductor",
@@ -7733,6 +7810,20 @@
   ],
   "works": [
     {
+      "id": "7720537138949658597",
+      "title": "12.18下午",
+      "published_at": "2026-12-18T15:07:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7720537138949658597",
+      "points": [
+        "马总称早盘卖出、临近收盘接回部分仓位，仍留有资金。",
+        "他认为海外硬件回踩5日线，半导体继续观察，并称少量买入机器人，博弈周一反抽。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-18 15:39:01",
+      "observed_at": "2026-12-18T15:37:06.180000+08:00"
+    },
+    {
       "id": "7720484196183699840",
       "title": "12月18日中午",
       "published_at": "2026-12-18T11:41:00+08:00",
@@ -8141,20 +8232,6 @@
         "画面没有公布答案，也没有给出板块涨跌判断。"
       ],
       "transcript_source": "image_ocr",
-      "reviewed_at": "2026-12-12 15:57:42",
-      "observed_at": "2026-12-12T15:51:20+08:00"
-    },
-    {
-      "id": "7717942239033124274",
-      "title": "12.11复盘总结",
-      "published_at": "2026-12-11T15:17:00+08:00",
-      "slot": "收盘",
-      "url": "https://www.douyin.com/video/7717942239033124274",
-      "points": [
-        "作者认为前一天冲高回落、当天探底回升，有横盘整理中的“揉搓线”特征。他称上午买入机器人，消费百货中涨停的继续拿，其他的冲高减仓。",
-        "他留意资金是否转向创业板，点名光模块与PCB。作者称当天低吸了半导体设备、科创方向，认为下周仍有机会。"
-      ],
-      "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-12 15:57:42",
       "observed_at": "2026-12-12T15:51:20+08:00"
     }
