@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { Card, Checked, Radar, Totals } from "./model";
 import { Detail } from "#src/components/DailyRotation";
 import Method from "#src/components/DailyRotation/Method";
-import { cash, positive, session, titles } from "#src/components/DailyRotation/plan";
+import { cash, positive, session, tierTitles } from "#src/components/DailyRotation/plan";
 import { beijingTime } from "#src/components/UnwindTrackingPanel/strategy-time";
 import { useUserStore } from "#src/store/user";
 import { ArrowRightOutlined, EyeInvisibleOutlined, EyeOutlined, ReloadOutlined, SafetyCertificateOutlined } from "@ant-design/icons";
@@ -444,7 +444,8 @@ function Workspace({ book, cards }: { book: Checked, cards: Card[] }) {
 	const [section, go] = useState("今日计划");
 	const [filter, setFilter] = useState("全部");
 	const navigate = useNavigate();
-	const group = cards.filter(c => filter === "全部" || (filter === "待接回" ? c.open : filter === "有回测" ? resFor(c.item.stock_code) : filter === "港股" ? c.hk : !c.hk));
+	const tiers: string[] = Object.values(tierTitles);
+	const group = cards.filter(c => filter === "全部" || filter === tierTitles[c.tier] || (filter === "待接回" && c.open) || (filter === "有回测" && resFor(c.item.stock_code)) || (filter === "港股" && c.hk) || (filter === "A股" && !c.hk));
 	const current = group.find(c => c.item.watchlist_id === pick) || group[0];
 	const primary = cards.filter(c => c.open || c.confirmed);
 	const focus = (id: number) => {
@@ -484,7 +485,7 @@ function Workspace({ book, cards }: { book: Checked, cards: Card[] }) {
 						<Link to={`${analysis}watchlist`}>维护持仓</Link>
 					</div>
 					<div className="ph-switch">
-						{["全部", "A股", "港股", "有回测", "待接回"].map(k => (
+						{["全部", ...tiers, "A股", "港股", "有回测", "待接回"].map(k => (
 							<button
 								type="button"
 								key={k}
@@ -495,6 +496,7 @@ function Workspace({ book, cards }: { book: Checked, cards: Card[] }) {
 								}}
 							>
 								{k}
+								{tiers.includes(k) && ` ${cards.filter(c => tierTitles[c.tier] === k).length}`}
 							</button>
 						))}
 					</div>
@@ -513,7 +515,7 @@ function Workspace({ book, cards }: { book: Checked, cards: Card[] }) {
 										{" "}
 										股 ·
 										{" "}
-										{titles[c.stage]}
+										{tierTitles[c.tier]}
 									</option>
 								))}
 							</select>
@@ -537,7 +539,7 @@ function Workspace({ book, cards }: { book: Checked, cards: Card[] }) {
 								<span>
 									<b className={tone(c.earnings)}>{signed(c.earnings)}</b>
 									<small>
-										{titles[c.stage]}
+										{tierTitles[c.tier]}
 										{" "}
 										·
 										{" "}

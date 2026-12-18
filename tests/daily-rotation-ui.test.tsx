@@ -29,6 +29,12 @@ it("loads read-only, keeps currencies separate and never shows stale execution l
 	expect(container.querySelector(".td-detail")).toHaveTextContent("港股样本");
 	fireEvent.click(screen.getByText("成交账本"));
 	expect(ledger).toHaveBeenCalledOnce();
+	const waiting = screen.getByRole("button", { name: /等待做T.*2/ });
+	fireEvent.click(waiting);
+	expect(waiting).toHaveAttribute("aria-pressed", "true");
+	expect(container.querySelectorAll(".td-row-reason")).toHaveLength(2);
+	fireEvent.click(screen.getByRole("button", { name: /建议做T.*0/ }));
+	expect(container.querySelectorAll(".td-item")).toHaveLength(0);
 	fireEvent.click(screen.getByText("待接回"));
 	expect(container.querySelectorAll(".td-item")).toHaveLength(0);
 });

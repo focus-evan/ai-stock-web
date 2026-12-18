@@ -2,6 +2,7 @@ import type { UnwindExecution, UnwindSignal } from "#src/api/strategy";
 import type { UnwindPlanExt } from "#src/api/strategy/unwind-extra";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { morning } from "../scripts/daily-rotation/brief";
 import { Detail } from "../src/components/DailyRotation";
 import { classify } from "../src/components/DailyRotation/plan";
 import { effectiveSignal } from "../src/components/UnwindTrackingPanel/execution-signal";
@@ -135,5 +136,120 @@ describe("跨页面持仓做T", () => {
 		expect(screen.getByText("现在：暂不操作")).toBeInTheDocument();
 		expect(screen.queryByText("卖出观察区")).toBeNull();
 		expect(screen.queryByText(/估算净价差/)).toBeNull();
+	});
+});
+
+describe("页面与晨报三层判断", () => {
+	function snapshot(stock = fixture(), observed = true) {
+		return {
+			状态: "只读快照",
+			读取时间: stamp,
+			登记只数: 1,
+			逐只: [{
+				名称: stock.stock_name,
+				代码: stock.stock_code,
+				币种: "CNY",
+				反T待回补股数: stock.open_sold_shares,
+				_row: stock,
+				_checks: { hard: [] as string[], missing: [] as string[], observed, preview: true },
+			}],
+		};
+	}
+	it.each([true, false])("同一笔盘中确认使用相同区间、数量、失效和方向，买回 %s", (buy) => {
+		const stock = fixture(buy);
+		const row = classify(stock, now);
+		const report = morning(snapshot(stock), now);
+		if (!("逐只" in report))
+			throw new Error("missing rows");
+		const result = report.逐只[0];
+		expect(row.tier).toBe("ready");
+		expect(result.结论).toBe("建议做T");
+		expect(row.ticket).toMatchObject({ sell: buy ? null : "¥11.00 – ¥11.30", buy: buy ? "¥9.00 – ¥10.83" : "¥9.00 – ¥10.50", shares: 200 });
+		expect(result.盘中确认).toMatchObject({ 方向: buy ? "回补" : "卖出", 回补区间: row.ticket?.buy, 股数上限: 200, 最迟失效: "2026-12-15 10:01:00" });
+		expect(result.盘中确认?.失效条件).toContain(buy ? "禁止再卖" : "突破 ¥11.50");
+		expect(JSON.stringify(report)).not.toMatch(/_row|_checks|account_version/);
+		const { container } = render(<Detail row={row} onLedger={vi.fn()} />);
+		expect(container.querySelector(".td-terms")).toHaveTextContent(row.ticket!.buy);
+		expect(container.querySelector(".td-terms")).toHaveTextContent("失效条件");
+		expect(container.querySelector(".td-tag")).toHaveTextContent("建议做T");
+	});
+	it("风险、现金、底仓、费用明确不符时给出原因并清空价格", () => {
+		const cases = [fixture(), fixture(true), fixture(), fixture(), fixture(true)];
+		cases[0].execution!.signal.risk_event = true;
+		cases[1].cash_pool = 0;
+		cases[2].execution!.plan!.core_floor_shares = 950;
+		cases[3].execution!.signal.rotation!.watch!.net_after_fees = 0;
+		cases[4].execution!.plan!.min_spread_pct = 5;
+		for (const [i, stock] of cases.entries()) {
+			const row = classify(stock, now);
+			expect(row.tier).toBe("blocked");
+			expect(row.ticket).toBeUndefined();
+			expect(row.preview).toBeUndefined();
+			expect(row.reason).toContain(["风险", "回款", "差 50 股", "费用", "最小价差"][i]);
+			expect(morning(snapshot(stock), now)).toMatchObject({ 三层统计: { 禁止做T: 1 }, 逐只: [{ 盘中确认: null }] });
+		}
+	});
+	it("留档不一致、缺失行情、模拟信号和过期确认不转为可执行", () => {
+		expect(morning(snapshot(fixture(), false), now)).toMatchObject({ 三层统计: { 等待做T: 1 }, 逐只: [{ 盘中确认: null }] });
+		for (const patch of [{ quote: undefined }, { validation_status: "shadow" }, { valid_until: stamp }, { suggested_action: "SELL" }]) {
+			const stock = fixture();
+			Object.assign(stock.execution!.signal, patch);
+			expect(classify(stock, now)).toMatchObject({ tier: "waiting", ticket: undefined });
+			expect(morning(snapshot(stock), now)).toMatchObject({ 三层统计: { 等待做T: 1 }, 逐只: [{ 盘中确认: null }] });
+		}
+	});
+	it("盘前只有合规预案显示条件，既不显示实盘确认也不挪用前一天的价格", () => {
+		const early = "2026-12-15T09:18:00+08:00";
+		const stock = fixture();
+		Object.assign(stock.execution!.plan!, {
+			generated_at: early,
+			decision: "SELL_SLICE",
+			expected_net_reduction: 80,
+			fundamentals: { verdict: "HEALTHY", stale: false },
+			rotation_gate: { allowed: true },
+		});
+		const row = classify(stock, new Date(early));
+		expect(row).toMatchObject({ tier: "waiting", confirmed: undefined, ticket: undefined, preview: { shares: 200 } });
+		const data = { ...snapshot(stock), 读取时间: early };
+		expect(morning(data, new Date(early))).toMatchObject({ 三层统计: { 建议做T: 0 }, 逐只: [{ 盘中确认: null, 盘前条件预案: { 股数上限: 200 } }] });
+		data.逐只[0]._checks.hard.push("人工禁止");
+		expect(morning(data, new Date(early))).toMatchObject({ 三层统计: { 禁止做T: 1 }, 逐只: [{ 盘前条件预案: null }] });
+		stock.execution!.plan!.trading_date = "2026-12-14";
+		expect(classify(stock, new Date(early)).preview).toBeUndefined();
+	});
+	it("历史复核要显示触发日，不误报成今天的跌幅", () => {
+		const stock = fixture();
+		Object.assign(stock.execution!.plan!, { review: { pending: true, reasons: ["当日跌幅达到8%"], triggered_at: "2026-12-07 13:00:00" } });
+		stock.execution!.signal.quote = undefined;
+		const row = classify(stock, now);
+		expect(row.reason).toContain("2026-12-07 触发");
+		expect(row.notes[0]).toContain("120 秒");
+	});
+	it("午休前到期、上限收紧及区间冲突", () => {
+		const stock = fixture();
+		const near = "2026-12-15T11:29:40+08:00";
+		const high = "2026-12-15T11:31:00+08:00";
+		const signal = stock.execution!.signal;
+		Object.assign(signal, { checked_at: near, valid_until: high, automatic_assessment: { allowed: true, trading_date: day, checked_at: near } });
+		signal.quote!.as_of = near;
+		Object.assign(signal.rotation!, { as_of: near, valid_until: high });
+		signal.rotation!.watch!.high = 11.2;
+		stock.execution!.plan!.valid_until = high;
+		expect(classify(stock, new Date(near)).ticket).toMatchObject({ sell: "¥11.00 – ¥11.20", until: Date.parse("2026-12-15T11:30:00+08:00") });
+		stock.execution!.plan!.pause_buy_below = 10.8;
+		expect(classify(stock, new Date(near)).ticket).toBeUndefined();
+	});
+	it("摘要去除个股，晨报优先处理未接回、只给两只，超时和缺行拒绝输出", () => {
+		const data = snapshot();
+		data.登记只数 = 3;
+		data.逐只.push(snapshot().逐只[0], snapshot(fixture(true)).逐只[0]);
+		expect(JSON.stringify(morning(data, now, "summary"))).not.toMatch(/测试股票|300001|逐只/);
+		const brief = morning(data, now, "brief");
+		if (!("优先核对" in brief))
+			throw new Error("missing priority");
+		expect(brief.优先核对).toHaveLength(2);
+		expect(brief.优先核对[0].计划?.方向).toBe("回补");
+		expect(() => morning(data, new Date(now.getTime() + 120000))).toThrow();
+		expect(() => morning({ ...data, 登记只数: 5 }, now)).toThrow();
 	});
 });

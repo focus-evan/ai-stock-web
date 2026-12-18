@@ -45,6 +45,12 @@ export default function Method() {
 		<section className="td-panel td-method">
 			<h2>做 T 前，先和不动比较</h2>
 			<p>底仓已经占用资金时，只研究先卖旧仓再接回。单边上涨可能卖飞，持续下跌接回后仍有亏损。</p>
+			<details className="td-fold">
+				<summary>晨报和页面的三种结论怎么看</summary>
+				<p>禁止做T表示当前有明确限制，例如底仓保护、风险事件或回款不足。先处理具体原因。</p>
+				<p>等待做T表示证据未齐或还没触发。盘前预案只供观察，盘中进入价区后仍须核对两次报价、盘口和风险。</p>
+				<p>建议做T只在当日有效确认期间展示。卖出后的预计回补区间会按实际成交重新计算，须等待独立的回补确认。股数以券商可用数量为准，当天最多操作两只。</p>
+			</details>
 			<RiskBudget />
 			<details className="td-fold">
 				<summary>哪些情况到了价格也要等</summary>

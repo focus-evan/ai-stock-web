@@ -87,8 +87,8 @@ export function assess(plan: UnwindPlanExt, now: Date) {
 	const view = holding(plan);
 	const room = Math.min(r.a?.max_open_shares ?? 0, plan.current_shares - Math.max(r.lot, r.a?.core_floor_shares ?? plan.current_shares));
 	const allowance = !r.open && r.lot > 0 && positive(room) ? Math.floor(room / r.lot) * r.lot : 0;
-	if ((view.stale || view.px === null) && r.confirmed)
-		return { ...r, ...view, allowance: 0, stage: r.open ? "pending" as const : "risk" as const, confirmed: undefined, reason: "最近分析缺失或已过期。", next: "请先核对当前持仓与基准行情。" };
+	if ((view.stale || view.px === null) && (r.confirmed || r.preview))
+		return { ...r, ...view, allowance: 0, tier: "waiting" as const, ticket: undefined, preview: undefined, stage: r.open ? "pending" as const : "risk" as const, confirmed: undefined, reason: "最近分析缺失或已过期。", next: "请先核对当前持仓与基准行情。" };
 	return { ...r, ...view, allowance };
 }
 export type Card = ReturnType<typeof assess>;

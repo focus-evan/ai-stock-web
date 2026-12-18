@@ -8,7 +8,7 @@ import { ReloadOutlined, RightOutlined } from "@ant-design/icons";
 import { Alert, Button, Empty, Skeleton } from "antd";
 import { useEffect, useRef, useState } from "react";
 import Method from "./Method";
-import { cash, classify, positive, rank, roundTrip, session, titles } from "./plan";
+import { cash, classify, positive, rank, roundTrip, session, tierTitles, titles } from "./plan";
 import "./desk.css";
 
 function MiniTrend({ row }: { row: Row }) {
@@ -145,9 +145,7 @@ export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 	const gate = a?.rotation_gate;
 	const bt = a?.backtest || review?.backtest;
 	const rotation = item.execution?.signal.rotation || item.execution?.plan?.rotation;
-	const sessionOpen = current && (row.hours === "盘前" || row.hours === "盘中");
-	const risk = row.riskStock || item.execution?.signal?.invalidated || ["risk", "skip"].includes(row.stage) || a?.review?.pending;
-	const live = sessionOpen && !risk && a?.decision !== "STOP_REVIEW" && a?.decision !== "REVIEW_DUE";
+	const ticket = row.ticket || row.preview;
 	const currency = hk ? "港元" : "人民币";
 	const date = tech?.as_of?.slice(0, 10) || "待更新";
 	const ready = Boolean(confirmed);
@@ -159,7 +157,7 @@ export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 					{" "}
 					<small>{item.stock_code}</small>
 				</h2>
-				<span className={`td-tag td-${row.stage}`}>{titles[row.stage]}</span>
+				<span className={`td-tag td-${row.tier}`}>{tierTitles[row.tier]}</span>
 			</div>
 			<p className="td-caption">
 				{currency}
@@ -186,17 +184,33 @@ export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 							{hk ? "HK$" : "¥"}
 							{cash(confirmed.price, hk ? 3 : 2)}
 							{" "}
-							·
-							{beijingTime(new Date(confirmed.until)).slice(11)}
-							{" "}
-							失效
+							<span className="td-expiry">
+								{beijingTime(new Date(confirmed.until)).slice(11)}
+								{" "}
+								失效
+							</span>
 						</strong>
 					)
 					: <strong>{open ? "暂不买回 · 已卖待接" : "暂不操作"}</strong>}
-				<div>{row.reason}</div>
+				{ticket && (
+					<div className="td-terms">
+						{row.preview && <b>{`盘前预案 · 未触发 · 最多 ${ticket.shares} 股 · ${beijingTime(new Date(ticket.until)).slice(11)} 到期`}</b>}
+						<Numbers facts={[
+							[ticket.sell ? "卖出区间" : "已卖待接 · 每股净收", ticket.sell || (hk ? "HK$" : "¥") + cash(item.open_sell_amount / sold, 3)],
+							[open ? "回补区间" : "预计回补区间 · 等止跌", ticket.buy],
+						]}
+						/>
+						<p className="td-cancel">
+							<b>失效条件</b>
+							{ticket.invalidation}
+						</p>
+					</div>
+				)}
+				<div className="td-why">{row.reason}</div>
 				<div>{row.next}</div>
+				{row.notes.map(note => <div className="td-caption" key={note}>{note}</div>)}
 			</div>
-			<RotationReadout data={item.execution} currency={hk ? "HK$" : "¥"} live={Boolean(quote && current && !row.riskStock && (ready || item.execution?.signal.action === "WAIT"))} confirmed={ready} buyback={open} />
+			<RotationReadout data={item.execution} currency={hk ? "HK$" : "¥"} live={ready || row.showObservation} confirmed={ready} buyback={open} />
 			<Numbers facts={[
 				[quote ? "有效报价" : "基准收盘", cash(quote?.price ?? tech?.current_price, hk ? 3 : 2)],
 				["登记持仓", `${item.current_shares} 股`],
@@ -231,12 +245,6 @@ export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 					，尚未扣未来买入费用。
 				</p>
 			)}
-			{live && !rotation && !open && positive(a?.sell_zone_low) && positive(a?.sell_zone_high) && maximum >= lot && lot > 0 && (
-				<div className="td-plan">
-					<b>{confirmed ? "本轮价区" : "当日观察区 · 尚不可执行"}</b>
-					<Numbers facts={[["冲高观察", `${cash(a.sell_zone_low, hk ? 3 : 2)} – ${cash(a.sell_zone_high, hk ? 3 : 2)}`], ["回落参考", cash(a.buyback_price, hk ? 3 : 2)], ["高于此价取消卖出", cash(a.cancel_sell_above, hk ? 3 : 2)], ["低于此价暂停接回", cash(a.pause_buy_below, hk ? 3 : 2)]]} />
-				</div>
-			)}
 			{quote && (
 				<p className="td-caption">
 					报价
@@ -264,7 +272,7 @@ export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 						·
 						{" "}
 						{a?.fundamentals?.verdict_label || "基本面待核"}
-						{!open && gate && !gate.allowed && !rotation ? ` · ${gate.reason}` : ""}
+						{!open && !ready && gate && !gate.allowed && !rotation ? ` · ${gate.reason}` : ""}
 					</p>
 					{positive(tech?.ma16) && (
 						<p>
@@ -397,7 +405,7 @@ function Desk({ onLedger }: { onLedger: () => void }) {
 	const rows = (items || []).map(p => classify(p, now)).sort((a, b) => rank(a) - rank(b) || Number(a.hk) - Number(b.hk) || value(b) - value(a) || a.item.stock_code.localeCompare(b.item.stock_code));
 	const ready = rows.filter(r => r.confirmed);
 	const pending = rows.filter(r => r.open);
-	const filter = (r: Row, k: string) => k === "全部" || (k === "待接回" ? r.open : k === "需复核" ? r.stage === "risk" || r.confirmed : k === "港股" ? r.hk : !r.hk);
+	const filter = (r: Row, k: string) => k === "全部" || k === tierTitles[r.tier] || (k === "待接回" && r.open) || (k === "港股" && r.hk) || (k === "A股" && !r.hk);
 	const list = rows.filter(r => filter(r, group));
 	const focus = list.find(r => r.item.watchlist_id === selected) || list[0];
 	const settled = (hk: boolean) => {
@@ -465,7 +473,24 @@ function Desk({ onLedger }: { onLedger: () => void }) {
 						? <Empty description="还没有登记持仓"><Button onClick={onLedger}>打开持仓账本</Button></Empty>
 						: (
 							<>
-								<div className="td-notice">降本只统计在持股票已完成的反 T。只用旧仓和卖出回款，以券商可卖股数为准。本页不会下单。</div>
+								<div className="td-notice">优先处理已卖待接。只动可卖旧仓，回补只用本轮净回款。建议须在券商核对股数、盘口和费用，本页不会下单。</div>
+								<div className="td-tiers" role="group" aria-label="按做T结论筛选">
+									{Object.entries(tierTitles).map(([tier, label]) => (
+										<button
+											key={tier}
+											type="button"
+											className={`td-${tier}`}
+											aria-pressed={group === label}
+											onClick={() => {
+												setGroup(group === label ? "全部" : label);
+												setSelected(undefined);
+											}}
+										>
+											{label}
+											<b>{rows.filter(r => r.tier === tier).length}</b>
+										</button>
+									))}
+								</div>
 								<label className="td-picker">
 									查看持仓
 									<select
@@ -486,12 +511,12 @@ function Desk({ onLedger }: { onLedger: () => void }) {
 												{" "}
 												股 ·
 												{" "}
-												{titles[r.stage]}
+												{tierTitles[r.tier]}
 											</option>
 										))}
 									</select>
 								</label>
-								{ready.map(r => (
+								{ready.filter(r => filter(r, group)).map(r => (
 									<button
 										type="button"
 										className="td-prompt"
@@ -524,7 +549,7 @@ function Desk({ onLedger }: { onLedger: () => void }) {
 											<Button size="small" type="link" onClick={onLedger}>成交账本</Button>
 										</div>
 										<div className="td-filters">
-											{["全部", "A股", "港股", "需复核", "待接回"].map(k => (
+											{["全部", "A股", "港股", "待接回"].map(k => (
 												<button
 													type="button"
 													key={k}
@@ -563,8 +588,12 @@ function Desk({ onLedger }: { onLedger: () => void }) {
 														股
 													</small>
 												</span>
-												<span className={`td-tag td-${r.stage}`}>{titles[r.stage]}</span>
+												<span className={`td-tag td-${r.tier}`}>{tierTitles[r.tier]}</span>
 												<RightOutlined />
+												<small className="td-row-reason">
+													{r.open && `待接 ${r.item.open_sold_shares} 股 · `}
+													{r.ticket ? `${(r.open ? "回补 " : "卖出 ") + r.ticket.shares} 股 · ${r.ticket.sell || r.ticket.buy}` : r.reason}
+												</small>
 											</button>
 										))}
 									</section>
