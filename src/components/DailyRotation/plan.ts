@@ -90,6 +90,10 @@ function reviewMessage(report: NonNullable<UnwindSignal["automatic_fundamental_r
 	const detail = Object.entries(labels).flatMap(([key, label]) => report.layers?.[key] ? [label + report.layers[key]] : []).join("、");
 	const date = at ? at + " 的" : "最新";
 	switch (report.status) {
+		case "ADVISORY": {
+			const warnings = [report.layers?.industry === "承压" && "行业长期偏弱", report.layers?.valuation === "承压" && "估值偏高"].filter(Boolean);
+			return warnings.length ? `${warnings.join("、")}，仅作提醒，不单独限制做 T。` : "长期风险仅作提醒，仍要核对盘中条件。";
+		}
 		case "QUEUED": return "还在排队，轮到这只股票后才开始计时。";
 		case "PENDING": return "系统正在更新这只股票的报告。";
 		case "FAILED": return (report.failure === "TIMEOUT" ? "这次分析超时了。" : report.failure === "SAVE" ? "新报告没能保存。" : "这次没有取得有效的新报告。") + retry;
@@ -116,7 +120,7 @@ export function classify(item: UnwindPlanExt, now: Date) {
 	// Neither old quotes nor old order confirmations are carried over.
 	const update = signal?.automatic_fundamental_review;
 	const checkedAt = timestamp(signal?.checked_at);
-	const finished = update && ["PASSED", "BLOCKED", "INCOMPLETE", "FAILED"].includes(update.status);
+	const finished = update && ["ADVISORY", "PASSED", "BLOCKED", "INCOMPLETE", "FAILED"].includes(update.status);
 	const sameDay = checkedAt && checkedAt <= now && beijingTime(checkedAt).slice(0, 10) === day;
 	const report = (current || (finished && sameDay) ? update : undefined) || a?.automatic_fundamental_review;
 	const research = report ? reviewMessage(report) : "";
@@ -187,7 +191,7 @@ export function classify(item: UnwindPlanExt, now: Date) {
 	const assessed = auto && signal?.automatic_assessment?.allowed && signal.automatic_assessment.trading_date === day;
 	const autoOK = Boolean(assessed && autoTime <= now.getTime() && fresh(autoTime) && quote && fresh(inspected));
 	const live = current && signal && fresh(inspected);
-	const cleared = live && signal.review_v2?.completed && !signal.review_v2.pending && report?.status === "PASSED";
+	const cleared = live && signal.review_v2?.completed && !signal.review_v2.pending && (report?.status === "PASSED" || report?.status === "ADVISORY");
 	if (live && signal.automatic_fundamental_review && ["FAILED", "INCOMPLETE", "BLOCKED", "QUEUED", "PENDING"].includes(signal.automatic_fundamental_review.status)) {
 		const next = "等新报告通过检查后，再看有没有合适的买卖价格。";
 		if (signal.risk_status === "blocked" || signal.invalidated || a?.decision === "STOP_REVIEW" || a?.decision === "BUYBACK_SUSPENDED")
@@ -214,13 +218,15 @@ export function classify(item: UnwindPlanExt, now: Date) {
 	}
 	if (priceEvidence && trend)
 		return block(trend.reason, trend.next || reviewNext);
-	if (current && a?.fundamentals?.verdict === "DETERIORATED" && !a.fundamentals.stale && !autoOK)
+	if (current && a?.fundamentals?.verdict === "DETERIORATED" && !a.fundamentals.stale)
 		return block("预案显示基本面恶化，暂停滚动。", reviewNext);
 	if (!autoOK && ["STOP_REVIEW", "BUYBACK_SUSPENDED"].includes(a?.decision || ""))
 		return block((a?.decision === "STOP_REVIEW" ? "触及保护线，暂停滚动。" : "回补已暂停。") + (review || ""), reviewNext);
 	if (live && signal.review_v2?.pending)
 		return wait(review || "当日风险复核未完成。", reviewNext, "risk");
 	if (!current && finished && sameDay && research) {
+		if (report?.status === "ADVISORY")
+			return wait(hours === "盘中" ? "未取得当日有效计划。" : "现在没有可用的盘中报价。", open ? "开盘后先看买回价和止跌确认，不重复卖出。" : "下次开盘后再看价格、成交量和资金变化。", "review");
 		if (report?.status === "BLOCKED")
 			return block(research, "新报告仍有风险，暂停做 T。");
 		return wait(research, refresh, "review");
@@ -250,7 +256,7 @@ export function classify(item: UnwindPlanExt, now: Date) {
 		const rate = plan.estimated_round_trip_cost_pct;
 		const fees = positive(low) && positive(rate) ? Math.max(hk ? 40 : 10, low * size * rate / 100, plan.estimated_fees || 0) : Infinity;
 		const eligible = hours === "盘前" && plan.decision === "SELL_SLICE" && plan.rotation_gate?.allowed && !plan.rotation?.blocks?.length;
-		const healthy = plan.fundamentals?.verdict === "HEALTHY" && !plan.fundamentals.stale;
+		const healthy = plan.fundamentals && !plan.fundamentals.stale && (plan.fundamentals.verdict === "HEALTHY" || (plan.fundamentals.rotation_advisory === true && report?.status === "ADVISORY"));
 		const sized = (full || positive(plan.core_floor_shares)) && size >= lot && positive(plan.max_open_shares) && positive(plan.expected_net_reduction);
 		const preview = eligible && healthy && sized && positive(low) && positive(plan.buyback_price) && (low - plan.buyback_price) * size > fees
 			? terms(plan, hk, false, low, size, exp)

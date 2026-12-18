@@ -16,6 +16,8 @@ function reviewReason(reason: string, name: string) {
 
 function explanation(row: Row): [string, string] {
 	const { reason, open, item, lot, confirmed, preview } = row;
+	if (reason === "现在没有可用的盘中报价。")
+		return ["现在不在交易时间，不能沿用刚才的价格。", row.next];
 	if (row.research && reason === row.research)
 		return [row.research, row.next];
 	const retry = "等页面更新后再看，先不用挂单。";

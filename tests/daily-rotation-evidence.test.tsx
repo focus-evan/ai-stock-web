@@ -399,3 +399,31 @@ it("收盘只留今天的复核结果，不沿用过期交易提示", () => {
 	expect(row.ticket).toBeUndefined();
 	expect(classify(stock, new Date("2026-12-16T09:18:00+08:00")).research).toBe("");
 });
+
+describe("行业长期走势和估值只作提醒", () => {
+	it.each([true, false])("风险提醒不取消已独立核验的买卖条件，买回 %s", (buy) => {
+		const stock = fixture(buy);
+		const signal = stock.execution!.signal;
+		signal.automatic_fundamental_review = { status: "ADVISORY", message: "", analyzed_at: stamp, layers: { industry: "承压", company: "有利", valuation: "承压" } };
+		signal.review_v2 = { completed: true, pending: false };
+		const row = classify(stock, now);
+		expect(row.tier).toBe("ready");
+		expect(row.research).toContain("行业长期偏弱、估值偏高，仅作提醒");
+		expect(row.ticket?.shares).toBe(200);
+		signal.risk_status = "blocked";
+		expect(classify(stock, now).ticket).toBeUndefined();
+		signal.risk_status = "clear";
+		signal.review_v2.pending = true;
+		expect(classify(stock, now).ticket).toBeUndefined();
+	});
+	it("收盘保留估值提醒，绝不显示买卖价格", () => {
+		const stock = fixture();
+		stock.execution!.signal.automatic_fundamental_review = { status: "ADVISORY", message: "", layers: { company: "有利", valuation: "承压" } };
+		const row = classify(stock, new Date("2026-12-15T16:05:00+08:00"));
+		expect(row).toMatchObject({ tier: "waiting", ticket: undefined, preview: undefined });
+		expect(row.reason).not.toContain("估值");
+		const { container } = render(<Detail row={row} onLedger={vi.fn()} />);
+		expect(container.querySelector(".td-verdict")).toHaveTextContent("估值偏高，仅作提醒");
+		expect(container.querySelector(".td-verdict")).not.toHaveTextContent("行业长期偏弱");
+	});
+});

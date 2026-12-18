@@ -323,7 +323,7 @@ def collect(owner, floor):
                         osig.get("validation_status")=="shadow"):
             matched=False
         preopen_ok=(period=="盘前" and interval and daily_ok and not hard and not missing
-                    and not review.get("pending") and fund.get("verdict")=="HEALTHY"
+                    and not review.get("pending") and (fund.get("verdict")=="HEALTHY" or fund.get("rotation_advisory") is True)
                     and not fund.get("stale") and gate.get("allowed") is True
                     and data.get("decision") not in ("EXIT_ADVISED","STOP_REVIEW","REVIEW_DUE",
                                                      "LEDGER_CHECK","BUYBACK_SUSPENDED"))
@@ -336,13 +336,13 @@ def collect(owner, floor):
                     "reason","is_special_treatment","validation_status","min_spread_pct","allow_full_rotation","round_trip_max")
             return {**pick(v,*fields), "review":obj(v.get("review")),
                     "automatic_fundamental_review":obj(v.get("automatic_fundamental_review")) or None,
-                    "fundamentals":pick(obj(v.get("fundamentals")),"verdict","stale"),
+                    "fundamentals":pick(obj(v.get("fundamentals")),"verdict","stale","rotation_advisory"),
                     "rotation_gate":obj(v.get("rotation_gate")) or None,
                     "rotation":{"blocks":obj(v.get("rotation")).get("blocks") or []},
                     "technical":pick(obj(v.get("technical")),"as_of","current_price","trend","data_stale")}
         observed_review = obj(running.get("automatic_fundamental_review"))
         review_only = None
-        if same_day(running.get("checked_at")) and observed_review.get("status") in ("BLOCKED","INCOMPLETE","PASSED","FAILED"):
+        if same_day(running.get("checked_at")) and observed_review.get("status") in ("ADVISORY","BLOCKED","INCOMPLETE","PASSED","FAILED"):
             review_only = {"checked_at":running.get("checked_at"),"automatic_fundamental_review":observed_review}
         record={**pick(a,"stock_name","stock_code","current_shares","baseline_shares","baseline_cost_price",
                          "open_sold_shares","open_sell_amount","cash_pool","effective_cost"),

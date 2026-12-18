@@ -27,6 +27,7 @@ export interface UnwindFundamentalLayer {
 }
 
 export interface UnwindFundamentals {
+	rotation_advisory?: boolean
 	verdict: "HEALTHY" | "CAUTION" | "DETERIORATED" | "UNKNOWN" | "REVIEW_REQUIRED"
 	verdict_label: string
 	layers: UnwindFundamentalLayer[]
@@ -90,8 +91,9 @@ export interface UnwindMarketEmotion {
 }
 
 export interface UnwindAutomaticFundamentalReview {
+	layers?: Record<string, string>
 	attempted: boolean
-	status: "PASSED" | "BLOCKED" | "FAILED" | "COOLDOWN" | "PENDING" | "INCOMPLETE" | "QUEUED"
+	status: "ADVISORY" | "PASSED" | "BLOCKED" | "FAILED" | "COOLDOWN" | "PENDING" | "INCOMPLETE" | "QUEUED"
 	message: string
 	analyzed_at?: string | null
 }
