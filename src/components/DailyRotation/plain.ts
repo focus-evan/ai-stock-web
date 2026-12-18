@@ -16,6 +16,8 @@ function reviewReason(reason: string, name: string) {
 
 function explanation(row: Row): [string, string] {
 	const { reason, open, item, lot, confirmed, preview } = row;
+	if (row.research && reason === row.research)
+		return [row.research, row.next];
 	const retry = "等页面更新后再看，先不用挂单。";
 	const check = "等系统核对完公司公告和经营情况，再看这里有没有「建议做T」和具体价格。";
 	const reconcile = "先对照券商的成交记录，核准股数和金额后再看。";
@@ -89,6 +91,14 @@ export function plainPlan(row: Row) {
 	const waiting = row.tier === "waiting";
 	const headline = row.confirmed ? (row.open ? "可以买回" : "可以卖出做 T") : row.open ? "先别买回，也别再卖" : row.preview ? "先看计划，不用挂单" : waiting ? "先不做 T，不用挂单" : "这次不做 T";
 	const facts: string[] = [];
+	if (row.sizeNote && !row.confirmed && !row.preview)
+		facts.push(row.sizeNote);
+	if (row.full && row.ticket?.sell && row.ticket.shares === row.item.current_shares)
+		facts.push("这次会卖完全部股票。如果股价继续涨，可能无法用原来的钱买回。");
+	if (row.open && row.item.current_shares === 0)
+		facts.push("股票已全部卖出，仍在跟踪买回机会。");
+	if (row.research && row.research !== why)
+		facts.push(row.research);
 	if (!row.confirmed && !row.preview && !/^持有 \d+ 股/.test(row.reason)) {
 		if (row.notes.some(n => n.includes("中长期均线下行")) && !why.includes("过去几个月"))
 			facts.push("过去几个月，股价整体偏弱。");

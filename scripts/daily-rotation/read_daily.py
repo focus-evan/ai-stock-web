@@ -235,6 +235,11 @@ def collect(owner, floor):
         execution=a.get("execution",{})
         plan=obj(execution.get("plan_data"))
         running=obj(execution.get("signal_data"))
+        limits=obj(running.get("rotation_limits"))
+        if (limits.get("allow_full_rotation") is True and limits.get("baseline_shares")==plan.get("baseline_shares")==a["baseline_shares"]
+                and limits.get("lot_size")==plan.get("lot_size") and limits.get("max_open_shares")==a["baseline_shares"]
+                and limits.get("core_floor_shares")==0 and 0<=f(limits.get("round_trip_max"))<=f(a["baseline_shares"])):
+            plan={**plan,**pick(limits,"allow_full_rotation","round_trip_max","max_open_shares","core_floor_shares")}
         closing=obj(execution.get("review_data"))
         plan_at=stamp(plan.get("generated_at"))
         plan_end=stamp(plan.get("valid_until"))
@@ -318,18 +323,23 @@ def collect(owner, floor):
                     "baseline_cost_price","lot_size","core_floor_shares","max_open_shares","sell_shares",
                     "sell_zone_low","sell_zone_high","buyback_price","pause_buy_below","cancel_sell_above",
                     "estimated_round_trip_cost_pct","estimated_fees","expected_net_reduction","decision",
-                    "reason","is_special_treatment","validation_status","min_spread_pct")
+                    "reason","is_special_treatment","validation_status","min_spread_pct","allow_full_rotation","round_trip_max")
             return {**pick(v,*fields), "review":obj(v.get("review")),
+                    "automatic_fundamental_review":obj(v.get("automatic_fundamental_review")) or None,
                     "fundamentals":pick(obj(v.get("fundamentals")),"verdict","stale"),
                     "rotation_gate":obj(v.get("rotation_gate")) or None,
                     "rotation":{"blocks":obj(v.get("rotation")).get("blocks") or []},
                     "technical":pick(obj(v.get("technical")),"as_of","current_price","trend","data_stale")}
+        observed_review = obj(running.get("automatic_fundamental_review"))
+        review_only = None
+        if same_day(running.get("checked_at")) and observed_review.get("status") in ("BLOCKED","INCOMPLETE","PASSED","FAILED"):
+            review_only = {"checked_at":running.get("checked_at"),"automatic_fundamental_review":observed_review}
         record={**pick(a,"stock_name","stock_code","current_shares","baseline_shares","baseline_cost_price",
                          "open_sold_shares","open_sell_amount","cash_pool","effective_cost"),
                 "settings":{"logic_broken":bool(a["logic_broken"])},
                 "latest_analysis":analysis_view(data) if data else None,
                 "execution":{"plan":analysis_view(plan) if interval else None,
-                             "signal":running if interval else None}}
+                             "signal":running if interval else review_only}}
         outcome={
             "代码":a["stock_code"],"名称":a["stock_name"],"币种":market,
             "登记股数":qty,"有效每股成本":cost,"基准股数":a["baseline_shares"],
@@ -342,7 +352,8 @@ def collect(owner, floor):
             "日线":{"日期":asof or None,"完整收盘价":daily.get("current_price") if is_close else None,
                    "分析生成":iso(daily.get("generated_at")),"预期已收盘日":expected,
                    "时点匹配":daily_ok,"状态":data.get("decision"),"风险级别":data.get("risk_level")},
-            "风控":{"基本面":pick(fund,"verdict","stale","analyzed_at"),"复核":pick(review,"pending","completed","triggered_at","wait_days"),
+            "风控":{"自动复核":pick(observed_review if interval or review_only else obj(data.get("automatic_fundamental_review")), "status","analyzed_at","message","checked_at","failure","retry_after"),
+                   "基本面":pick(fund,"verdict","stale","analyzed_at"),"复核":pick(review,"pending","completed","triggered_at","wait_days"),
                    "人工风控最近日":manual.get("trading_date"),"当日人工风控":manual_state,
                    "日线资金情绪":pick(emotion,"trading_date","allowed","status"),
                    "日线轮动条件":pick(gate,"allowed","status"),"当日观察风控":risk_obs,
@@ -356,6 +367,7 @@ def collect(owner, floor):
                       "当日预案基准匹配":bool(interval and daily_ok),
                       "历史规则":plan.get("decision"),"验证阶段":plan.get("validation_status"),
                       "每手股数":plan.get("lot_size"),"底仓保护股数":plan.get("core_floor_shares"),
+                      "做T股数上限":plan.get("round_trip_max",plan.get("max_open_shares")) if interval else None,
                       "失效边界参考":pick(plan,"pause_buy_below","cancel_sell_above") if interval else None,
                       "最小价差%":plan.get("min_spread_pct"),"预估费用":plan.get("estimated_fees"),
                       "最近复盘":iso(closing.get("reviewed_at")),"后台最近核验":iso(running.get("checked_at"))},

@@ -78,7 +78,7 @@ export function StrategyOverview({ plan, analysis }: { plan: UnwindPlanExt, anal
 					style={{ marginTop: 8 }}
 					showIcon
 					type={review.pending ? "warning" : "success"}
-					message={review.pending ? automaticReview?.status === "FAILED" ? "自动基本面评估暂不可用，稍后重试" : automaticReview?.status === "BLOCKED" ? "基本面评估未通过" : "系统正在自动评估基本面" : "基本面评估已通过"}
+					message={review.pending ? automaticReview?.status === "FAILED" ? "自动基本面评估暂不可用，稍后重试" : automaticReview?.status === "BLOCKED" ? "新报告仍提示风险" : automaticReview?.status === "INCOMPLETE" ? "报告资料不足" : automaticReview?.status === "QUEUED" ? "排队等待分析" : automaticReview?.status === "PENDING" ? "正在更新个股报告" : "等待新报告" : "基本面评估已通过"}
 					description={[automaticReview?.message, review.reasons.join("；")].filter(Boolean).join(" ")}
 				/>
 			)}

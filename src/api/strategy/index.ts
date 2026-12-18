@@ -1404,6 +1404,8 @@ export interface UnwindAnalysis {
 	position_mode_label?: string
 	core_floor_shares?: number
 	max_open_shares?: number
+	allow_full_rotation?: boolean
+	round_trip_max?: number
 	requires_manual_confirmation?: boolean
 	position_risk?: "medium" | "high" | "very_high"
 	is_special_treatment?: boolean
@@ -1515,7 +1517,7 @@ export interface UnwindSignal {
 	suggested_action?: "SELL" | "BUY_BACK"
 	validation_status?: "shadow" | "auto_assessed"
 	market_emotion?: { allowed: boolean, label: string, reason: string }
-	automatic_fundamental_review?: { status: string, message: string }
+	automatic_fundamental_review?: { status: string, message: string, retry_after?: string, checked_at?: string, analyzed_at?: string | null, failure?: string, layers?: Record<string, string> }
 	review_v2?: { pending?: boolean, triggered_at?: string, reasons?: string[], completed?: boolean }
 	candidate?: "SELL" | "BUY_BACK" | null
 	label: string

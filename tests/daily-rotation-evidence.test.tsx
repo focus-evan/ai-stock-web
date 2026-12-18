@@ -330,3 +330,72 @@ describe("持仓卡片的一句话说明", () => {
 		expect(main).not.toHaveTextContent(/风控|卖一|买一|回补/);
 	});
 });
+
+describe("个人底仓和自动复核", () => {
+	it.each([["688008", 600, 200, 600], ["300475", 300, 100, 300], ["688300", 260, 200, 260], ["300502", 1060, 100, 1000]] as const)("允许全卖但限制同股数买回且不自动下单 %s", (stock_code, qty, lot, cap) => {
+		const stock = fixture();
+		Object.assign(stock, { stock_code, baseline_shares: qty, current_shares: qty });
+		Object.assign(stock.execution!.plan!, { allow_full_rotation: true, round_trip_max: cap, baseline_shares: qty, lot_size: lot, max_open_shares: qty, core_floor_shares: 0, sell_shares: 0, decision: "REVIEW_DUE" });
+		Object.assign(stock.execution!.signal, { action: "WAIT", validation_status: undefined, shares: 0, limit_price: null, automatic_fundamental_review: { status: "QUEUED" } });
+		const row = classify(stock, now);
+		expect(row.tier).toBe("waiting");
+		expect(row.ticket).toBeUndefined();
+		const { container } = render(<Detail row={row} onLedger={vi.fn()} />);
+		expect(container.querySelector(".td-verdict")).toHaveTextContent(cap + " 股");
+		expect(row.free).toBe(cap);
+		expect(container.querySelector(".td-verdict")).toHaveTextContent("还在排队");
+	});
+	it.each([["FAILED", "这次分析超时了"], ["BLOCKED", "报告仍提示风险"], ["PENDING", "系统正在更新"], ["INCOMPLETE", "报告资料不足"]])("复核状态显示真实结果并撤销旧操作 %s", (status, text) => {
+		const stock = fixture();
+		Object.assign(stock.execution!.signal, { automatic_fundamental_review: { status, failure: "TIMEOUT", retry_after: "2026-12-15 10:30:00" } });
+		const row = classify(stock, now);
+		expect(row.ticket).toBeUndefined();
+		expect(row.research).toContain(text);
+		if (status === "FAILED")
+			expect(row.research).toContain("10:30 后可重试");
+	});
+	it("复核通过不能单独产生卖出建议", () => {
+		const stock = fixture();
+		Object.assign(stock.execution!.plan!, { decision: "REVIEW_DUE", review: { pending: true } });
+		Object.assign(stock.execution!.signal, { action: "WAIT", validation_status: undefined, shares: 0, limit_price: null, reason: "还没到卖价", automatic_fundamental_review: { status: "PASSED" }, review_v2: { completed: true, pending: false } });
+		expect(classify(stock, now)).toMatchObject({ tier: "waiting", ticket: undefined, reason: "还没到卖价" });
+	});
+});
+
+it("科创板全卖后持仓为零，260 股可以按原数量回补", () => {
+	const stock = fixture(true);
+	Object.assign(stock, { stock_code: "688300", baseline_shares: 260, current_shares: 0, open_sold_shares: 260, open_sell_amount: 2860, cash_pool: 2860 });
+	Object.assign(stock.execution!.plan!, { baseline_shares: 260, allow_full_rotation: true, max_open_shares: 260, core_floor_shares: 0, round_trip_max: 260, lot_size: 200 });
+	Object.assign(stock.execution!.signal, { shares: 260, account_version: "260|12|0|260|2860|2860|None" });
+	const row = classify(stock, now);
+	expect(row).toMatchObject({ tier: "ready", open: true, ticket: { sell: null, shares: 260 } });
+	Object.assign(stock.execution!.signal, { action: "SELL" });
+	expect(classify(stock, now).ticket).toBeUndefined();
+});
+it("旧计划和缺少授权的计划不能仅凭底仓为零给出全卖提示", () => {
+	const stock = fixture();
+	Object.assign(stock, { baseline_shares: 200, current_shares: 200 });
+	Object.assign(stock.execution!.plan!, { baseline_shares: 200, max_open_shares: 200, core_floor_shares: 0, round_trip_max: 200 });
+	Object.assign(stock.execution!.signal, { account_version: "200|12|200|0|0|0|None" });
+	expect(classify(stock, now).ticket).toBeUndefined();
+	stock.execution!.plan!.allow_full_rotation = true;
+	expect(classify(stock, now).ticket?.shares).toBe(200);
+});
+
+it("区分报告已生成但行业信息不足和程序失败", () => {
+	const stock = fixture();
+	Object.assign(stock.execution!.signal, { automatic_fundamental_review: { status: "INCOMPLETE", analyzed_at: stamp, layers: { company: "有利", industry: "数据不足", valuation: "承压" } } });
+	const row = classify(stock, now);
+	expect(row.ticket).toBeUndefined();
+	expect(row.research).toContain("行业数据不足、公司经营有利、估值承压");
+});
+
+it("收盘只留今天的复核结果，不沿用过期交易提示", () => {
+	const stock = fixture();
+	stock.execution!.signal.automatic_fundamental_review = { status: "BLOCKED", message: "今天的检查", analyzed_at: stamp, layers: { valuation: "承压" } };
+	const row = classify(stock, new Date("2026-12-15T16:05:00+08:00"));
+	expect(row.research).toContain("估值承压");
+	expect(row.tier).toBe("blocked");
+	expect(row.ticket).toBeUndefined();
+	expect(classify(stock, new Date("2026-12-16T09:18:00+08:00")).research).toBe("");
+});

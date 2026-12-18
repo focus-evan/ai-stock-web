@@ -71,8 +71,8 @@ function Calculator({ row }: { row: Row }) {
 	const [slip, slipSet] = useState("5");
 	const shares = Number(qty);
 	const unit = hk ? "港元" : "元";
-	const max = open ? item.open_sold_shares : Math.max(0, Math.min(item.current_shares - Math.max(lot, a?.core_floor_shares || 0), a?.max_open_shares ?? 0));
-	const validQty = lot > 0 && shares >= lot && shares <= max && shares % lot === 0;
+	const max = open ? item.open_sold_shares : row.full ? row.free : Math.max(0, Math.min(item.current_shares - Math.max(lot, a?.core_floor_shares || 0), a?.max_open_shares ?? 0));
+	const validQty = lot > 0 && shares >= lot && shares <= max && Number.isSafeInteger(shares) && ((row.star && row.full) || shares % lot === 0);
 	const result = validQty && fees.trim() && slip.trim()
 		? roundTrip(Number(sell), Number(buy), shares, item.baseline_shares, Number(fees), Number(slip))
 		: null;
@@ -101,16 +101,13 @@ function Calculator({ row }: { row: Row }) {
 						<div className="td-fields">
 							{field(`卖出价（${unit}）`, sell, sellSet, "填入卖价")}
 							{field(`接回价（${unit}）`, buy, buySet, "填入买价")}
-							{field("股数 · 仅整手试算", qty, qtySet, String(lot))}
+							{field(row.star && row.full ? "股数 · 至少 200 股" : "股数 · 仅整手试算", qty, qtySet, String(lot))}
 							{field(`两边总费用（${unit}）`, fees, feesSet, "按券商费率估算")}
 							{field("单边滑点（万分之几）", slip, slipSet, "如 5")}
 						</div>
 						{!validQty && (
 							<p role="alert">
-								本页只试算
-								{lot}
-								{" "}
-								股的整数倍，最多
+								{row.full && row.star ? "科创板每次至少 200 股，最多" : `按 ${lot} 股的整数倍试算，最多`}
 								{max}
 								{" "}
 								股。请另核对券商可卖数。
@@ -275,7 +272,7 @@ export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 						<h3>{open ? "回补约束" : "底仓约束"}</h3>
 						<p>
 							{lot ? `每手按 ${lot} 股试算。` : "交易单位待核。"}
-							{open ? "先核回补资金是否覆盖买价和费用。" : positive(a?.core_floor_shares) ? `预案保留 ${a.core_floor_shares} 股，滚动上限 ${maximum} 股。` : "底仓额度尚未核准。"}
+							{open ? "先核回补资金是否覆盖买价和费用。" : row.full ? row.sizeNote : positive(a?.core_floor_shares) ? `预案保留 ${a.core_floor_shares} 股，滚动上限 ${maximum} 股。` : "底仓额度尚未核准。"}
 							{!hk && " 当天新买的 A 股不能当日卖出。"}
 						</p>
 						<h3>日线快照</h3>
@@ -488,7 +485,7 @@ function Desk({ onLedger }: { onLedger: () => void }) {
 						? <Empty description="还没有登记持仓"><Button onClick={onLedger}>打开持仓账本</Button></Empty>
 						: (
 							<>
-								<div className="td-notice">优先处理已卖待接。只动可卖旧仓，回补只用本轮净回款。建议须在券商核对股数、盘口和费用，本页不会下单。</div>
+								<div className="td-notice">优先处理已卖待接。只动可卖旧仓，回补只用本轮净回款。建议须在券商核对股数、盘口和费用，全卖后可能买不回相同股数。本页不会下单。</div>
 								{rows.some(r => r.contextGap) && (
 									<p className="td-note td-gap">
 										{rows.filter(r => r.contextGap).length}

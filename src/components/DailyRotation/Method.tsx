@@ -44,7 +44,7 @@ export default function Method() {
 	return (
 		<section className="td-panel td-method">
 			<h2>做 T 前，先和不动比较</h2>
-			<p>底仓已经占用资金时，只研究先卖旧仓再接回。单边上涨可能卖飞，持续下跌接回后仍有亏损。</p>
+			<p>先卖出可卖的旧仓，再用这笔回款买回。允许全卖的账户也要等价格确认，全卖会暂时没有这只股票。单边上涨可能卖飞，持续下跌接回后仍有亏损。</p>
 			<details className="td-fold">
 				<summary>晨报和页面的三种结论怎么看</summary>
 				<p>禁止做T表示当前有明确限制，例如底仓保护、风险事件或回款不足。先处理具体原因。</p>

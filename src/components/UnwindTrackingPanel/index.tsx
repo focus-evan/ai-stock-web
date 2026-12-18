@@ -816,7 +816,7 @@ export default function UnwindTrackingPanel() {
 									}}
 								>
 									<Radio value="reduce">减仓，不接回</Radio>
-									<Radio value="sell" disabled={Math.floor(tradeTarget.plan.baseline_shares * 0.3 / (tradeAnalysis?.lot_size || 100)) < 1}>做T卖出，准备接回</Radio>
+									<Radio value="sell" disabled={(tradeAnalysis?.max_open_shares ?? Math.floor(tradeTarget.plan.baseline_shares * 0.3)) < (tradeAnalysis?.lot_size || 100)}>做T卖出，准备接回</Radio>
 								</Radio.Group>
 							</div>
 						)}
@@ -829,8 +829,8 @@ export default function UnwindTrackingPanel() {
 								: tradeTarget.side === "reduce"
 									? "记录实际卖出的减仓成交：剩余仓位的每股有效成本不变，回笼资金不进入滚动资金池。"
 									: tradeTarget.side === "sell"
-										? tradeAnalysis?.position_mode === "ONE_LOT_FULL_ROTATION"
-											? "只记录已经实际成交的卖单；一手整手回转会暂时清空该股票，存在卖出后踏空风险。"
+										? tradeAnalysis?.allow_full_rotation || tradeAnalysis?.position_mode === "ONE_LOT_FULL_ROTATION"
+											? "仅登记券商实际成交。计划买回请选择做T卖出。即使卖完，系统也会继续跟踪买回。股价上涨时可能无法买回全部股票。"
 											: `只记录已经实际成交的卖单；系统将至少保留${tradeAnalysis?.core_floor_shares || 0}股。`
 										: `只能使用滚动资金池${money(tradeTarget.plan.cash_pool, planCurrencySymbol(tradeTarget.plan))}，最多买回${tradeTarget.plan.open_sold_shares}股。`}
 							style={{ marginBottom: 16 }}

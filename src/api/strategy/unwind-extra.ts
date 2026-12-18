@@ -91,7 +91,7 @@ export interface UnwindMarketEmotion {
 
 export interface UnwindAutomaticFundamentalReview {
 	attempted: boolean
-	status: "PASSED" | "BLOCKED" | "FAILED" | "COOLDOWN" | "PENDING"
+	status: "PASSED" | "BLOCKED" | "FAILED" | "COOLDOWN" | "PENDING" | "INCOMPLETE" | "QUEUED"
 	message: string
 	analyzed_at?: string | null
 }

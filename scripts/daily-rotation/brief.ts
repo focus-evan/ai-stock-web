@@ -44,7 +44,7 @@ function evaluate(input: Input, now: Date) {
 	const tier: Tier = checks.hard.length || row.tier === "blocked"
 		? "blocked"
 		: missing.length ? "waiting" : row.tier;
-	const reasons = [...new Set([...checks.hard, ...(row.ticket ? [] : [row.reason]), ...missing, ...row.notes])];
+	const reasons = [...new Set([...checks.hard, ...(row.ticket ? [] : [row.reason]), ...missing, ...row.notes, ...[row.research].filter(Boolean)])];
 	const ticket = tier === "ready" && row.ticket ? display(row.ticket, false) : null;
 	const preview = tier === "waiting" && row.preview && checks.preview && !missing.length ? display(row.preview, true) : null;
 	const next = checks.hard.length ? "先核对持仓、成交和当日风险限制，不开新一轮。"
@@ -58,6 +58,7 @@ function evaluate(input: Input, now: Date) {
 			结论: tierTitles[tier],
 			原因: reasons.length ? reasons : [row.reason],
 			下一步: next,
+			股数说明: row.sizeNote || null,
 			盘中确认: ticket,
 			盘前条件预案: preview,
 		},
