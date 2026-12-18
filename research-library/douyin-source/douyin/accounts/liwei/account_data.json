@@ -9088,11 +9088,11 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261204",
-    "status": "partial",
-    "scan_status": "partial",
-    "scanned_at": "2026-12-04 11:03 +08:00",
-    "latest_observed_id": "7712838370792374682",
+    "run_id": "daily_20261218",
+    "status": "processing_pending",
+    "scan_status": "complete",
+    "scanned_at": "2026-12-18T02:28:10.442Z",
+    "latest_observed_id": "7717829020884725339",
     "pending_ids": [
       "7693818935444036809",
       "7682460211265089203",
@@ -9100,7 +9100,8 @@
       "7708347166020640934",
       "7709854888397850057",
       "7709393943436196187",
-      "7712838370792374682"
+      "7712838370792374682",
+      "7717829020884725339"
     ],
     "blocked_ids": [
       "7693818935444036809",

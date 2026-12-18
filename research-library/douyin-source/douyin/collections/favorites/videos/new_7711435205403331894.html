@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的收藏 - 用 MCP 把 Codex 接入虚幻引擎</title><link rel="stylesheet" href="../../../assets/site.css"></head><body><header><div class="wrap"><p class="crumb"><a href="../../../index.html">抖音主页</a></p><h1>我的收藏 - 用 MCP 把 Codex 接入虚幻引擎</h1></div></header><main><div class="wrap"><div class="actions"><a class="button" href="../index.html">返回收藏概览</a><a class="button" href="../../../index.html">返回抖音主页</a><a class="button primary" href="https://www.douyin.com/video/7711435205403331894">打开抖音原帖</a></div><section class="card"><div class="card-head"><div><h2>用 MCP 把 Codex 接入虚幻引擎</h2><div class="meta"><span class="pill">作者 UE日记</span><span class="pill">发布时间 2026-11-24 11:30</span><span class="pill">时长 2:58</span><span class="pill">aweme_id 7711435205403331894</span><span class="pill good">音频转写完成 · 文案已复核</span></div></div></div><p><a href="https://www.douyin.com/user/MS4wLjABAAAAiEN85vqQsteMWscjDFG68UyNm-EJIOJ2asNaGr9jbombg-Gbr5SmnfqXZN8hJ1Yf">打开作者主页</a></p><h3>重点摘要</h3><ol><li>视频展示启用插件、配置服务、生成配置文件、打开工程、创建立方体验证连接的过程。版本和插件名待核对。</li></ol><details open><summary>整理后的文本</summary><pre>这是一期教你用Codex连接UE的教程。
+联上之后它能帮你摆道具，改材质，调光照，规范资产。
+还能直接问它这个场景里谁最占性能。
+它不是给你提建议而是真的去干活。
+原理很简单。
+Codex负责听懂你要什么。
+MCP是中间传话的。
+让Codex能进UE里干活。
+这期教程以UE5.9为例。
+要准备的就两样。
+UE，5.9和Codex桌面板。
+另外确认网络能正常使用Codex。
+跟着做五步就行。
+第一步，打开UE插件，打开UE，5.9，点击编辑，点击插件。
+搜Unreal，MCP，点击开启，再搜O2set。
+点击开启，他会开放UE的所有功能给AI。
+改完插件状态记得重启编辑器，第二步，开启MCP服务。
+点击编辑，点击偏好设置，找到Agentic，Workflows，点击Model，Context，Protocol。
+这里有四项要检查，自动开启服务器勾选打开。
+服务器端口号填8000，服务器UIL入境时MCP。
+使用工具搜索勾选打开。
+第三步生成Codex配置文件。
+页面下面找到Client，Selection，下拉菜单选Codex。
+点，generate，client，config，UE会自动在当前工程目录生成一个，codex，文件夹。
+里面是config，点击，star，server，看到，status，显示，running，就说明UE这一端的服务已经跑起来了。
+第四步打开，codex，连工程打开，codex，桌面板。
+点聊天窗口上方的选择项目点新建项目。
+点添加，选你要制作的那个U1工程目录。
+这里注意一定要选包含Aproject和Codex的工程根目录。
+选错层级它读不到配置。
+点创建项目，谈项目安全提示。
+确认信任。
+第五步，测试是否连接成功。
+让Codex检查下UnrealMCP的连接状态。
+配置没错的话能看到UnrealMCP已经连上。
+再跟大家说在当前关卡创建一个默认立方体。
+场景里出现立方体就说明整条链路通了。
+到这儿，Codex，和，UE5.9，就接上了。
+之后场景搭建，材质修改，油画光照都可以直接对着，Codex，说需求。
+当然能实现多少还取决于，UE提供的工具和，agent，的能力。
+但这一步的意义在于，AI，已经从提议件变成了动手干活。
+这也是，UE，未来最值得关注的方向。
+如果这条视频对你有用记得点赞收藏。
+下期视频讲，Codex，揭入U1，5.9原生虚幻助手。
+直接在编辑器里使用，AI。</pre></details><details><summary>初始提取文本</summary><pre>这是一期教你用Codex连接UE的教程
+联上之后它能帮你摆道具 改材质 调光罩 规范资产
+还能直接问它这个场景里随罪战性能
+它不是给你提建议而是真的去干活
+原理很简单
+Codex负责听懂你要什么
+MCP是中间传话的
+让Codex能进UE里干活
+这期教程以UE5.9为例
+要准备的就两样
+UE 5.9和Codex桌面板
+另外确认网络能正常使用Codex
+跟着做五步就行
+第一步 打开UE插件 打开UE 5.9 点击编辑 点击插件
+搜Unreal MCP 点击开启 再搜O2set
+点击开启 他会开放UE的所有功能给AI
+改完插件状态记得重启编辑器 第二步 开启MCP服务
+点击编辑 点击偏好设置 找到Agentic Workflows 点击Model Context Protocol
+这里有四项要检查 自动开启服务器勾选打开
+服务器端口号填8000 服务器UIL入境时MCP
+使用工具搜索勾选打开
+第三步生成Codex配置文件
+页面下面找到Client Selection 下拉菜单选Codex
+点 generate client config 优异会自动在当前工程目录生成一个 codex 文件夹
+里面是config 点击 star server 看到 status 显示 running 就说明优异这一端的服务已经跑起来了
+第四步打开 codex 连工程打开 codex 桌面板
+点聊天窗口上方的选择项目点新建项目
+点添加 选你要制作的那个U1工程目录
+这里注意一定要选包含Aproject和Codex的工程跟目录
+选错层级它读不到配置
+点创建项目 谈项目安全提示
+确认信任
+第五步 测试是否连接成功
+让Codex检查下UnrealMCP的连接状态
+配置没错的话能看到UnrealMCP已经连上
+再跟大家说在当前关卡创建一个默认立方体
+场景里出现立方体就说明整条链路通了
+到这儿 Codex 和 UE5.9 就接上了
+之后场景搭建 材质修改 油画光照都可以直接对着 Codex 说需求
+当然能实现多少还取决于 UE提供的工具和 agent 的能力
+但这一步的意义在于 AI 已经从提议件变成了动手干活
+这也是 UE 未来最值得关注的方向
+如果这条视频对你有用记得点赞收藏
+下期视频讲 Codex 揭入U1 5.9原生虚幻助手
+直接在编辑器里使用 AI</pre></details><p class="sub">口播轻整理，数字、专名及识别不清处待听辨，观点为作者自述。 · 复核时间 2026-12-18 10:40:57</p></section><div class="actions"><a class="button" href="../index.html">返回收藏概览</a><a class="button" href="../../../index.html">返回抖音主页</a><a class="button primary" href="https://www.douyin.com/video/7711435205403331894">打开抖音原帖</a></div></div></main></body></html>

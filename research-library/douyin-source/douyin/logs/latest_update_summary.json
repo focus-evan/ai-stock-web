@@ -1,39 +1,41 @@
 {
-  "run_id": "magician_20261217_2305",
-  "started": "2026-12-17 23:07:05",
-  "finished": "2026-12-17 23:08:27",
+  "run_id": "daily_20261218",
+  "started": "2026-12-18 10:28:20",
+  "finished": "2026-12-18 10:38:48",
   "sources": [
     {
       "name": "李一恩",
       "slug": "li-yien",
-      "selected_new": 0,
-      "downloaded": 0,
-      "transcribed": 0,
+      "selected_new": 13,
+      "downloaded": 9,
+      "transcribed": 9,
       "text_extracted": 0,
-      "merged_new": 0,
-      "added_this_invocation": 0,
-      "pending": 3,
+      "merged_new": 9,
+      "added_this_invocation": 9,
+      "pending": 4,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
-      "status": "not_scanned",
-      "scan_status": "not_scanned"
+      "status": "processing_pending",
+      "scan_status": "complete",
+      "scanned_at": "2026-12-18T02:28:10.441Z"
     },
     {
       "name": "立伟",
       "slug": "liwei",
-      "selected_new": 0,
+      "selected_new": 6,
       "downloaded": 0,
       "transcribed": 0,
       "text_extracted": 0,
       "merged_new": 0,
       "added_this_invocation": 0,
-      "pending": 7,
+      "pending": 8,
       "blocked": 2,
       "excluded": 0,
       "failed": 0,
-      "status": "not_scanned",
-      "scan_status": "not_scanned"
+      "status": "processing_pending",
+      "scan_status": "complete",
+      "scanned_at": "2026-12-18T02:28:10.442Z"
     },
     {
       "name": "交易魔法师（马总）",
@@ -50,50 +52,57 @@
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-17T23:06:46.970+08:00"
+      "scanned_at": "2026-12-18T02:28:10.442Z"
     },
     {
       "name": "全能的野人",
       "slug": "quan-neng-ye-ren",
-      "selected_new": 0,
-      "downloaded": 0,
-      "transcribed": 0,
+      "selected_new": 7,
+      "downloaded": 5,
+      "transcribed": 5,
       "text_extracted": 0,
-      "merged_new": 0,
-      "added_this_invocation": 0,
-      "pending": 8,
+      "merged_new": 5,
+      "added_this_invocation": 5,
+      "pending": 10,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
-      "status": "not_scanned",
-      "scan_status": "not_scanned"
+      "status": "processing_pending",
+      "scan_status": "complete",
+      "scanned_at": "2026-12-18T02:28:10.442Z"
     },
     {
       "name": "宇菠萝",
       "slug": "yu-bo-luo",
-      "selected_new": 0,
-      "downloaded": 0,
-      "transcribed": 0,
+      "selected_new": 3,
+      "downloaded": 1,
+      "transcribed": 1,
       "text_extracted": 0,
-      "merged_new": 0,
-      "added_this_invocation": 0,
+      "merged_new": 1,
+      "added_this_invocation": 1,
       "pending": 2,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
-      "status": "not_scanned",
-      "scan_status": "not_scanned"
+      "status": "processing_pending",
+      "scan_status": "complete",
+      "scanned_at": "2026-12-18T02:28:10.442Z"
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/magician_20261217_2305.json",
+  "log": "D:\\evan\\codes\\.codex-automation-runtime\\douyin-corpus\\logs\\daily_20261218.json",
   "site": {
     "account_count": 5,
-    "account_records": 1525,
-    "favorites_records": 298
+    "account_records": 1541,
+    "favorites_records": 309
   },
   "favorites": {
-    "status": "not_scanned",
-    "note": "本轮修复和同步范围为五个公开账号，收藏保留旧资料"
+    "status": "processing_pending",
+    "run_id": "favorites_20261218",
+    "scanned_at": "2026-12-18T02:31:02.346Z",
+    "merged_new": 11,
+    "pending": 16,
+    "failed": 6,
+    "total_records": 309
   }
 }
