@@ -236,10 +236,20 @@ def collect(owner, floor):
         plan=obj(execution.get("plan_data"))
         running=obj(execution.get("signal_data"))
         limits=obj(running.get("rotation_limits"))
-        if (limits.get("allow_full_rotation") is True and limits.get("baseline_shares")==plan.get("baseline_shares")==a["baseline_shares"]
-                and limits.get("lot_size")==plan.get("lot_size") and limits.get("max_open_shares")==a["baseline_shares"]
-                and limits.get("core_floor_shares")==0 and 0<=f(limits.get("round_trip_max"))<=f(a["baseline_shares"])):
-            plan={**plan,**pick(limits,"allow_full_rotation","round_trip_max","max_open_shares","core_floor_shares")}
+        # Only project verified account limits onto the reader's local copy.
+        # After close the classifier uses the last analysis, never a live price.
+        same_policy = (limits.get("allow_full_rotation") is True
+                       and limits.get("baseline_shares")==plan.get("baseline_shares")==a["baseline_shares"]
+                       and limits.get("lot_size")==plan.get("lot_size") and f(limits.get("lot_size"))>0
+                       and limits.get("max_open_shares")==a["baseline_shares"]
+                       and limits.get("core_floor_shares")==0
+                       and 0<=f(limits.get("round_trip_max"))<=f(a["baseline_shares"])
+                       and str(execution.get("trading_date"))==day)
+        if same_policy:
+            policy=pick(limits,"allow_full_rotation","round_trip_max","max_open_shares","core_floor_shares")
+            plan={**plan,**policy}
+            if data and data.get("lot_size")==limits["lot_size"]:
+                data={**data,**policy}
         closing=obj(execution.get("review_data"))
         plan_at=stamp(plan.get("generated_at"))
         plan_end=stamp(plan.get("valid_until"))
@@ -367,7 +377,7 @@ def collect(owner, floor):
                       "当日预案基准匹配":bool(interval and daily_ok),
                       "历史规则":plan.get("decision"),"验证阶段":plan.get("validation_status"),
                       "每手股数":plan.get("lot_size"),"底仓保护股数":plan.get("core_floor_shares"),
-                      "做T股数上限":plan.get("round_trip_max",plan.get("max_open_shares")) if interval else None,
+                      "做T股数上限":plan.get("round_trip_max",plan.get("max_open_shares")) if interval or same_policy else None,
                       "失效边界参考":pick(plan,"pause_buy_below","cancel_sell_above") if interval else None,
                       "最小价差%":plan.get("min_spread_pct"),"预估费用":plan.get("estimated_fees"),
                       "最近复盘":iso(closing.get("reviewed_at")),"后台最近核验":iso(running.get("checked_at"))},
