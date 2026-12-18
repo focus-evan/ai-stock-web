@@ -444,6 +444,7 @@ function Desk({ onLedger }: { onLedger: () => void }) {
 								{rows.filter(r => r.current).length}
 								{" "}
 								份有效预案
+								{rows.some(r => r.hours === "盘中") && ` · ${rows.filter(r => r.quote).length} 只有效报价`}
 							</span>
 							<span>
 								读取于
@@ -474,6 +475,13 @@ function Desk({ onLedger }: { onLedger: () => void }) {
 						: (
 							<>
 								<div className="td-notice">优先处理已卖待接。只动可卖旧仓，回补只用本轮净回款。建议须在券商核对股数、盘口和费用，本页不会下单。</div>
+								{rows.some(r => r.contextGap) && (
+									<p className="td-note td-gap">
+										{rows.filter(r => r.contextGap).length}
+										{" "}
+										只持仓的大盘、行业或个股资金数据不完整，相关建议暂停。
+									</p>
+								)}
 								<div className="td-tiers" role="group" aria-label="按做T结论筛选">
 									{Object.entries(tierTitles).map(([tier, label]) => (
 										<button

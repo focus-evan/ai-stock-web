@@ -51,6 +51,8 @@ function evaluate(input: Input, now: Date) {
 		: missing.length && row.ticket ? "先补齐记录，等待重新核验。" : row.next;
 	return {
 		order: rank({ ...row, tier }),
+		contextGap: row.contextGap,
+		quoted: Boolean(row.quote),
 		result: {
 			...fields,
 			结论: tierTitles[tier],
@@ -68,11 +70,14 @@ export function morning(data: Snapshot, now: Date, mode = "full") {
 	if (data.状态 !== "只读快照" || !Array.isArray(items) || items.length !== data.登记只数
 		|| !Number.isFinite(age) || age < -5000 || age >= 120000 || data.读取时间.slice(0, 10) !== beijingTime(now).slice(0, 10))
 		throw new Error("SnapshotExpiredOrIncomplete");
-	const rows = items.map(item => evaluate(item, now)).sort((a, b) => a.order - b.order).map(i => i.result);
+	const evaluated = items.map(item => evaluate(item, now)).sort((a, b) => a.order - b.order);
+	const rows = evaluated.map(i => i.result);
 	const count = (tier: Tier) => rows.filter(r => r.结论 === tierTitles[tier]).length;
 	const counts = { 建议做T: count("ready"), 等待做T: count("waiting"), 禁止做T: count("blocked") };
 	const summary = {
 		三层统计: counts,
+		有效报价只数: evaluated.filter(i => i.quoted).length,
+		市场或资金数据不全只数: evaluated.filter(i => i.contextGap).length,
 		结论: !rows.length ? "没有登记持仓" : counts.建议做T ? "存在盘中确认，先核对券商" : "当前没有确认机会",
 		条件预案只数: rows.filter(r => r.盘前条件预案).length,
 		待接只数: rows.filter(r => r.反T待回补股数 > 0).length,

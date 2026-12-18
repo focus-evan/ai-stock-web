@@ -100,8 +100,11 @@ export function classify(item: UnwindPlanExt, now: Date) {
 	const evidenceAt = timestamp(evidence?.as_of)?.getTime() || 0;
 	const evidenceEnd = timestamp(evidence?.valid_until || undefined)?.getTime() || 0;
 	const evidenceAge = now.getTime() - evidenceAt;
-	const observed = Boolean(quote && evidence && !evidence.archived && evidenceAge >= -5000 && evidenceAge < 120000 && evidenceEnd > now.getTime());
-	const trend = (observed ? evidence : current ? plan?.rotation : undefined)?.blocks?.find(b => b.reason?.includes("中长期均线下行"));
+	// A price-based veto remains meaningful when the independent flow feed is down.
+	const priceEvidence = Boolean(quote && evidence && !evidence.archived && evidenceAge >= -5000 && evidenceAge < 120000);
+	const observed = priceEvidence && evidenceEnd > now.getTime();
+	const contextGap = Boolean(priceEvidence && evidence?.blocks?.some(b => b.reason?.includes("资金缺失")));
+	const trend = (priceEvidence ? evidence : current ? plan?.rotation : undefined)?.blocks?.find(b => b.reason?.includes("中长期均线下行"));
 	const reviewInfo = current && signal?.review_v2?.pending ? signal.review_v2 : a?.review;
 	const triggered = (reviewInfo as { triggered_at?: string } | undefined)?.triggered_at;
 	const reviewText = reviewInfo?.reasons?.[0];
@@ -111,14 +114,16 @@ export function classify(item: UnwindPlanExt, now: Date) {
 		if (tier !== "ready") {
 			if (current && hours === "盘中" && !quote && !reason.includes("报价"))
 				notes.push("尚无 120 秒内的有效盘口，不能确认触发。");
+			if (contextGap && !reason.includes("资金缺失"))
+				notes.push("大盘、行业或个股资金数据不完整，等待新数据。");
 			if (trend && !reason.includes(trend.reason))
-				notes.push((observed ? "盘中趋势 · " : "预案基准日趋势 · ") + trend.reason);
+				notes.push((priceEvidence ? "盘中趋势 · " : "预案基准日趋势 · ") + trend.reason);
 			if (current && !open && plan?.rotation_gate?.allowed === false && plan.rotation_gate.reason && !reason.includes(plan.rotation_gate.reason))
 				notes.push(`预案回放 · ${plan.rotation_gate.reason}`);
 		}
 		const waitingSignal = signal?.action === "WAIT" && !signal.suggested_action && signal.validation_status !== "shadow";
 		const showObservation = observed && tier === "waiting" && stage !== "risk" && !a?.review?.pending && waitingSignal;
-		return { ...base, stage, tier, reason, next, ticket, confirmed, preview, notes, showObservation };
+		return { ...base, stage, tier, reason, next, ticket, confirmed, preview, notes, showObservation, contextGap };
 	}
 	const wait = (reason: string, next: string, fallback: Stage = "skip", preview?: Terms) =>
 		state(open ? "pending" : fallback, "waiting", reason, next, undefined, undefined, preview);
@@ -150,9 +155,19 @@ export function classify(item: UnwindPlanExt, now: Date) {
 	const assessed = auto && signal?.automatic_assessment?.allowed && signal.automatic_assessment.trading_date === day;
 	const autoOK = Boolean(assessed && autoTime <= now.getTime() && fresh(autoTime) && quote && fresh(inspected));
 	const live = current && signal && fresh(inspected);
-	if (live && (signal.invalidated || signal.risk_status === "blocked" || signal.risk_event))
-		return block(signal.action === "WAIT" && signal.reason ? signal.reason : signal.invalidated ? "本轮计划已失效。" : "当日风险核验已拦截本轮操作。", signal.next_check || reviewNext);
-	if (observed && trend)
+	if (live && (signal.invalidated || signal.risk_status === "blocked" || signal.risk_event)) {
+		const detail = signal.action === "WAIT" ? signal.reason : "";
+		if (signal.invalidated)
+			return block("本轮计划已失效。" + (detail || ""), refresh);
+		if (signal.risk_status === "blocked")
+			return block(detail || "当日风险核验已拦截本轮操作。", reviewNext);
+		if (a?.decision === "STOP_REVIEW")
+			return block("触及保护线，暂停滚动。" + review, reviewNext);
+		if (reviewText && detail?.includes(reviewText))
+			return block("风险复核未通过 · " + review, reviewNext);
+		return block(detail || "当日风险核验已拦截本轮操作。", signal.next_check || reviewNext);
+	}
+	if (priceEvidence && trend)
 		return block(trend.reason, trend.next || reviewNext);
 	if (current && a?.fundamentals?.verdict === "DETERIORATED" && !a.fundamentals.stale && !autoOK)
 		return block("预案显示基本面恶化，暂停滚动。", reviewNext);

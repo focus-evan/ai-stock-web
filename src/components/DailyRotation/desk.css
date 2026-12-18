@@ -117,3 +117,4 @@
 .td-terms .td-facts{grid-template-columns:minmax(0,1fr)}
 .td-terms .td-facts dd{font-size:16px}
 }
+.t-desk .td-gap{margin:0 0 12px;padding:8px 12px;border-left:3px solid #d88a23;background:var(--sa-soft)}

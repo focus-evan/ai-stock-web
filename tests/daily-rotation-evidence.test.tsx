@@ -225,6 +225,24 @@ describe("页面与晨报三层判断", () => {
 		expect(row.reason).toContain("2026-12-07 触发");
 		expect(row.notes[0]).toContain("120 秒");
 	});
+	it("风险事件保留实际触发日，资金断流不掩盖有效的价格风险", () => {
+		const stock = fixture();
+		const signal = stock.execution!.signal;
+		Object.assign(signal, {
+			action: "WAIT", reason: "当日跌幅达到8%，需要事件后复核。系统会自动复核。",
+			review_v2: { triggered_at: "2026-11-16 13:56:34", pending: true, reasons: ["当日跌幅达到8%，需要事件后复核"] },
+			risk_event: true,
+		});
+		signal.rotation!.valid_until = null;
+		signal.rotation!.blocks.push({ reason: "大盘、行业或个股资金缺失、过期或报价不一致", next: "等待" });
+		const row = classify(stock, now);
+		expect(row).toMatchObject({ tier: "blocked", contextGap: true, ticket: undefined });
+		expect(row.reason).toContain("2026-11-16 触发");
+		expect(morning(snapshot(stock), now)).toMatchObject({ 市场或资金数据不全只数: 1, 有效报价只数: 1 });
+		Object.assign(signal, { risk_event: false, review_v2: undefined });
+		signal.rotation!.blocks.push({ reason: "中长期均线下行，股价同时在两线下方", next: "复核" });
+		expect(classify(stock, now)).toMatchObject({ tier: "blocked", ticket: undefined });
+	});
 	it("午休前到期、上限收紧及区间冲突", () => {
 		const stock = fixture();
 		const near = "2026-12-15T11:29:40+08:00";
