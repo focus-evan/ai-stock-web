@@ -322,11 +322,25 @@ def collect(owner, floor):
         if matched and (risk_obs!="clear" or osig.get("suggested_action") or
                         osig.get("validation_status")=="shadow"):
             matched=False
+        # The opening plan can contain a newer decision than yesterday's
+        # close. Only a completed, dated review can supersede a prior research hold.
+        today_fund=obj(plan.get("fundamentals"))
+        today_review=obj(plan.get("review"))
+        prior_trigger=stamp(review.get("triggered_at"))
+        current_trigger=stamp(today_review.get("triggered_at"))
+        previous_report=stamp(fund.get("analyzed_at"))
+        same_or_newer=bool(stamp(today_fund.get("analyzed_at")) and
+                           (not previous_report or stamp(today_fund.get("analyzed_at"))>=previous_report))
+        advisory=bool(interval and today_fund.get("rotation_advisory") is True
+                      and obj(plan.get("automatic_fundamental_review")).get("status")=="ADVISORY"
+                      and same_or_newer and not today_fund.get("stale") and not today_review.get("pending")
+                      and (not review.get("pending") or (today_review.get("completed") and prior_trigger
+                           and current_trigger and current_trigger>=prior_trigger)))
+        previous_ok=(not review.get("pending") and fund.get("verdict")=="HEALTHY"
+                     and not fund.get("stale") and data.get("decision")!="REVIEW_DUE")
         preopen_ok=(period=="盘前" and interval and daily_ok and not hard and not missing
-                    and not review.get("pending") and (fund.get("verdict")=="HEALTHY" or fund.get("rotation_advisory") is True)
-                    and not fund.get("stale") and gate.get("allowed") is True
-                    and data.get("decision") not in ("EXIT_ADVISED","STOP_REVIEW","REVIEW_DUE",
-                                                     "LEDGER_CHECK","BUYBACK_SUSPENDED"))
+                    and (previous_ok or advisory) and gate.get("allowed") is True
+                    and data.get("decision") not in ("EXIT_ADVISED","STOP_REVIEW","LEDGER_CHECK","BUYBACK_SUSPENDED"))
         def analysis_view(v):
             # Only pass the fields used by the UI's classifier, never copy research documents.
             fields=("version","basis_date","trading_date","generated_at","valid_until","baseline_shares",
