@@ -1,0 +1,31 @@
+{
+  "work_id": "7720484196183699840",
+  "recorded_at": "2026-12-18T12:07:51.322252+08:00",
+  "transcript_sha256": "7b28ca9ff690759feede682ffab74872c8ddaf061d7a78e995eb18428490e200",
+  "judgments": [
+    {
+      "id": "7720484196183699840:overseas",
+      "kind": "watch",
+      "topic": "海外链",
+      "anchor": "偏离5日均线太远了",
+      "statement": "海外链仍有回踩需求，视价格考虑接回。",
+      "reason": "未限定单一验证时段，缺少对应基准。"
+    },
+    {
+      "id": "7720484196183699840:semiconductor",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "半导体今天还是红的",
+      "statement": "上午半导体相对较强。",
+      "reason": "回顾上午表现。"
+    },
+    {
+      "id": "7720484196183699840:cybersecurity",
+      "kind": "watch",
+      "board": "cybersecurity",
+      "anchor": "网络安全有可能会走二波行情",
+      "statement": "关注网络安全能否加速。",
+      "reason": "未明确兑现时段。"
+    }
+  ]
+}
