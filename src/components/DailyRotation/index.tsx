@@ -8,6 +8,7 @@ import { ReloadOutlined, RightOutlined } from "@ant-design/icons";
 import { Alert, Button, Empty, Skeleton } from "antd";
 import { useEffect, useRef, useState } from "react";
 import Method from "./Method";
+import { plainLimits, plainPlan } from "./plain";
 import { cash, classify, positive, rank, roundTrip, session, tierTitles, titles } from "./plan";
 import "./desk.css";
 
@@ -149,6 +150,8 @@ export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 	const currency = hk ? "港元" : "人民币";
 	const date = tech?.as_of?.slice(0, 10) || "待更新";
 	const ready = Boolean(confirmed);
+	const message = plainPlan(row);
+	const saved = item.cumulative_cost_reduction;
 	return (
 		<section className="td-panel td-detail" aria-label="持仓计划详情">
 			<div className="td-line">
@@ -161,14 +164,8 @@ export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 			</div>
 			<p className="td-caption">
 				{currency}
-				{" "}
-				·
-				{" "}
-				{current ? "当日预案" : "最近快照"}
-				{" "}
-				· 行情基准
-				{" "}
-				{date}
+				{" · "}
+				{quote ? `最新报价 ${beijingTime(quote.at).slice(11)}` : `参考收盘价来自 ${date}`}
 			</p>
 			<div className={`td-verdict${ready ? " td-lit" : ""}`} aria-live="polite">
 				{confirmed
@@ -191,114 +188,131 @@ export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 							</span>
 						</strong>
 					)
-					: <strong>{open ? "暂不买回 · 已卖待接" : "暂不操作"}</strong>}
+					: <strong>{message.headline}</strong>}
 				{ticket && (
 					<div className="td-terms">
-						{row.preview && <b>{`盘前预案 · 未触发 · 最多 ${ticket.shares} 股 · ${beijingTime(new Date(ticket.until)).slice(11)} 到期`}</b>}
+						{row.preview && <b>{`开盘前仅供参考 · 最多 ${ticket.shares} 股 · ${beijingTime(new Date(ticket.until)).slice(11)} 到期`}</b>}
 						<Numbers facts={[
-							[ticket.sell ? "卖出区间" : "已卖待接 · 每股净收", ticket.sell || (hk ? "HK$" : "¥") + cash(item.open_sell_amount / sold, 3)],
-							[open ? "回补区间" : "预计回补区间 · 等止跌", ticket.buy],
+							[ticket.sell ? "卖出区间" : "已卖出 · 每股实际收到", ticket.sell || (hk ? "HK$" : "¥") + cash(item.open_sell_amount / sold, 3)],
+							[open ? "可以买回的价格" : "预计买回价 · 卖出后再算", ticket.buy],
 						]}
 						/>
 						<p className="td-cancel">
-							<b>失效条件</b>
-							{ticket.invalidation}
+							<b>什么时候停止（失效条件）</b>
+							{plainLimits(row)}
 						</p>
 					</div>
 				)}
-				<div className="td-why">{row.reason}</div>
-				<div>{row.next}</div>
-				{row.notes.map(note => <div className="td-caption" key={note}>{note}</div>)}
+				{open && <p className="td-open-count">{`上次卖出的股票中，还有 ${sold} 股没买回。`}</p>}
+				<dl className="td-explain">
+					<div>
+						<dt>为什么</dt>
+						<dd>{message.why}</dd>
+					</div>
+					<div>
+						<dt>{ready ? "下单前" : "接下来"}</dt>
+						<dd>{message.next}</dd>
+					</div>
+				</dl>
+				{message.facts.length > 0 && <p className="td-extra">{message.facts.join("")}</p>}
 			</div>
-			<RotationReadout data={item.execution} currency={hk ? "HK$" : "¥"} live={ready || row.showObservation} confirmed={ready} buyback={open} />
 			<Numbers facts={[
-				[quote ? "有效报价" : "基准收盘", cash(quote?.price ?? tech?.current_price, hk ? 3 : 2)],
-				["登记持仓", `${item.current_shares} 股`],
-				["有效成本", cash(item.effective_cost, 3)],
-				["已实现 T 降本", cash(item.cumulative_cost_reduction)],
+				[quote ? "最新股价" : "参考收盘价", cash(quote?.price ?? tech?.current_price, hk ? 3 : 2)],
+				["你持有的股数", `${item.current_shares} 股`],
+				["每股成本", cash(item.effective_cost, 3)],
+				[saved < 0 ? "做 T 累计多花的钱" : "做 T 累计省下的钱", Number.isFinite(saved) ? cash(Math.abs(saved)) : "—"],
 			]}
 			/>
-			{open && (
-				<div className="td-order">
-					已卖待接
-					{sold}
-					{" "}
-					股 · 净回款
-					{cash(item.open_sell_amount)}
-					{" "}
-					· 资金池
-					{cash(item.cash_pool)}
-					{" "}
-					{currency}
-					。
-					{positive(item.open_sell_amount) && ` 每股净收 ${cash(item.open_sell_amount / sold, 3)}。`}
-					{" "}
-					先核对成交，禁止重复卖出。
+			<details className="td-fold td-expert">
+				<summary>查看详细数据和判断依据</summary>
+				<div className="td-source">
+					<div>{row.reason}</div>
+					<div>{row.next}</div>
+					{row.notes.map(note => <div key={note}>{note}</div>)}
 				</div>
-			)}
-			{open && positive(quote?.price) && positive(item.open_sell_amount) && (
-				<p>
-					按报价与原仓不动相比，未接部分暂差
-					{cash(item.open_sell_amount - sold * quote.price)}
-					{" "}
-					{currency}
-					，尚未扣未来买入费用。
-				</p>
-			)}
-			{quote && (
-				<p className="td-caption">
-					报价
-					{beijingTime(quote.at).slice(11)}
-					{" "}
-					· 买一
-					{cash(item.execution?.signal?.quote?.bid, 3)}
-					{" "}
-					· 卖一
-					{cash(item.execution?.signal?.quote?.ask, 3)}
-				</p>
-			)}
-			<div className="td-basis">
-				<div>
-					<h3>{open ? "回补约束" : "底仓约束"}</h3>
-					<p>
-						{lot ? `每手按 ${lot} 股试算。` : "交易单位待核。"}
-						{open ? "先核回补资金是否覆盖买价和费用。" : positive(a?.core_floor_shares) ? `预案保留 ${a.core_floor_shares} 股，滚动上限 ${maximum} 股。` : "底仓额度尚未核准。"}
-						{!hk && " 当天新买的 A 股不能当日卖出。"}
-					</p>
-					<h3>日线快照</h3>
-					<p>
-						{a?.diagnosis?.label || "尚未生成"}
+				<RotationReadout data={item.execution} currency={hk ? "HK$" : "¥"} live={ready || row.showObservation} confirmed={ready} buyback={open} />
+				{open && (
+					<div className="td-order">
+						已卖待接
+						{sold}
 						{" "}
-						·
+						股 · 净回款
+						{cash(item.open_sell_amount)}
 						{" "}
-						{a?.fundamentals?.verdict_label || "基本面待核"}
-						{!open && !ready && gate && !gate.allowed && !rotation ? ` · ${gate.reason}` : ""}
+						· 资金池
+						{cash(item.cash_pool)}
+						{" "}
+						{currency}
+						。
+						{positive(item.open_sell_amount) && ` 每股净收 ${cash(item.open_sell_amount / sold, 3)}。`}
+						{" "}
+						先核对成交，禁止重复卖出。
+					</div>
+				)}
+				{open && positive(quote?.price) && positive(item.open_sell_amount) && (
+					<p>
+						按报价与原仓不动相比，未接部分暂差
+						{cash(item.open_sell_amount - sold * quote.price)}
+						{" "}
+						{currency}
+						，尚未扣未来买入费用。
 					</p>
-					{positive(tech?.ma16) && (
+				)}
+				{quote && (
+					<p className="td-caption">
+						报价
+						{beijingTime(quote.at).slice(11)}
+						{" "}
+						· 买一
+						{cash(item.execution?.signal?.quote?.bid, 3)}
+						{" "}
+						· 卖一
+						{cash(item.execution?.signal?.quote?.ask, 3)}
+					</p>
+				)}
+				<div className="td-basis">
+					<div>
+						<h3>{open ? "回补约束" : "底仓约束"}</h3>
 						<p>
-							基准日 16 日均线
-							{cash(tech.ma16)}
-							{" "}
-							· 近 10 日低点
-							{cash(tech.support_10d)}
-							，高点
-							{cash(tech.resistance_10d)}
-							。
+							{lot ? `每手按 ${lot} 股试算。` : "交易单位待核。"}
+							{open ? "先核回补资金是否覆盖买价和费用。" : positive(a?.core_floor_shares) ? `预案保留 ${a.core_floor_shares} 股，滚动上限 ${maximum} 股。` : "底仓额度尚未核准。"}
+							{!hk && " 当天新买的 A 股不能当日卖出。"}
 						</p>
-					)}
+						<h3>日线快照</h3>
+						<p>
+							{a?.diagnosis?.label || "尚未生成"}
+							{" "}
+							·
+							{" "}
+							{a?.fundamentals?.verdict_label || "基本面待核"}
+							{!open && !ready && gate && !gate.allowed && !rotation ? ` · ${gate.reason}` : ""}
+						</p>
+						{positive(tech?.ma16) && (
+							<p>
+								基准日 16 日均线
+								{cash(tech.ma16)}
+								{" "}
+								· 近 10 日低点
+								{cash(tech.support_10d)}
+								，高点
+								{cash(tech.resistance_10d)}
+								。
+							</p>
+						)}
+					</div>
+					<MiniTrend row={row} />
 				</div>
-				<MiniTrend row={row} />
-			</div>
-			{!current && review && (
-				<p className="td-note">
-					最近分析
-					{review.generated_at?.slice(0, 16).replace("T", " ")}
-					{" "}
-					· 仅用于复盘，不沿用旧挂单价。
-				</p>
-			)}
+				{!current && review && (
+					<p className="td-note">
+						最近分析
+						{review.generated_at?.slice(0, 16).replace("T", " ")}
+						{" "}
+						· 仅用于复盘，不沿用旧挂单价。
+					</p>
+				)}
+			</details>
 			<details className="td-fold">
-				<summary>成本账本与历史验证</summary>
+				<summary>查看交易记录和过去的模拟结果</summary>
 				<Numbers facts={[["累计总损益", info?.available ? cash(info.total_pnl) : "待核"], ["摊回成本所需价格", info?.available ? cash(info.remaining_breakeven_price, 3) : "待核"], ["历史模拟完整轮数", String(bt?.cycles ?? "—")], ["模拟相对持有增益", cash(bt?.incremental_equity)]]} />
 				<p>
 					总损益以最近一次分析价及登记流水计算。单纯减仓与待回补的卖款不计入做 T 降本。
@@ -325,7 +339,7 @@ export function Detail({ row, onLedger }: { row: Row, onLedger: () => void }) {
 				))}
 			</details>
 			<Calculator key={item.watchlist_id} row={row} />
-			<Button block onClick={onLedger}>打开解套跟踪 · 核对持仓与登记成交</Button>
+			<Button block onClick={onLedger}>查看持仓，登记实际买卖</Button>
 		</section>
 	);
 }

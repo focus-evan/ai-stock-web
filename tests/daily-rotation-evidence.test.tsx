@@ -229,7 +229,8 @@ describe("页面与晨报三层判断", () => {
 		const stock = fixture();
 		const signal = stock.execution!.signal;
 		Object.assign(signal, {
-			action: "WAIT", reason: "当日跌幅达到8%，需要事件后复核。系统会自动复核。",
+			action: "WAIT",
+			reason: "当日跌幅达到8%，需要事件后复核。系统会自动复核。",
 			review_v2: { triggered_at: "2026-11-16 13:56:34", pending: true, reasons: ["当日跌幅达到8%，需要事件后复核"] },
 			risk_event: true,
 		});
@@ -269,5 +270,63 @@ describe("页面与晨报三层判断", () => {
 		expect(brief.优先核对[0].计划?.方向).toBe("回补");
 		expect(() => morning(data, new Date(now.getTime() + 120000))).toThrow();
 		expect(() => morning({ ...data, 登记只数: 5 }, now)).toThrow();
+	});
+});
+
+describe("持仓卡片的一句话说明", () => {
+	it("先交代现在怎么做，区分过去那次大跌与今天，把专业指标折叠", () => {
+		const stock = fixture();
+		stock.stock_name = "测试股份";
+		const review = { pending: true, triggered_at: "2026-11-16 13:56:34", reasons: ["当日跌幅达到8%，需要事件后复核"] };
+		Object.assign(stock.execution!.plan!, {
+			review,
+			decision: "REVIEW_DUE",
+			rotation_gate: { allowed: false, reason: "回测仅0次回转，不足8次，样本不够，仅观察" },
+			rotation: { blocks: [{ reason: "中长期均线下行，股价同时在两线下方" }] },
+		});
+		Object.assign(stock.execution!.signal, { action: "WAIT", quote: undefined, review_v2: review, reason: review.reasons[0] });
+		const row = classify(stock, now);
+		const { container } = render(<Detail row={row} onLedger={vi.fn()} />);
+		const main = container.querySelector(".td-verdict");
+		expect(main).toHaveTextContent("先不做 T，不用挂单");
+		expect(main).toHaveTextContent("2026年11月16日，测试股份一天内跌了至少 8%");
+		expect(main).toHaveTextContent("接下来");
+		expect(main).toHaveTextContent("公司公告");
+		expect(main).toHaveTextContent("过去几个月");
+		expect(main).toHaveTextContent("还没完成过一次先卖再买");
+		expect(main).not.toHaveTextContent(/触发|风控|回测|回转|基本面|盘中趋势|复核|均线|MA\d+|盘口/);
+		const details = container.querySelector(".td-expert") as HTMLDetailsElement;
+		expect(details.open).toBe(false);
+		expect(details).toHaveTextContent("中长期均线下行");
+		expect(details).toHaveTextContent("净占比");
+		expect(container.querySelector(".td-terms")).toBeNull();
+	});
+	it("解释底仓不足，不把剩余股数写成卖出建议", () => {
+		const stock = fixture();
+		stock.execution!.plan!.core_floor_shares = 950;
+		const { container } = render(<Detail row={classify(stock, now)} onLedger={vi.fn()} />);
+		const main = container.querySelector(".td-verdict");
+		expect(main).toHaveTextContent("这次不做 T");
+		expect(main).toHaveTextContent("最多只能卖 50 股");
+		expect(main).toHaveTextContent("至少需要 100 股");
+		expect(main).not.toHaveTextContent(/底仓|滚动|回补|挂单价/);
+	});
+	it("已卖待买的解释包含剩余股数且不推荐重复卖出", () => {
+		const stock = fixture(true);
+		stock.cash_pool = 0;
+		const { container } = render(<Detail row={classify(stock, now)} onLedger={vi.fn()} />);
+		const main = container.querySelector(".td-verdict");
+		expect(main).toHaveTextContent("先别买回，也别再卖");
+		expect(main).toHaveTextContent("还有 200 股没买回");
+		expect(main).toHaveTextContent("手续费");
+		expect(main).not.toHaveTextContent(/资金池|净回款/);
+	});
+	it("已确认时保留区间、股数、截止时间和具体停手条件", () => {
+		const { container } = render(<Detail row={classify(fixture(), now)} onLedger={vi.fn()} />);
+		const main = container.querySelector(".td-verdict");
+		expect(main).toHaveTextContent("涨过 ¥11.50 就不卖了");
+		expect(main).toHaveTextContent("跌破 ¥9.00 先别买回");
+		expect(main).toHaveTextContent("下单前");
+		expect(main).not.toHaveTextContent(/风控|卖一|买一|回补/);
 	});
 });
