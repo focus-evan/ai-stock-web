@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-19T15:37:19.308375+08:00",
-  "scanned_at": "2026-12-19T15:37:11.164000+08:00",
+  "generated_at": "2026-12-19T23:07:58.690333+08:00",
+  "scanned_at": "2026-12-19T23:06:31.950000+08:00",
   "totals": {
     "live": {
       "hit": 2,
@@ -472,6 +472,158 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7720982037587798479:tcm",
+      "kind": "watch",
+      "topic": "中药",
+      "anchor": "中药医药方向板块可能会迎来消息上的催化",
+      "statement": "周五留意中药行业消息。",
+      "reason": "仅提示会议线索，未判断板块涨跌。",
+      "source": {
+        "id": "7720982037587798479",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-19T19:53:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720982037587798479"
+      },
+      "benchmark": null,
+      "board_label": "中药",
+      "recorded_at": "2026-12-19T23:07:50.768436+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720982037587798479:physical-ai",
+      "kind": "watch",
+      "topic": "物理AI",
+      "anchor": "物理AI方向可能会有消息面的催化",
+      "statement": "周二留意物理AI消息。",
+      "reason": "仅提示会议线索，未判断板块涨跌。",
+      "source": {
+        "id": "7720982037587798479",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-19T19:53:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720982037587798479"
+      },
+      "benchmark": null,
+      "board_label": "物理AI",
+      "recorded_at": "2026-12-19T23:07:50.768436+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720982037587798479:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "重点关注光模块",
+      "statement": "周三关注光模块。",
+      "reason": "仅提示会议线索，未判断板块涨跌。",
+      "source": {
+        "id": "7720982037587798479",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-19T19:53:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720982037587798479"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-19T23:07:50.768436+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720982037587798479:medicine",
+      "kind": "watch",
+      "topic": "医药与中医出海",
+      "anchor": "重点关注医药，还有中医出海方向",
+      "statement": "周一关注医药与中医出海。",
+      "reason": "仅提示会议线索，未判断板块涨跌。",
+      "source": {
+        "id": "7720982037587798479",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-19T19:53:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720982037587798479"
+      },
+      "benchmark": null,
+      "board_label": "医药与中医出海",
+      "recorded_at": "2026-12-19T23:07:50.768436+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720982037587798479:materials",
+      "kind": "watch",
+      "topic": "半导体材料",
+      "anchor": "关注半导体材料这条线",
+      "statement": "周一关注半导体材料。",
+      "reason": "仅提示会议线索，未判断板块涨跌。",
+      "source": {
+        "id": "7720982037587798479",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-19T19:53:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720982037587798479"
+      },
+      "benchmark": null,
+      "board_label": "半导体材料",
+      "recorded_at": "2026-12-19T23:07:50.768436+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720982037587798479:humanoid",
+      "kind": "watch",
+      "board": "humanoid",
+      "anchor": "人形机器人还有物理AI方向可能会有消息面的催化",
+      "statement": "周二关注人形机器人相关消息。",
+      "reason": "仅提示会议线索，未判断板块涨跌。",
+      "source": {
+        "id": "7720982037587798479",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-19T19:53:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720982037587798479"
+      },
+      "benchmark": {
+        "code": "90.BK1184",
+        "name": "人形机器人",
+        "label": "人形机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1184.html"
+      },
+      "board_label": "人形机器人",
+      "recorded_at": "2026-12-19T23:07:50.768436+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7720982037587798479:energy",
+      "kind": "watch",
+      "topic": "绿色能源",
+      "anchor": "就关注绿色能源",
+      "statement": "周四关注绿色能源。",
+      "reason": "仅提示会议线索，未判断板块涨跌。",
+      "source": {
+        "id": "7720982037587798479",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-19T19:53:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7720982037587798479"
+      },
+      "benchmark": null,
+      "board_label": "绿色能源",
+      "recorded_at": "2026-12-19T23:07:50.768436+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7720537138949658597:semiconductor",
@@ -7810,6 +7962,20 @@
   ],
   "works": [
     {
+      "id": "7720982037587798479",
+      "title": "A股大事件汇总",
+      "published_at": "2026-12-19T19:53:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7720982037587798479",
+      "points": [
+        "马总列出周一至周五的会议线索，前半周关注中医药出海、半导体材料、人形机器人和物理AI。",
+        "后半周提到光模块、绿色能源和中药。他未给出各板块的单日涨跌判断。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-19 23:07:49",
+      "observed_at": "2026-12-19T23:06:31.950000+08:00"
+    },
+    {
       "id": "7720542668056752293",
       "title": "论去⚽️",
       "published_at": "2026-12-19T09:05:00+08:00",
@@ -8220,20 +8386,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-13 10:46:43",
       "observed_at": "2026-12-13T10:39:14+08:00"
-    },
-    {
-      "id": "7718298767070150373",
-      "title": "当下适合的模式",
-      "published_at": "2026-12-12T14:21:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7718298767070150373",
-      "points": [
-        "作者认为当前行情缺少单边上涨趋势，倾向持股两三天并及时止盈止损。他所说的成功率是个人自述。",
-        "预计周一机器人板块大概率随指数共振走强。他计划分批兑现，若周二再冲高，可能清仓。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-12 15:57:42",
-      "observed_at": "2026-12-12T15:51:20+08:00"
     }
   ],
   "schedule_samples": [

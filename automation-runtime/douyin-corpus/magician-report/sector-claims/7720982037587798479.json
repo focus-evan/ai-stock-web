@@ -1,0 +1,63 @@
+{
+  "work_id": "7720982037587798479",
+  "recorded_at": "2026-12-19T23:07:50.768436+08:00",
+  "transcript_sha256": "2cd849e606d27a212ad355fd245dda481ccdcbf6a3fa0f881244f5d5dfe184e4",
+  "judgments": [
+    {
+      "id": "7720982037587798479:medicine",
+      "kind": "watch",
+      "topic": "医药与中医出海",
+      "anchor": "重点关注医药，还有中医出海方向",
+      "statement": "周一关注医药与中医出海。",
+      "reason": "仅提示会议线索，未判断板块涨跌。"
+    },
+    {
+      "id": "7720982037587798479:materials",
+      "kind": "watch",
+      "topic": "半导体材料",
+      "anchor": "关注半导体材料这条线",
+      "statement": "周一关注半导体材料。",
+      "reason": "仅提示会议线索，未判断板块涨跌。"
+    },
+    {
+      "id": "7720982037587798479:humanoid",
+      "kind": "watch",
+      "board": "humanoid",
+      "anchor": "人形机器人还有物理AI方向可能会有消息面的催化",
+      "statement": "周二关注人形机器人相关消息。",
+      "reason": "仅提示会议线索，未判断板块涨跌。"
+    },
+    {
+      "id": "7720982037587798479:physical-ai",
+      "kind": "watch",
+      "topic": "物理AI",
+      "anchor": "物理AI方向可能会有消息面的催化",
+      "statement": "周二留意物理AI消息。",
+      "reason": "仅提示会议线索，未判断板块涨跌。"
+    },
+    {
+      "id": "7720982037587798479:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "重点关注光模块",
+      "statement": "周三关注光模块。",
+      "reason": "仅提示会议线索，未判断板块涨跌。"
+    },
+    {
+      "id": "7720982037587798479:energy",
+      "kind": "watch",
+      "topic": "绿色能源",
+      "anchor": "就关注绿色能源",
+      "statement": "周四关注绿色能源。",
+      "reason": "仅提示会议线索，未判断板块涨跌。"
+    },
+    {
+      "id": "7720982037587798479:tcm",
+      "kind": "watch",
+      "topic": "中药",
+      "anchor": "中药医药方向板块可能会迎来消息上的催化",
+      "statement": "周五留意中药行业消息。",
+      "reason": "仅提示会议线索，未判断板块涨跌。"
+    }
+  ]
+}
