@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-20T12:07:56.702281+08:00",
-  "scanned_at": "2026-12-20T12:07:52.225000+08:00",
+  "generated_at": "2026-12-20T12:57:43.924719+08:00",
+  "scanned_at": "2026-12-20T12:55:15.794000+08:00",
   "totals": {
     "live": {
       "hit": 2,
@@ -472,6 +472,72 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7721241034054730688:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "通信光模块板块，短期我是看好的",
+      "statement": "短期看好光模块超跌修复。",
+      "reason": "未指定单日，20%为个人收益目标。",
+      "source": {
+        "id": "7721241034054730688",
+        "title": "下周怎么看",
+        "published_at": "2026-12-20T12:41:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7721241034054730688"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-20T12:57:38.300180+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7721241034054730688:machinery",
+      "kind": "watch",
+      "topic": "机械与物理AI",
+      "anchor": "博弈一下下周的反抽",
+      "statement": "下周博弈反抽，关注特斯拉产业链。",
+      "reason": "板块全称待听辨，未指定交易日。",
+      "source": {
+        "id": "7721241034054730688",
+        "title": "下周怎么看",
+        "published_at": "2026-12-20T12:41:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7721241034054730688"
+      },
+      "benchmark": null,
+      "board_label": "机械与物理AI",
+      "recorded_at": "2026-12-20T12:57:38.300180+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7721241034054730688:coal",
+      "kind": "watch",
+      "topic": "煤炭",
+      "anchor": "煤炭这类的防守板块",
+      "statement": "将煤炭作为三个月以上的防守配置。",
+      "reason": "长期配置观点。",
+      "source": {
+        "id": "7721241034054730688",
+        "title": "下周怎么看",
+        "published_at": "2026-12-20T12:41:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7721241034054730688"
+      },
+      "benchmark": null,
+      "board_label": "煤炭",
+      "recorded_at": "2026-12-20T12:57:38.300180+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7720982037587798479:tcm",
@@ -7962,6 +8028,20 @@
   ],
   "works": [
     {
+      "id": "7721241034054730688",
+      "title": "下周怎么看",
+      "published_at": "2026-12-20T12:41:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7721241034054730688",
+      "points": [
+        "马总短期看好光模块超跌修复，20%是他个人的收益目标。",
+        "他提到下周博弈机械方向反抽，关注特斯拉产业链和物理 AI，煤炭则按三个月以上考虑。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-20 12:57:37",
+      "observed_at": "2026-12-20T12:55:15.794000+08:00"
+    },
+    {
       "id": "7720982037587798479",
       "title": "A股大事件汇总",
       "published_at": "2026-12-19T19:53:00+08:00",
@@ -8372,20 +8452,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-13 16:28:21",
       "observed_at": "2026-12-13T16:05:35+08:00"
-    },
-    {
-      "id": "7717957561547433378",
-      "title": "机器人后续",
-      "published_at": "2026-12-13T09:30:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7717957561547433378",
-      "points": [
-        "马总在商场向机器人提问，询问机器人板块之后的走势。",
-        "现场机器人回应称中长期看量产验证、短期受情绪影响，提到核心零部件和业绩兑现。马总没有给出新的涨跌方向或验证时点。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-13 10:46:43",
-      "observed_at": "2026-12-13T10:39:14+08:00"
     }
   ],
   "schedule_samples": [
