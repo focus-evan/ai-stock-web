@@ -100,6 +100,7 @@ export interface UnwindAutomaticFundamentalReview {
 
 export interface UnwindGate {
 	allowed: boolean
+	advisory?: boolean
 	status: string
 	reason: string
 }
@@ -153,7 +154,7 @@ export interface UnwindBacktestResult {
 export type UnwindAnalysisExt = UnwindAnalysis & Partial<{
 	recovery: UnwindRecovery
 	capital_capacity: { allowed_amount: number, reason: string }
-	trailing_protection: { active: boolean, peak: number, price: number }
+	trailing_protection: { active: boolean, peak: number, price: number, notice?: string }
 	diagnosis: UnwindDiagnosis
 	fundamentals: UnwindFundamentals
 	add_plan: UnwindAddPlan

@@ -46,6 +46,10 @@ function evaluate(input: Input, now: Date) {
 		: missing.length ? "waiting" : row.tier;
 	const reasons = [...new Set([...checks.hard, ...(row.ticket ? [] : [row.reason]), ...missing, ...row.notes, ...[row.research].filter(Boolean)])];
 	const ticket = tier === "ready" && row.ticket ? display(row.ticket, false) : null;
+	const net = item.execution?.signal?.rotation?.watch?.net_after_fees;
+	const saving = row.spread && ticket && net && net > 0 && item.baseline_shares > 0
+		? { 完成整轮预计净差额: net, 预计每股降本: Number((net / item.baseline_shares).toFixed(4)) }
+		: {};
 	const preview = tier === "waiting" && row.preview && checks.preview && !missing.length ? display(row.preview, true) : null;
 	const next = checks.hard.length ? "先核对持仓、成交和当日风险限制，不开新一轮。"
 		: missing.length && row.ticket ? "先补齐记录，等待重新核验。" : row.next;
@@ -59,7 +63,7 @@ function evaluate(input: Input, now: Date) {
 			原因: reasons.length ? reasons : [row.reason],
 			下一步: next,
 			股数说明: row.sizeNote || null,
-			盘中确认: ticket,
+			盘中确认: ticket ? { ...ticket, ...saving } : null,
 			盘前条件预案: preview,
 		},
 	};
@@ -90,7 +94,7 @@ export function morning(data: Snapshot, now: Date, mode = "full") {
 			状态: data.状态,
 			读取时间: data.读取时间,
 			...summary,
-			优先核对: rows.filter(r => r.反T待回补股数 > 0 || r.盘中确认 || r.盘前条件预案).slice(0, 2).map(r => ({
+			优先核对: rows.filter(r => r.反T待回补股数 > 0 || r.盘中确认 || r.盘前条件预案).slice(0, items.some(i => i._row.execution?.plan?.spread_rotation) ? rows.length : 2).map(r => ({
 				名称: r.名称, 结论: r.结论, 计划: r.盘中确认 || r.盘前条件预案, 原因: r.原因, 下一步: r.下一步,
 			})),
 			受限原因: rows.filter(r => !r.盘中确认).reduce<Record<string, number>>((acc, r) => {

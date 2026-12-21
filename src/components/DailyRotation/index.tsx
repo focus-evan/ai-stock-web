@@ -622,7 +622,7 @@ function Desk({ onLedger }: { onLedger: () => void }) {
 								</div>
 							</>
 						)}
-			<Method />
+			<Method spread={rows.some(row => row.spread)} />
 		</div>
 	);
 }

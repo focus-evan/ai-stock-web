@@ -88,7 +88,7 @@ function reviewMessage(report: NonNullable<UnwindSignal["automatic_fundamental_r
 	const retry = report.retry_after ? `${report.retry_after.slice(5, 16).replace("T", " ")} 后可重试。` : "稍后自动重试。";
 	const labels: Record<string, string> = { industry: "行业", company: "公司经营", valuation: "估值" };
 	const detail = Object.entries(labels).flatMap(([key, label]) => report.layers?.[key] ? [label + report.layers[key]] : []).join("、");
-	const date = at ? at + " 的" : "最新";
+	const date = at ? `${at} 的` : "最新";
 	switch (report.status) {
 		case "ADVISORY": {
 			const warnings = [report.layers?.industry === "承压" && "行业长期偏弱", report.layers?.valuation === "承压" && "估值偏高"].filter(Boolean);
@@ -99,7 +99,7 @@ function reviewMessage(report: NonNullable<UnwindSignal["automatic_fundamental_r
 		case "FAILED": return (report.failure === "TIMEOUT" ? "这次分析超时了。" : report.failure === "SAVE" ? "新报告没能保存。" : "这次没有取得有效的新报告。") + retry;
 		case "INCOMPLETE": return detail ? `${date}报告还缺资料。${detail}。` : report.message || "报告资料不足，不能判断风险是否解除。";
 		case "BLOCKED": return detail ? `${date}报告仍提示风险。${detail}。` : `${date}报告仍提示风险。`;
-		case "PASSED": return `${at ? at + " 的" : "最新"}报告已通过检查。买卖还要看价格和市场情况。`;
+		case "PASSED": return `${at ? `${at} 的` : "最新"}报告已通过检查。买卖还要看价格和市场情况。`;
 		default: return "";
 	}
 }
@@ -126,13 +126,17 @@ export function classify(item: UnwindPlanExt, now: Date) {
 	const research = report ? reviewMessage(report) : "";
 	const star = /^(?:688|689)\d{3}$/.test(item.stock_code);
 	const full = a?.allow_full_rotation === true && a.core_floor_shares === 0 && a.max_open_shares === item.baseline_shares;
+	const spread = full && a?.spread_rotation === true;
+	const stopReview = !spread && a?.decision === "STOP_REVIEW";
+	const historyNote = spread && a?.rotation_gate?.advisory === true;
 	const floor = full ? 0 : Math.max(lot, current ? a?.core_floor_shares ?? lot : lot);
 	const capacity = Math.max(0, Math.min(item.current_shares - floor, full ? a?.round_trip_max ?? 0 : current ? a?.max_open_shares ?? Infinity : Infinity));
 	const free = lot > 0 && capacity >= lot ? (star && full ? capacity : Math.floor(capacity / lot) * lot) : 0;
-	const sizeNote = !full || open || !free ? "" : free === item.current_shares
-		? `按股数允许全部卖出后再买回（最多 ${free} 股）。这只是上限，实际可卖数量看券商。全卖后如果继续涨，可能买不回原来的股数。`
-		: `你有 ${item.current_shares} 股。为保证能按相同股数买回，最多用 ${free} 股做 T，留下 ${item.current_shares - free} 股。`;
-	const base = { item, a, hk, current, hours, lot, open, quote, riskStock, research, sizeNote, full, free, star };
+	const sizeNote = !full || open || !free
+		? ""
+		: free === item.current_shares
+			? `按股数允许全部卖出后再买回（最多 ${free} 股）。这只是上限，实际可卖数量看券商。全卖后如果继续涨，可能买不回原来的股数。`
+			: `你有 ${item.current_shares} 股。为保证能按相同股数买回，最多用 ${free} 股做 T，留下 ${item.current_shares - free} 股。`;
 	const evidence = signal?.rotation;
 	const evidenceAt = timestamp(evidence?.as_of)?.getTime() || 0;
 	const evidenceEnd = timestamp(evidence?.valid_until || undefined)?.getTime() || 0;
@@ -141,21 +145,32 @@ export function classify(item: UnwindPlanExt, now: Date) {
 	const priceEvidence = Boolean(quote && evidence && !evidence.archived && evidenceAge >= -5000 && evidenceAge < 120000);
 	const observed = priceEvidence && evidenceEnd > now.getTime();
 	const contextGap = Boolean(priceEvidence && evidence?.blocks?.some(b => b.reason?.includes("资金缺失")));
-	const trend = (priceEvidence ? evidence : current ? plan?.rotation : undefined)?.blocks?.find(b => b.reason?.includes("中长期均线下行"));
+	const factors = priceEvidence ? evidence : current ? plan?.rotation : undefined;
+	const trend = factors?.blocks?.find(b => b.reason?.includes("中长期均线下行"));
+	const notices = spread ? [...(factors?.notices || [])] : [];
+	// A prior plan can still record a holding stop. It must never replace a newer
+	// reason for waiting, invalidate an otherwise good quote or authorize a trade.
+	if (spread && !priceEvidence && a?.trailing_protection?.notice && !notices.includes(a.trailing_protection.notice))
+		notices.push(a.trailing_protection.notice);
+	if (spread && a?.decision === "STOP_REVIEW" && !notices.some(n => n.includes("暂停补仓")))
+		notices.push("此前持仓触及保护线，仍会跟踪做 T 的机会。");
+	const base = { item, a, hk, current, hours, lot, open, quote, riskStock, research, sizeNote, full, free, star, spread, notices, historyNote };
 	const reviewInfo = current && signal?.review_v2?.pending ? signal.review_v2 : a?.review;
 	const triggered = (reviewInfo as { triggered_at?: string } | undefined)?.triggered_at;
 	const reviewText = reviewInfo?.reasons?.[0];
 	const review = reviewText ? (triggered ? `${triggered.slice(0, 10)} 触发 · ` : "历史复核记录 · ") + reviewText : "";
 	function state(stage: Stage, tier: Tier, reason: string, next: string, ticket?: Terms, confirmed?: Confirmed, preview?: Terms) {
-		const notes: string[] = [];
+		const notes = [...notices];
+		if (historyNote && !open && a?.rotation_gate?.reason)
+			notes.push(a.rotation_gate.reason);
 		if (tier !== "ready") {
 			if (current && hours === "盘中" && !quote && !reason.includes("报价"))
 				notes.push("尚无 120 秒内的有效盘口，不能确认触发。");
 			if (contextGap && !reason.includes("资金缺失"))
 				notes.push("大盘、行业或个股资金数据不完整，等待新数据。");
-			if (trend && !reason.includes(trend.reason))
+			if (trend && !spread && !reason.includes(trend.reason))
 				notes.push((priceEvidence ? "盘中趋势 · " : "预案基准日趋势 · ") + trend.reason);
-			if (current && !open && plan?.rotation_gate?.allowed === false && plan.rotation_gate.reason && !reason.includes(plan.rotation_gate.reason))
+			if (current && !historyNote && !open && plan?.rotation_gate?.allowed === false && plan.rotation_gate.reason && !reason.includes(plan.rotation_gate.reason))
 				notes.push(`预案回放 · ${plan.rotation_gate.reason}`);
 		}
 		const waitingSignal = signal?.action === "WAIT" && !signal.suggested_action && signal.validation_status !== "shadow";
@@ -194,8 +209,8 @@ export function classify(item: UnwindPlanExt, now: Date) {
 	const cleared = live && signal.review_v2?.completed && !signal.review_v2.pending && (report?.status === "PASSED" || report?.status === "ADVISORY");
 	if (live && signal.automatic_fundamental_review && ["FAILED", "INCOMPLETE", "BLOCKED", "QUEUED", "PENDING"].includes(signal.automatic_fundamental_review.status)) {
 		const next = "等新报告通过检查后，再看有没有合适的买卖价格。";
-		if (signal.risk_status === "blocked" || signal.invalidated || a?.decision === "STOP_REVIEW" || a?.decision === "BUYBACK_SUSPENDED")
-			return block(signal.invalidated ? "本轮计划已失效。" : a?.decision === "STOP_REVIEW" ? "触及保护线，暂停滚动。" : "本轮买卖受到风险限制。", reviewNext);
+		if (signal.risk_status === "blocked" || signal.invalidated || stopReview || a?.decision === "BUYBACK_SUSPENDED")
+			return block(signal.invalidated ? "本轮计划已失效。" : stopReview ? "触及保护线，暂停滚动。" : "本轮买卖受到风险限制。", reviewNext);
 		if (report?.status === "BLOCKED")
 			return block(research, "等公司、行业和股价风险改善后再评估。");
 		if (priceEvidence && trend)
@@ -207,21 +222,21 @@ export function classify(item: UnwindPlanExt, now: Date) {
 	if (live && (signal.invalidated || signal.risk_status === "blocked" || signal.risk_event)) {
 		const detail = signal.action === "WAIT" ? signal.reason : "";
 		if (signal.invalidated)
-			return block("本轮计划已失效。" + (detail || ""), refresh);
+			return block(`本轮计划已失效。${detail || ""}`, refresh);
 		if (signal.risk_status === "blocked")
 			return block(detail || "当日风险核验已拦截本轮操作。", reviewNext);
-		if (a?.decision === "STOP_REVIEW")
-			return block("触及保护线，暂停滚动。" + review, reviewNext);
+		if (stopReview)
+			return block(`触及保护线，暂停滚动。${review}`, reviewNext);
 		if (reviewText && detail?.includes(reviewText))
-			return block("风险复核未通过 · " + review, reviewNext);
+			return block(`风险复核未通过 · ${review}`, reviewNext);
 		return block(detail || "当日风险核验已拦截本轮操作。", signal.next_check || reviewNext);
 	}
 	if (priceEvidence && trend)
 		return block(trend.reason, trend.next || reviewNext);
 	if (current && a?.fundamentals?.verdict === "DETERIORATED" && !a.fundamentals.stale)
 		return block("预案显示基本面恶化，暂停滚动。", reviewNext);
-	if (!autoOK && ["STOP_REVIEW", "BUYBACK_SUSPENDED"].includes(a?.decision || ""))
-		return block((a?.decision === "STOP_REVIEW" ? "触及保护线，暂停滚动。" : "回补已暂停。") + (review || ""), reviewNext);
+	if (!autoOK && (stopReview || a?.decision === "BUYBACK_SUSPENDED"))
+		return block((stopReview ? "触及保护线，暂停滚动。" : "回补已暂停。") + (review || ""), reviewNext);
 	if (live && signal.review_v2?.pending)
 		return wait(review || "当日风险复核未完成。", reviewNext, "risk");
 	if (!current && finished && sameDay && research) {
@@ -239,7 +254,7 @@ export function classify(item: UnwindPlanExt, now: Date) {
 		return wait("预案与实际登记的持仓基准不匹配。", "更新成交账本，等待重新计算。", "risk");
 	if ((plan.technical as { data_stale?: boolean })?.data_stale || !plan.basis_date || plan.basis_date !== plan.technical?.as_of?.slice(0, 10) || plan.basis_date >= day)
 		return wait("预案基准日与已完成的日线不匹配。", refresh);
-	if (!open && plan.technical?.trend === "UP")
+	if (!spread && !open && plan.technical?.trend === "UP")
 		return wait("短期趋势向上，冲高卖出可能无法低价接回。", "等趋势转为震荡并重新确认卖区。");
 	if (!autoOK && !cleared && a?.decision === "FUNDAMENTALS_PENDING")
 		return wait("个股基本面资料尚未通过核验。", "等待公司、行业和估值资料更新。");
@@ -248,14 +263,14 @@ export function classify(item: UnwindPlanExt, now: Date) {
 	if (hours !== "盘中") {
 		if (open)
 			return wait(`已卖待接，${hours}不重复卖出。`, "只用本轮净回款，盘中核对卖一和止跌确认。");
-		if (plan.rotation_gate?.allowed === false)
+		if (!historyNote && plan.rotation_gate?.allowed === false)
 			return wait(plan.rotation_gate.reason || "历史回放尚未通过。", "待回放通过后，再核对当日行情。", "review");
 		// A morning preview can only describe a fully sized, dated plan. It never sets confirmed.
 		const low = plan.sell_zone_low;
 		const size = full && star ? Math.min(free, plan.sell_shares) : Math.floor(Math.min(free, plan.sell_shares) / lot) * lot;
 		const rate = plan.estimated_round_trip_cost_pct;
 		const fees = positive(low) && positive(rate) ? Math.max(hk ? 40 : 10, low * size * rate / 100, plan.estimated_fees || 0) : Infinity;
-		const eligible = hours === "盘前" && plan.decision === "SELL_SLICE" && plan.rotation_gate?.allowed && !plan.rotation?.blocks?.length;
+		const eligible = hours === "盘前" && plan.decision === "SELL_SLICE" && (plan.rotation_gate?.allowed || historyNote) && !plan.rotation?.blocks?.length;
 		const healthy = plan.fundamentals && !plan.fundamentals.stale && (plan.fundamentals.verdict === "HEALTHY" || (plan.fundamentals.rotation_advisory === true && report?.status === "ADVISORY"));
 		const sized = (full || positive(plan.core_floor_shares)) && size >= lot && positive(plan.max_open_shares) && positive(plan.expected_net_reduction);
 		const preview = eligible && healthy && sized && positive(low) && positive(plan.buyback_price) && (low - plan.buyback_price) * size > fees
@@ -276,7 +291,7 @@ export function classify(item: UnwindPlanExt, now: Date) {
 		return block(emotion.reason || "当日市场风险已触发限制。", "等市场风险解除后再复核。");
 	if (signal.action === "WAIT" || signal.suggested_action || signal.validation_status === "shadow") {
 		const shadow = signal.suggested_action || signal.validation_status === "shadow";
-		const reason = shadow ? "仅有模拟信号，公告、板块或历史回放仍待核验。" : signal.reason || signal.rotation?.blocks?.[0]?.reason || "价格条件尚未确认。";
+		const reason = shadow ? (spread ? "仅有模拟信号，盘中风险尚未核验。" : "仅有模拟信号，公告、板块或历史回放仍待核验。") : signal.reason || signal.rotation?.blocks?.[0]?.reason || "价格条件尚未确认。";
 		const next = signal.next_check || signal.rotation?.blocks?.[0]?.next || (open ? "只用本轮净回款，等回落企稳再复核。" : "触价后还需两次有效行情确认，冲高不回落就放弃。");
 		if (!shadow && /资金不足以覆盖|价差(?:未|无法)覆盖|中长期均线下行|今日已操作2只|已达\d+次卖出上限/.test(reason))
 			return block(reason, signal.next_check || "本轮不再尝试，等条件重新满足。");

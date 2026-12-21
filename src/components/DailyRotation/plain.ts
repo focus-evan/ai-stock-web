@@ -37,7 +37,11 @@ function explanation(row: Row): [string, string] {
 		return [`你持有 ${total} 股，计划至少留 ${keep} 股。这次${left}，做 T 至少需要 ${lot} 股。`, "这次跳过，不用为了凑够股数再买股票。"];
 	}
 	if (/触及保护线|保护线复核|达到.*回撤/.test(reason))
-		return ["股价已经跌到了计划中需要暂停操作的位置。靠反复买卖来降低成本，可能会让亏损扩大。", "先看这只股票还适不适合继续持有，暂时别用它做 T。"];
+		return ["持仓已触及这个账本设置的移动保护线。", "先核对持仓风险，等系统重新评估这轮计划。"];
+	if (row.spread && /资金缺失、过期或报价不一致/.test(reason))
+		return ["最新的资金数据还没到，或和当前报价对不上。", open ? "等数据更新，再看回落后有没有止跌，只跟踪买回。" : "等数据更新，再看反弹后有没有回落，以及扣费后还剩多少差价。"];
+	if (row.spread && /回补保护线|跌破支撑风控线|突破取消线|本日预案已越过/.test(reason))
+		return ["股价越过了本轮计划的有效范围，原来的买卖价已经失效。", "等新的买卖区间算好，再核对盘中报价。"];
 	if (/持有逻辑失效|退出评估|基本面恶化|退市标记|风险警示/.test(reason)) {
 		const why = row.riskStock ? "这只股票有风险警示。" : item.settings?.logic_broken ? "你在账本里标记了原先买入的理由已经不成立。" : "系统提示需要重新考虑是否继续持有这只股票。";
 		return [why, "先核对公司最近的公告和经营变化，暂停用它做差价。"];
@@ -65,8 +69,11 @@ function explanation(row: Row): [string, string] {
 		return ["公司和行业的最新情况还没核实，暂时无法判断风险。", check];
 	if (/模拟|验证阶段/.test(reason))
 		return ["这次只是模拟计算，实际买卖需要满足的条件还没确认。", retry];
-	if (/可卖股数|动用底仓|一手仓/.test(reason))
-		return ["扣除这次要保留的股票，剩下能卖的股数不够。", "先看券商显示的可卖股数，不要为了做 T 把股票全部卖掉。"];
+	if (/可卖股数|动用底仓|一手仓/.test(reason)) {
+		return row.spread
+			? ["能卖出并按相同股数买回的旧仓不够。", "核对券商显示的可卖数量，今天刚买回的 A 股不能再算作可卖旧仓。"]
+			: ["扣除这次要保留的股票，剩下能卖的股数不够。", "先看券商显示的可卖股数，不要为了做 T 把股票全部卖掉。"];
+	}
 	if (/已操作2只|次卖出上限/.test(reason))
 		return ["已经达到计划允许的交易次数或股票数量。", "不要再开新的一轮买卖。"];
 	if (/可见股数不足/.test(reason))
@@ -79,8 +86,11 @@ function explanation(row: Row): [string, string] {
 	}
 	if (/报价已突破|取消卖出|超过卖区|超过.*上沿|不在有效卖区/.test(reason))
 		return ["现在的价格已经不适合按原计划卖出。", "不要照旧价格挂单，等系统重新计算。"];
-	if (/到买回区|到卖出区|确认冲高|冲高受阻|已到价/.test(reason))
-		return ["价格刚到计划范围，还要再看一次。", open ? "等下一次报价确认股价稳住，再考虑买回。" : "等下一次报价确认股价不再往上冲，再考虑卖。"];
+	if (/到买回区|到卖出区|确认冲高|冲高受阻|已到价/.test(reason)) {
+		return ["价格已到计划范围，还要再看一次。", row.spread
+			? (open ? "等下一次报价回升，且卖一仍在买回区间内。" : "等下一次报价回落，且买一仍在卖出区间内。")
+			: (open ? "等下一次报价确认股价稳住，再考虑买回。" : "等下一次报价确认股价不再往上冲，再考虑卖。")];
+	}
 	if (/等待价格|等.*卖一|尚未确认/.test(reason))
 		return [open ? "还没跌到适合买回的价格。" : "还没涨到适合卖出的价格。", "价格合适时，系统还会再检查一次。"];
 	if (/大盘|市场|资金|指数|期指/.test(reason))
@@ -91,8 +101,16 @@ function explanation(row: Row): [string, string] {
 export function plainPlan(row: Row) {
 	const [why, next] = explanation(row);
 	const waiting = row.tier === "waiting";
-	const headline = row.confirmed ? (row.open ? "可以买回" : "可以卖出做 T") : row.open ? "先别买回，也别再卖" : row.preview ? "先看计划，不用挂单" : waiting ? "先不做 T，不用挂单" : "这次不做 T";
+	const headline = row.confirmed ? (row.open ? "可以买回" : "可以卖出做 T") : row.open ? "先别买回，也别再卖" : row.preview ? "先看计划，不用挂单" : waiting ? (row.spread ? "等高抛机会" : "先不做 T，不用挂单") : "这次不做 T";
 	const facts: string[] = [];
+	const net = row.item.execution?.signal?.rotation?.watch?.net_after_fees;
+	if (row.spread && row.confirmed && positive(net) && positive(row.item.baseline_shares)) {
+		const unit = row.hk ? "港元" : "元";
+		facts.push(`按计划价完成这轮买卖，扣费后预计省 ${cash(net)} ${unit}，摊到全部持仓每股约降 ${cash(net / row.item.baseline_shares, 4)} ${unit}。以实际成交为准。`);
+	}
+	facts.push(...row.notices);
+	if (row.historyNote && !row.open)
+		facts.push("历史模拟还不能证明能稳定降本，仅作参考。");
 	if (row.sizeNote && !row.confirmed && !row.preview)
 		facts.push(row.sizeNote);
 	if (row.full && row.ticket?.sell && row.ticket.shares === row.item.current_shares)
@@ -104,9 +122,9 @@ export function plainPlan(row: Row) {
 	if (!row.confirmed && !row.preview && !/^持有 \d+ 股/.test(row.reason)) {
 		if (row.notes.some(n => n.includes("中长期均线下行")) && !why.includes("过去几个月"))
 			facts.push("过去几个月，股价整体偏弱。");
-		if (row.contextGap && !why.includes("市场数据"))
+		if (row.contextGap && !why.includes("市场数据") && !why.includes("资金数据"))
 			facts.push("大盘、行业或这只股票的资金数据还没更新齐。");
-		if (row.notes.some(n => /(?:回测仅|回测)0次回转/.test(n)) && !why.includes("试算"))
+		if (!row.historyNote && row.notes.some(n => /(?:回测仅|回测)0次回转/.test(n)) && !why.includes("试算"))
 			facts.push("用过去的价格试算，还没完成过一次先卖再买，暂时看不出能不能省钱。");
 	}
 	return { headline, why, next, facts };

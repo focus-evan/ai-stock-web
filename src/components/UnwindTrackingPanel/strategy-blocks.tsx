@@ -304,7 +304,7 @@ export function BacktestModal({ plan, onClose }: { plan: UnwindPlanExt | null, o
 						showIcon
 						style={{ marginBottom: 12 }}
 						type={result.gate.allowed ? "success" : "warning"}
-						message={result.gate.allowed ? "反T子策略通过历史初筛，仍不代表完整策略有效" : "反T子策略未通过初筛"}
+						message={result.gate.advisory ? "历史模拟仅作参考，继续核对盘中差价" : result.gate.allowed ? "反T子策略通过历史初筛，仍不代表完整策略有效" : "反T子策略未通过初筛"}
 						description={result.gate.reason}
 					/>
 					{!summary

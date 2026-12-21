@@ -155,6 +155,79 @@ describe("页面与晨报三层判断", () => {
 			}],
 		};
 	}
+	function spreadFixture(buy = false) {
+		const stock = fixture(buy);
+		Object.assign(stock.execution!.plan!, {
+			allow_full_rotation: true,
+			spread_rotation: true,
+			core_floor_shares: 0,
+			max_open_shares: 1000,
+			round_trip_max: 1000,
+			decision: "STOP_REVIEW",
+			sell_shares: 0,
+			rotation_gate: { advisory: true, allowed: false, reason: "历史模拟样本不足，仅供参考，不限制本轮做 T。" },
+			rotation: { blocks: [{ reason: "中长期均线下行，股价同时在两线下方" }] },
+		});
+		Object.assign(stock.execution!.signal.rotation!, {
+			requires_turn: true,
+			notices: ["股价已从跟踪高点回落至少 8%。暂停补仓，仍跟踪做 T 的差价。", "中长期走势偏弱，买回后股价仍可能继续下跌。"],
+		});
+		return stock;
+	}
+	it.each([true, false])("旧持仓保护线只提示风险，确认后显示预计每股降本，买回 %s", (buy) => {
+		const stock = spreadFixture(buy);
+		const row = classify(stock, now);
+		const { container } = render(<Detail row={row} onLedger={vi.fn()} />);
+		expect(row.tier).toBe("ready");
+		const card = container.querySelector(".td-verdict");
+		expect(card).toHaveTextContent("每股约降 0.0290 元");
+		expect(card).toHaveTextContent("暂停补仓，仍跟踪做 T 的差价");
+		expect(card).not.toHaveTextContent("暂停滚动");
+		expect(morning(snapshot(stock), now)).toMatchObject({ 逐只: [{ 结论: "建议做T", 盘中确认: { 预计每股降本: 0.029, 完成整轮预计净差额: 29 } }] });
+		expect(morning(snapshot(stock, false), now)).toMatchObject({ 逐只: [{ 结论: "等待做T", 盘中确认: null }] });
+	});
+	it("回撤后资金数据断流说明实际缺口，新风险和失效线仍然优先", () => {
+		const stock = spreadFixture();
+		const signal = stock.execution!.signal;
+		const reason = "大盘、行业或个股资金缺失、过期或报价不一致";
+		Object.assign(signal, { action: "WAIT", reason, shares: 0, limit_price: null, validation_status: undefined });
+		signal.rotation!.blocks.push({ reason, next: "等待" });
+		signal.rotation!.valid_until = null;
+		const row = classify(stock, now);
+		expect(row).toMatchObject({ tier: "waiting", contextGap: true, ticket: undefined });
+		const { container } = render(<Detail row={row} onLedger={vi.fn()} />);
+		expect(container.querySelector(".td-verdict")).toHaveTextContent("最新的资金数据还没到");
+		expect(container.querySelector(".td-verdict")).not.toHaveTextContent(/反复买卖|这次不做 T|每股约降/);
+		expect(morning(snapshot(stock), now)).toMatchObject({ 逐只: [{ 结论: "等待做T", 盘中确认: null }] });
+		for (const risk of [{ risk_status: "blocked" }, { invalidated: true }, { risk_event: true }]) {
+			const blocked = spreadFixture();
+			Object.assign(blocked.execution!.signal, risk);
+			expect(classify(blocked, now)).toMatchObject({ tier: "blocked", ticket: undefined });
+		}
+	});
+	it("自选账本不截断第三只机会，其他账本仍只列两只", () => {
+		const data = snapshot(spreadFixture());
+		data.登记只数 = 3;
+		data.逐只.push(snapshot(spreadFixture(true)).逐只[0], snapshot(spreadFixture()).逐只[0]);
+		const result = morning(data, now, "brief");
+		expect("优先核对" in result && result.优先核对).toHaveLength(3);
+	});
+	it("有明确的模拟提醒时允许盘前参考，过期或其他账户仍不展示", () => {
+		const early = "2026-12-15T09:18:00+08:00";
+		const stock = spreadFixture();
+		const plan = stock.execution!.plan!;
+		Object.assign(plan, {
+			generated_at: early,
+			decision: "SELL_SLICE",
+			sell_shares: 200,
+			expected_net_reduction: 90,
+			fundamentals: { verdict: "HEALTHY", stale: false },
+			rotation: { blocks: [] },
+		});
+		expect(classify(stock, new Date(early))).toMatchObject({ tier: "waiting", preview: { shares: 200 }, ticket: undefined });
+		plan.spread_rotation = false;
+		expect(classify(stock, new Date(early)).preview).toBeUndefined();
+	});
 	it.each([true, false])("同一笔盘中确认使用相同区间、数量、失效和方向，买回 %s", (buy) => {
 		const stock = fixture(buy);
 		const row = classify(stock, now);
@@ -341,7 +414,7 @@ describe("个人底仓和自动复核", () => {
 		expect(row.tier).toBe("waiting");
 		expect(row.ticket).toBeUndefined();
 		const { container } = render(<Detail row={row} onLedger={vi.fn()} />);
-		expect(container.querySelector(".td-verdict")).toHaveTextContent(cap + " 股");
+		expect(container.querySelector(".td-verdict")).toHaveTextContent(`${cap} 股`);
 		expect(row.free).toBe(cap);
 		expect(container.querySelector(".td-verdict")).toHaveTextContent("还在排队");
 	});

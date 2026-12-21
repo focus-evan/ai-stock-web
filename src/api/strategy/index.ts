@@ -1405,6 +1405,7 @@ export interface UnwindAnalysis {
 	core_floor_shares?: number
 	max_open_shares?: number
 	allow_full_rotation?: boolean
+	spread_rotation?: boolean
 	round_trip_max?: number
 	requires_manual_confirmation?: boolean
 	position_risk?: "medium" | "high" | "very_high"
@@ -1502,6 +1503,7 @@ export interface RotationEvidence {
 	archived?: boolean
 	source?: string | null
 	requires_turn: boolean
+	notices?: string[]
 	factors: Array<{ key: string, label: string, value: string, detail: string, as_of?: string | null }>
 	blocks: Array<{ reason: string, next: string }>
 	watch?: { low: number, high: number, book: number, fees?: number, net_after_fees?: number } | null

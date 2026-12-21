@@ -247,7 +247,14 @@ def collect(owner, floor):
                        and str(execution.get("trading_date"))==day)
         if same_policy:
             policy=pick(limits,"allow_full_rotation","round_trip_max","max_open_shares","core_floor_shares")
+            if limits.get("spread_rotation") is True:
+                policy["spread_rotation"]=True
+                if obj(limits.get("rotation_gate")).get("advisory") is True:
+                    policy["rotation_gate"]=limits["rotation_gate"]
             plan={**plan,**policy}
+            next_zone=obj(plan.get("next_rotation"))
+            if next_zone and policy.get("spread_rotation") and not a["open_sold_shares"] and qty==a["baseline_shares"]:
+                plan.update(pick(next_zone,"sell_zone_low","sell_zone_high","buyback_price"),sell_shares=0)
             if data and data.get("lot_size")==limits["lot_size"]:
                 data={**data,**policy}
         closing=obj(execution.get("review_data"))
@@ -338,21 +345,26 @@ def collect(owner, floor):
                            and current_trigger and current_trigger>=prior_trigger)))
         previous_ok=(not review.get("pending") and fund.get("verdict")=="HEALTHY"
                      and not fund.get("stale") and data.get("decision")!="REVIEW_DUE")
+        spread=bool(same_policy and limits.get("spread_rotation") is True)
+        history_ok=gate.get("allowed") is True or (spread and obj(plan.get("rotation_gate")).get("advisory") is True)
         preopen_ok=(period=="盘前" and interval and daily_ok and not hard and not missing
-                    and (previous_ok or advisory) and gate.get("allowed") is True
-                    and data.get("decision") not in ("EXIT_ADVISED","STOP_REVIEW","LEDGER_CHECK","BUYBACK_SUSPENDED"))
+                    and (previous_ok or advisory) and history_ok
+                    and (spread or data.get("decision")!="STOP_REVIEW")
+                    and data.get("decision") not in ("EXIT_ADVISED","LEDGER_CHECK","BUYBACK_SUSPENDED"))
         def analysis_view(v):
             # Only pass the fields used by the UI's classifier, never copy research documents.
             fields=("version","basis_date","trading_date","generated_at","valid_until","baseline_shares",
                     "baseline_cost_price","lot_size","core_floor_shares","max_open_shares","sell_shares",
                     "sell_zone_low","sell_zone_high","buyback_price","pause_buy_below","cancel_sell_above",
                     "estimated_round_trip_cost_pct","estimated_fees","expected_net_reduction","decision",
-                    "reason","is_special_treatment","validation_status","min_spread_pct","allow_full_rotation","round_trip_max")
+                    "reason","is_special_treatment","validation_status","min_spread_pct","allow_full_rotation","round_trip_max",
+                    "spread_rotation","trailing_protection")
             return {**pick(v,*fields), "review":obj(v.get("review")),
                     "automatic_fundamental_review":obj(v.get("automatic_fundamental_review")) or None,
                     "fundamentals":pick(obj(v.get("fundamentals")),"verdict","stale","rotation_advisory"),
                     "rotation_gate":obj(v.get("rotation_gate")) or None,
-                    "rotation":{"blocks":obj(v.get("rotation")).get("blocks") or []},
+                    "rotation":{"blocks":obj(v.get("rotation")).get("blocks") or [],
+                                "notices":obj(v.get("rotation")).get("notices") or []},
                     "technical":pick(obj(v.get("technical")),"as_of","current_price","trend","data_stale")}
         observed_review = obj(running.get("automatic_fundamental_review"))
         review_only = None
@@ -380,7 +392,7 @@ def collect(owner, floor):
                    "基本面":pick(fund,"verdict","stale","analyzed_at"),"复核":pick(review,"pending","completed","triggered_at","wait_days"),
                    "人工风控最近日":manual.get("trading_date"),"当日人工风控":manual_state,
                    "日线资金情绪":pick(emotion,"trading_date","allowed","status"),
-                   "日线轮动条件":pick(gate,"allowed","status"),"当日观察风控":risk_obs,
+                   "日线轮动条件":pick(gate,"allowed","status","advisory"),"当日观察风控":risk_obs,
                    "个股配置":{"单独配置":bool(a["settings_updated"]),"逻辑失效":bool(a["logic_broken"]),
                    "复核线%":a["review_line_pct"] if a["review_line_pct"] is not None else -25,
                    "最长等待天数":a["max_wait_days"] if a["max_wait_days"] is not None else 90,
