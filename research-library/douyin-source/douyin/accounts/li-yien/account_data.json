@@ -9039,16 +9039,16 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261220",
+    "run_id": "daily_20261221",
     "status": "ok",
     "scan_status": "complete",
-    "scanned_at": "2026-12-20T02:59:49.463Z",
+    "scanned_at": "2026-12-21T03:05:50.599Z",
     "latest_observed_id": "7721213991239007458",
     "pending_ids": [],
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 2,
+    "merged_new": 0,
     "failed": 0
   }
 }

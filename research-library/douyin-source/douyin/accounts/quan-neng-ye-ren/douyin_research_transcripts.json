@@ -1,5 +1,65 @@
 [
   {
+    "aweme_id": "7721396454753562851",
+    "display_title": "回乡过冬至，别把生活随拍当交易暗示",
+    "title": "#日常随拍分享 #真实生活感 #这个人是谁我快认不出来了 #居家日常记录",
+    "published_at": "2026-12-20 22:41",
+    "create_time": 1797777660,
+    "duration_seconds": 29.466667,
+    "author": "全能的野人",
+    "share_url": "https://www.douyin.com/video/7721396454753562851",
+    "raw_transcript": "我上个视频 明明是回来做冬至 几点我一夜的\n但是我感觉你们太过度解读了\n全是自己带私货\n如果你们开玩笑就可以啊\n但是我觉得你们如果是真的相信\n我觉得你们就是大傻子啊\n交易为有自动啊\n我啥也没带啊\n好烦啊你们",
+    "transcript": "我上个视频明明是回来做冬至，祭奠我爷爷的。但是我感觉你们太过度解读了，全是自己带私货。如果你们开玩笑就可以啊，但是我觉得你们如果是真的相信，我觉得你们就是大傻子啊。[交易相关短句听不清]我啥也没带啊，好烦啊你们。",
+    "transcript_source": "audio_asr",
+    "asr_backend": "faster-whisper",
+    "asr_model": "small/int8",
+    "quality": {
+      "status": "通过（文案复核）",
+      "uncertain_terms_marked": false
+    },
+    "points": [
+      "野人解释自己回乡是为了冬至祭奠爷爷。",
+      "他回应评论中的猜测，表示视频里没有夹带交易暗示。"
+    ],
+    "category": "综合",
+    "ai_related": false,
+    "html_file": "videos/new_7721396454753562851.html",
+    "manual_reviewed": false,
+    "reviewer": "codex",
+    "reviewed_at": "2026-12-21 11:10:09",
+    "sync_run_id": "daily_20261221"
+  },
+  {
+    "aweme_id": "7721278533742228392",
+    "display_title": "回乡看雪，想起陪自己看雪的爷爷",
+    "title": "#徒步赏雪景 #山野雪景 #晒出镜头中的雪景",
+    "published_at": "2026-12-20 15:04",
+    "create_time": 1797750240,
+    "duration_seconds": 58.4,
+    "author": "全能的野人",
+    "share_url": "https://www.douyin.com/video/7721278533742228392",
+    "raw_transcript": "兄弟们 北国风光 千里冰封 万里雪飘 望长城类外 微于茫茫\n江山如此多骄 引无数医熊尽折腰啊\n今天问野哥为什么回来这么早\n野哥回老家了\n嗯 我来看一下我的爷爷\n我这个人生最大的汉识就是\n我爷爷临走的时候 他得了老年迟代任\n他那五年都不认识我 这是我最遗憾的事情\n当时我没有好好的那个\n哎 但是 疏于尽 而风不止\n子于待 子于仰 而轻不待\n珍惜当下美好的时光吧\n雪景真漂亮\n可惜 陪我看雪的人已经不在了\n宝贝",
+    "transcript": "兄弟们，北国风光，千里冰封，万里雪飘。望长城内外，惟余莽莽。江山如此多娇，引无数英雄竞折腰啊。今天问野哥为什么回来这么早，野哥回老家了，我来看一下我的爷爷。我这个人生最大的憾事就是我爷爷临走的时候，他得了老年痴呆症，他那五年都不认识我。这是我最遗憾的事情。当时我没有好好地那个……唉，但是树欲静而风不止，子欲养而亲不待。珍惜当下美好的时光吧。雪景真漂亮，可惜陪我看雪的人已经不在了，宝贝。",
+    "transcript_source": "audio_asr",
+    "asr_backend": "faster-whisper",
+    "asr_model": "small/int8",
+    "quality": {
+      "status": "通过（文案复核）",
+      "uncertain_terms_marked": false
+    },
+    "points": [
+      "野人用诗句描写家乡雪景，解释自己提前回家的原因。",
+      "他回忆爷爷晚年认不出自己，感慨陪伴家人的时间有限。"
+    ],
+    "category": "综合",
+    "ai_related": false,
+    "html_file": "videos/new_7721278533742228392.html",
+    "manual_reviewed": false,
+    "reviewer": "codex",
+    "reviewed_at": "2026-12-21 11:10:09",
+    "sync_run_id": "daily_20261221"
+  },
+  {
     "aweme_id": "7721186382228998543",
     "display_title": "周末闲聊：不要把持仓分享当成暗示",
     "title": "12月20日周末闲聊#金融#财经#股票#股市#旅游",

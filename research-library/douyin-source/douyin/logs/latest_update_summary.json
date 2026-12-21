@@ -1,7 +1,7 @@
 {
-  "run_id": "magician_20261220_2305",
-  "started": "2026-12-20 23:07:55",
-  "finished": "2026-12-20 23:10:13",
+  "run_id": "daily_20261221",
+  "started": "2026-12-21 11:07:39",
+  "finished": "2026-12-21 11:11:05",
   "sources": [
     {
       "name": "李一恩",
@@ -16,8 +16,9 @@
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
-      "status": "not_scanned",
-      "scan_status": "not_scanned"
+      "status": "ok",
+      "scan_status": "complete",
+      "scanned_at": "2026-12-21T03:05:50.599Z"
     },
     {
       "name": "立伟",
@@ -32,8 +33,9 @@
       "blocked": 2,
       "excluded": 0,
       "failed": 0,
-      "status": "not_scanned",
-      "scan_status": "not_scanned"
+      "status": "access_required",
+      "scan_status": "complete",
+      "scanned_at": "2026-12-21T03:05:52.927Z"
     },
     {
       "name": "交易魔法师（马总）",
@@ -50,23 +52,24 @@
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-20T23:07:37.644+08:00"
+      "scanned_at": "2026-12-21T03:05:55.558Z"
     },
     {
       "name": "全能的野人",
       "slug": "quan-neng-ye-ren",
-      "selected_new": 0,
-      "downloaded": 0,
-      "transcribed": 0,
+      "selected_new": 2,
+      "downloaded": 2,
+      "transcribed": 2,
       "text_extracted": 0,
-      "merged_new": 0,
-      "added_this_invocation": 0,
+      "merged_new": 2,
+      "added_this_invocation": 2,
       "pending": 8,
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
-      "status": "not_scanned",
-      "scan_status": "not_scanned"
+      "status": "processing_pending",
+      "scan_status": "complete",
+      "scanned_at": "2026-12-21T03:05:58.034Z"
     },
     {
       "name": "宇菠萝",
@@ -81,16 +84,17 @@
       "blocked": 0,
       "excluded": 0,
       "failed": 0,
-      "status": "not_scanned",
-      "scan_status": "not_scanned"
+      "status": "ok",
+      "scan_status": "complete",
+      "scanned_at": "2026-12-21T03:06:00.851Z"
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/magician_20261220_2305.json",
+  "log": "D:\\evan\\codes\\.codex-automation-runtime\\douyin-corpus\\logs\\daily_20261221.json",
   "site": {
     "account_count": 5,
-    "account_records": 1566,
-    "favorites_records": 330
+    "account_records": 1569,
+    "favorites_records": 333
   },
   "favorites": {
     "status": "not_scanned",
