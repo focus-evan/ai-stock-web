@@ -1,0 +1,31 @@
+{
+  "work_id": "7721651280985483513",
+  "recorded_at": "2026-12-21T15:36:08.721946+08:00",
+  "transcript_sha256": "635a12793c59ba1a485c78287d90000896c236ffff318094609d05f3acbcebb6",
+  "judgments": [
+    {
+      "id": "7721651280985483513:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "如果明天变盘，我看好海外链光的反弹",
+      "statement": "若美股不崩盘且次日变盘，看好光模块等海外链方向。",
+      "reason": "明确附带两个前提。"
+    },
+    {
+      "id": "7721651280985483513:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "明天冲高的话，我觉得可以清掉",
+      "statement": "机器人若冲高，考虑退出。",
+      "reason": "条件性操作计划。"
+    },
+    {
+      "id": "7721651280985483513:security",
+      "kind": "watch",
+      "topic": "网络安全与稳定币",
+      "anchor": "这已经开始走二波的加速行情了",
+      "statement": "认为相关题材已进入第二波加速。",
+      "reason": "描述当前行情，未指定预测期限。"
+    }
+  ]
+}

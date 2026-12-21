@@ -1,10 +1,10 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-21T12:55:45.816236+08:00",
-  "scanned_at": "2026-12-21T12:54:39.328000+08:00",
+  "generated_at": "2026-12-21T15:36:09.019962+08:00",
+  "scanned_at": "2026-12-21T15:34:26.506000+08:00",
   "totals": {
     "live": {
-      "hit": 2,
+      "hit": 3,
       "miss": 0
     },
     "replay": {
@@ -39,10 +39,12 @@
       },
       "board_label": "机器人",
       "recorded_at": "2026-12-18T15:39:03.141430+08:00",
-      "status": "pending",
-      "actual": "",
+      "status": "hit",
+      "actual": "当日上涨 +2.73%",
       "reason": "",
-      "scope": "live"
+      "scope": "live",
+      "change_pct": 2.73,
+      "actual_direction": "up"
     },
     {
       "id": "7719914331224470187:pcb",
@@ -472,6 +474,98 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7721651280985483513:security",
+      "kind": "watch",
+      "topic": "网络安全与稳定币",
+      "anchor": "这已经开始走二波的加速行情了",
+      "statement": "认为相关题材已进入第二波加速。",
+      "reason": "描述当前行情，未指定预测期限。",
+      "source": {
+        "id": "7721651280985483513",
+        "title": "12.21下午",
+        "published_at": "2026-12-21T15:10:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7721651280985483513"
+      },
+      "benchmark": null,
+      "board_label": "网络安全与稳定币",
+      "recorded_at": "2026-12-21T15:36:08.721946+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7721651280985483513:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "明天冲高的话，我觉得可以清掉",
+      "statement": "机器人若冲高，考虑退出。",
+      "reason": "条件性操作计划。",
+      "source": {
+        "id": "7721651280985483513",
+        "title": "12.21下午",
+        "published_at": "2026-12-21T15:10:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7721651280985483513"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-21T15:36:08.721946+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7721651280985483513:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "如果明天变盘，我看好海外链光的反弹",
+      "statement": "若美股不崩盘且次日变盘，看好光模块等海外链方向。",
+      "reason": "明确附带两个前提。",
+      "source": {
+        "id": "7721651280985483513",
+        "title": "12.21下午",
+        "published_at": "2026-12-21T15:10:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7721651280985483513"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-21T15:36:08.721946+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7721635772499039424:banks",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "明天银行是这个市场中一个很重要的信号",
+      "statement": "观察银行走势判断市场能否向上变盘。",
+      "reason": "银行作为观察指标，未明确看涨或看跌银行。",
+      "source": {
+        "id": "7721635772499039424",
+        "title": "明天很关键了：变",
+        "published_at": "2026-12-21T14:10:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7721635772499039424"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-21T15:36:08.721946+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7721603231649978338:tech",
@@ -8194,6 +8288,34 @@
   ],
   "works": [
     {
+      "id": "7721651280985483513",
+      "title": "12.21下午",
+      "published_at": "2026-12-21T15:10:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7721651280985483513",
+      "points": [
+        "马总把美股不崩盘、次日变盘作为看好海外链反弹的前提，关注光模块、光芯片、PCB 和覆铜板。",
+        "他提到机器人若冲高会考虑退出，并继续观察银行板块。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-21 15:36:07",
+      "observed_at": "2026-12-21T15:34:26.506000+08:00"
+    },
+    {
+      "id": "7721635772499039424",
+      "title": "明天很关键了：变",
+      "published_at": "2026-12-21T14:10:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7721635772499039424",
+      "points": [
+        "马总用银行板块的走势观察资金防守意愿。",
+        "他倾向于短期市场向上变盘，未明确预测银行板块的涨跌。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-21 15:36:07",
+      "observed_at": "2026-12-21T15:34:26.506000+08:00"
+    },
+    {
       "id": "7721603231649978338",
       "title": "12.21中午",
       "published_at": "2026-12-21T12:04:00+08:00",
@@ -8587,36 +8709,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-15 00:07:03",
       "observed_at": "2026-12-15T00:00:48+08:00"
-    },
-    {
-      "id": "7719049027258405541",
-      "title": "12.14复盘总结",
-      "published_at": "2026-12-14T14:52:00+08:00",
-      "slot": "收盘",
-      "url": "https://www.douyin.com/video/7719049027258405541",
-      "points": [
-        "这条复盘发布于 14:52，当时尚未收盘。马总认为沪指处在箱体中间，次日可能选择方向，但没有明确看涨或看跌。",
-        "他称当天在机器人方向高抛低吸，消费百货也接回了上周五卖出的一部分。未提供可核对的成交记录，无法验证做 T 收益。",
-        "他认为光模块出现止跌迹象，提醒留意半导体设备的短期风险，并表示会继续观察消费百货的机会。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-14 16:03:38",
-      "observed_at": "2026-12-14T16:00:40+08:00"
-    },
-    {
-      "id": "7718998297189085049",
-      "title": "12.14午评",
-      "published_at": "2026-12-14T11:35:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7718998297189085049",
-      "points": [
-        "马总认为上午盘面横盘，短期仍以宽幅震荡为主。他称早盘在机器人方向先卖后接，未披露具体标的、价格或股数，无法核算这笔收益。",
-        "他把百货零售回调较多作为考虑低吸的前提，认为半导体短期难以收复上周上影线，海外链光模块有企稳迹象。",
-        "午评未给出独立的午后涨跌判断。此前对机器人全天方向的判断仍按原定窗口核对，不用午间行情提前结算。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-14 13:01:42",
-      "observed_at": "2026-12-14T12:59:08+08:00"
     }
   ],
   "schedule_samples": [
