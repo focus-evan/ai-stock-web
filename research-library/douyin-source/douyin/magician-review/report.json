@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-21T15:36:09.019962+08:00",
-  "scanned_at": "2026-12-21T15:34:26.506000+08:00",
+  "generated_at": "2026-12-21T23:09:19.404958+08:00",
+  "scanned_at": "2026-12-21T23:07:07.415000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,98 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7721771482205169250:semiconductor",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "大有可为的时候就是指数向上变盘的时候",
+      "statement": "半导体走强取决于指数向上变盘。",
+      "reason": "附带指数条件。",
+      "source": {
+        "id": "7721771482205169250",
+        "title": "12.22盘前",
+        "published_at": "2026-12-21T22:57:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7721771482205169250"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-21T23:09:19.134511+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7721771482205169250:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "明天冲高我觉得可以减一减了",
+      "statement": "若冲高考虑减仓，留意低位零部件补涨。",
+      "reason": "操作有前提，低位标的未限定补涨时间。",
+      "source": {
+        "id": "7721771482205169250",
+        "title": "12.22盘前",
+        "published_at": "2026-12-21T22:57:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7721771482205169250"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-21T23:09:19.134511+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7721771482205169250:overseas",
+      "kind": "watch",
+      "topic": "海外链",
+      "anchor": "第一就是海外链，短期我是依然看好的",
+      "statement": "短期看好海外链，次日收盘看五日线。",
+      "reason": "未明确次日涨跌，涉及多个板块。",
+      "source": {
+        "id": "7721771482205169250",
+        "title": "12.22盘前",
+        "published_at": "2026-12-21T22:57:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7721771482205169250"
+      },
+      "benchmark": null,
+      "board_label": "海外链",
+      "recorded_at": "2026-12-21T23:09:19.134511+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7721771482205169250:ai",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "如果明天有分歧回调，我考虑考虑",
+      "statement": "回调时再考虑参与。",
+      "reason": "条件性操作计划。",
+      "source": {
+        "id": "7721771482205169250",
+        "title": "12.22盘前",
+        "published_at": "2026-12-21T22:57:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7721771482205169250"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-21T23:09:19.134511+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7721651280985483513:security",
@@ -8288,6 +8380,34 @@
   ],
   "works": [
     {
+      "id": "7721771482205169250",
+      "title": "12.22盘前",
+      "published_at": "2026-12-21T22:57:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7721771482205169250",
+      "points": [
+        "马总短期看好海外链，计划按次日收盘与五日线的关系调整仓位。",
+        "他认为半导体走强取决于指数向上变盘，机器人若冲高考虑减仓，AI应用等回调再看。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-21 23:09:17",
+      "observed_at": "2026-12-21T23:07:07.415000+08:00"
+    },
+    {
+      "id": "7721678502664491112",
+      "title": "朱莉和散户的不同点",
+      "published_at": "2026-12-21T16:56:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7721678502664491112",
+      "points": [
+        "马总认为大资金也面临退出难题，强调耐心和仓位管理。",
+        "他把横盘期间的分批建仓作为一种可能解释，并未给出具体板块方向。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-21 23:09:17",
+      "observed_at": "2026-12-21T23:07:07.415000+08:00"
+    },
+    {
       "id": "7721651280985483513",
       "title": "12.21下午",
       "published_at": "2026-12-21T15:10:00+08:00",
@@ -8680,38 +8800,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-16 11:41:06",
       "observed_at": "2026-12-16T11:33:58+08:00"
-    },
-    {
-      "id": "7719343674425444793",
-      "title": "临时",
-      "published_at": "2026-12-15T09:55:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7719343674425444793",
-      "points": [
-        "马总在 09:55 提醒留意市场节奏，称当时上涨的股票不到一千家。这个数字是盘中口述，未作独立核实。",
-        "他提到看电影、逛超市、吃零食和喝牛奶，其他方向以观望为主。对机器人，他说若冲高可考虑减仓。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-15 10:03:51",
-      "observed_at": "2026-12-15T09:59:34+08:00"
-    },
-    {
-      "id": "7719174889983108992",
-      "title": "12.15盘前预测",
-      "published_at": "2026-12-14T23:00:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7719174889983108992",
-      "points": [
-        "马总在 12 月 14 日晚明确说，预计次日机器人能“反包”。页面按机器人概念板块 12 月 15 日收盘相对前收的涨跌核对方向，反包形态另看。",
-        "半导体能否收复当日跌幅是他调整仓位的条件。量子科技、网络安全等方向，他只在低开的情形下考虑反抽。",
-        "他预计零售百货次日以震荡为主，给出的沪指观察位为上方 3680 点、下方 3620 点。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-15 00:07:03",
-      "observed_at": "2026-12-15T00:00:48+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7721771482205169250",
+      "title": "12.22盘前",
+      "published_at": "2026-12-21T22:57:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7721771482205169250",
+      "points": [
+        "马总短期看好海外链，计划按次日收盘与五日线的关系调整仓位。",
+        "他认为半导体走强取决于指数向上变盘，机器人若冲高考虑减仓，AI应用等回调再看。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-21 23:09:17",
+      "observed_at": "2026-12-21T23:07:07.415000+08:00"
+    },
     {
       "id": "7721603231649978338",
       "title": "12.21中午",
@@ -8823,20 +8928,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-16 13:00:48",
       "observed_at": "2026-12-16T12:59:42.275000+08:00"
-    },
-    {
-      "id": "7719740393218517243",
-      "title": "时间会让光模块再次伟大",
-      "published_at": "2026-12-16T11:35:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7719740393218517243",
-      "points": [
-        "马总预计，光模块从 12 月 16 日低点算起，本轮反弹幅度约为 20%。他没有给出达到这一幅度的期限。",
-        "他回放了昨晚的盘前预测，重申短期看光模块、光芯片和 PCB 反弹。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-16 11:42:56",
-      "observed_at": "2026-12-16T11:41:42+08:00"
     }
   ]
 }

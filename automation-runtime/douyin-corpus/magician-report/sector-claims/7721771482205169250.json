@@ -1,0 +1,39 @@
+{
+  "work_id": "7721771482205169250",
+  "recorded_at": "2026-12-21T23:09:19.134511+08:00",
+  "transcript_sha256": "af02807885a4e38bef13cec1065e3065c1444d0f8c3bc9f086616dbf7fb0e139",
+  "judgments": [
+    {
+      "id": "7721771482205169250:overseas",
+      "kind": "watch",
+      "topic": "海外链",
+      "anchor": "第一就是海外链，短期我是依然看好的",
+      "statement": "短期看好海外链，次日收盘看五日线。",
+      "reason": "未明确次日涨跌，涉及多个板块。"
+    },
+    {
+      "id": "7721771482205169250:semiconductor",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "大有可为的时候就是指数向上变盘的时候",
+      "statement": "半导体走强取决于指数向上变盘。",
+      "reason": "附带指数条件。"
+    },
+    {
+      "id": "7721771482205169250:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "明天冲高我觉得可以减一减了",
+      "statement": "若冲高考虑减仓，留意低位零部件补涨。",
+      "reason": "操作有前提，低位标的未限定补涨时间。"
+    },
+    {
+      "id": "7721771482205169250:ai",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "如果明天有分歧回调，我考虑考虑",
+      "statement": "回调时再考虑参与。",
+      "reason": "条件性操作计划。"
+    }
+  ]
+}
