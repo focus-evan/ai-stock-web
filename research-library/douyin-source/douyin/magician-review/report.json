@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-22T12:08:44.043949+08:00",
-  "scanned_at": "2026-12-22T12:07:34.547000+08:00",
+  "generated_at": "2026-12-22T23:50:34.945184+08:00",
+  "scanned_at": "2026-12-22T23:47:35.990000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,190 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7722142279154338944:semiconductor",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "明天如果有修复可以减肥",
+      "statement": "若半导体修复考虑减仓。",
+      "reason": "条件性计划。",
+      "source": {
+        "id": "7722142279154338944",
+        "title": "12.23盘前",
+        "published_at": "2026-12-22T22:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722142279154338944"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722142279154338944:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "低位的机器人我仍然是看好的",
+      "statement": "看好低位机器人。",
+      "reason": "特定子集，未明确期限。",
+      "source": {
+        "id": "7722142279154338944",
+        "title": "12.23盘前",
+        "published_at": "2026-12-22T22:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722142279154338944"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722142279154338944:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "就是零售百货方向",
+      "statement": "关注低位零售百货。",
+      "reason": "未给出明确涨跌。",
+      "source": {
+        "id": "7722142279154338944",
+        "title": "12.23盘前",
+        "published_at": "2026-12-22T22:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722142279154338944"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722142279154338944:overseas",
+      "kind": "watch",
+      "topic": "海外链",
+      "anchor": "明天还是低开",
+      "statement": "预期海外链低开。",
+      "reason": "仅判断开盘，缺少统一板块基准。",
+      "source": {
+        "id": "7722142279154338944",
+        "title": "12.23盘前",
+        "published_at": "2026-12-22T22:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722142279154338944"
+      },
+      "benchmark": null,
+      "board_label": "海外链",
+      "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722142279154338944:chemicals",
+      "kind": "watch",
+      "board": "chemicals",
+      "anchor": "化工板块，可以关注一下",
+      "statement": "留意化工轮动。",
+      "reason": "仅关注。",
+      "source": {
+        "id": "7722142279154338944",
+        "title": "12.23盘前",
+        "published_at": "2026-12-22T22:56:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722142279154338944"
+      },
+      "benchmark": {
+        "code": "1.000813",
+        "name": "细分化工",
+        "label": "化工",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/zz/1.000813.html"
+      },
+      "board_label": "化工",
+      "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722022835313023848:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "光模块我就看创业板",
+      "statement": "按创业板修复情况调整光模块仓位。",
+      "reason": "指数条件不能代表板块方向。",
+      "source": {
+        "id": "7722022835313023848",
+        "title": "12.22下午",
+        "published_at": "2026-12-22T15:12:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722022835313023848"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722022835313023848:defense",
+      "kind": "watch",
+      "topic": "防守板块",
+      "anchor": "银行、消费、煤炭、白酒这类的",
+      "statement": "若修复不及预期考虑防守。",
+      "reason": "仓位计划。",
+      "source": {
+        "id": "7722022835313023848",
+        "title": "12.22下午",
+        "published_at": "2026-12-22T15:12:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722022835313023848"
+      },
+      "benchmark": null,
+      "board_label": "防守板块",
+      "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722016602670041536:banks",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "明天银行如果下挫",
+      "statement": "用银行走势观察市场。",
+      "reason": "未预测银行涨跌。",
+      "source": {
+        "id": "7722016602670041536",
+        "title": "临时",
+        "published_at": "2026-12-22T14:48:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722016602670041536"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7721972318478705829:robotics",
@@ -8492,6 +8676,48 @@
   ],
   "works": [
     {
+      "id": "7722142279154338944",
+      "title": "12.23盘前",
+      "published_at": "2026-12-22T22:56:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7722142279154338944",
+      "points": [
+        "马总预计海外链低开，若反弹考虑减仓。",
+        "他关注零售百货和化工轮动，仍看好低位机器人。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-22 23:50:33",
+      "observed_at": "2026-12-22T23:47:35.990000+08:00"
+    },
+    {
+      "id": "7722022835313023848",
+      "title": "12.22下午",
+      "published_at": "2026-12-22T15:12:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7722022835313023848",
+      "points": [
+        "马总自述光模块和光芯片利润回吐，反思过度执着于收益目标。",
+        "他计划根据次日指数修复力度决定是否转向防守板块。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-22 23:50:33",
+      "observed_at": "2026-12-22T23:47:35.990000+08:00"
+    },
+    {
+      "id": "7722016602670041536",
+      "title": "临时",
+      "published_at": "2026-12-22T14:48:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7722016602670041536",
+      "points": [
+        "马总预计大盘次日可能反弹，关注能否收复当日跌幅。",
+        "他将银行作为观察市场的信号，未明确预判银行涨跌。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-22 23:50:33",
+      "observed_at": "2026-12-22T23:47:35.990000+08:00"
+    },
+    {
       "id": "7721972318478705829",
       "title": "12.22中午",
       "published_at": "2026-12-22T11:56:00+08:00",
@@ -8868,51 +9094,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-16 13:00:48",
       "observed_at": "2026-12-16T12:59:42.275000+08:00"
-    },
-    {
-      "id": "7719740393218517243",
-      "title": "时间会让光模块再次伟大",
-      "published_at": "2026-12-16T11:35:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7719740393218517243",
-      "points": [
-        "马总预计，光模块从 12 月 16 日低点算起，本轮反弹幅度约为 20%。他没有给出达到这一幅度的期限。",
-        "他回放了昨晚的盘前预测，重申短期看光模块、光芯片和 PCB 反弹。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-16 11:42:56",
-      "observed_at": "2026-12-16T11:41:42+08:00"
-    },
-    {
-      "id": "7719731205240322277",
-      "title": "且看且珍惜 良心博主不多了",
-      "published_at": "2026-12-16T10:59:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7719731205240322277",
-      "points": [
-        "马总重申看好光模块、光芯片和 PCB 的短期反弹，提到早盘提醒机器人获利了结，随后关注光模块的低吸机会。",
-        "他认为短线题材退潮后，部分资金可能转向近期涨幅较小的科技板块。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-16 11:41:06",
-      "observed_at": "2026-12-16T11:33:58+08:00"
-    },
-    {
-      "id": "7719714619720637434",
-      "title": "临时",
-      "published_at": "2026-12-16T09:55:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7719714619720637434",
-      "points": [
-        "马总回顾周一尾盘低吸零售百货、周二冲高离场的操作，认为行情持续性偏弱。",
-        "他提到机器人已连涨两天，提醒有利润时考虑落袋。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-16 11:41:06",
-      "observed_at": "2026-12-16T11:33:58+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7722142279154338944",
+      "title": "12.23盘前",
+      "published_at": "2026-12-22T22:56:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7722142279154338944",
+      "points": [
+        "马总预计海外链低开，若反弹考虑减仓。",
+        "他关注零售百货和化工轮动，仍看好低位机器人。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-22 23:50:33",
+      "observed_at": "2026-12-22T23:47:35.990000+08:00"
+    },
     {
       "id": "7721972318478705829",
       "title": "12.22中午",
@@ -9024,20 +9222,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-17 10:08:50",
       "observed_at": "2026-12-17T10:06:16.436000+08:00"
-    },
-    {
-      "id": "7719791916550515813",
-      "title": "12.16复盘总结",
-      "published_at": "2026-12-16T14:55:00+08:00",
-      "slot": "收盘",
-      "url": "https://www.douyin.com/video/7719791916550515813",
-      "points": [
-        "马总看好 12 月 17 日 PCB 和 CCL 覆铜板反弹。光模块沿用此前约 20% 的反弹预期。",
-        "半导体明天若不能强势反包，他会注意风险。零售百货短期以观望为主。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-16 15:39:09",
-      "observed_at": "2026-12-16T15:37:06.903000+08:00"
     }
   ]
 }

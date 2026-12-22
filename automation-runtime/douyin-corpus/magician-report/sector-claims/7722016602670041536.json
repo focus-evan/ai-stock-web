@@ -1,0 +1,15 @@
+{
+  "work_id": "7722016602670041536",
+  "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+  "transcript_sha256": "c23adbcc3addbeb9b6cc1207da74a65ea1f0bd3b22421973c33891a5dae18420",
+  "judgments": [
+    {
+      "id": "7722016602670041536:banks",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "明天银行如果下挫",
+      "statement": "用银行走势观察市场。",
+      "reason": "未预测银行涨跌。"
+    }
+  ]
+}

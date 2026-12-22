@@ -1,0 +1,23 @@
+{
+  "work_id": "7722022835313023848",
+  "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+  "transcript_sha256": "222f970657f9118e55abbf9656b1be7f057c4d2fcd8abf08e48d59c17eeefa8e",
+  "judgments": [
+    {
+      "id": "7722022835313023848:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "光模块我就看创业板",
+      "statement": "按创业板修复情况调整光模块仓位。",
+      "reason": "指数条件不能代表板块方向。"
+    },
+    {
+      "id": "7722022835313023848:defense",
+      "kind": "watch",
+      "topic": "防守板块",
+      "anchor": "银行、消费、煤炭、白酒这类的",
+      "statement": "若修复不及预期考虑防守。",
+      "reason": "仓位计划。"
+    }
+  ]
+}

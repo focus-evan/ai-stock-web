@@ -1,0 +1,47 @@
+{
+  "work_id": "7722142279154338944",
+  "recorded_at": "2026-12-22T23:50:34.652616+08:00",
+  "transcript_sha256": "746b09f649fd4f7584f47c7cacd60a9c011bc6dd5e8cd3a0210af4715a2aa49c",
+  "judgments": [
+    {
+      "id": "7722142279154338944:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "就是零售百货方向",
+      "statement": "关注低位零售百货。",
+      "reason": "未给出明确涨跌。"
+    },
+    {
+      "id": "7722142279154338944:overseas",
+      "kind": "watch",
+      "topic": "海外链",
+      "anchor": "明天还是低开",
+      "statement": "预期海外链低开。",
+      "reason": "仅判断开盘，缺少统一板块基准。"
+    },
+    {
+      "id": "7722142279154338944:semiconductor",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "明天如果有修复可以减肥",
+      "statement": "若半导体修复考虑减仓。",
+      "reason": "条件性计划。"
+    },
+    {
+      "id": "7722142279154338944:chemicals",
+      "kind": "watch",
+      "board": "chemicals",
+      "anchor": "化工板块，可以关注一下",
+      "statement": "留意化工轮动。",
+      "reason": "仅关注。"
+    },
+    {
+      "id": "7722142279154338944:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "低位的机器人我仍然是看好的",
+      "statement": "看好低位机器人。",
+      "reason": "特定子集，未明确期限。"
+    }
+  ]
+}
