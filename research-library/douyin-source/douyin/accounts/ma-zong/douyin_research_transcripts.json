@@ -1,5 +1,65 @@
 [
   {
+    "aweme_id": "7721972318478705829",
+    "display_title": "12月22日午评｜光芯片利润回吐，午后看银行",
+    "title": "12.22中午 #股票 #股民 #马总 #财经 #同花顺",
+    "published_at": "2026-12-22 11:56",
+    "create_time": 1797911760,
+    "duration_seconds": 54.31,
+    "author": "交易魔法师（马总）",
+    "share_url": "https://www.douyin.com/video/7721972318478705829",
+    "raw_transcript": "12月22号中午 大家最关心的就是海外量\n我说说 光芯片 我利润 灰土的一半\n今天光模块 吃了一个圣诞树\n你看 上一条视频我也发了\n航情还是真拉紧\n明天这能不能反包啊\n这么低的位置海外量\n那怎么韩人不长韩咋呢\n真是不理解\n机型 还好今天上午冲高\n快点清了\n昨天咱也预想也是这样的\n视频也说了\n转了就得先落袋\n现在市场真是格局不了\n对吧 你格局两三天 让你利润就得回徒\n今天我是不觉得点摆货油\n因为它是防守板块的\n今天市场上基本上普爹\n就是这样 两轮都没有放出来\n下午还是得看银行\n能不能守住六十日线\n另外再看整体的护制\n三千六能不能守住\n你说今天会不会是起飞前最后的诱窟呢",
+    "transcript": "12月22号中午，大家最关心的就是海外链。我说说，光芯片我利润回吐了一半。今天光模块吃了一个圣诞树，你看上一条视频我也发了。行情还是真垃圾，明天这能不能反包啊？这么低的位置海外链，〔待听辨〕真是不理解。\n机器人，还好今天上午冲高，〔待听辨〕清了。昨天咱也预想也是这样的，视频也说了，赚了就得先落袋。现在市场真是格局不了，对吧，你格局两三天，让你利润就得回吐。今天我〔待听辨〕，因为它是防守板块的。今天市场上基本上普跌，就是这样，量能都没有放出来。\n下午还是得看银行能不能守住六十日线，另外再看整体的沪指，三千六能不能守住。你说今天会不会是起飞前最后的诱空呢？",
+    "transcript_source": "audio_asr",
+    "asr_backend": "faster-whisper",
+    "asr_model": "small/int8",
+    "quality": {
+      "status": "通过（文案复核）",
+      "uncertain_terms_marked": true
+    },
+    "points": [
+      "马总自述光芯片利润回吐一半，光模块冲高回落，回顾机器人早盘冲高。",
+      "午后关注银行能否守住60日线和沪指3600点，未明确预判板块涨跌。"
+    ],
+    "category": "综合",
+    "ai_related": false,
+    "html_file": "videos/new_7721972318478705829.html",
+    "manual_reviewed": false,
+    "reviewer": "codex",
+    "reviewed_at": "2026-12-22 12:08:42",
+    "sync_run_id": "magician_20261222_1205"
+  },
+  {
+    "aweme_id": "7721961420313947833",
+    "display_title": "早盘冲高后翻绿｜马总回顾未及时止盈",
+    "title": "圣诞树 贪了#股票 #股民 #马总 #财经 #同花顺",
+    "published_at": "2026-12-22 11:14",
+    "create_time": 1797909240,
+    "duration_seconds": 16.9,
+    "author": "交易魔法师（马总）",
+    "share_url": "https://www.douyin.com/video/7721961420313947833",
+    "raw_transcript": "我今天吃的一棵圣丹树 早晨冲到七个点 我没有走 我贪了 现在滤了",
+    "transcript": "我今天吃了一棵圣诞树，早晨冲到七个点，我没有走，我贪了，现在绿了。",
+    "transcript_source": "audio_asr",
+    "asr_backend": "faster-whisper",
+    "asr_model": "small/int8",
+    "quality": {
+      "status": "通过（文案复核）",
+      "uncertain_terms_marked": false
+    },
+    "points": [
+      "马总自述早盘一度上涨七个点，未卖出，随后翻绿。",
+      "本条未点名具体标的。"
+    ],
+    "category": "综合",
+    "ai_related": false,
+    "html_file": "videos/new_7721961420313947833.html",
+    "manual_reviewed": false,
+    "reviewer": "codex",
+    "reviewed_at": "2026-12-22 12:08:42",
+    "sync_run_id": "magician_20261222_1205"
+  },
+  {
     "aweme_id": "7721954753592766053",
     "display_title": "银行争夺60日线，马总观察盘面情绪",
     "title": "核心观察对象 #股票 #股民 #马总 #财经 #同花顺",

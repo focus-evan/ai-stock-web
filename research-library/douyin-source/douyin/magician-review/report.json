@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-22T11:10:57.332464+08:00",
-  "scanned_at": "2026-12-22T11:06:05.358000+08:00",
+  "generated_at": "2026-12-22T12:08:44.043949+08:00",
+  "scanned_at": "2026-12-22T12:07:34.547000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,78 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7721972318478705829:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "还好今天上午冲高",
+      "statement": "回顾机器人早盘冲高。",
+      "reason": "没有给出午后方向。",
+      "source": {
+        "id": "7721972318478705829",
+        "title": "12.22中午",
+        "published_at": "2026-12-22T11:56:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7721972318478705829"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-22T12:08:43.785243+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7721972318478705829:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "明天这能不能反包啊",
+      "statement": "询问海外链次日能否反包。",
+      "reason": "疑问句未明确方向。",
+      "source": {
+        "id": "7721972318478705829",
+        "title": "12.22中午",
+        "published_at": "2026-12-22T11:56:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7721972318478705829"
+      },
+      "benchmark": {
+        "code": "90.BK1136",
+        "name": "光通信模块",
+        "label": "光模块",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1136.html"
+      },
+      "board_label": "光模块",
+      "recorded_at": "2026-12-22T12:08:43.785243+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7721972318478705829:banks",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "下午还是得看银行能不能守住六十日线",
+      "statement": "午后关注银行能否守住60日线。",
+      "reason": "仅观察支撑位。",
+      "source": {
+        "id": "7721972318478705829",
+        "title": "12.22中午",
+        "published_at": "2026-12-22T11:56:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7721972318478705829"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-22T12:08:43.785243+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7721954753592766053:retail",
@@ -8420,6 +8492,34 @@
   ],
   "works": [
     {
+      "id": "7721972318478705829",
+      "title": "12.22中午",
+      "published_at": "2026-12-22T11:56:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7721972318478705829",
+      "points": [
+        "马总自述光芯片利润回吐一半，光模块冲高回落，回顾机器人早盘冲高。",
+        "午后关注银行能否守住60日线和沪指3600点，未明确预判板块涨跌。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-22 12:08:42",
+      "observed_at": "2026-12-22T12:07:34.547000+08:00"
+    },
+    {
+      "id": "7721961420313947833",
+      "title": "圣诞树 贪了",
+      "published_at": "2026-12-22T11:14:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7721961420313947833",
+      "points": [
+        "马总自述早盘一度上涨七个点，未卖出，随后翻绿。",
+        "本条未点名具体标的。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-22 12:08:42",
+      "observed_at": "2026-12-22T12:07:34.547000+08:00"
+    },
+    {
       "id": "7721954753592766053",
       "title": "核心观察对象",
       "published_at": "2026-12-22T10:48:00+08:00",
@@ -8810,39 +8910,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-16 11:41:06",
       "observed_at": "2026-12-16T11:33:58+08:00"
-    },
-    {
-      "id": "7719545248146209509",
-      "title": "12.16盘前预测",
-      "published_at": "2026-12-15T22:58:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7719545248146209509",
-      "points": [
-        "马总短期看光模块、光芯片和 PCB 反弹，认为半导体收复前一天的跌幅后仍有持有理由。",
-        "他预计 16 日零售百货回调，若价格合适再考虑布局。机器人方面，若上午出现合适位置，他考虑接回部分仓位。",
-        "他预期大盘窄幅震荡，提醒关注外围市场和冲高时的成交量。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-16 11:41:06",
-      "observed_at": "2026-12-16T11:33:58+08:00"
-    },
-    {
-      "id": "7719420740004574629",
-      "title": "12.15复盘总结",
-      "published_at": "2026-12-15T14:54:00+08:00",
-      "slot": "收盘",
-      "url": "https://www.douyin.com/video/7719420740004574629",
-      "points": [
-        "马总回顾零售百货和机器人冲高减仓的过程，称若次日机器人继续冲高，可能再减仓。",
-        "他认为半导体设备已收复前一天的跌幅，选择继续持有。同时关注光模块等海外链方向的企稳迹象。",
-        "他用此前题材交易说明，自己倾向在行情后段提前退出，接受少赚一段。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-16 11:41:06",
-      "observed_at": "2026-12-16T11:33:58+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7721972318478705829",
+      "title": "12.22中午",
+      "published_at": "2026-12-22T11:56:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7721972318478705829",
+      "points": [
+        "马总自述光芯片利润回吐一半，光模块冲高回落，回顾机器人早盘冲高。",
+        "午后关注银行能否守住60日线和沪指3600点，未明确预判板块涨跌。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-22 12:08:42",
+      "observed_at": "2026-12-22T12:07:34.547000+08:00"
+    },
     {
       "id": "7721771482205169250",
       "title": "12.22盘前",
@@ -8954,20 +9038,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-16 15:39:09",
       "observed_at": "2026-12-16T15:37:06.903000+08:00"
-    },
-    {
-      "id": "7719751913671897969",
-      "title": "12.16午评 我不是光模块之父2.0",
-      "published_at": "2026-12-16T12:20:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7719751913671897969",
-      "points": [
-        "马总认为短期科技反弹、题材退潮，光模块受到资金青睐。他把从今日低点上涨约 20% 作为自己开始减仓的参考。",
-        "他认为明天边涨边调整的概率更大。若直接加速，他会考虑提前减仓。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-16 13:00:48",
-      "observed_at": "2026-12-16T12:59:42.275000+08:00"
     }
   ]
 }

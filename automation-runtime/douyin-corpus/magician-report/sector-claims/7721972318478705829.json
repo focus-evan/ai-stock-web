@@ -1,0 +1,31 @@
+{
+  "work_id": "7721972318478705829",
+  "recorded_at": "2026-12-22T12:08:43.785243+08:00",
+  "transcript_sha256": "1e788f6b2a3bdafacad656eb9c5a352773260c7f96595874e2ce518b62e60914",
+  "judgments": [
+    {
+      "id": "7721972318478705829:optical",
+      "kind": "watch",
+      "board": "optical",
+      "anchor": "明天这能不能反包啊",
+      "statement": "询问海外链次日能否反包。",
+      "reason": "疑问句未明确方向。"
+    },
+    {
+      "id": "7721972318478705829:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "还好今天上午冲高",
+      "statement": "回顾机器人早盘冲高。",
+      "reason": "没有给出午后方向。"
+    },
+    {
+      "id": "7721972318478705829:banks",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "下午还是得看银行能不能守住六十日线",
+      "statement": "午后关注银行能否守住60日线。",
+      "reason": "仅观察支撑位。"
+    }
+  ]
+}
