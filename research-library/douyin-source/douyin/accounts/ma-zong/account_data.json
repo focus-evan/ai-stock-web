@@ -380,6 +380,36 @@
   },
   "items": [
     {
+      "aweme_id": "7721954753592766053",
+      "display_title": "银行争夺60日线，马总观察盘面情绪",
+      "title": "核心观察对象 #股票 #股民 #马总 #财经 #同花顺",
+      "published_at": "2026-12-22 10:48",
+      "create_time": 1797907680,
+      "duration_seconds": 29.767982,
+      "author": "交易魔法师（马总）",
+      "share_url": "https://www.douyin.com/video/7721954753592766053",
+      "raw_transcript": "银行在六十日线处疯狂的争夺 银行涨万物跌 银行跌万物货\n昨天我就发视频提示大家 我说关注银行今天啊 这今天很关键就是银行\n在六十日线这个位置 他已经要取决方向了\n目前来看银行是强势的我上午几时就冲高直接轻了\n那么今天早晨也低息了点这个摆货 对吧 因为消费摆货它属于大盘的对立面\n如果排面整体情绪不好的话 摆货就会站出来 那么今天持续关注的指标就是银行",
+      "transcript": "银行在六十日线处疯狂地争夺。银行涨万物跌，银行跌万物活。昨天我就发视频提示大家，我说关注银行。今天很关键，银行在六十日线这个位置已经要选择方向了。目前来看银行是强势的。我上午机器人就冲高直接清了。今天早晨也低吸了点百货，因为消费百货属于大盘的对立面。如果盘面整体情绪不好的话，百货就会站出来。今天持续关注的指标就是银行。",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "马总把银行在60日线附近的强弱作为当天的观察指标。",
+        "他回顾了机器人和百货的操作，把百货表现与盘面情绪联系起来。"
+      ],
+      "category": "综合",
+      "ai_related": false,
+      "html_file": "videos/new_7721954753592766053.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-22 11:10:25",
+      "sync_run_id": "daily_20261222"
+    },
+    {
       "aweme_id": "7721771482205169250",
       "display_title": "12月22日盘前｜海外链看五日线，机器人关注低位零部件",
       "title": "12.22盘前 #股票 #股民 #马总 #财经 #同花顺",
@@ -48655,18 +48685,18 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "magician_20261221_2305",
+    "run_id": "daily_20261222",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-21T23:07:07.415+08:00",
-    "latest_observed_id": "7721771482205169250",
+    "scanned_at": "2026-12-22T03:06:05.358Z",
+    "latest_observed_id": "7721954753592766053",
     "pending_ids": [
       "7712688886908056250"
     ],
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 2,
+    "merged_new": 1,
     "failed": 0
   }
 }
