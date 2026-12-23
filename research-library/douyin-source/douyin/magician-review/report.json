@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-23T11:02:07.313660+08:00",
-  "scanned_at": "2026-12-23T10:57:34.116000+08:00",
+  "generated_at": "2026-12-23T12:07:57.272397+08:00",
+  "scanned_at": "2026-12-23T12:05:58.986000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,66 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7722343691335853711:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "这个布局的逻辑是和百货是一样",
+      "statement": "回顾百货布局与退出条件。",
+      "reason": "操作回顾和个股条件不计板块方向。",
+      "source": {
+        "id": "7722343691335853711",
+        "title": "12.23中午",
+        "published_at": "2026-12-23T11:57:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7722343691335853711"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-23T12:07:56.970787+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722343691335853711:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "目前我比较看好AI应用",
+      "statement": "自述已布局AI应用龙头。",
+      "reason": "未明确午后涨跌。",
+      "source": {
+        "id": "7722343691335853711",
+        "title": "12.23中午",
+        "published_at": "2026-12-23T11:57:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7722343691335853711"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-23T12:07:56.970787+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722335638218084992:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "我说我看好AI应用这个方向",
+      "statement": "偏好历史强势龙头。",
+      "reason": "讲选股方法，未指定验证时段。",
+      "source": {
+        "id": "7722335638218084992",
+        "title": "ai应用怎么选",
+        "published_at": "2026-12-23T11:26:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722335638218084992"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-23T12:07:56.970787+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7722323952479166961:retail",
@@ -8736,6 +8796,34 @@
   ],
   "works": [
     {
+      "id": "7722343691335853711",
+      "title": "12.23中午",
+      "published_at": "2026-12-23T11:57:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7722343691335853711",
+      "points": [
+        "马总自述保留科技底仓，转向短线轮动，看好AI应用。",
+        "回顾零售百货操作，认为市场缺少主线，未给出午后板块涨跌判断。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-23 12:07:55",
+      "observed_at": "2026-12-23T12:05:58.986000+08:00"
+    },
+    {
+      "id": "7722335638218084992",
+      "title": "ai应用怎么选",
+      "published_at": "2026-12-23T11:26:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7722335638218084992",
+      "points": [
+        "马总认为资金对历史龙头有记忆，选股时会回看去年12月底的强势股。",
+        "他更关注资金认可和走势，对广告、短剧、营销等细分业务不作区分。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-23 12:07:55",
+      "observed_at": "2026-12-23T12:05:58.986000+08:00"
+    },
+    {
       "id": "7722323952479166961",
       "title": "重视",
       "published_at": "2026-12-23T10:41:00+08:00",
@@ -9126,37 +9214,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-17 10:08:50",
       "observed_at": "2026-12-17T10:06:16.436000+08:00"
-    },
-    {
-      "id": "7719806090079437745",
-      "title": "节奏大师",
-      "published_at": "2026-12-16T17:50:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7719806090079437745",
-      "points": [
-        "画面为人物与卡通形象合舞，配乐未提供可核验的市场判断。",
-        "仅收录发布正文。"
-      ],
-      "transcript_source": "published_caption",
-      "reviewed_at": "2026-12-17 10:08:50",
-      "observed_at": "2026-12-17T10:06:16.436000+08:00"
-    },
-    {
-      "id": "7719791916550515813",
-      "title": "12.16复盘总结",
-      "published_at": "2026-12-16T14:55:00+08:00",
-      "slot": "收盘",
-      "url": "https://www.douyin.com/video/7719791916550515813",
-      "points": [
-        "马总看好 12 月 17 日 PCB 和 CCL 覆铜板反弹。光模块沿用此前约 20% 的反弹预期。",
-        "半导体明天若不能强势反包，他会注意风险。零售百货短期以观望为主。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-16 15:39:09",
-      "observed_at": "2026-12-16T15:37:06.903000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7722343691335853711",
+      "title": "12.23中午",
+      "published_at": "2026-12-23T11:57:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7722343691335853711",
+      "points": [
+        "马总自述保留科技底仓，转向短线轮动，看好AI应用。",
+        "回顾零售百货操作，认为市场缺少主线，未给出午后板块涨跌判断。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-23 12:07:55",
+      "observed_at": "2026-12-23T12:05:58.986000+08:00"
+    },
     {
       "id": "7722142279154338944",
       "title": "12.23盘前",
@@ -9268,20 +9342,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-17 12:10:24",
       "observed_at": "2026-12-17T12:08:12.987000+08:00"
-    },
-    {
-      "id": "7719914331224470187",
-      "title": "12月17号盘前预测",
-      "published_at": "2026-12-16T22:50:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7719914331224470187",
-      "points": [
-        "马总预计 17 日科技继续修复，看好 PCB、CCL 覆铜板和光纤轮动上涨。光模块与光芯片短期行情可能未结束，但日内或冲高回落。",
-        "半导体能否反包是他的仓位条件。他认为部分短线题材可能反抽，但不看好场外追入。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-17 10:08:50",
-      "observed_at": "2026-12-17T10:06:16.436000+08:00"
     }
   ]
 }
