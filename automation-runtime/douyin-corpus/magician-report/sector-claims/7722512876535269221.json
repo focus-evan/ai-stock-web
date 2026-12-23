@@ -1,0 +1,39 @@
+{
+  "work_id": "7722512876535269221",
+  "recorded_at": "2026-12-23T23:09:12.809419+08:00",
+  "transcript_sha256": "d04d00c3b6c3a17aa26f76a72610d8a8ca99f7dfe1a78ba3aac9c9f06cb07240",
+  "judgments": [
+    {
+      "id": "7722512876535269221:tech",
+      "kind": "watch",
+      "topic": "科技",
+      "anchor": "明天可能会有个超跌以后的反弹",
+      "statement": "预计12月24日科技板块可能超跌反弹。",
+      "reason": "泛指科技，无对应基准，不能用单一子板块替代。"
+    },
+    {
+      "id": "7722512876535269221:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "短期走势我感觉还可以",
+      "statement": "关注AI应用五日线。",
+      "reason": "未明确次日涨跌。"
+    },
+    {
+      "id": "7722512876535269221:chem",
+      "kind": "watch",
+      "board": "chemicals",
+      "anchor": "权重一般具有这种防守属性",
+      "statement": "关注化工权重的防守属性。",
+      "reason": "仅提示关注。"
+    },
+    {
+      "id": "7722512876535269221:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "明天如果它跌起来我就再考虑低吸回去",
+      "statement": "若次日回落，考虑低吸。",
+      "reason": "条件操作。"
+    }
+  ]
+}

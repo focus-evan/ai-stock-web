@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-23T15:37:06.804409+08:00",
-  "scanned_at": "2026-12-23T15:35:30.099000+08:00",
+  "generated_at": "2026-12-23T23:09:13.120275+08:00",
+  "scanned_at": "2026-12-23T23:07:46.078000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,92 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7722512876535269221:tech",
+      "kind": "watch",
+      "topic": "科技",
+      "anchor": "明天可能会有个超跌以后的反弹",
+      "statement": "预计12月24日科技板块可能超跌反弹。",
+      "reason": "泛指科技，无对应基准，不能用单一子板块替代。",
+      "source": {
+        "id": "7722512876535269221",
+        "title": "12.24盘前",
+        "published_at": "2026-12-23T22:54:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722512876535269221"
+      },
+      "benchmark": null,
+      "board_label": "科技",
+      "recorded_at": "2026-12-23T23:09:12.809419+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722512876535269221:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "明天如果它跌起来我就再考虑低吸回去",
+      "statement": "若次日回落，考虑低吸。",
+      "reason": "条件操作。",
+      "source": {
+        "id": "7722512876535269221",
+        "title": "12.24盘前",
+        "published_at": "2026-12-23T22:54:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722512876535269221"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-23T23:09:12.809419+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722512876535269221:chem",
+      "kind": "watch",
+      "board": "chemicals",
+      "anchor": "权重一般具有这种防守属性",
+      "statement": "关注化工权重的防守属性。",
+      "reason": "仅提示关注。",
+      "source": {
+        "id": "7722512876535269221",
+        "title": "12.24盘前",
+        "published_at": "2026-12-23T22:54:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722512876535269221"
+      },
+      "benchmark": {
+        "code": "1.000813",
+        "name": "细分化工",
+        "label": "化工",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/zz/1.000813.html"
+      },
+      "board_label": "化工",
+      "recorded_at": "2026-12-23T23:09:12.809419+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722512876535269221:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "短期走势我感觉还可以",
+      "statement": "关注AI应用五日线。",
+      "reason": "未明确次日涨跌。",
+      "source": {
+        "id": "7722512876535269221",
+        "title": "12.24盘前",
+        "published_at": "2026-12-23T22:54:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722512876535269221"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-23T23:09:12.809419+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7722392937339107727:chem",
@@ -8862,6 +8948,20 @@
   ],
   "works": [
     {
+      "id": "7722512876535269221",
+      "title": "12.24盘前",
+      "published_at": "2026-12-23T22:54:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7722512876535269221",
+      "points": [
+        "马总认为市场缩量，倾向轻仓观望，等待成交量扩大。",
+        "预计科技板块次日可能超跌反弹，关注AI应用和化工权重。零售百货仅在回落时考虑低吸。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-23 23:09:11",
+      "observed_at": "2026-12-23T23:07:46.078000+08:00"
+    },
+    {
       "id": "7722392937339107727",
       "title": "12.23下午",
       "published_at": "2026-12-23T15:08:00+08:00",
@@ -9266,23 +9366,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-17 12:10:24",
       "observed_at": "2026-12-17T12:08:12.987000+08:00"
-    },
-    {
-      "id": "7720097316389396985",
-      "title": "我不是光模块之父2.0",
-      "published_at": "2026-12-17T10:40:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7720097316389396985",
-      "points": [
-        "马总重申光模块涨约两成后考虑减仓，称从昨日算起进度约一半。",
-        "他提醒场外不要追涨，未给出达到目标的期限。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-17 12:10:24",
-      "observed_at": "2026-12-17T12:08:12.987000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7722512876535269221",
+      "title": "12.24盘前",
+      "published_at": "2026-12-23T22:54:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7722512876535269221",
+      "points": [
+        "马总认为市场缩量，倾向轻仓观望，等待成交量扩大。",
+        "预计科技板块次日可能超跌反弹，关注AI应用和化工权重。零售百货仅在回落时考虑低吸。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-23 23:09:11",
+      "observed_at": "2026-12-23T23:07:46.078000+08:00"
+    },
     {
       "id": "7722343691335853711",
       "title": "12.23中午",
@@ -9394,20 +9494,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-17 23:08:27",
       "observed_at": "2026-12-17T23:06:46.970000+08:00"
-    },
-    {
-      "id": "7720115172962365864",
-      "title": "12月17日午评",
-      "published_at": "2026-12-17T11:49:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7720115172962365864",
-      "points": [
-        "马总称 PCB 和覆铜板早盘冲高回落，半导体方向仍需观察。他注意到机器人板块低位补涨、高位回落。",
-        "他预计外围平稳时午后延续震荡，未给出单一板块午后涨跌判断。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-17 12:10:24",
-      "observed_at": "2026-12-17T12:08:12.987000+08:00"
     }
   ]
 }
