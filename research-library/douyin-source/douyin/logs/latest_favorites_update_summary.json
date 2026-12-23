@@ -1,16 +1,16 @@
 {
-  "run_id": "favorites_20261222",
-  "started": "2026-12-22 11:07:27",
-  "finished": "2026-12-22 11:11:46",
+  "run_id": "favorites_20261223",
+  "started": "2026-12-23 10:59:10",
+  "finished": "2026-12-23 11:01:46",
   "status": "ok",
   "scan_status": "complete",
-  "selected_new": 7,
-  "downloaded": 5,
-  "transcribed": 5,
+  "selected_new": 4,
+  "downloaded": 2,
+  "transcribed": 2,
   "text_extracted": 2,
-  "merged_new": 7,
+  "merged_new": 4,
   "pending": 0,
   "failed": 0,
-  "total_records": 340,
-  "latest_published_at": "2026-12-21 18:08"
+  "total_records": 344,
+  "latest_published_at": "2026-12-22 22:08:47"
 }

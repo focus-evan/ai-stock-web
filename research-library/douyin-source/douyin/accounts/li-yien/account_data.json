@@ -359,6 +359,36 @@
   },
   "items": [
     {
+      "aweme_id": "7721988089422014184",
+      "display_title": "李一恩谈市场回调与大模型迭代",
+      "title": "李一恩谈市场回调与大模型迭代",
+      "published_at": "2026-12-22 12:57",
+      "create_time": 1797915420,
+      "duration_seconds": 32.833333,
+      "author": "李一恩",
+      "share_url": "https://www.douyin.com/video/7721988089422014184",
+      "raw_transcript": "今天市场这个回调啊不用太慌的 现在整个市场环境跟上个月不一样啊\n你无论是A股港股还是美股韩国股市日本股市都跌不动了\n过两天就反弹回去\n然后在这个位置多重视大模型相关的机会\n因为你也看得到嘛对吧 最近过两天发个新模型\n大模型 过两天发个新模型\n大模型迭代的速度太快了\n利好正在以超乎所有人预期的力度释放",
+      "transcript": "今天市场这个回调不用太慌，现在整个市场环境跟上个月不一样。无论是 A 股、港股，还是美股、韩国股市、日本股市，都跌不动了，过两天就反弹回去。这个位置多重视大模型相关的机会。你也看得到，最近过两天发个新模型，过两天又发个新模型。大模型迭代的速度太快了，利好正在以超乎所有人预期的力度释放。",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "李一恩认为多个市场回调后的表现有别于上月。",
+        "他关注模型发布频率，认为技术迭代速度超出预期。"
+      ],
+      "category": "综合",
+      "ai_related": false,
+      "html_file": "videos/new_7721988089422014184.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-23 11:01:45",
+      "sync_run_id": "daily_20261223"
+    },
+    {
       "aweme_id": "7721601750289153615",
       "display_title": "李一恩谈国产大模型与芯片设计的想象空间",
       "title": "李一恩谈国产大模型与芯片设计的想象空间",
@@ -9069,11 +9099,11 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261222",
+    "run_id": "daily_20261223",
     "status": "ok",
     "scan_status": "complete",
-    "scanned_at": "2026-12-22T03:06:00.105Z",
-    "latest_observed_id": "7721601750289153615",
+    "scanned_at": "2026-12-23T02:57:28.796Z",
+    "latest_observed_id": "7721988089422014184",
     "pending_ids": [],
     "blocked_ids": [],
     "excluded_ids": [],
