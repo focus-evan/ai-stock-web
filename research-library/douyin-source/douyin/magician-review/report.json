@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-23T12:55:57.925268+08:00",
-  "scanned_at": "2026-12-23T12:55:52.243000+08:00",
+  "generated_at": "2026-12-23T15:37:06.804409+08:00",
+  "scanned_at": "2026-12-23T15:35:30.099000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,72 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7722392937339107727:chem",
+      "kind": "watch",
+      "board": "chemicals",
+      "anchor": "化工我是一个大票一个小票",
+      "statement": "自述两只化工持股涨跌互抵。",
+      "reason": "个股持仓回顾。",
+      "source": {
+        "id": "7722392937339107727",
+        "title": "12.23下午",
+        "published_at": "2026-12-23T15:08:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722392937339107727"
+      },
+      "benchmark": {
+        "code": "1.000813",
+        "name": "细分化工",
+        "label": "化工",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/zz/1.000813.html"
+      },
+      "board_label": "化工",
+      "recorded_at": "2026-12-23T15:37:06.500575+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722392937339107727:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "今天热门板块都是银行",
+      "statement": "回顾银行走强时其他板块的表现。",
+      "reason": "收盘后回顾。",
+      "source": {
+        "id": "7722392937339107727",
+        "title": "12.23下午",
+        "published_at": "2026-12-23T15:08:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722392937339107727"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-23T15:37:06.500575+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722392937339107727:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "如果市场能够修复起来，很快它也会弹起来",
+      "statement": "认为市场修复后AI应用可能跟随反弹。",
+      "reason": "以市场修复为前提，未指定交易日。",
+      "source": {
+        "id": "7722392937339107727",
+        "title": "12.23下午",
+        "published_at": "2026-12-23T15:08:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722392937339107727"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-23T15:37:06.500575+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7722343691335853711:retail",
@@ -8796,6 +8862,34 @@
   ],
   "works": [
     {
+      "id": "7722392937339107727",
+      "title": "12.23下午",
+      "published_at": "2026-12-23T15:08:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7722392937339107727",
+      "points": [
+        "马总提到市场缩量、银行走强，强调控制仓位。",
+        "他自述AI应用持仓浮亏约一个点，认为反弹取决于市场修复。化工两只持股表现分化。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-23 15:37:05",
+      "observed_at": "2026-12-23T15:35:30.099000+08:00"
+    },
+    {
+      "id": "7722378354553242235",
+      "title": "各位阿祖要遵守纪律",
+      "published_at": "2026-12-23T14:12:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7722378354553242235",
+      "points": [
+        "马总提醒连续观看前后视频。",
+        "若下午未收回3600点，他建议回看前一晚的盘前提醒。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-23 15:37:05",
+      "observed_at": "2026-12-23T15:35:30.099000+08:00"
+    },
+    {
       "id": "7722343691335853711",
       "title": "12.23中午",
       "published_at": "2026-12-23T11:57:00+08:00",
@@ -9186,34 +9280,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-17 12:10:24",
       "observed_at": "2026-12-17T12:08:12.987000+08:00"
-    },
-    {
-      "id": "7720091593897792339",
-      "title": "从不马后炮",
-      "published_at": "2026-12-17T10:18:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7720091593897792339",
-      "points": [
-        "马总回顾昨天对光模块、PCB 和覆铜板的看法，认为早盘表现不错。",
-        "这是盘中回顾，昨晚的 PCB 方向判断仍待收盘核验。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-17 12:10:24",
-      "observed_at": "2026-12-17T12:08:12.987000+08:00"
-    },
-    {
-      "id": "7719914331224470187",
-      "title": "12月17号盘前预测",
-      "published_at": "2026-12-16T22:50:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7719914331224470187",
-      "points": [
-        "马总预计 17 日科技继续修复，看好 PCB、CCL 覆铜板和光纤轮动上涨。光模块与光芯片短期行情可能未结束，但日内或冲高回落。",
-        "半导体能否反包是他的仓位条件。他认为部分短线题材可能反抽，但不看好场外追入。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-17 10:08:50",
-      "observed_at": "2026-12-17T10:06:16.436000+08:00"
     }
   ],
   "schedule_samples": [

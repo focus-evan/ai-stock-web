@@ -1,0 +1,31 @@
+{
+  "work_id": "7722392937339107727",
+  "recorded_at": "2026-12-23T15:37:06.500575+08:00",
+  "transcript_sha256": "c6052afc2c3300d3803bb57ceebc076dc061c4081fcca4ef277443c02ec09772",
+  "judgments": [
+    {
+      "id": "7722392937339107727:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "如果市场能够修复起来，很快它也会弹起来",
+      "statement": "认为市场修复后AI应用可能跟随反弹。",
+      "reason": "以市场修复为前提，未指定交易日。"
+    },
+    {
+      "id": "7722392937339107727:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "今天热门板块都是银行",
+      "statement": "回顾银行走强时其他板块的表现。",
+      "reason": "收盘后回顾。"
+    },
+    {
+      "id": "7722392937339107727:chem",
+      "kind": "watch",
+      "board": "chemicals",
+      "anchor": "化工我是一个大票一个小票",
+      "statement": "自述两只化工持股涨跌互抵。",
+      "reason": "个股持仓回顾。"
+    }
+  ]
+}
