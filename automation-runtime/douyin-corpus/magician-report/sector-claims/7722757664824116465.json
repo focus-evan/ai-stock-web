@@ -1,0 +1,47 @@
+{
+  "work_id": "7722757664824116465",
+  "recorded_at": "2026-12-24T15:39:04.606879+08:00",
+  "transcript_sha256": "c62f238d751dbbe15f5d2cd660d94e8ddbf6a0fb3ed1c6ff1db075f19f37831b",
+  "judgments": [
+    {
+      "id": "7722757664824116465:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "目前我挺看好这个AI应用的",
+      "statement": "继续看好AI应用。",
+      "reason": "未指定验证时段。"
+    },
+    {
+      "id": "7722757664824116465:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "那等明天看看",
+      "statement": "关注明天百货的卖出机会。",
+      "reason": "操作条件听辨不清，未明确涨跌。"
+    },
+    {
+      "id": "7722757664824116465:chem",
+      "kind": "watch",
+      "board": "chemicals",
+      "anchor": "化工我今天上午跑了",
+      "statement": "自述上午卖出化工。",
+      "reason": "仅回顾操作。"
+    },
+    {
+      "id": "7722757664824116465:semi",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "毕竟它是以托为主",
+      "statement": "认为半导体主要在托市。",
+      "reason": "未判断后续涨跌。"
+    },
+    {
+      "id": "7722757664824116465:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "等啥时候银行顺顺利利地跌破了",
+      "statement": "等待银行跌破均线再考虑加仓。",
+      "reason": "条件性表述。"
+    }
+  ]
+}

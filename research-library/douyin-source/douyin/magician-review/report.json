@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-24T12:57:36.440057+08:00",
-  "scanned_at": "2026-12-24T12:56:28.041000+08:00",
+  "generated_at": "2026-12-24T15:39:04.918594+08:00",
+  "scanned_at": "2026-12-24T15:37:16.628000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,118 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7722757664824116465:semi",
+      "kind": "watch",
+      "board": "semiconductor",
+      "anchor": "毕竟它是以托为主",
+      "statement": "认为半导体主要在托市。",
+      "reason": "未判断后续涨跌。",
+      "source": {
+        "id": "7722757664824116465",
+        "title": "12.24下午",
+        "published_at": "2026-12-24T14:44:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722757664824116465"
+      },
+      "benchmark": {
+        "code": "90.BK1036",
+        "name": "半导体",
+        "label": "半导体",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1036.html"
+      },
+      "board_label": "半导体",
+      "recorded_at": "2026-12-24T15:39:04.606879+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722757664824116465:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "那等明天看看",
+      "statement": "关注明天百货的卖出机会。",
+      "reason": "操作条件听辨不清，未明确涨跌。",
+      "source": {
+        "id": "7722757664824116465",
+        "title": "12.24下午",
+        "published_at": "2026-12-24T14:44:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722757664824116465"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-24T15:39:04.606879+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722757664824116465:chem",
+      "kind": "watch",
+      "board": "chemicals",
+      "anchor": "化工我今天上午跑了",
+      "statement": "自述上午卖出化工。",
+      "reason": "仅回顾操作。",
+      "source": {
+        "id": "7722757664824116465",
+        "title": "12.24下午",
+        "published_at": "2026-12-24T14:44:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722757664824116465"
+      },
+      "benchmark": {
+        "code": "1.000813",
+        "name": "细分化工",
+        "label": "化工",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/zz/1.000813.html"
+      },
+      "board_label": "化工",
+      "recorded_at": "2026-12-24T15:39:04.606879+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722757664824116465:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "等啥时候银行顺顺利利地跌破了",
+      "statement": "等待银行跌破均线再考虑加仓。",
+      "reason": "条件性表述。",
+      "source": {
+        "id": "7722757664824116465",
+        "title": "12.24下午",
+        "published_at": "2026-12-24T14:44:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722757664824116465"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-24T15:39:04.606879+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722757664824116465:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "目前我挺看好这个AI应用的",
+      "statement": "继续看好AI应用。",
+      "reason": "未指定验证时段。",
+      "source": {
+        "id": "7722757664824116465",
+        "title": "12.24下午",
+        "published_at": "2026-12-24T14:44:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722757664824116465"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-24T15:39:04.606879+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7722716791134859505:robot",
@@ -9094,6 +9206,20 @@
   ],
   "works": [
     {
+      "id": "7722757664824116465",
+      "title": "12.24下午",
+      "published_at": "2026-12-24T14:44:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7722757664824116465",
+      "points": [
+        "马总称午后仍然缩量，继续看好AI应用，等出现大阳线再考虑减仓。",
+        "他自述上午卖出化工，转向AI应用和百货。银行跌破均线是他考虑加仓的条件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-24 15:39:03",
+      "observed_at": "2026-12-24T15:37:16.628000+08:00"
+    },
+    {
       "id": "7722716791134859505",
       "title": "12.24中午",
       "published_at": "2026-12-24T12:05:00+08:00",
@@ -9498,20 +9624,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-18 12:07:50",
       "observed_at": "2026-12-18T12:05:34.075000+08:00"
-    },
-    {
-      "id": "7720462110841790336",
-      "title": "勿忘祖训 不能太贪",
-      "published_at": "2026-12-18T10:16:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7720462110841790336",
-      "points": [
-        "马总说自己在高开后卖出部分持仓，随后价格又拉起。他接受少赚一点的结果。",
-        "他仍看好中线，若出现低位会考虑接回。末尾涉及的产业链名称待听辨。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-18 10:38:39",
-      "observed_at": "2026-12-18T10:28:10.442000+08:00"
     }
   ],
   "schedule_samples": [
