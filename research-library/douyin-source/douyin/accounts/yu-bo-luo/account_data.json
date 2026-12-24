@@ -417,6 +417,34 @@
   },
   "items": [
     {
+      "aweme_id": "7722328183580256505",
+      "display_title": "宇菠萝分享外出游玩的日常",
+      "title": "没行情出来玩，刺激！好玩！ #股民日常",
+      "published_at": "2026-12-23 11:07",
+      "create_time": 1797995220,
+      "duration_seconds": 62.167,
+      "author": "宇菠萝",
+      "share_url": "https://www.douyin.com/video/7722328183580256505",
+      "raw_transcript": "没行情出来玩，刺激！好玩！ #股民日常",
+      "transcript": "没行情出来玩，刺激！好玩！ #股民日常",
+      "transcript_source": "published_caption",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "作者用“刺激！好玩！”形容外出体验。",
+        "未识别出可靠的连续口播，仅收录发布正文。"
+      ],
+      "category": "综合",
+      "ai_related": false,
+      "html_file": "videos/new_7722328183580256505.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-24 11:09:06",
+      "sync_run_id": "daily_20261224"
+    },
+    {
       "aweme_id": "7717898015377387451",
       "display_title": "反弹后清仓，如何安排本金和利润",
       "title": "2026.12.11，部分马内下牌桌了 #股民日常",
@@ -7356,16 +7384,16 @@
     "methodology_note": "准确率只统计含明确方向和可核验期限的观点；条件策略、复盘陈述、长期观点和观察期不足项目不强行计分。行业判断使用公开ETF作宽口径代理。"
   },
   "sync": {
-    "run_id": "daily_20261223",
+    "run_id": "daily_20261224",
     "status": "ok",
     "scan_status": "complete",
-    "scanned_at": "2026-12-23T02:57:39.192Z",
-    "latest_observed_id": "7717898015377387451",
+    "scanned_at": "2026-12-24T03:05:05.702Z",
+    "latest_observed_id": "7722328183580256505",
     "pending_ids": [],
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 0,
+    "merged_new": 1,
     "failed": 0
   }
 }

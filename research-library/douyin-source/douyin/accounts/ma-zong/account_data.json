@@ -380,6 +380,36 @@
   },
   "items": [
     {
+      "aweme_id": "7722696219756612859",
+      "display_title": "马总调侃机器人走强，盼AI应用午后跟上",
+      "title": "彩田路拉我的 #股票 #股民 #马总 #财经 #同花顺",
+      "published_at": "2026-12-24 10:45",
+      "create_time": 1798080300,
+      "duration_seconds": 16.233333,
+      "author": "交易魔法师（马总）",
+      "share_url": "https://www.douyin.com/video/7722696219756612859",
+      "raw_transcript": "AI英雄下午能不能给点力啊\n机器人广义的AI英雄都起飞了\n这下午能不能让我狭义的AI英雄长一长\n能不能从四个点直接给我拉个掌钉啊\n看到我视频的主力帮我抬他叫的啊\n采田鹿先拉我的算我求你啦",
+      "transcript": "AI 应用下午能不能给点力啊？机器人，广义的 AI 应用都起飞了。这下午能不能让我狭义的 AI 应用涨一涨？能不能从四个点直接给我拉个涨停啊？看到我视频的主力帮我抬抬轿子啊，彩田路先拉我的，算我求你啦。",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "马总将机器人归入广义 AI 应用，感叹两类表现有差别。",
+        "他用问句表达对午后拉升的期待，未给出明确板块涨跌结论。"
+      ],
+      "category": "综合",
+      "ai_related": false,
+      "html_file": "videos/new_7722696219756612859.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-24 11:09:06",
+      "sync_run_id": "daily_20261224"
+    },
+    {
       "aweme_id": "7722512876535269221",
       "display_title": "12月24日盘前｜关注科技超跌反弹，等待市场放量",
       "title": "12.24盘前 #股票 #股民 #马总 #财经 #同花顺",
@@ -49015,11 +49045,11 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "magician_20261223_2305",
+    "run_id": "daily_20261224",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-23T23:07:46.078+08:00",
-    "latest_observed_id": "7722512876535269221",
+    "scanned_at": "2026-12-24T03:05:00.509Z",
+    "latest_observed_id": "7722696219756612859",
     "pending_ids": [
       "7712688886908056250"
     ],

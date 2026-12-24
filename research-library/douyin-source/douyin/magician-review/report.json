@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-24T10:05:19.710884+08:00",
-  "scanned_at": "2026-12-24T10:05:03.571000+08:00",
+  "generated_at": "2026-12-24T11:09:28.058025+08:00",
+  "scanned_at": "2026-12-24T11:05:00.509000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,26 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7722696219756612859:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "AI 应用下午能不能给点力啊",
+      "statement": "希望狭义AI应用午后跟上机器人表现。",
+      "reason": "问句和个人愿望，未明确预测板块涨跌。",
+      "source": {
+        "id": "7722696219756612859",
+        "title": "彩田路拉我的",
+        "published_at": "2026-12-24T10:45:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722696219756612859"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-24T11:09:20.060593+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7722512876535269221:tech",
@@ -8948,6 +8968,20 @@
   ],
   "works": [
     {
+      "id": "7722696219756612859",
+      "title": "彩田路拉我的",
+      "published_at": "2026-12-24T10:45:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7722696219756612859",
+      "points": [
+        "马总将机器人归入广义 AI 应用，感叹两类表现有差别。",
+        "他用问句表达对午后拉升的期待，未给出明确板块涨跌结论。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-24 11:09:06",
+      "observed_at": "2026-12-24T11:05:00.509000+08:00"
+    },
+    {
       "id": "7722512876535269221",
       "title": "12.24盘前",
       "published_at": "2026-12-23T22:54:00+08:00",
@@ -9352,20 +9386,6 @@
       "transcript_source": "published_caption",
       "reviewed_at": "2026-12-17 15:39:35",
       "observed_at": "2026-12-17T15:38:06.017000+08:00"
-    },
-    {
-      "id": "7720115172962365864",
-      "title": "12月17日午评",
-      "published_at": "2026-12-17T11:49:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7720115172962365864",
-      "points": [
-        "马总称 PCB 和覆铜板早盘冲高回落，半导体方向仍需观察。他注意到机器人板块低位补涨、高位回落。",
-        "他预计外围平稳时午后延续震荡，未给出单一板块午后涨跌判断。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-17 12:10:24",
-      "observed_at": "2026-12-17T12:08:12.987000+08:00"
     }
   ],
   "schedule_samples": [
