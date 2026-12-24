@@ -1,0 +1,39 @@
+{
+  "work_id": "7722716791134859505",
+  "recorded_at": "2026-12-24T12:57:36.112745+08:00",
+  "transcript_sha256": "9b1d9f165c55e2a69e6156ae4d8b31f4668589799f60cbca82f9e3b1e7beccb4",
+  "judgments": [
+    {
+      "id": "7722716791134859505:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "啥时候银行板块跌破了",
+      "statement": "将银行跌破均线作为加仓条件。",
+      "reason": "条件尚未明确触发。"
+    },
+    {
+      "id": "7722716791134859505:robot",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "今天我觉得应该是最后的高潮了",
+      "statement": "认为机器人行情可能接近尾声。",
+      "reason": "未明确午后涨跌。"
+    },
+    {
+      "id": "7722716791134859505:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "我短期觉得挺好的",
+      "statement": "短期看好AI应用。",
+      "reason": "未明确验证时段。"
+    },
+    {
+      "id": "7722716791134859505:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "明天会不会给我机会再拉高",
+      "statement": "关注次日能否拉高。",
+      "reason": "提出疑问，未判断方向。"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-24T12:07:28.896595+08:00",
-  "scanned_at": "2026-12-24T12:05:55.430000+08:00",
+  "generated_at": "2026-12-24T12:57:36.440057+08:00",
+  "scanned_at": "2026-12-24T12:56:28.041000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,92 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7722716791134859505:robot",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "今天我觉得应该是最后的高潮了",
+      "statement": "认为机器人行情可能接近尾声。",
+      "reason": "未明确午后涨跌。",
+      "source": {
+        "id": "7722716791134859505",
+        "title": "12.24中午",
+        "published_at": "2026-12-24T12:05:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7722716791134859505"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-24T12:57:36.112745+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722716791134859505:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "明天会不会给我机会再拉高",
+      "statement": "关注次日能否拉高。",
+      "reason": "提出疑问，未判断方向。",
+      "source": {
+        "id": "7722716791134859505",
+        "title": "12.24中午",
+        "published_at": "2026-12-24T12:05:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7722716791134859505"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-24T12:57:36.112745+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722716791134859505:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "啥时候银行板块跌破了",
+      "statement": "将银行跌破均线作为加仓条件。",
+      "reason": "条件尚未明确触发。",
+      "source": {
+        "id": "7722716791134859505",
+        "title": "12.24中午",
+        "published_at": "2026-12-24T12:05:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7722716791134859505"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-24T12:57:36.112745+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722716791134859505:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "我短期觉得挺好的",
+      "statement": "短期看好AI应用。",
+      "reason": "未明确验证时段。",
+      "source": {
+        "id": "7722716791134859505",
+        "title": "12.24中午",
+        "published_at": "2026-12-24T12:05:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7722716791134859505"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-24T12:57:36.112745+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7722712296564602496:bank",
@@ -9008,6 +9094,20 @@
   ],
   "works": [
     {
+      "id": "7722716791134859505",
+      "title": "12.24中午",
+      "published_at": "2026-12-24T12:05:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7722716791134859505",
+      "points": [
+        "马总认为机器人行情可能已到最后的高潮，未明确午后涨跌。银行仍是他观察加仓时机的信号。",
+        "他短期看好AI应用，回顾零售百货低吸操作，尚不确定明天能否拉高。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-24 12:57:34",
+      "observed_at": "2026-12-24T12:56:28.041000+08:00"
+    },
+    {
       "id": "7722712296564602496",
       "title": "不利于团结的话不要说",
       "published_at": "2026-12-24T11:48:00+08:00",
@@ -9412,23 +9512,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-18 10:38:39",
       "observed_at": "2026-12-18T10:28:10.442000+08:00"
-    },
-    {
-      "id": "7720285247586641551",
-      "title": "12.18盘前",
-      "published_at": "2026-12-17T22:49:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7720285247586641551",
-      "points": [
-        "马总看好光模块、光芯片、PCB、覆铜板和光纤短期反弹，未限定在周五兑现。",
-        "他认为半导体表现偏弱，机器人保留底仓观望，提醒留意高位风险。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-17 23:08:27",
-      "observed_at": "2026-12-17T23:06:46.970000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7722716791134859505",
+      "title": "12.24中午",
+      "published_at": "2026-12-24T12:05:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7722716791134859505",
+      "points": [
+        "马总认为机器人行情可能已到最后的高潮，未明确午后涨跌。银行仍是他观察加仓时机的信号。",
+        "他短期看好AI应用，回顾零售百货低吸操作，尚不确定明天能否拉高。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-24 12:57:34",
+      "observed_at": "2026-12-24T12:56:28.041000+08:00"
+    },
     {
       "id": "7722512876535269221",
       "title": "12.24盘前",
@@ -9540,20 +9640,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-18 12:07:50",
       "observed_at": "2026-12-18T12:05:34.075000+08:00"
-    },
-    {
-      "id": "7720285247586641551",
-      "title": "12.18盘前",
-      "published_at": "2026-12-17T22:49:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7720285247586641551",
-      "points": [
-        "马总看好光模块、光芯片、PCB、覆铜板和光纤短期反弹，未限定在周五兑现。",
-        "他认为半导体表现偏弱，机器人保留底仓观望，提醒留意高位风险。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-17 23:08:27",
-      "observed_at": "2026-12-17T23:06:46.970000+08:00"
     }
   ]
 }
