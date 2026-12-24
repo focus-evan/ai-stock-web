@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-24T15:39:04.918594+08:00",
-  "scanned_at": "2026-12-24T15:37:16.628000+08:00",
+  "generated_at": "2026-12-24T23:06:15.274922+08:00",
+  "scanned_at": "2026-12-24T23:04:49.763000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,66 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7722884908063215354:tech",
+      "kind": "watch",
+      "topic": "科技板块",
+      "anchor": "可能会有个超跌以后的这个反弹",
+      "statement": "关注科技板块超跌反弹。",
+      "reason": "未明确日期和具体板块基准。",
+      "source": {
+        "id": "7722884908063215354",
+        "title": "12.25盘前",
+        "published_at": "2026-12-24T22:57:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722884908063215354"
+      },
+      "benchmark": null,
+      "board_label": "科技板块",
+      "recorded_at": "2026-12-24T23:06:14.942879+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722884908063215354:retail",
+      "kind": "watch",
+      "topic": "百货零售",
+      "anchor": "明天冲高要是拉起来",
+      "statement": "若次日冲高，考虑获利了结。",
+      "reason": "条件性操作。",
+      "source": {
+        "id": "7722884908063215354",
+        "title": "12.25盘前",
+        "published_at": "2026-12-24T22:57:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722884908063215354"
+      },
+      "benchmark": null,
+      "board_label": "百货零售",
+      "recorded_at": "2026-12-24T23:06:14.942879+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722884908063215354:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "短期走势我觉得它不错",
+      "statement": "看好AI应用短期趋势。",
+      "reason": "未限定单日。",
+      "source": {
+        "id": "7722884908063215354",
+        "title": "12.25盘前",
+        "published_at": "2026-12-24T22:57:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7722884908063215354"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-24T23:06:14.942879+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7722757664824116465:semi",
@@ -9206,6 +9266,20 @@
   ],
   "works": [
     {
+      "id": "7722884908063215354",
+      "title": "12.25盘前",
+      "published_at": "2026-12-24T22:57:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7722884908063215354",
+      "points": [
+        "马总认为市场量能不足，继续观察AI应用的短期趋势。",
+        "他称若百货零售次日冲高，可能兑现收益。科技板块能否加仓取决于反弹力度。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-24 23:06:13",
+      "observed_at": "2026-12-24T23:04:49.763000+08:00"
+    },
+    {
       "id": "7722757664824116465",
       "title": "12.24下午",
       "published_at": "2026-12-24T14:44:00+08:00",
@@ -9610,23 +9684,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-18 12:07:50",
       "observed_at": "2026-12-18T12:05:34.075000+08:00"
-    },
-    {
-      "id": "7720479033856091840",
-      "title": "你是哪一种？",
-      "published_at": "2026-12-18T11:21:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7720479033856091840",
-      "points": [
-        "马总回顾高开后的两类选择，称自己已卖出，仍看好海外链趋势。",
-        "他考虑今天或周一分批接回，20%是自述目标，尚未实现。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-18 12:07:50",
-      "observed_at": "2026-12-18T12:05:34.075000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7722884908063215354",
+      "title": "12.25盘前",
+      "published_at": "2026-12-24T22:57:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7722884908063215354",
+      "points": [
+        "马总认为市场量能不足，继续观察AI应用的短期趋势。",
+        "他称若百货零售次日冲高，可能兑现收益。科技板块能否加仓取决于反弹力度。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-24 23:06:13",
+      "observed_at": "2026-12-24T23:04:49.763000+08:00"
+    },
     {
       "id": "7722716791134859505",
       "title": "12.24中午",
@@ -9738,20 +9812,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-20 23:10:13",
       "observed_at": "2026-12-20T23:07:37.644000+08:00"
-    },
-    {
-      "id": "7720484196183699840",
-      "title": "12月18日中午",
-      "published_at": "2026-12-18T11:41:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7720484196183699840",
-      "points": [
-        "马总认为海外链偏离5日均线较远，是否接回取决于回调幅度。",
-        "他回顾半导体相对表现，关注网络安全能否走出第二波。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-18 12:07:50",
-      "observed_at": "2026-12-18T12:05:34.075000+08:00"
     }
   ]
 }
