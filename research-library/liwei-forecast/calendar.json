@@ -1,8 +1,12 @@
 {
 	"timezone": "Asia/Shanghai",
-	"verified_years": [2026],
-	"source_url": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
-	"reviewed_on": "2026-10-27",
+	"verified_years": [2026, 2027],
+	"source_url": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20261223_10841920.shtml",
+	"source_urls": {
+		"2026": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+		"2027": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20261223_10841920.shtml"
+	},
+	"reviewed_on": "2026-12-24",
 	"closed_ranges": [
 		["2026-01-01", "2026-01-03"],
 		["2026-02-15", "2026-02-23"],
@@ -10,7 +14,14 @@
 		["2026-05-01", "2026-05-05"],
 		["2026-06-19", "2026-06-21"],
 		["2026-09-25", "2026-09-27"],
-		["2026-10-01", "2026-10-07"]
+		["2026-10-01", "2026-10-07"],
+		["2027-01-01", "2027-01-03"],
+		["2027-02-05", "2027-02-13"],
+		["2027-04-03", "2027-04-05"],
+		["2027-05-01", "2027-05-05"],
+		["2027-06-09", "2027-06-09"],
+		["2027-09-15", "2027-09-15"],
+		["2027-10-01", "2027-10-07"]
 	],
 	"note": "周六日一律休市，不跟随行政调休补班。未核实年份停止生成，需先核对交易所新年度公告。"
 }
