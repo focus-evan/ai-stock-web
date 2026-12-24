@@ -1,0 +1,15 @@
+{
+  "work_id": "7722702415129087474",
+  "recorded_at": "2026-12-24T12:07:28.590120+08:00",
+  "transcript_sha256": "ef7eeb5fb5928cdb5378b37c2d10a9fc47ce9d4a548b2f33ba9b5da7cb4df53b",
+  "judgments": [
+    {
+      "id": "7722702415129087474:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "只有银行在技术性破位、走下跌趋势了",
+      "statement": "将银行转弱视为其他板块出现机会的条件。",
+      "reason": "未明确银行午后涨跌，追高风险也未指向特定板块。"
+    }
+  ]
+}

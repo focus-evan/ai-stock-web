@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-24T11:09:28.058025+08:00",
-  "scanned_at": "2026-12-24T11:05:00.509000+08:00",
+  "generated_at": "2026-12-24T12:07:28.896595+08:00",
+  "scanned_at": "2026-12-24T12:05:55.430000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,46 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7722712296564602496:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "我昨天就预感到今天就是个探底回升",
+      "statement": "回顾银行板块探底回升。",
+      "reason": "事后自述，无新增方向判断。",
+      "source": {
+        "id": "7722712296564602496",
+        "title": "不利于团结的话不要说",
+        "published_at": "2026-12-24T11:48:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722712296564602496"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-24T12:07:28.590120+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7722702415129087474:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "只有银行在技术性破位、走下跌趋势了",
+      "statement": "将银行转弱视为其他板块出现机会的条件。",
+      "reason": "未明确银行午后涨跌，追高风险也未指向特定板块。",
+      "source": {
+        "id": "7722702415129087474",
+        "title": "必看关键信号",
+        "published_at": "2026-12-24T11:09:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7722702415129087474"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-24T12:07:28.590120+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7722696219756612859:app",
@@ -8968,6 +9008,34 @@
   ],
   "works": [
     {
+      "id": "7722712296564602496",
+      "title": "不利于团结的话不要说",
+      "published_at": "2026-12-24T11:48:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7722712296564602496",
+      "points": [
+        "马总回应为何关注银行却不买入，回顾六十日线附近的方向选择和当日回踩五日线。",
+        "他自述此前预判到探底回升，并将银行走强视作市场风险信号。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-24 12:07:27",
+      "observed_at": "2026-12-24T12:05:55.430000+08:00"
+    },
+    {
+      "id": "7722702415129087474",
+      "title": "必看关键信号",
+      "published_at": "2026-12-24T11:09:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7722702415129087474",
+      "points": [
+        "马总认为银行板块早盘探底回升，其他板块的机会取决于银行是否转弱。",
+        "他提醒上午追高可能遇到午后回落，未指明具体回落板块。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-24 12:07:27",
+      "observed_at": "2026-12-24T12:05:55.430000+08:00"
+    },
+    {
       "id": "7722696219756612859",
       "title": "彩田路拉我的",
       "published_at": "2026-12-24T10:45:00+08:00",
@@ -9358,34 +9426,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-17 23:08:27",
       "observed_at": "2026-12-17T23:06:46.970000+08:00"
-    },
-    {
-      "id": "7720170152906943845",
-      "title": "12.17下午",
-      "published_at": "2026-12-17T15:23:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7720170152906943845",
-      "points": [
-        "马总称半导体设备缩量，明天能否修复尚难判断。",
-        "他看好光模块、光芯片、PCB和覆铜板短期反弹，未指定交易日。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-17 15:39:35",
-      "observed_at": "2026-12-17T15:38:06.017000+08:00"
-    },
-    {
-      "id": "7720141198254385275",
-      "title": "谁会赢 我的账户赢",
-      "published_at": "2026-12-17T13:30:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7720141198254385275",
-      "points": [
-        "短片画面出现光模块字样。",
-        "发布正文没有给出板块方向或验证时段。"
-      ],
-      "transcript_source": "published_caption",
-      "reviewed_at": "2026-12-17 15:39:35",
-      "observed_at": "2026-12-17T15:38:06.017000+08:00"
     }
   ],
   "schedule_samples": [
