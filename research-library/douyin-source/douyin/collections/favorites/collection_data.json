@@ -216,36 +216,6 @@
     },
     {
       "index": 8,
-      "aweme_id": "7720908438394219176",
-      "title": "第14集 | 所有做自媒体一定要拥有的skill #github #github优质项目 #github开源 #自媒体创业",
-      "display_title": "自媒体工具分享，画面展示了 yt-dlp",
-      "duration_seconds": 10.9,
-      "published_at": "2026-12-19 15:08",
-      "create_time": 1797664080,
-      "author": "志必成电商圈",
-      "author_profile_url": "https://www.douyin.com/user/MS4wLjABAAAAyq2ONCN4UuRH49QhgoGelq27Zm7tvr8HTZM5gWFVKug",
-      "share_url": "https://www.douyin.com/video/7720908438394219176",
-      "raw_transcript": "已经216万颗新了 所有做资媒体的兄弟\n这个github上面开源的项目一定要去用\n功能我这里不能讲 让AI装上你就会发现它的强大了",
-      "transcript": "已经216万颗星了[字幕数字未核实]。所有做自媒体的兄弟，这个 GitHub 上面开源的项目一定要去用。功能我这里不能讲，让 AI 装上你就会发现它的强大了。[画面项目名为 yt-dlp]",
-      "transcript_source": "audio_asr",
-      "asr_backend": "faster-whisper",
-      "asr_model": "small/int8",
-      "quality": {
-        "status": "通过（文案复核）",
-        "uncertain_terms_marked": false
-      },
-      "points": [
-        "作者展示 GitHub 上的 yt-dlp 仓库，建议自媒体创作者了解这个项目。",
-        "视频没有演示具体用途或安装步骤。"
-      ],
-      "category": "综合",
-      "html_file": "videos/new_7720908438394219176.html",
-      "reviewed_at": "2026-12-22 11:10:44",
-      "sync_run_id": "favorites_20261222",
-      "favorite_order": 999999
-    },
-    {
-      "index": 9,
       "aweme_id": "7721317445096590592",
       "title": "新号该怎么发作品？ #新手起号 #新媒体运营 #短视频干货 #短视频运营 #个人ip",
       "display_title": "陈s的新号发布前检查清单",
@@ -275,7 +245,7 @@
       "favorite_order": 999999
     },
     {
-      "index": 10,
+      "index": 9,
       "aweme_id": "7721697169900504714",
       "title": "3分钟看懂做T #财经知识 #交易 #做T",
       "display_title": "澄江观市用千股算例解释正T与反T",
@@ -300,6 +270,36 @@
       ],
       "category": "综合",
       "html_file": "videos/new_7721697169900504714.html",
+      "reviewed_at": "2026-12-22 11:10:44",
+      "sync_run_id": "favorites_20261222",
+      "favorite_order": 999999
+    },
+    {
+      "index": 10,
+      "aweme_id": "7720908438394219176",
+      "title": "第14集 | 所有做自媒体一定要拥有的skill #github #github优质项目 #github开源 #自媒体创业",
+      "display_title": "自媒体工具分享，画面展示了 yt-dlp",
+      "duration_seconds": 10.9,
+      "published_at": "2026-12-19 15:08",
+      "create_time": 1797664080,
+      "author": "志必成电商圈",
+      "author_profile_url": "https://www.douyin.com/user/MS4wLjABAAAAyq2ONCN4UuRH49QhgoGelq27Zm7tvr8HTZM5gWFVKug",
+      "share_url": "https://www.douyin.com/video/7720908438394219176",
+      "raw_transcript": "已经216万颗新了 所有做资媒体的兄弟\n这个github上面开源的项目一定要去用\n功能我这里不能讲 让AI装上你就会发现它的强大了",
+      "transcript": "已经216万颗星了[字幕数字未核实]。所有做自媒体的兄弟，这个 GitHub 上面开源的项目一定要去用。功能我这里不能讲，让 AI 装上你就会发现它的强大了。[画面项目名为 yt-dlp]",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "作者展示 GitHub 上的 yt-dlp 仓库，建议自媒体创作者了解这个项目。",
+        "视频没有演示具体用途或安装步骤。"
+      ],
+      "category": "综合",
+      "html_file": "videos/new_7720908438394219176.html",
       "reviewed_at": "2026-12-22 11:10:44",
       "sync_run_id": "favorites_20261222",
       "favorite_order": 999999
@@ -15255,13 +15255,13 @@
     }
   ],
   "sync": {
-    "run_id": "favorites_20261224",
+    "run_id": "favorites_20261225",
     "status": "ok",
     "scan_status": "complete",
-    "previous_ai_count": 214,
-    "scanned_at": "2026-12-24T03:05:07.686Z",
-    "selected_new": 3,
-    "merged_new": 3,
+    "previous_ai_count": 216,
+    "scanned_at": "2026-12-25T03:04:02.705Z",
+    "selected_new": 0,
+    "merged_new": 0,
     "failed": 0,
     "pending_ids": []
   }

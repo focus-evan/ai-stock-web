@@ -9262,10 +9262,10 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261224",
+    "run_id": "daily_20261225",
     "status": "access_required",
     "scan_status": "complete",
-    "scanned_at": "2026-12-24T03:04:58.150Z",
+    "scanned_at": "2026-12-25T03:03:52.405Z",
     "latest_observed_id": "7717829020884725339",
     "pending_ids": [
       "7693818935444036809",

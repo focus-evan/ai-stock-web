@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-25T10:06:27.839531+08:00",
-  "scanned_at": "2026-12-25T10:06:22.598000+08:00",
+  "generated_at": "2026-12-25T11:07:48.174837+08:00",
+  "scanned_at": "2026-12-25T11:03:55.118000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,86 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7723069672976266405:bank",
+      "kind": "watch",
+      "topic": "银行保险",
+      "anchor": "银行开始走技术性向下的时候",
+      "statement": "缩量环境下等待银行转弱。",
+      "reason": "条件判断，没有明确交易日。",
+      "source": {
+        "id": "7723069672976266405",
+        "title": "少玩或者不玩",
+        "published_at": "2026-12-25T10:54:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723069672976266405"
+      },
+      "benchmark": null,
+      "board_label": "银行保险",
+      "recorded_at": "2026-12-25T11:06:57.268886+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723061822694466530:retail",
+      "kind": "watch",
+      "topic": "百货",
+      "anchor": "我今天百货已经逢高跑出去了",
+      "statement": "回顾百货清仓。",
+      "reason": "已发生的操作。",
+      "source": {
+        "id": "7723061822694466530",
+        "title": "少玩",
+        "published_at": "2026-12-25T10:24:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723061822694466530"
+      },
+      "benchmark": null,
+      "board_label": "百货",
+      "recorded_at": "2026-12-25T11:06:57.268886+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723061822694466530:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "银行只要继续往上涨",
+      "statement": "认为银行走强时其他板块承压。",
+      "reason": "以银行继续上涨为前提。",
+      "source": {
+        "id": "7723061822694466530",
+        "title": "少玩",
+        "published_at": "2026-12-25T10:24:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723061822694466530"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-25T11:06:57.268886+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723061822694466530:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "如果到负百分之五我就止损",
+      "statement": "描述个人止损条件。",
+      "reason": "未预测板块涨跌。",
+      "source": {
+        "id": "7723061822694466530",
+        "title": "少玩",
+        "published_at": "2026-12-25T10:24:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723061822694466530"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-25T11:06:57.268886+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7722884908063215354:tech",
@@ -9266,6 +9346,34 @@
   ],
   "works": [
     {
+      "id": "7723069672976266405",
+      "title": "少玩或者不玩",
+      "published_at": "2026-12-25T10:54:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7723069672976266405",
+      "points": [
+        "马总认为银行保险市值较大，成交量没有放大时，资金向这些板块集中会影响其他板块。",
+        "他把银行跌破5日线、趋势转弱作为重新考虑参与的条件，没有预测何时发生。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-25 11:06:46",
+      "observed_at": "2026-12-25T11:03:55.118000+08:00"
+    },
+    {
+      "id": "7723061822694466530",
+      "title": "少玩",
+      "published_at": "2026-12-25T10:24:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7723061822694466530",
+      "points": [
+        "马总认为银行继续上行会给其他板块带来压力，提到银行跌破5日线这一观察条件。",
+        "他回顾了百货清仓，并说明自己为 AI 应用持仓设定的止损条件。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-25 11:06:46",
+      "observed_at": "2026-12-25T11:03:55.118000+08:00"
+    },
+    {
       "id": "7722884908063215354",
       "title": "12.25盘前",
       "published_at": "2026-12-24T22:57:00+08:00",
@@ -9656,34 +9764,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-19 12:05:12",
       "observed_at": "2026-12-19T12:04:11.084000+08:00"
-    },
-    {
-      "id": "7720537138949658597",
-      "title": "12.18下午",
-      "published_at": "2026-12-18T15:07:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7720537138949658597",
-      "points": [
-        "马总称早盘卖出、临近收盘接回部分仓位，仍留有资金。",
-        "他认为海外硬件回踩5日线，半导体继续观察，并称少量买入机器人，博弈周一反抽。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-18 15:39:01",
-      "observed_at": "2026-12-18T15:37:06.180000+08:00"
-    },
-    {
-      "id": "7720484196183699840",
-      "title": "12月18日中午",
-      "published_at": "2026-12-18T11:41:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7720484196183699840",
-      "points": [
-        "马总认为海外链偏离5日均线较远，是否接回取决于回调幅度。",
-        "他回顾半导体相对表现，关注网络安全能否走出第二波。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-18 12:07:50",
-      "observed_at": "2026-12-18T12:05:34.075000+08:00"
     }
   ],
   "schedule_samples": [

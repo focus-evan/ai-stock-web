@@ -1,0 +1,31 @@
+{
+  "work_id": "7723061822694466530",
+  "recorded_at": "2026-12-25T11:06:57.268886+08:00",
+  "transcript_sha256": "5457ee86c0824fe3313fe1d837a9a72d6feeeec47b653bc629002f9768b5ddfd",
+  "judgments": [
+    {
+      "id": "7723061822694466530:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "银行只要继续往上涨",
+      "statement": "认为银行走强时其他板块承压。",
+      "reason": "以银行继续上涨为前提。"
+    },
+    {
+      "id": "7723061822694466530:retail",
+      "kind": "watch",
+      "topic": "百货",
+      "anchor": "我今天百货已经逢高跑出去了",
+      "statement": "回顾百货清仓。",
+      "reason": "已发生的操作。"
+    },
+    {
+      "id": "7723061822694466530:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "如果到负百分之五我就止损",
+      "statement": "描述个人止损条件。",
+      "reason": "未预测板块涨跌。"
+    }
+  ]
+}

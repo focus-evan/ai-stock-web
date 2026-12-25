@@ -380,6 +380,66 @@
   },
   "items": [
     {
+      "aweme_id": "7723069672976266405",
+      "display_title": "缩量时银行保险走强，马总为何选择休息",
+      "title": "少玩或者不玩 #股票 #股民 #马总 #财经 #同花顺",
+      "published_at": "2026-12-25 10:54",
+      "create_time": 1798167240,
+      "duration_seconds": 54.519002,
+      "author": "交易魔法师（马总）",
+      "share_url": "https://www.douyin.com/video/7723069672976266405",
+      "raw_transcript": "银行保险大涨的市场就不能玩\n不能玩怎么办 就不玩呗\n银行保险 大涨为什么不能玩\n我给大家讲讲底层螺旋\n就是市场现在它不是一个增量市场\n它是一个缩量市场\n一点都不放量\n那就是涨了A就不能涨B\n对吧 银行他需要的资金其实挺多的\n因为它都是大权中 大市值\n那这些资金去银行了 银行涨\n那别的还有资金玩吗?\n没有啊\n甚至资金不够\n他得从别的板块去借一部分资金去银行\n那你都没有资金买 你的板块凭什么会涨\n所以说 什么时候啊 我会考虑布局来 就等银行\n跌下来 跌破50线 趋势坏了\n银行开始走技术性向下的时候啊 我考虑经常在玩一玩\n那短期我也看不到什么机会 那就只能像这样控制我仓位休息呗",
+      "transcript": "银行保险大涨的市场就不能玩。不能玩怎么办？就不玩呗。银行保险大涨为什么不能玩？我给大家讲讲底层逻辑。市场现在不是一个增量市场，是一个缩量市场，一点都不放量。那就是涨了 A 就不[后半句不清]。银行需要的资金其实挺多的，因为它都是大权重、大市值。\n这些资金去银行了，银行涨，别的还有资金玩吗？没有啊。甚至资金不够，它得从别的板块借一部分资金去银行。那你都没有资金买，你的板块凭什么会涨？\n所以什么时候我会考虑布局呢？就等银行跌下来，跌破5日线，趋势坏了，银行开始走技术性向下的时候，我考虑进场再玩一玩。短期我也看不到什么机会，那就只能像这样控制好仓位休息呗。",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "马总认为银行保险市值较大，成交量没有放大时，资金向这些板块集中会影响其他板块。",
+        "他把银行跌破5日线、趋势转弱作为重新考虑参与的条件，没有预测何时发生。"
+      ],
+      "category": "综合",
+      "ai_related": false,
+      "html_file": "videos/new_7723069672976266405.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-25 11:06:46",
+      "sync_run_id": "daily_20261225"
+    },
+    {
+      "aweme_id": "7723061822694466530",
+      "display_title": "马总盘中观察银行5日线，回顾百货与AI应用仓位",
+      "title": "少玩 #股票 #股民 #马总 #财经 #同花顺",
+      "published_at": "2026-12-25 10:24",
+      "create_time": 1798165440,
+      "duration_seconds": 27.166667,
+      "author": "交易魔法师（马总）",
+      "share_url": "https://www.douyin.com/video/7723061822694466530",
+      "raw_transcript": "主体呢 今天市场还是要保定银行 银行只要继续往上涨 那你别的就都费劲了啊 所以说你别的\n你该直损直损 该少玩的少玩 控制好仓位 把抖杀兽银行跌破50千了 你再考虑加仓\n我今天被摆货 今天已经分高 已经跑出去了 清掉了\n然后呢 AI 英勇现在已经亏损三四个点了 如果到副百分之五我就直损\n总体上你就严格遵守纪律 然后控制好仓位少玩一点",
+      "transcript": "整体呢，今天市场还是要[疑为锚定]银行。银行只要继续往上涨，那你别的就都费劲了。所以说你别的该止损止损，该少玩的少玩，控制好仓位。等啥时候银行跌破5日线了，你再考虑加仓。\n我今天百货已经逢高跑出去了，清掉了。然后 AI 应用现在已经亏损三四个点了，如果到负百分之五我就止损。总体上你就严格遵守纪律，控制好仓位，少玩一点。",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "马总认为银行继续上行会给其他板块带来压力，提到银行跌破5日线这一观察条件。",
+        "他回顾了百货清仓，并说明自己为 AI 应用持仓设定的止损条件。"
+      ],
+      "category": "综合",
+      "ai_related": false,
+      "html_file": "videos/new_7723061822694466530.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-25 11:06:46",
+      "sync_run_id": "daily_20261225"
+    },
+    {
       "aweme_id": "7722884908063215354",
       "display_title": "12月25日盘前｜关注AI应用趋势、百货零售冲高和科技反弹",
       "title": "12.25盘前 #股票 #股民 #马总 #财经 #同花顺",
@@ -49195,18 +49255,18 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "magician_20261224_2305",
+    "run_id": "daily_20261225",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-24T23:04:49.763+08:00",
-    "latest_observed_id": "7722884908063215354",
+    "scanned_at": "2026-12-25T03:03:55.118Z",
+    "latest_observed_id": "7723069672976266405",
     "pending_ids": [
       "7712688886908056250"
     ],
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 1,
+    "merged_new": 2,
     "failed": 0
   }
 }

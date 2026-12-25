@@ -359,6 +359,36 @@
   },
   "items": [
     {
+      "aweme_id": "7722722541542333288",
+      "display_title": "李一恩谈大模型更新速度与未来一年的变化",
+      "title": "李一恩谈大模型更新速度与未来一年的变化",
+      "published_at": "2026-12-24 12:27",
+      "create_time": 1798086420,
+      "duration_seconds": 56.266667,
+      "author": "李一恩",
+      "share_url": "https://www.douyin.com/video/7722722541542333288",
+      "raw_transcript": "兄弟们啊 是时候要面对现实啊\n接下来半年一年 最大主线可能就是大模型了\n就是 你现在 大模型进化的速度太快了\n你从更新速度上面来看\n周日 谷歌更新 周一 OpenAI更新\n然后是SOPIC更新\n每天都有新版本的大模型基本上\n大模形正在于一个前所未有的速度进化\n它在未来的一年很有可能会颠覆一切\n当然这个也不是我说的\n你们去看一下马斯克\n其实马斯克周日的时候还转了一个推\n说那个\n明年的话 AI 可能会用\n大模形正在于一个\n前所未有的速度的进化\n它在未来的一年\n很有可能会颠覆 一切\n当然这个也不是我说的\nAi可能会以十倍的速度发展",
+      "transcript": "兄弟们，是时候要面对现实了。接下来半年、一年，最大主线可能就是大模型了。现在大模型进化的速度太快了。你从更新速度上面来看，周日谷歌更新，周一 OpenAI 更新，然后是[疑为 Anthropic]更新，基本上每天都有新版本的大模型。大模型正在以前所未有的速度进化，在未来一年很有可能会颠覆一切。当然这个也不是我说的。你们去看一下马斯克，其实马斯克周日的时候还转了一个推，说明年 AI 可能会以十倍的速度发展。",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "李一恩以谷歌和 OpenAI 的更新频率为例，认为大模型可能成为未来半年到一年的主线。",
+        "他提到马斯克转发的预测，视频没有给出“十倍”的衡量标准。"
+      ],
+      "category": "综合",
+      "ai_related": false,
+      "html_file": "videos/new_7722722541542333288.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-25 11:06:46",
+      "sync_run_id": "daily_20261225"
+    },
+    {
       "aweme_id": "7722353108584347106",
       "display_title": "李一恩谈大模型投资与概念股之间的落差",
       "title": "李一恩谈大模型投资与概念股之间的落差",
@@ -9129,11 +9159,11 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261224",
+    "run_id": "daily_20261225",
     "status": "ok",
     "scan_status": "complete",
-    "scanned_at": "2026-12-24T03:04:55.903Z",
-    "latest_observed_id": "7722353108584347106",
+    "scanned_at": "2026-12-25T03:03:50.106Z",
+    "latest_observed_id": "7722722541542333288",
     "pending_ids": [],
     "blocked_ids": [],
     "excluded_ids": [],
