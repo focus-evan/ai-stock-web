@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-25T11:07:48.174837+08:00",
-  "scanned_at": "2026-12-25T11:03:55.118000+08:00",
+  "generated_at": "2026-12-25T12:06:21.392798+08:00",
+  "scanned_at": "2026-12-25T12:04:50.373000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,72 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7723083353632941730:robot",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "那可能明天还会有反复",
+      "statement": "提到机器人可能再修复。",
+      "reason": "次日为周六，未指明交易日。",
+      "source": {
+        "id": "7723083353632941730",
+        "title": "12.25中午",
+        "published_at": "2026-12-25T11:47:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7723083353632941730"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-25T12:06:21.095034+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723083353632941730:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "银行跌破五日线",
+      "statement": "关注银行跌破五日线后是否走弱。",
+      "reason": "条件尚未触发，未指定时段。",
+      "source": {
+        "id": "7723083353632941730",
+        "title": "12.25中午",
+        "published_at": "2026-12-25T11:47:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7723083353632941730"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-25T12:06:21.095034+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723083353632941730:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "五日线、十日线全部干穿",
+      "statement": "认为AI应用已跌破两条均线。",
+      "reason": "回顾早盘表现。",
+      "source": {
+        "id": "7723083353632941730",
+        "title": "12.25中午",
+        "published_at": "2026-12-25T11:47:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7723083353632941730"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-25T12:06:21.095034+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7723069672976266405:bank",
@@ -9346,6 +9412,20 @@
   ],
   "works": [
     {
+      "id": "7723083353632941730",
+      "title": "12.25中午",
+      "published_at": "2026-12-25T11:47:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7723083353632941730",
+      "points": [
+        "马总认为机器人早盘回落与获利盘卖出、增量资金不足有关。他提到明天可能修复，但次日为周六。",
+        "他称AI应用跌破两条均线，后续关注银行跌破五日线走弱、市场放量获得支撑这两个信号。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-25 12:06:19",
+      "observed_at": "2026-12-25T12:04:50.373000+08:00"
+    },
+    {
       "id": "7723069672976266405",
       "title": "少玩或者不玩",
       "published_at": "2026-12-25T10:54:00+08:00",
@@ -9750,23 +9830,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-19 23:07:49",
       "observed_at": "2026-12-19T23:06:31.950000+08:00"
-    },
-    {
-      "id": "7720542668056752293",
-      "title": "论去⚽️",
-      "published_at": "2026-12-19T09:05:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7720542668056752293",
-      "points": [
-        "马总谈追高、追涨杀跌和听消息被套后的情绪。",
-        "他提醒自己放下挫败感，别让盘面打乱生活节奏。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-19 12:05:12",
-      "observed_at": "2026-12-19T12:04:11.084000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7723083353632941730",
+      "title": "12.25中午",
+      "published_at": "2026-12-25T11:47:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7723083353632941730",
+      "points": [
+        "马总认为机器人早盘回落与获利盘卖出、增量资金不足有关。他提到明天可能修复，但次日为周六。",
+        "他称AI应用跌破两条均线，后续关注银行跌破五日线走弱、市场放量获得支撑这两个信号。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-25 12:06:19",
+      "observed_at": "2026-12-25T12:04:50.373000+08:00"
+    },
     {
       "id": "7722884908063215354",
       "title": "12.25盘前",
@@ -9878,20 +9958,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-21 12:55:44",
       "observed_at": "2026-12-21T12:54:39.328000+08:00"
-    },
-    {
-      "id": "7721350493021667490",
-      "title": "12.21盘前",
-      "published_at": "2026-12-20T19:43:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7721350493021667490",
-      "points": [
-        "马总短期看好海外 AI 硬件，提到光模块、光芯片、PCB、覆铜板和光纤可能轮动。",
-        "他关注半导体设备，认为零售百货短期还会反复。对周五超跌方向，他同时提到周一修复和延续分歧两种情形。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-20 23:10:13",
-      "observed_at": "2026-12-20T23:07:37.644000+08:00"
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "work_id": "7723083353632941730",
+  "recorded_at": "2026-12-25T12:06:21.095034+08:00",
+  "transcript_sha256": "57abcf3613041601b77760abb4eed7fce32a0050a0314a1432ee04b874c1fe30",
+  "judgments": [
+    {
+      "id": "7723083353632941730:robot",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "那可能明天还会有反复",
+      "statement": "提到机器人可能再修复。",
+      "reason": "次日为周六，未指明交易日。"
+    },
+    {
+      "id": "7723083353632941730:app",
+      "kind": "watch",
+      "topic": "AI应用",
+      "anchor": "五日线、十日线全部干穿",
+      "statement": "认为AI应用已跌破两条均线。",
+      "reason": "回顾早盘表现。"
+    },
+    {
+      "id": "7723083353632941730:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "银行跌破五日线",
+      "statement": "关注银行跌破五日线后是否走弱。",
+      "reason": "条件尚未触发，未指定时段。"
+    }
+  ]
+}
