@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-25T12:57:31.399431+08:00",
-  "scanned_at": "2026-12-25T12:57:25.618000+08:00",
+  "generated_at": "2026-12-25T15:36:57.606311+08:00",
+  "scanned_at": "2026-12-25T15:34:24.314000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,86 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7723137645555528891:retail",
+      "topic": "消费百货",
+      "anchor": "消费百货今天早上冲高",
+      "statement": "回顾冲高卖出。",
+      "reason": "操作回顾。",
+      "kind": "watch",
+      "source": {
+        "id": "7723137645555528891",
+        "title": "12.25下午",
+        "published_at": "2026-12-25T15:18:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723137645555528891"
+      },
+      "benchmark": null,
+      "board_label": "消费百货",
+      "recorded_at": "2026-12-25T15:36:57.288007+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723137645555528891:def",
+      "topic": "防守板块",
+      "anchor": "我感觉现在也就防守板块了",
+      "statement": "提及牛奶、白酒、银行和保险。",
+      "reason": "未指定单日方向。",
+      "kind": "watch",
+      "source": {
+        "id": "7723137645555528891",
+        "title": "12.25下午",
+        "published_at": "2026-12-25T15:18:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723137645555528891"
+      },
+      "benchmark": null,
+      "board_label": "防守板块",
+      "recorded_at": "2026-12-25T15:36:57.288007+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723137645555528891:app",
+      "topic": "AI应用",
+      "anchor": "AI应用今天有的破位",
+      "statement": "自述早盘离场。",
+      "reason": "操作回顾。",
+      "kind": "watch",
+      "source": {
+        "id": "7723137645555528891",
+        "title": "12.25下午",
+        "published_at": "2026-12-25T15:18:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723137645555528891"
+      },
+      "benchmark": null,
+      "board_label": "AI应用",
+      "recorded_at": "2026-12-25T15:36:57.288007+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723115566610043107:bank",
+      "topic": "银行",
+      "anchor": "银行如果后续还要涨",
+      "statement": "回顾银行走强时的风险提示。",
+      "reason": "回顾此前条件判断。",
+      "kind": "watch",
+      "source": {
+        "id": "7723115566610043107",
+        "title": "用心良苦无人知",
+        "published_at": "2026-12-25T13:54:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723115566610043107"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-25T15:36:57.288007+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7723083353632941730:robot",
@@ -9412,6 +9492,48 @@
   ],
   "works": [
     {
+      "id": "7723137645555528891",
+      "title": "12.25下午",
+      "published_at": "2026-12-25T15:18:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7723137645555528891",
+      "points": [
+        "马总自述早晨卖出破位的AI应用，消费百货冲高时离场。",
+        "他用假设持仓说明减仓和分批回补，认为元旦前缺少大行情。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-25 15:36:55",
+      "observed_at": "2026-12-25T15:34:24.314000+08:00"
+    },
+    {
+      "id": "7723124122267512000",
+      "title": "懂得都懂。",
+      "published_at": "2026-12-25T14:26:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/note/7723124122267512000",
+      "points": [
+        "配图以对联表达耐心等待。",
+        "未涉及具体板块或涨跌方向。"
+      ],
+      "transcript_source": "image_ocr",
+      "reviewed_at": "2026-12-25 15:36:55",
+      "observed_at": "2026-12-25T15:34:24.314000+08:00"
+    },
+    {
+      "id": "7723115566610043107",
+      "title": "用心良苦无人知",
+      "published_at": "2026-12-25T13:54:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7723115566610043107",
+      "points": [
+        "马总回顾22日关于银行继续上涨时控制仓位的提醒。",
+        "他表示元旦前倾向观望，未给出明确的反弹日期。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-25 15:36:55",
+      "observed_at": "2026-12-25T15:34:24.314000+08:00"
+    },
+    {
       "id": "7723083353632941730",
       "title": "12.25中午",
       "published_at": "2026-12-25T11:47:00+08:00",
@@ -9788,48 +9910,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-21 11:10:09",
       "observed_at": "2026-12-21T11:05:55.558000+08:00"
-    },
-    {
-      "id": "7721350493021667490",
-      "title": "12.21盘前",
-      "published_at": "2026-12-20T19:43:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7721350493021667490",
-      "points": [
-        "马总短期看好海外 AI 硬件，提到光模块、光芯片、PCB、覆铜板和光纤可能轮动。",
-        "他关注半导体设备，认为零售百货短期还会反复。对周五超跌方向，他同时提到周一修复和延续分歧两种情形。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-20 23:10:13",
-      "observed_at": "2026-12-20T23:07:37.644000+08:00"
-    },
-    {
-      "id": "7721241034054730688",
-      "title": "下周怎么看",
-      "published_at": "2026-12-20T12:41:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7721241034054730688",
-      "points": [
-        "马总短期看好光模块超跌修复，20%是他个人的收益目标。",
-        "他提到下周博弈机械方向反抽，关注特斯拉产业链和物理 AI，煤炭则按三个月以上考虑。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-20 12:57:37",
-      "observed_at": "2026-12-20T12:55:15.794000+08:00"
-    },
-    {
-      "id": "7720982037587798479",
-      "title": "A股大事件汇总",
-      "published_at": "2026-12-19T19:53:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7720982037587798479",
-      "points": [
-        "马总列出周一至周五的会议线索，前半周关注中医药出海、半导体材料、人形机器人和物理AI。",
-        "后半周提到光模块、绿色能源和中药。他未给出各板块的单日涨跌判断。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-19 23:07:49",
-      "observed_at": "2026-12-19T23:06:31.950000+08:00"
     }
   ],
   "schedule_samples": [
