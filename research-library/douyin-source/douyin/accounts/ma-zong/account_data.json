@@ -49373,10 +49373,10 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "magician_20261225_1535",
+    "run_id": "daily_20261226",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-25T15:34:24.314+08:00",
+    "scanned_at": "2026-12-26T02:57:41.930Z",
     "latest_observed_id": "7723137645555528891",
     "pending_ids": [
       "7712688886908056250"
@@ -49384,7 +49384,7 @@
     "blocked_ids": [],
     "excluded_ids": [],
     "exceptions": [],
-    "merged_new": 3,
+    "merged_new": 0,
     "failed": 0
   }
 }

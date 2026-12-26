@@ -9262,18 +9262,20 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261225",
+    "run_id": "daily_20261226",
     "status": "access_required",
     "scan_status": "complete",
-    "scanned_at": "2026-12-25T03:03:52.405Z",
-    "latest_observed_id": "7717829020884725339",
+    "scanned_at": "2026-12-26T02:57:47.094Z",
+    "latest_observed_id": "7722394289871007306",
     "pending_ids": [
       "7693818935444036809",
-      "7682460211265089203"
+      "7682460211265089203",
+      "7722394289871007306"
     ],
     "blocked_ids": [
       "7693818935444036809",
-      "7682460211265089203"
+      "7682460211265089203",
+      "7722394289871007306"
     ],
     "excluded_ids": [],
     "exceptions": [
@@ -9292,6 +9294,14 @@
         "reason": "页面明确显示购买后可看，当前账号无完整内容访问权限。",
         "source_url": "https://www.douyin.com/video/7682460211265089203",
         "checked_at": "2026-10-14"
+      },
+      {
+        "aweme_id": "7722394289871007306",
+        "slug": "liwei",
+        "status": "blocked",
+        "reason": "专属会员，仅试看05:45，完整11:39。",
+        "source_url": "https://www.douyin.com/video/7722394289871007306",
+        "checked_at": "2026-12-26"
       }
     ],
     "merged_new": 0,

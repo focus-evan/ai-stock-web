@@ -37,5 +37,12 @@
     "actual_author_url": "https://www.douyin.com/user/MS4wLjABAAAA_sHkSUBr1cape7_GRcft0iyjIy_FI6LbMISErXTyc7FHf6xaHe-bWo8pwX1eJ4Kx",
     "source_url": "https://www.douyin.com/video/7707248552472969393",
     "checked_at": "2026-11-14"
+  },
+  "7722394289871007306": {
+    "slug": "liwei",
+    "status": "blocked",
+    "reason": "专属会员，仅试看05:45，完整11:39。",
+    "source_url": "https://www.douyin.com/video/7722394289871007306",
+    "checked_at": "2026-12-26"
   }
 }
