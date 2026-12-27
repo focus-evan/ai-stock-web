@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的收藏 - 携程 Agent 开发一面｜27 个围绕架构取舍的追问</title><link rel="stylesheet" href="../../../assets/site.css"></head><body><header><div class="wrap"><p class="crumb"><a href="../../../index.html">抖音主页</a></p><h1>我的收藏 - 携程 Agent 开发一面｜27 个围绕架构取舍的追问</h1></div></header><main><div class="wrap"><div class="actions"><a class="button" href="../index.html">返回收藏概览</a><a class="button" href="../../../index.html">返回抖音主页</a><a class="button primary" href="https://www.douyin.com/note/7723489723142673658">打开抖音原帖</a></div><section class="card"><div class="card-head"><div><h2>携程 Agent 开发一面｜27 个围绕架构取舍的追问</h2><div class="meta"><span class="pill">作者 一颗平菇</span><span class="pill">发布时间 2026-12-26 14:04:46</span><span class="pill">aweme_id 7723489723142673658</span><span class="pill good">图文OCR完成 · 文案已复核</span></div></div></div><p><a href="https://www.douyin.com/user/MS4wLjABAAAAiNgTbPS63sMo_9R83mPy33L2eLB1Nj_2GSJxHMConOKCGS7w-DfLfxmltjVCaCky">打开作者主页</a></p><h3>重点摘要</h3><ol><li>面试从项目架构追问到检索、记忆分层、工作流、多智能体编排与生成校验。</li><li>作者认为关键是解释设计取舍，例如改写查询引入的延迟、召回数量与效果，以及如何把失败案例纳入评测。</li></ol><details open><summary>整理后的文本</summary><pre>【发布正文】
+携程Agent开发一面｜面经。最大的感受是：这轮压根没怎么考八股。更像是拽着你的项目往下扒，一层层看你自己到底有没有想明白，为什么这么设计。
+1. 介绍下你的Agent项目，整体架构是怎么设计的？
+2. RAG从文档入库到线上检索，完整链路怎么搭？
+3. memory为什么得拆成短期、长期和summary三层？
+4. workflow里哪些节点要用到ReAct能力？
+5. 生成后的校验层主要解决什么问题？
+6. 复杂PDF解析，最棘手的是哪一块？
+7. 为什么选workflow，没上完全自主决策的Agent？
+8. query改写放在链路里哪个环节最合适？
+9. 用户行为数据能不能拿来当效果评估信号？
+10. 文档的版本、有效期和更新机制怎么设计？
+11. 不同业务场景里，延迟和效果怎么平衡取舍？
+12. reward model适合用来解决哪类问题？
+13. memory由模型自己决定存取，还是规则触发更合理？
+14. TopK怎么定？召回量调大一定更好吗？
+15. query改写多出来的延迟怎么压下去？
+16. metadata除了存字段，还能怎么帮着做召回？
+17. 多个Agent之间怎么编排？框架选型怎么考虑？
+18. 有些场景里SFT效果不理想，原因是什么？
+19. 多轮对话出现指代不清，怎么处理？
+20. 为什么要上混合检索？向量和关键词各自解决什么问题？
+21. 长链路Agent为什么能容忍十几分钟的耗时？
+22. 离线文档和实时接口各适合什么场景？
+23. Agent的评测体系怎么搭？
+24. 长期memory存哪些内容？什么时候加载进来？
+25. chunk切分为啥不能只按固定长度来？
+26. 哪些场景下规则链路会比大模型更合适？
+27. badcase怎么回流进评测集，带动后续迭代？反问环节，面试官也顺带聊了他们手头在做的几个方向：智能客服、超级导购、统一知识库，外加一套MCP工具集。整体感受下来，携程这轮盯得很紧的一个词是：设计合理性。它很少问你“做没做过”，几乎全在问“为什么这么做”。面试官顺着你项目里的一个细节能一路往下追，其实是在掂量：这套设计搬到他们自己的业务里，还站不站得住。所以简历上堆了一堆技术名词，一问取舍就讲不清的，到这轮基本都会露怯。#agent开发 #AIAgent #AI大模型 #AI大模型应用开发 #AI应用开发
+
+【图片 1】
+建筑外景照片，未见面试题正文。</pre></details><details><summary>初始提取文本</summary><pre>【发布正文】
+携程Agent开发一面｜面经。最大的感受是：这轮压根没怎么考八股。更像是拽着你的项目往下扒，一层层看你自己到底有没有想明白，为什么这么设计。1. 介绍下你的Agent项目，整体架构是怎么设计的？2. RAG从文档入库到线上检索，完整链路怎么搭？3. memory为什么得拆成短期、长期和summary三层？4. workflow里哪些节点要用到ReAct能力？5. 生成后的校验层主要解决什么问题？6. 复杂PDF解析，最棘手的是哪一块？7. 为什么选workflow，没上完全自主决策的Agent？8. query改写放在链路里哪个环节最合适？9. 用户行为数据能不能拿来当效果评估信号？10. 文档的版本、有效期和更新机制怎么设计？11. 不同业务场景里，延迟和效果怎么平衡取舍？12. reward model适合用来解决哪类问题？13. memory由模型自己决定存取，还是规则触发更合理？14. TopK怎么定？召回量调大一定更好吗？15. query改写多出来的延迟怎么压下去？16. metadata除了存字段，还能怎么帮着做召回？17. 多个Agent之间怎么编排？框架选型怎么考虑？18. 有些场景里SFT效果不理想，原因是什么？19. 多轮对话出现指代不清，怎么处理？20. 为什么要上混合检索？向量和关键词各自解决什么问题？21. 长链路Agent为什么能容忍十几分钟的耗时？22. 离线文档和实时接口各适合什么场景？23. Agent的评测体系怎么搭？24. 长期memory存哪些内容？什么时候加载进来？25. chunk切分为啥不能只按固定长度来？26. 哪些场景下规则链路会比大模型更合适？27. badcase怎么回流进评测集，带动后续迭代？反问环节，面试官也顺带聊了他们手头在做的几个方向：智能客服、超级导购、统一知识库，外加一套MCP工具集。整体感受下来，携程这轮盯得很紧的一个词是：设计合理性。它很少问你“做没做过”，几乎全在问“为什么这么做”。面试官顺着你项目里的一个细节能一路往下追，其实是在掂量：这套设计搬到他们自己的业务里，还站不站得住。所以简历上堆了一堆技术名词，一问取舍就讲不清的，到这轮基本都会露怯。#agent开发 #AIAgent #AI大模型 #AI大模型应用开发 #AI应用开发
+
+【图片 1】
+SRUBRN</pre></details><p class="sub">原帖发布正文完整保留，配图为建筑照片。 · 复核时间 2026-12-27 11:05:51</p></section><div class="actions"><a class="button" href="../index.html">返回收藏概览</a><a class="button" href="../../../index.html">返回抖音主页</a><a class="button primary" href="https://www.douyin.com/note/7723489723142673658">打开抖音原帖</a></div></div></main></body></html>
