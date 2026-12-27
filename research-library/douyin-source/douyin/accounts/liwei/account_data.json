@@ -9265,7 +9265,7 @@
     "run_id": "daily_20261227",
     "status": "access_required",
     "scan_status": "complete",
-    "scanned_at": "2026-12-27T03:01:34.879Z",
+    "scanned_at": "2026-12-27T11:01:34.879+08:00",
     "latest_observed_id": "7722394289871007306",
     "pending_ids": [
       "7693818935444036809",

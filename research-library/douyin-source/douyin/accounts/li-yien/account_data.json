@@ -9192,7 +9192,7 @@
     "run_id": "daily_20261227",
     "status": "ok",
     "scan_status": "complete",
-    "scanned_at": "2026-12-27T03:01:32.181Z",
+    "scanned_at": "2026-12-27T11:01:32.181+08:00",
     "latest_observed_id": "7723121760925046479",
     "pending_ids": [],
     "blocked_ids": [],

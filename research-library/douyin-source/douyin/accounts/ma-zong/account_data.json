@@ -49436,7 +49436,7 @@
     "run_id": "daily_20261227",
     "status": "processing_pending",
     "scan_status": "complete",
-    "scanned_at": "2026-12-27T03:01:29.825Z",
+    "scanned_at": "2026-12-27T11:01:29.825+08:00",
     "latest_observed_id": "7723588410224762786",
     "pending_ids": [
       "7712688886908056250"

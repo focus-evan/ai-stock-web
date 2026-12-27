@@ -18,7 +18,7 @@
       "failed": 0,
       "status": "ok",
       "scan_status": "complete",
-      "scanned_at": "2026-12-27T03:01:32.181Z"
+      "scanned_at": "2026-12-27T11:01:32.181+08:00"
     },
     {
       "name": "立伟",
@@ -35,7 +35,7 @@
       "failed": 0,
       "status": "access_required",
       "scan_status": "complete",
-      "scanned_at": "2026-12-27T03:01:34.879Z"
+      "scanned_at": "2026-12-27T11:01:34.879+08:00"
     },
     {
       "name": "交易魔法师（马总）",
@@ -52,7 +52,7 @@
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-27T03:01:29.825Z"
+      "scanned_at": "2026-12-27T11:01:29.825+08:00"
     },
     {
       "name": "全能的野人",
@@ -69,7 +69,7 @@
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-27T03:01:37.388Z"
+      "scanned_at": "2026-12-27T11:01:37.388+08:00"
     },
     {
       "name": "宇菠萝",
@@ -86,7 +86,7 @@
       "failed": 0,
       "status": "ok",
       "scan_status": "complete",
-      "scanned_at": "2026-12-27T03:01:39.865Z"
+      "scanned_at": "2026-12-27T11:01:39.865+08:00"
     }
   ],
   "pipeline_version": 2,
@@ -97,7 +97,11 @@
     "favorites_records": 351
   },
   "favorites": {
-    "status": "not_scanned",
-    "note": "本轮修复和同步范围为五个公开账号，收藏保留旧资料"
+    "status": "ok",
+    "run_id": "favorites_20261227",
+    "merged_new": 3,
+    "pending": 0,
+    "failed": 0,
+    "scanned_at": "2026-12-27T03:01:42.037Z"
   }
 }

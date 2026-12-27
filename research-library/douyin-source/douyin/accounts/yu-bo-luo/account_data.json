@@ -7387,7 +7387,7 @@
     "run_id": "daily_20261227",
     "status": "ok",
     "scan_status": "complete",
-    "scanned_at": "2026-12-27T03:01:39.865Z",
+    "scanned_at": "2026-12-27T11:01:39.865+08:00",
     "latest_observed_id": "7722328183580256505",
     "pending_ids": [],
     "blocked_ids": [],
