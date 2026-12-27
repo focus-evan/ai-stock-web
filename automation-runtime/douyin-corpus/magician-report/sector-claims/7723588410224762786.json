@@ -1,0 +1,47 @@
+{
+  "work_id": "7723588410224762786",
+  "recorded_at": "2026-12-27T08:59:07.982872+08:00",
+  "transcript_sha256": "4b9fc786b9ca58f12c31604c483038ca1be7a30628d6c82630cb35b8639e673a",
+  "judgments": [
+    {
+      "id": "7723588410224762786:gpu",
+      "kind": "watch",
+      "topic": "国产GPU与AI算力",
+      "anchor": "主要利好国产的GPU",
+      "statement": "认为开发者大会利好国产GPU和AI算力。",
+      "reason": "未明确预判单日涨跌。"
+    },
+    {
+      "id": "7723588410224762786:consumer",
+      "kind": "watch",
+      "topic": "AI消费终端",
+      "anchor": "可能会带动AI消费",
+      "statement": "关注消费活动带来的热度。",
+      "reason": "未明确预判单日涨跌。"
+    },
+    {
+      "id": "7723588410224762786:data",
+      "kind": "watch",
+      "topic": "数据要素与区块链",
+      "anchor": "重点关注数据要素",
+      "statement": "关注数字资产大会。",
+      "reason": "未明确预判单日涨跌。"
+    },
+    {
+      "id": "7723588410224762786:fed",
+      "kind": "watch",
+      "topic": "贵金属与成长科技",
+      "anchor": "可能会影响贵金属",
+      "statement": "关注美联储会议纪要对情绪的影响。",
+      "reason": "未明确预判单日涨跌。"
+    },
+    {
+      "id": "7723588410224762786:pmi",
+      "kind": "watch",
+      "topic": "高端制造与工业金属",
+      "anchor": "主要关注高端制造业",
+      "statement": "关注制造业PMI。",
+      "reason": "未明确预判单日涨跌。"
+    }
+  ]
+}

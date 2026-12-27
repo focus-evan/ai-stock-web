@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-26T23:41:01.094412+08:00",
-  "scanned_at": "2026-12-26T23:40:55.436000+08:00",
+  "generated_at": "2026-12-27T08:59:08.301029+08:00",
+  "scanned_at": "2026-12-27T08:57:48.447000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,106 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7723588410224762786:pmi",
+      "kind": "watch",
+      "topic": "高端制造与工业金属",
+      "anchor": "主要关注高端制造业",
+      "statement": "关注制造业PMI。",
+      "reason": "未明确预判单日涨跌。",
+      "source": {
+        "id": "7723588410224762786",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-27T08:30:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723588410224762786"
+      },
+      "benchmark": null,
+      "board_label": "高端制造与工业金属",
+      "recorded_at": "2026-12-27T08:59:07.982872+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723588410224762786:gpu",
+      "kind": "watch",
+      "topic": "国产GPU与AI算力",
+      "anchor": "主要利好国产的GPU",
+      "statement": "认为开发者大会利好国产GPU和AI算力。",
+      "reason": "未明确预判单日涨跌。",
+      "source": {
+        "id": "7723588410224762786",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-27T08:30:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723588410224762786"
+      },
+      "benchmark": null,
+      "board_label": "国产GPU与AI算力",
+      "recorded_at": "2026-12-27T08:59:07.982872+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723588410224762786:fed",
+      "kind": "watch",
+      "topic": "贵金属与成长科技",
+      "anchor": "可能会影响贵金属",
+      "statement": "关注美联储会议纪要对情绪的影响。",
+      "reason": "未明确预判单日涨跌。",
+      "source": {
+        "id": "7723588410224762786",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-27T08:30:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723588410224762786"
+      },
+      "benchmark": null,
+      "board_label": "贵金属与成长科技",
+      "recorded_at": "2026-12-27T08:59:07.982872+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723588410224762786:data",
+      "kind": "watch",
+      "topic": "数据要素与区块链",
+      "anchor": "重点关注数据要素",
+      "statement": "关注数字资产大会。",
+      "reason": "未明确预判单日涨跌。",
+      "source": {
+        "id": "7723588410224762786",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-27T08:30:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723588410224762786"
+      },
+      "benchmark": null,
+      "board_label": "数据要素与区块链",
+      "recorded_at": "2026-12-27T08:59:07.982872+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7723588410224762786:consumer",
+      "kind": "watch",
+      "topic": "AI消费终端",
+      "anchor": "可能会带动AI消费",
+      "statement": "关注消费活动带来的热度。",
+      "reason": "未明确预判单日涨跌。",
+      "source": {
+        "id": "7723588410224762786",
+        "title": "A股大事件汇总",
+        "published_at": "2026-12-27T08:30:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7723588410224762786"
+      },
+      "benchmark": null,
+      "board_label": "AI消费终端",
+      "recorded_at": "2026-12-27T08:59:07.982872+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7723137645555528891:retail",
@@ -9492,6 +9592,20 @@
   ],
   "works": [
     {
+      "id": "7723588410224762786",
+      "title": "A股大事件汇总",
+      "published_at": "2026-12-27T08:30:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7723588410224762786",
+      "points": [
+        "马总提到下周二的国产 GPU、AI 算力与消费相关活动，周三关注数据要素、区块链及美联储会议纪要。",
+        "周四关注制造业 PMI、高端制造和工业金属。他认为市场量能不足，布局还要等。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-27 08:59:06",
+      "observed_at": "2026-12-27T08:57:48.447000+08:00"
+    },
+    {
       "id": "7723484116453208527",
       "title": "为什么",
       "published_at": "2026-12-26T13:43:00+08:00",
@@ -9896,20 +10010,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-21 15:36:07",
       "observed_at": "2026-12-21T15:34:26.506000+08:00"
-    },
-    {
-      "id": "7721603231649978338",
-      "title": "12.21中午",
-      "published_at": "2026-12-21T12:04:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7721603231649978338",
-      "points": [
-        "马总回顾周五对机器人的布局和修复预期，强调控制买卖节奏。",
-        "他认为午后若持续放量，科技股可能走强，提到海外链和半导体。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-21 12:55:44",
-      "observed_at": "2026-12-21T12:54:39.328000+08:00"
     }
   ],
   "schedule_samples": [
@@ -10024,20 +10124,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-21 23:09:17",
       "observed_at": "2026-12-21T23:07:07.415000+08:00"
-    },
-    {
-      "id": "7721603231649978338",
-      "title": "12.21中午",
-      "published_at": "2026-12-21T12:04:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7721603231649978338",
-      "points": [
-        "马总回顾周五对机器人的布局和修复预期，强调控制买卖节奏。",
-        "他认为午后若持续放量，科技股可能走强，提到海外链和半导体。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-21 12:55:44",
-      "observed_at": "2026-12-21T12:54:39.328000+08:00"
     }
   ]
 }
