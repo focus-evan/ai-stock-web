@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-28T12:56:07.198778+08:00",
-  "scanned_at": "2026-12-28T12:56:02.567000+08:00",
+  "generated_at": "2026-12-28T15:39:11.897863+08:00",
+  "scanned_at": "2026-12-28T15:37:38.447000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,106 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7724248759873968506:tech",
+      "kind": "watch",
+      "topic": "科技",
+      "anchor": "今天就是一个如期的弱反弹",
+      "statement": "认为科技当日反弹较弱。",
+      "reason": "收盘回顾。",
+      "source": {
+        "id": "7724248759873968506",
+        "title": "12.28下午",
+        "published_at": "2026-12-28T15:10:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7724248759873968506"
+      },
+      "benchmark": null,
+      "board_label": "科技",
+      "recorded_at": "2026-12-28T15:39:11.612689+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724248759873968506:retail",
+      "kind": "watch",
+      "topic": "百货",
+      "anchor": "明天如果大跌我可能会再低吸一点点",
+      "statement": "自述百货收盘微亏，次日视涨跌决定操作。",
+      "reason": "条件计划。",
+      "source": {
+        "id": "7724248759873968506",
+        "title": "12.28下午",
+        "published_at": "2026-12-28T15:10:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7724248759873968506"
+      },
+      "benchmark": null,
+      "board_label": "百货",
+      "recorded_at": "2026-12-28T15:39:11.612689+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724248759873968506:gear",
+      "kind": "watch",
+      "topic": "减速器",
+      "anchor": "因为它有涨价逻辑在那撑着",
+      "statement": "认为涨价可能带来后续机会。",
+      "reason": "没有明确时段。",
+      "source": {
+        "id": "7724248759873968506",
+        "title": "12.28下午",
+        "published_at": "2026-12-28T15:10:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7724248759873968506"
+      },
+      "benchmark": null,
+      "board_label": "减速器",
+      "recorded_at": "2026-12-28T15:39:11.612689+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724248759873968506:defense",
+      "kind": "watch",
+      "topic": "防守板块",
+      "anchor": "防守板块可能还会有向上的这个机会",
+      "statement": "预计12月29日防守板块可能继续上涨。",
+      "reason": "未指定具体行业，没有匹配的板块基准。",
+      "source": {
+        "id": "7724248759873968506",
+        "title": "12.28下午",
+        "published_at": "2026-12-28T15:10:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7724248759873968506"
+      },
+      "benchmark": null,
+      "board_label": "防守板块",
+      "recorded_at": "2026-12-28T15:39:11.612689+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724248759873968506:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "我预估银行最后见顶的信号",
+      "statement": "将长上影线视为潜在见顶信号。",
+      "reason": "条件未限定交易日。",
+      "source": {
+        "id": "7724248759873968506",
+        "title": "12.28下午",
+        "published_at": "2026-12-28T15:10:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7724248759873968506"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-28T15:39:11.612689+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7724193393832934395:tech",
@@ -9732,6 +9832,20 @@
   ],
   "works": [
     {
+      "id": "7724248759873968506",
+      "title": "12.28下午",
+      "published_at": "2026-12-28T15:10:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7724248759873968506",
+      "points": [
+        "马总认为科技反弹偏弱，午后银行再度走强。他预计次日防守板块可能仍有上行机会，未指明具体行业。",
+        "他关注减速器涨价逻辑，自述早盘低吸百货后收盘微亏，次日操作取决于涨跌。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-28 15:39:10",
+      "observed_at": "2026-12-28T15:37:38.447000+08:00"
+    },
+    {
       "id": "7724193393832934395",
       "title": "12.28中午",
       "published_at": "2026-12-28T11:35:00+08:00",
@@ -10132,20 +10246,6 @@
       "points": [
         "马总短期看好海外链，计划按次日收盘与五日线的关系调整仓位。",
         "他认为半导体走强取决于指数向上变盘，机器人若冲高考虑减仓，AI应用等回调再看。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-21 23:09:17",
-      "observed_at": "2026-12-21T23:07:07.415000+08:00"
-    },
-    {
-      "id": "7721678502664491112",
-      "title": "朱莉和散户的不同点",
-      "published_at": "2026-12-21T16:56:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7721678502664491112",
-      "points": [
-        "马总认为大资金也面临退出难题，强调耐心和仓位管理。",
-        "他把横盘期间的分批建仓作为一种可能解释，并未给出具体板块方向。"
       ],
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-21 23:09:17",
