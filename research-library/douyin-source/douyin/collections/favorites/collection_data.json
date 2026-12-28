@@ -15368,13 +15368,13 @@
     }
   ],
   "sync": {
-    "run_id": "favorites_20261227",
+    "run_id": "favorites_20261228",
     "status": "ok",
     "scan_status": "complete",
-    "previous_ai_count": 216,
-    "scanned_at": "2026-12-27T03:01:42.037Z",
-    "selected_new": 3,
-    "merged_new": 3,
+    "previous_ai_count": 217,
+    "scanned_at": "2026-12-28T11:05:32.277+08:00",
+    "selected_new": 0,
+    "merged_new": 0,
     "failed": 0,
     "pending_ids": []
   }
