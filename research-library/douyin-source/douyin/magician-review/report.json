@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-28T11:06:18.631108+08:00",
-  "scanned_at": "2026-12-28T11:05:20.047000+08:00",
+  "generated_at": "2026-12-28T12:05:17.622460+08:00",
+  "scanned_at": "2026-12-28T12:03:54.300000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,86 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7724193393832934395:tech",
+      "kind": "watch",
+      "topic": "科技",
+      "anchor": "今天科技会有一个弱反弹的预期",
+      "statement": "回顾昨晚对科技弱反弹的预期。",
+      "reason": "未给出新的午后方向。",
+      "source": {
+        "id": "7724193393832934395",
+        "title": "12.28中午",
+        "published_at": "2026-12-28T11:35:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7724193393832934395"
+      },
+      "benchmark": null,
+      "board_label": "科技",
+      "recorded_at": "2026-12-28T12:05:17.310205+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724193393832934395:retail",
+      "kind": "watch",
+      "topic": "百货",
+      "anchor": "我今天早晨是打野了点百货",
+      "statement": "自述早盘小仓位低吸百货。",
+      "reason": "操作回顾。",
+      "source": {
+        "id": "7724193393832934395",
+        "title": "12.28中午",
+        "published_at": "2026-12-28T11:35:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7724193393832934395"
+      },
+      "benchmark": null,
+      "board_label": "百货",
+      "recorded_at": "2026-12-28T12:05:17.310205+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724193393832934395:fusion",
+      "kind": "watch",
+      "topic": "可控核聚变",
+      "anchor": "一旦高潮完之后，第二天就直接低开",
+      "statement": "担心板块走强后次日低开，自述没有参与。",
+      "reason": "条件风险提示，未判断次日收盘方向。",
+      "source": {
+        "id": "7724193393832934395",
+        "title": "12.28中午",
+        "published_at": "2026-12-28T11:35:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7724193393832934395"
+      },
+      "benchmark": null,
+      "board_label": "可控核聚变",
+      "recorded_at": "2026-12-28T12:05:17.310205+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724193393832934395:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "银行现在只要是不能够止涨转跌",
+      "statement": "关注银行能否止涨转跌。",
+      "reason": "条件判断，未预测银行午后涨跌。",
+      "source": {
+        "id": "7724193393832934395",
+        "title": "12.28中午",
+        "published_at": "2026-12-28T11:35:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7724193393832934395"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-28T12:05:17.310205+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7723952125991043682:tech",
@@ -9652,6 +9732,20 @@
   ],
   "works": [
     {
+      "id": "7724193393832934395",
+      "title": "12.28中午",
+      "published_at": "2026-12-28T11:35:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7724193393832934395",
+      "points": [
+        "马总认为上午科技反抽接近昨晚预期，仍关注银行能否止涨转跌。",
+        "他自述早盘小仓位低吸百货，担心可控核聚变次日低开，最终没有参与。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-28 12:05:15",
+      "observed_at": "2026-12-28T12:03:54.300000+08:00"
+    },
+    {
       "id": "7723952125991043682",
       "title": "12.28盘前",
       "published_at": "2026-12-27T19:59:00+08:00",
@@ -10056,23 +10150,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-21 23:09:17",
       "observed_at": "2026-12-21T23:07:07.415000+08:00"
-    },
-    {
-      "id": "7721651280985483513",
-      "title": "12.21下午",
-      "published_at": "2026-12-21T15:10:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7721651280985483513",
-      "points": [
-        "马总把美股不崩盘、次日变盘作为看好海外链反弹的前提，关注光模块、光芯片、PCB 和覆铜板。",
-        "他提到机器人若冲高会考虑退出，并继续观察银行板块。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-21 15:36:07",
-      "observed_at": "2026-12-21T15:34:26.506000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7724193393832934395",
+      "title": "12.28中午",
+      "published_at": "2026-12-28T11:35:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7724193393832934395",
+      "points": [
+        "马总认为上午科技反抽接近昨晚预期，仍关注银行能否止涨转跌。",
+        "他自述早盘小仓位低吸百货，担心可控核聚变次日低开，最终没有参与。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-28 12:05:15",
+      "observed_at": "2026-12-28T12:03:54.300000+08:00"
+    },
     {
       "id": "7723952125991043682",
       "title": "12.28盘前",
@@ -10184,20 +10278,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-22 12:08:42",
       "observed_at": "2026-12-22T12:07:34.547000+08:00"
-    },
-    {
-      "id": "7721771482205169250",
-      "title": "12.22盘前",
-      "published_at": "2026-12-21T22:57:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7721771482205169250",
-      "points": [
-        "马总短期看好海外链，计划按次日收盘与五日线的关系调整仓位。",
-        "他认为半导体走强取决于指数向上变盘，机器人若冲高考虑减仓，AI应用等回调再看。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-21 23:09:17",
-      "observed_at": "2026-12-21T23:07:07.415000+08:00"
     }
   ]
 }
