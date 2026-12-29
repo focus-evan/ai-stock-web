@@ -1,0 +1,47 @@
+{
+  "work_id": "7724738943317148111",
+  "recorded_at": "2026-12-29T23:06:56.675331+08:00",
+  "transcript_sha256": "c804eba1ff2a4789af64cfa5017b359cbe4380f580715748061b0bfcbd743f72",
+  "judgments": [
+    {
+      "id": "7724738943317148111:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "明天是回调的预期",
+      "statement": "预计银行次日回调，下午走势未定。",
+      "reason": "当前未配置银行板块基准。"
+    },
+    {
+      "id": "7724738943317148111:semi",
+      "kind": "watch",
+      "topic": "半导体设备",
+      "anchor": "还是得站稳五日线",
+      "statement": "等待站稳五日线。",
+      "reason": "条件观察。"
+    },
+    {
+      "id": "7724738943317148111:machinery",
+      "kind": "watch",
+      "topic": "机械",
+      "anchor": "明天上午如果有冲高",
+      "statement": "若上午冲高考虑减仓。",
+      "reason": "条件操作。"
+    },
+    {
+      "id": "7724738943317148111:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "明天如果有深水",
+      "statement": "若深跌考虑再参与。",
+      "reason": "条件操作。"
+    },
+    {
+      "id": "7724738943317148111:cyber",
+      "kind": "watch",
+      "topic": "稳定币与网络安全",
+      "anchor": "明天如果有冲高的话",
+      "statement": "冲高时考虑兑现。",
+      "reason": "条件操作。"
+    }
+  ]
+}

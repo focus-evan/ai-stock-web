@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-29T15:39:02.130742+08:00",
-  "scanned_at": "2026-12-29T15:37:28.162000+08:00",
+  "generated_at": "2026-12-29T23:06:56.989976+08:00",
+  "scanned_at": "2026-12-29T23:04:45.358000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,106 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7724738943317148111:semi",
+      "kind": "watch",
+      "topic": "半导体设备",
+      "anchor": "还是得站稳五日线",
+      "statement": "等待站稳五日线。",
+      "reason": "条件观察。",
+      "source": {
+        "id": "7724738943317148111",
+        "title": "12.30盘前",
+        "published_at": "2026-12-29T22:52:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7724738943317148111"
+      },
+      "benchmark": null,
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-29T23:06:56.675331+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724738943317148111:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "明天如果有深水",
+      "statement": "若深跌考虑再参与。",
+      "reason": "条件操作。",
+      "source": {
+        "id": "7724738943317148111",
+        "title": "12.30盘前",
+        "published_at": "2026-12-29T22:52:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7724738943317148111"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-29T23:06:56.675331+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724738943317148111:machinery",
+      "kind": "watch",
+      "topic": "机械",
+      "anchor": "明天上午如果有冲高",
+      "statement": "若上午冲高考虑减仓。",
+      "reason": "条件操作。",
+      "source": {
+        "id": "7724738943317148111",
+        "title": "12.30盘前",
+        "published_at": "2026-12-29T22:52:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7724738943317148111"
+      },
+      "benchmark": null,
+      "board_label": "机械",
+      "recorded_at": "2026-12-29T23:06:56.675331+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724738943317148111:cyber",
+      "kind": "watch",
+      "topic": "稳定币与网络安全",
+      "anchor": "明天如果有冲高的话",
+      "statement": "冲高时考虑兑现。",
+      "reason": "条件操作。",
+      "source": {
+        "id": "7724738943317148111",
+        "title": "12.30盘前",
+        "published_at": "2026-12-29T22:52:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7724738943317148111"
+      },
+      "benchmark": null,
+      "board_label": "稳定币与网络安全",
+      "recorded_at": "2026-12-29T23:06:56.675331+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724738943317148111:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "明天是回调的预期",
+      "statement": "预计银行次日回调，下午走势未定。",
+      "reason": "当前未配置银行板块基准。",
+      "source": {
+        "id": "7724738943317148111",
+        "title": "12.30盘前",
+        "published_at": "2026-12-29T22:52:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7724738943317148111"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-29T23:06:56.675331+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7724619418542830307:tech",
@@ -10078,6 +10178,34 @@
   ],
   "works": [
     {
+      "id": "7724738943317148111",
+      "title": "12.30盘前",
+      "published_at": "2026-12-29T22:52:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7724738943317148111",
+      "points": [
+        "马总预计银行次日回调，下午走势仍有变数。半导体设备等方向等待站稳五日线。",
+        "机械、稳定币和网络安全以冲高为减仓条件，零售百货看深跌后的机会。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-29 23:06:55",
+      "observed_at": "2026-12-29T23:04:45.358000+08:00"
+    },
+    {
+      "id": "7724638079408003008",
+      "title": "大阳线前的三个信号",
+      "published_at": "2026-12-29T16:21:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7724638079408003008",
+      "points": [
+        "回顾市场恐慌、午盘附近启动和上午放量三个特征。",
+        "即便同时出现，仍需观察盘面承接与放量持续性。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-29 23:06:55",
+      "observed_at": "2026-12-29T23:04:45.358000+08:00"
+    },
+    {
       "id": "7724619418542830307",
       "title": "12.29下午",
       "published_at": "2026-12-29T15:08:00+08:00",
@@ -10468,37 +10596,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-22 23:50:33",
       "observed_at": "2026-12-22T23:47:35.990000+08:00"
-    },
-    {
-      "id": "7722016602670041536",
-      "title": "临时",
-      "published_at": "2026-12-22T14:48:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7722016602670041536",
-      "points": [
-        "马总预计大盘次日可能反弹，关注能否收复当日跌幅。",
-        "他将银行作为观察市场的信号，未明确预判银行涨跌。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-22 23:50:33",
-      "observed_at": "2026-12-22T23:47:35.990000+08:00"
-    },
-    {
-      "id": "7721972318478705829",
-      "title": "12.22中午",
-      "published_at": "2026-12-22T11:56:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7721972318478705829",
-      "points": [
-        "马总自述光芯片利润回吐一半，光模块冲高回落，回顾机器人早盘冲高。",
-        "午后关注银行能否守住60日线和沪指3600点，未明确预判板块涨跌。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-22 12:08:42",
-      "observed_at": "2026-12-22T12:07:34.547000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7724738943317148111",
+      "title": "12.30盘前",
+      "published_at": "2026-12-29T22:52:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7724738943317148111",
+      "points": [
+        "马总预计银行次日回调，下午走势仍有变数。半导体设备等方向等待站稳五日线。",
+        "机械、稳定币和网络安全以冲高为减仓条件，零售百货看深跌后的机会。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-29 23:06:55",
+      "observed_at": "2026-12-29T23:04:45.358000+08:00"
+    },
     {
       "id": "7724619418542830307",
       "title": "12.29下午",
@@ -10610,20 +10724,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-24 12:57:34",
       "observed_at": "2026-12-24T12:56:28.041000+08:00"
-    },
-    {
-      "id": "7722512876535269221",
-      "title": "12.24盘前",
-      "published_at": "2026-12-23T22:54:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7722512876535269221",
-      "points": [
-        "马总认为市场缩量，倾向轻仓观望，等待成交量扩大。",
-        "预计科技板块次日可能超跌反弹，关注AI应用和化工权重。零售百货仅在回落时考虑低吸。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-23 23:09:11",
-      "observed_at": "2026-12-23T23:07:46.078000+08:00"
     }
   ]
 }
