@@ -44,5 +44,12 @@
     "reason": "专属会员，仅试看05:45，完整11:39。",
     "source_url": "https://www.douyin.com/video/7722394289871007306",
     "checked_at": "2026-12-26"
+  },
+  "7724519275415049434": {
+    "slug": "liwei",
+    "status": "blocked",
+    "reason": "专属会员，全长11:53，仅开放试看。",
+    "source_url": "https://www.douyin.com/video/7724519275415049434",
+    "checked_at": "2026-12-29"
   }
 }
