@@ -1,0 +1,31 @@
+{
+  "work_id": "7724568827824237032",
+  "recorded_at": "2026-12-29T12:08:10.613696+08:00",
+  "transcript_sha256": "3db7112c903af9b60615380b87042fbbb30b12cd610ebb783d3efecfa8077b65",
+  "judgments": [
+    {
+      "id": "7724568827824237032:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "早晨我也低吸了",
+      "statement": "回顾机器人反抽和减速器低吸。",
+      "reason": "复述昨日条件与早盘操作。"
+    },
+    {
+      "id": "7724568827824237032:tech",
+      "kind": "watch",
+      "topic": "网络安全、抗量子密码与稳定币",
+      "anchor": "网络安全 抗量子密码 稳定币",
+      "statement": "认为消息催化带动早盘表现。",
+      "reason": "仅回顾盘面。"
+    },
+    {
+      "id": "7724568827824237032:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "银行必须得止涨转跌",
+      "statement": "将银行止涨转跌和市场放量列为反弹条件。",
+      "reason": "未预测具体时段涨跌。"
+    }
+  ]
+}
