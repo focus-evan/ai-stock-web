@@ -1,0 +1,47 @@
+{
+  "work_id": "7724619418542830307",
+  "recorded_at": "2026-12-29T15:39:01.833792+08:00",
+  "transcript_sha256": "59ad825840d86ea0d6a083377316e081b5a1eaf2ca0eda186b14b0c6a4b63796",
+  "judgments": [
+    {
+      "id": "7724619418542830307:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "大概率银行明天是要回踩",
+      "statement": "预计次日银行回踩均线。",
+      "reason": "未判断收盘涨跌，暂无匹配基准。"
+    },
+    {
+      "id": "7724619418542830307:gear",
+      "kind": "watch",
+      "topic": "减速器",
+      "anchor": "明天冲高的话",
+      "statement": "若冲高考虑兑现。",
+      "reason": "条件操作。"
+    },
+    {
+      "id": "7724619418542830307:tech",
+      "kind": "watch",
+      "topic": "科技",
+      "anchor": "那才是布局科技的好时候",
+      "statement": "等待银行见顶信号。",
+      "reason": "条件未满足。"
+    },
+    {
+      "id": "7724619418542830307:cyber",
+      "kind": "watch",
+      "topic": "稳定币与网络安全",
+      "anchor": "明天早上如果冲高",
+      "statement": "若次日早盘冲高，考虑减仓。",
+      "reason": "条件操作。"
+    },
+    {
+      "id": "7724619418542830307:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "我已经清掉了",
+      "statement": "自述午后冲高清仓。",
+      "reason": "操作回顾。"
+    }
+  ]
+}

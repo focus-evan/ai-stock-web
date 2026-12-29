@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-29T12:56:57.636161+08:00",
-  "scanned_at": "2026-12-29T12:56:52.241000+08:00",
+  "generated_at": "2026-12-29T15:39:02.130742+08:00",
+  "scanned_at": "2026-12-29T15:37:28.162000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -474,6 +474,106 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7724619418542830307:tech",
+      "kind": "watch",
+      "topic": "科技",
+      "anchor": "那才是布局科技的好时候",
+      "statement": "等待银行见顶信号。",
+      "reason": "条件未满足。",
+      "source": {
+        "id": "7724619418542830307",
+        "title": "12.29下午",
+        "published_at": "2026-12-29T15:08:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7724619418542830307"
+      },
+      "benchmark": null,
+      "board_label": "科技",
+      "recorded_at": "2026-12-29T15:39:01.833792+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724619418542830307:retail",
+      "kind": "watch",
+      "topic": "零售百货",
+      "anchor": "我已经清掉了",
+      "statement": "自述午后冲高清仓。",
+      "reason": "操作回顾。",
+      "source": {
+        "id": "7724619418542830307",
+        "title": "12.29下午",
+        "published_at": "2026-12-29T15:08:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7724619418542830307"
+      },
+      "benchmark": null,
+      "board_label": "零售百货",
+      "recorded_at": "2026-12-29T15:39:01.833792+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724619418542830307:gear",
+      "kind": "watch",
+      "topic": "减速器",
+      "anchor": "明天冲高的话",
+      "statement": "若冲高考虑兑现。",
+      "reason": "条件操作。",
+      "source": {
+        "id": "7724619418542830307",
+        "title": "12.29下午",
+        "published_at": "2026-12-29T15:08:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7724619418542830307"
+      },
+      "benchmark": null,
+      "board_label": "减速器",
+      "recorded_at": "2026-12-29T15:39:01.833792+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724619418542830307:cyber",
+      "kind": "watch",
+      "topic": "稳定币与网络安全",
+      "anchor": "明天早上如果冲高",
+      "statement": "若次日早盘冲高，考虑减仓。",
+      "reason": "条件操作。",
+      "source": {
+        "id": "7724619418542830307",
+        "title": "12.29下午",
+        "published_at": "2026-12-29T15:08:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7724619418542830307"
+      },
+      "benchmark": null,
+      "board_label": "稳定币与网络安全",
+      "recorded_at": "2026-12-29T15:39:01.833792+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7724619418542830307:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "大概率银行明天是要回踩",
+      "statement": "预计次日银行回踩均线。",
+      "reason": "未判断收盘涨跌，暂无匹配基准。",
+      "source": {
+        "id": "7724619418542830307",
+        "title": "12.29下午",
+        "published_at": "2026-12-29T15:08:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7724619418542830307"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-29T15:39:01.833792+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7724568827824237032:tech",
@@ -9978,6 +10078,20 @@
   ],
   "works": [
     {
+      "id": "7724619418542830307",
+      "title": "12.29下午",
+      "published_at": "2026-12-29T15:08:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7724619418542830307",
+      "points": [
+        "马总预计次日银行可能回踩均线，其他板块上午或有喘息机会，下午走势未定。",
+        "他把科技上涨暂看作反抽，提到减速器、稳定币和网络安全若冲高会考虑减仓，并自述已清仓零售百货。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-29 15:39:00",
+      "observed_at": "2026-12-29T15:37:28.162000+08:00"
+    },
+    {
       "id": "7724568827824237032",
       "title": "12.29中午",
       "published_at": "2026-12-29T11:52:00+08:00",
@@ -10382,23 +10496,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-22 12:08:42",
       "observed_at": "2026-12-22T12:07:34.547000+08:00"
-    },
-    {
-      "id": "7721961420313947833",
-      "title": "圣诞树 贪了",
-      "published_at": "2026-12-22T11:14:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7721961420313947833",
-      "points": [
-        "马总自述早盘一度上涨七个点，未卖出，随后翻绿。",
-        "本条未点名具体标的。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-22 12:08:42",
-      "observed_at": "2026-12-22T12:07:34.547000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7724619418542830307",
+      "title": "12.29下午",
+      "published_at": "2026-12-29T15:08:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7724619418542830307",
+      "points": [
+        "马总预计次日银行可能回踩均线，其他板块上午或有喘息机会，下午走势未定。",
+        "他把科技上涨暂看作反抽，提到减速器、稳定币和网络安全若冲高会考虑减仓，并自述已清仓零售百货。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-29 15:39:00",
+      "observed_at": "2026-12-29T15:37:28.162000+08:00"
+    },
     {
       "id": "7724568827824237032",
       "title": "12.29中午",
@@ -10510,20 +10624,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-23 23:09:11",
       "observed_at": "2026-12-23T23:07:46.078000+08:00"
-    },
-    {
-      "id": "7722343691335853711",
-      "title": "12.23中午",
-      "published_at": "2026-12-23T11:57:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7722343691335853711",
-      "points": [
-        "马总自述保留科技底仓，转向短线轮动，看好AI应用。",
-        "回顾零售百货操作，认为市场缺少主线，未给出午后板块涨跌判断。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-23 12:07:55",
-      "observed_at": "2026-12-23T12:05:58.986000+08:00"
     }
   ]
 }
