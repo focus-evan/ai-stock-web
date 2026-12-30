@@ -359,6 +359,36 @@
   },
   "items": [
     {
+      "aweme_id": "7724575219364968674",
+      "display_title": "硬件区间震荡与大模型进展｜李一恩谈跨年市场",
+      "title": "硬件区间震荡与大模型进展｜李一恩谈跨年市场",
+      "published_at": "2026-12-29 12:17",
+      "create_time": 1798517820,
+      "duration_seconds": 41,
+      "author": "李一恩",
+      "share_url": "https://www.douyin.com/video/7724575219364968674",
+      "raw_transcript": "今天市场挺好的 看来大家可以安心过个元旦了\n然后市场啊 我的看法还是这样的 就所有的硬件内\n无论是什么半导体 PCB 什么光模块 所有的这些\n大概就是个区间震荡 就今年是什么价 明年还什么价\n它就围绕着这里面有个百分之二十的震荡\n然后呀 跌多 是不用割肉的\n当然你也不要期望他说能涨多少 大概率就在这里震\n然后啊 主线就大模型\n这个明眼人都能看得到\n已经量变引起自变了\n无论是国产大模型\n还是海外的像什么克奥德啊这些\n都是大主线了",
+      "transcript": "今天市场挺好的，看来大家可以安心过个元旦了。然后市场啊，我的看法还是这样的。所有的硬件类，无论是什么半导体、PCB、什么光模块，所有的这些，大概就是个区间震荡。就今年是什么价，明年还什么价，它就围绕着这里面有个百分之二十的震荡。\n\n跌多了是不用割肉的，当然你也不要期望说能涨多少，大概率就在这里震。然后主线就是大模型，这个明眼人都能看得到，已经量变引起质变了。无论是国产大模型，还是海外的像什么 Claude〔专名待核〕这些，都是大主线了。",
+      "transcript_source": "audio_asr",
+      "asr_backend": "faster-whisper",
+      "asr_model": "small/int8",
+      "quality": {
+        "status": "通过（文案复核）",
+        "uncertain_terms_marked": false
+      },
+      "points": [
+        "李一恩预计半导体、PCB、光模块等硬件价格可能区间震荡，提到约20%的波动幅度。",
+        "他把国内外大模型视为主线，认为迭代积累正在带来质变。"
+      ],
+      "category": "AI",
+      "ai_related": true,
+      "html_file": "videos/new_7724575219364968674.html",
+      "manual_reviewed": false,
+      "reviewer": "codex",
+      "reviewed_at": "2026-12-30 11:00:41",
+      "sync_run_id": "daily_20261230"
+    },
+    {
       "aweme_id": "7724193346818330088",
       "display_title": "算力硬件为何震荡？李一恩谈大模型迭代提速",
       "title": "算力硬件为何震荡？李一恩谈大模型迭代提速",
@@ -9219,11 +9249,11 @@
   "targets": null,
   "reliability": null,
   "sync": {
-    "run_id": "daily_20261229",
+    "run_id": "daily_20261230",
     "status": "ok",
     "scan_status": "complete",
-    "scanned_at": "2026-12-29T11:03:14.967+08:00",
-    "latest_observed_id": "7724193346818330088",
+    "scanned_at": "2026-12-30T10:56:42.697+08:00",
+    "latest_observed_id": "7724575219364968674",
     "pending_ids": [],
     "blocked_ids": [],
     "excluded_ids": [],
