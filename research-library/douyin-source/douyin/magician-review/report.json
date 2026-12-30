@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-30T15:40:08.343228+08:00",
-  "scanned_at": "2026-12-30T15:38:10.943000+08:00",
+  "generated_at": "2026-12-30T23:10:48.641207+08:00",
+  "scanned_at": "2026-12-30T23:05:59.269000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -13,6 +13,37 @@
     }
   },
   "judgments": [
+    {
+      "id": "7725109757875427727:robotics",
+      "kind": "direction",
+      "board": "robotics",
+      "date": "2026-12-31",
+      "expected": "up",
+      "window": "daily",
+      "anchor": "明天我看是超跌后的这个修复行情",
+      "statement": "预计12月31日机器人板块超跌反弹",
+      "benchmark_code": "90.BK1090",
+      "source": {
+        "id": "7725109757875427727",
+        "title": "12.31盘前",
+        "published_at": "2026-12-30T22:51:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7725109757875427727"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-30T23:10:48.353978+08:00",
+      "status": "pending",
+      "actual": "",
+      "reason": "",
+      "scope": "live"
+    },
     {
       "id": "7720537138949658597:robotics",
       "kind": "direction",
@@ -474,6 +505,32 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7725109757875427727:semi",
+      "kind": "watch",
+      "board": "semi-equipment",
+      "anchor": "向下空间不大了",
+      "statement": "半导体设备下行空间有限，关注五日线",
+      "reason": "未明确次日收盘方向",
+      "source": {
+        "id": "7725109757875427727",
+        "title": "12.31盘前",
+        "published_at": "2026-12-30T22:51:00+08:00",
+        "slot": "夜间",
+        "url": "https://www.douyin.com/video/7725109757875427727"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-30T23:10:48.353978+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7724992649098476195:semi",
@@ -10322,6 +10379,20 @@
   ],
   "works": [
     {
+      "id": "7725109757875427727",
+      "title": "12.31盘前",
+      "published_at": "2026-12-30T22:51:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7725109757875427727",
+      "points": [
+        "马总预计机器人板块次日超跌修复，表示会根据反弹力度和五日线位置决定去留。",
+        "他认为半导体设备下行空间有限，未确认见底。电池和交换机近期已涨，他表示暂不追高。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-30 23:10:47",
+      "observed_at": "2026-12-30T23:05:59.269000+08:00"
+    },
+    {
       "id": "7724992649098476195",
       "title": "12.30下午",
       "published_at": "2026-12-30T15:16:00+08:00",
@@ -10726,23 +10797,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-23 12:07:55",
       "observed_at": "2026-12-23T12:05:58.986000+08:00"
-    },
-    {
-      "id": "7722335638218084992",
-      "title": "ai应用怎么选",
-      "published_at": "2026-12-23T11:26:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7722335638218084992",
-      "points": [
-        "马总认为资金对历史龙头有记忆，选股时会回看去年12月底的强势股。",
-        "他更关注资金认可和走势，对广告、短剧、营销等细分业务不作区分。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-23 12:07:55",
-      "observed_at": "2026-12-23T12:05:58.986000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7725109757875427727",
+      "title": "12.31盘前",
+      "published_at": "2026-12-30T22:51:00+08:00",
+      "slot": "夜间",
+      "url": "https://www.douyin.com/video/7725109757875427727",
+      "points": [
+        "马总预计机器人板块次日超跌修复，表示会根据反弹力度和五日线位置决定去留。",
+        "他认为半导体设备下行空间有限，未确认见底。电池和交换机近期已涨，他表示暂不追高。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-30 23:10:47",
+      "observed_at": "2026-12-30T23:05:59.269000+08:00"
+    },
     {
       "id": "7724992649098476195",
       "title": "12.30下午",
@@ -10854,20 +10925,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-27 23:07:47",
       "observed_at": "2026-12-27T23:06:04.249000+08:00"
-    },
-    {
-      "id": "7723083353632941730",
-      "title": "12.25中午",
-      "published_at": "2026-12-25T11:47:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7723083353632941730",
-      "points": [
-        "马总认为机器人早盘回落与获利盘卖出、增量资金不足有关。他提到明天可能修复，但次日为周六。",
-        "他称AI应用跌破两条均线，后续关注银行跌破五日线走弱、市场放量获得支撑这两个信号。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-25 12:06:19",
-      "observed_at": "2026-12-25T12:04:50.373000+08:00"
     }
   ]
 }

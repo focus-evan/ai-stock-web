@@ -1,0 +1,26 @@
+{
+  "work_id": "7725109757875427727",
+  "recorded_at": "2026-12-30T23:10:48.353978+08:00",
+  "transcript_sha256": "c9a79086b90672cf48713eb7633f27c5e3104698e71dd55043797a36de9ec52d",
+  "judgments": [
+    {
+      "id": "7725109757875427727:robotics",
+      "kind": "direction",
+      "board": "robotics",
+      "date": "2026-12-31",
+      "expected": "up",
+      "window": "daily",
+      "anchor": "明天我看是超跌后的这个修复行情",
+      "statement": "预计12月31日机器人板块超跌反弹",
+      "benchmark_code": "90.BK1090"
+    },
+    {
+      "id": "7725109757875427727:semi",
+      "kind": "watch",
+      "board": "semi-equipment",
+      "anchor": "向下空间不大了",
+      "statement": "半导体设备下行空间有限，关注五日线",
+      "reason": "未明确次日收盘方向"
+    }
+  ]
+}
