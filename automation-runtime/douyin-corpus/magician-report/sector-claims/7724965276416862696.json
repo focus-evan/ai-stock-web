@@ -1,0 +1,15 @@
+{
+  "work_id": "7724965276416862696",
+  "recorded_at": "2026-12-30T15:40:08.037579+08:00",
+  "transcript_sha256": "541a6d0e0c170f815d2ee32eb8cbd24ed6236fdc03f3299695f12b4cb27e1878",
+  "judgments": [
+    {
+      "id": "7724965276416862696:semi",
+      "kind": "watch",
+      "board": "semi-equipment",
+      "anchor": "离底部区间应该也比较近",
+      "statement": "半导体设备部分个股可能陆续见底",
+      "reason": "未明确板块涨跌核验时段"
+    }
+  ]
+}
