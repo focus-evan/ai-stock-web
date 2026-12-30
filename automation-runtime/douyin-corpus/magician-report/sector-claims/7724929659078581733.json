@@ -1,0 +1,39 @@
+{
+  "work_id": "7724929659078581733",
+  "recorded_at": "2026-12-30T12:09:09.762179+08:00",
+  "transcript_sha256": "f20127adceba6d289a07a3fef3ea8df5046b9efdc8787c4757332e00192d24c6",
+  "judgments": [
+    {
+      "id": "7724929659078581733:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "上午没有给其他板块喘息的机会",
+      "statement": "承认银行早盘走势与预想不同。",
+      "reason": "回顾上午走势。"
+    },
+    {
+      "id": "7724929659078581733:retail",
+      "kind": "watch",
+      "topic": "消费百货",
+      "anchor": "都干到深水里了",
+      "statement": "回顾消费百货下跌。",
+      "reason": "未判断后续方向。"
+    },
+    {
+      "id": "7724929659078581733:semi",
+      "kind": "watch",
+      "board": "semi-equipment",
+      "anchor": "可能陆续会见底吧",
+      "statement": "部分龙头可能接近底部。",
+      "reason": "未明确时段。"
+    },
+    {
+      "id": "7724929659078581733:robot",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "超跌后的这个修复",
+      "statement": "关注超跌修复机会。",
+      "reason": "未明确午后涨跌。"
+    }
+  ]
+}
