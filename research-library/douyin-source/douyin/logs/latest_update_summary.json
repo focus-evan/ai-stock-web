@@ -1,7 +1,7 @@
 {
-  "run_id": "magician_20261231_1205",
-  "started": "2026-12-31 12:06:28",
-  "finished": "2026-12-31 12:07:39",
+  "run_id": "magician_20261231_1535",
+  "started": "2026-12-31 15:36:23",
+  "finished": "2026-12-31 15:37:52",
   "sources": [
     {
       "name": "李一恩",
@@ -50,7 +50,7 @@
       "failed": 0,
       "status": "processing_pending",
       "scan_status": "complete",
-      "scanned_at": "2026-12-31T12:06:02.868+08:00"
+      "scanned_at": "2026-12-31T15:35:53.958+08:00"
     },
     {
       "name": "全能的野人",
@@ -86,10 +86,10 @@
     }
   ],
   "pipeline_version": 2,
-  "log": "logs/magician_20261231_1205.json",
+  "log": "logs/magician_20261231_1535.json",
   "site": {
     "account_count": 5,
-    "account_records": 1635,
+    "account_records": 1636,
     "favorites_records": 354
   },
   "favorites": {

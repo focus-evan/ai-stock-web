@@ -1,10 +1,10 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-31T12:54:11.849579+08:00",
-  "scanned_at": "2026-12-31T12:54:06.596000+08:00",
+  "generated_at": "2026-12-31T15:37:53.776490+08:00",
+  "scanned_at": "2026-12-31T15:35:53.958000+08:00",
   "totals": {
     "live": {
-      "hit": 3,
+      "hit": 4,
       "miss": 0
     },
     "replay": {
@@ -39,10 +39,12 @@
       },
       "board_label": "机器人",
       "recorded_at": "2026-12-30T23:10:48.353978+08:00",
-      "status": "pending",
-      "actual": "",
+      "status": "hit",
+      "actual": "当日上涨 +2.62%",
       "reason": "",
-      "scope": "live"
+      "scope": "live",
+      "change_pct": 2.62,
+      "actual_direction": "up"
     },
     {
       "id": "7720537138949658597:robotics",
@@ -505,6 +507,110 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7725364697888848960:semi-equipment",
+      "kind": "watch",
+      "board": "semi-equipment",
+      "anchor": "下午还是看好半导体设备的修复",
+      "statement": "盘后回顾半导体设备修复",
+      "reason": "盘后自述不能作为午间预判",
+      "source": {
+        "id": "7725364697888848960",
+        "title": "12.31复盘总结",
+        "published_at": "2026-12-31T15:20:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7725364697888848960"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-31T15:37:53.498324+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7725364697888848960:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "下周一将迎来分歧",
+      "statement": "机器人与AI应用下周一或出现分歧",
+      "reason": "分歧未明确板块收盘涨跌",
+      "source": {
+        "id": "7725364697888848960",
+        "title": "12.31复盘总结",
+        "published_at": "2026-12-31T15:20:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7725364697888848960"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-31T15:37:53.498324+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7725364697888848960:pcb",
+      "kind": "watch",
+      "board": "pcb",
+      "anchor": "最近已经企稳了",
+      "statement": "关注PCB企稳",
+      "reason": "没有明确方向与期限",
+      "source": {
+        "id": "7725364697888848960",
+        "title": "12.31复盘总结",
+        "published_at": "2026-12-31T15:20:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7725364697888848960"
+      },
+      "benchmark": {
+        "code": "90.BK0877",
+        "name": "PCB",
+        "label": "PCB",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0877.html"
+      },
+      "board_label": "PCB",
+      "recorded_at": "2026-12-31T15:37:53.498324+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7725364697888848960:cybersecurity",
+      "kind": "watch",
+      "board": "cybersecurity",
+      "anchor": "走末尾的这个加速",
+      "statement": "网络安全有末段加速风险",
+      "reason": "没有明确涨跌和期限",
+      "source": {
+        "id": "7725364697888848960",
+        "title": "12.31复盘总结",
+        "published_at": "2026-12-31T15:20:00+08:00",
+        "slot": "收盘",
+        "url": "https://www.douyin.com/video/7725364697888848960"
+      },
+      "benchmark": {
+        "code": "90.BK0655",
+        "name": "网络安全",
+        "label": "网络安全",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK0655.html"
+      },
+      "board_label": "网络安全",
+      "recorded_at": "2026-12-31T15:37:53.498324+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7725308487147758016:semi",
@@ -10471,6 +10577,20 @@
   ],
   "works": [
     {
+      "id": "7725364697888848960",
+      "title": "12.31复盘总结",
+      "published_at": "2026-12-31T15:20:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7725364697888848960",
+      "points": [
+        "马总称上午卖出机器人、加仓半导体设备，收盘后回顾午后修复。",
+        "他认为网络安全有末段加速风险，PCB近期企稳，预计下周一机器人和AI应用出现分歧。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-31 15:37:52",
+      "observed_at": "2026-12-31T15:35:53.958000+08:00"
+    },
+    {
       "id": "7725308487147758016",
       "title": "12.31中午复盘",
       "published_at": "2026-12-31T11:42:00+08:00",
@@ -10875,23 +10995,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-23 23:09:11",
       "observed_at": "2026-12-23T23:07:46.078000+08:00"
-    },
-    {
-      "id": "7722392937339107727",
-      "title": "12.23下午",
-      "published_at": "2026-12-23T15:08:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7722392937339107727",
-      "points": [
-        "马总提到市场缩量、银行走强，强调控制仓位。",
-        "他自述AI应用持仓浮亏约一个点，认为反弹取决于市场修复。化工两只持股表现分化。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-23 15:37:05",
-      "observed_at": "2026-12-23T15:35:30.099000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7725364697888848960",
+      "title": "12.31复盘总结",
+      "published_at": "2026-12-31T15:20:00+08:00",
+      "slot": "收盘",
+      "url": "https://www.douyin.com/video/7725364697888848960",
+      "points": [
+        "马总称上午卖出机器人、加仓半导体设备，收盘后回顾午后修复。",
+        "他认为网络安全有末段加速风险，PCB近期企稳，预计下周一机器人和AI应用出现分歧。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-31 15:37:52",
+      "observed_at": "2026-12-31T15:35:53.958000+08:00"
+    },
     {
       "id": "7725308487147758016",
       "title": "12.31中午复盘",
@@ -11003,20 +11123,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-28 23:09:21",
       "observed_at": "2026-12-28T23:07:49.788000+08:00"
-    },
-    {
-      "id": "7724193393832934395",
-      "title": "12.28中午",
-      "published_at": "2026-12-28T11:35:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7724193393832934395",
-      "points": [
-        "马总认为上午科技反抽接近昨晚预期，仍关注银行能否止涨转跌。",
-        "他自述早盘小仓位低吸百货，担心可控核聚变次日低开，最终没有参与。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-28 12:05:15",
-      "observed_at": "2026-12-28T12:03:54.300000+08:00"
     }
   ]
 }

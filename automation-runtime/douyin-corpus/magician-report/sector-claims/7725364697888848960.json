@@ -1,0 +1,39 @@
+{
+  "work_id": "7725364697888848960",
+  "recorded_at": "2026-12-31T15:37:53.498324+08:00",
+  "transcript_sha256": "2a3c12157f0757ccd75b2f0251b51c28bcc99ef985754be4d020bac4447b90a0",
+  "judgments": [
+    {
+      "id": "7725364697888848960:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "下周一将迎来分歧",
+      "statement": "机器人与AI应用下周一或出现分歧",
+      "reason": "分歧未明确板块收盘涨跌"
+    },
+    {
+      "id": "7725364697888848960:pcb",
+      "kind": "watch",
+      "board": "pcb",
+      "anchor": "最近已经企稳了",
+      "statement": "关注PCB企稳",
+      "reason": "没有明确方向与期限"
+    },
+    {
+      "id": "7725364697888848960:semi-equipment",
+      "kind": "watch",
+      "board": "semi-equipment",
+      "anchor": "下午还是看好半导体设备的修复",
+      "statement": "盘后回顾半导体设备修复",
+      "reason": "盘后自述不能作为午间预判"
+    },
+    {
+      "id": "7725364697888848960:cybersecurity",
+      "kind": "watch",
+      "board": "cybersecurity",
+      "anchor": "走末尾的这个加速",
+      "statement": "网络安全有末段加速风险",
+      "reason": "没有明确涨跌和期限"
+    }
+  ]
+}
