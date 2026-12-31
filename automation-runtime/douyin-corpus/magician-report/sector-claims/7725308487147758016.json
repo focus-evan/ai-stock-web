@@ -1,0 +1,23 @@
+{
+  "work_id": "7725308487147758016",
+  "recorded_at": "2026-12-31T12:07:39.863671+08:00",
+  "transcript_sha256": "66d2183f75e8db9817d407bffa2cb2222074a5bc3702a894453af7cb1b906cfe",
+  "judgments": [
+    {
+      "id": "7725308487147758016:semi",
+      "kind": "watch",
+      "board": "semi-equipment",
+      "anchor": "陆续就见底了",
+      "statement": "半导体设备短期陆续见底",
+      "reason": "未指定交易日和涨跌方向"
+    },
+    {
+      "id": "7725308487147758016:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "那今天呢我也兑现了",
+      "statement": "回顾机器人反弹和兑现操作",
+      "reason": "操作回顾，未给出午后方向"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-31T11:06:01.152657+08:00",
-  "scanned_at": "2026-12-31T11:02:24.037000+08:00",
+  "generated_at": "2026-12-31T12:07:40.152578+08:00",
+  "scanned_at": "2026-12-31T12:06:02.868000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -505,6 +505,58 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7725308487147758016:semi",
+      "kind": "watch",
+      "board": "semi-equipment",
+      "anchor": "陆续就见底了",
+      "statement": "半导体设备短期陆续见底",
+      "reason": "未指定交易日和涨跌方向",
+      "source": {
+        "id": "7725308487147758016",
+        "title": "12.31中午复盘",
+        "published_at": "2026-12-31T11:42:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7725308487147758016"
+      },
+      "benchmark": {
+        "code": "90.BK1326",
+        "name": "半导体设备",
+        "label": "半导体设备",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1326.html"
+      },
+      "board_label": "半导体设备",
+      "recorded_at": "2026-12-31T12:07:39.863671+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7725308487147758016:robotics",
+      "kind": "watch",
+      "board": "robotics",
+      "anchor": "那今天呢我也兑现了",
+      "statement": "回顾机器人反弹和兑现操作",
+      "reason": "操作回顾，未给出午后方向",
+      "source": {
+        "id": "7725308487147758016",
+        "title": "12.31中午复盘",
+        "published_at": "2026-12-31T11:42:00+08:00",
+        "slot": "午间",
+        "url": "https://www.douyin.com/video/7725308487147758016"
+      },
+      "benchmark": {
+        "code": "90.BK1090",
+        "name": "机器人概念",
+        "label": "机器人",
+        "provider": "东方财富",
+        "url": "https://quote.eastmoney.com/bk/90.BK1090.html"
+      },
+      "board_label": "机器人",
+      "recorded_at": "2026-12-31T12:07:39.863671+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7725291040715023461:hw",
@@ -10419,6 +10471,20 @@
   ],
   "works": [
     {
+      "id": "7725308487147758016",
+      "title": "12.31中午复盘",
+      "published_at": "2026-12-31T11:42:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7725308487147758016",
+      "points": [
+        "马总回顾上午 AI 营销、广告和机器人表现，称已兑现机器人仓位，并在半导体设备上做了高抛低吸。",
+        "他认为半导体设备短期陆续见底。若银行午后不出现 V 形反弹，他对节后行情持乐观看法。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-31 12:07:38",
+      "observed_at": "2026-12-31T12:06:02.868000+08:00"
+    },
+    {
       "id": "7725291040715023461",
       "title": "盯紧银行",
       "published_at": "2026-12-31T10:34:00+08:00",
@@ -10823,23 +10889,23 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-23 15:37:05",
       "observed_at": "2026-12-23T15:35:30.099000+08:00"
-    },
-    {
-      "id": "7722378354553242235",
-      "title": "各位阿祖要遵守纪律",
-      "published_at": "2026-12-23T14:12:00+08:00",
-      "slot": "盘中",
-      "url": "https://www.douyin.com/video/7722378354553242235",
-      "points": [
-        "马总提醒连续观看前后视频。",
-        "若下午未收回3600点，他建议回看前一晚的盘前提醒。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-23 15:37:05",
-      "observed_at": "2026-12-23T15:35:30.099000+08:00"
     }
   ],
   "schedule_samples": [
+    {
+      "id": "7725308487147758016",
+      "title": "12.31中午复盘",
+      "published_at": "2026-12-31T11:42:00+08:00",
+      "slot": "午间",
+      "url": "https://www.douyin.com/video/7725308487147758016",
+      "points": [
+        "马总回顾上午 AI 营销、广告和机器人表现，称已兑现机器人仓位，并在半导体设备上做了高抛低吸。",
+        "他认为半导体设备短期陆续见底。若银行午后不出现 V 形反弹，他对节后行情持乐观看法。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-31 12:07:38",
+      "observed_at": "2026-12-31T12:06:02.868000+08:00"
+    },
     {
       "id": "7725109757875427727",
       "title": "12.31盘前",
@@ -10951,20 +11017,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-28 12:05:15",
       "observed_at": "2026-12-28T12:03:54.300000+08:00"
-    },
-    {
-      "id": "7723952125991043682",
-      "title": "12.28盘前",
-      "published_at": "2026-12-27T19:59:00+08:00",
-      "slot": "夜间",
-      "url": "https://www.douyin.com/video/7723952125991043682",
-      "points": [
-        "马总预计周一可能出现技术性反抽，认为科技板块若反弹，主要给场内持有人减亏。",
-        "关注白酒、牛奶、部分化工和银行保险。零售百货是否接回要看盘面，他倾向控制仓位，等待放量。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-27 23:07:47",
-      "observed_at": "2026-12-27T23:06:04.249000+08:00"
     }
   ]
 }
