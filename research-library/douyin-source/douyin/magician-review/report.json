@@ -1,7 +1,7 @@
 {
   "method": "board-direction-v1",
-  "generated_at": "2026-12-31T10:05:38.288776+08:00",
-  "scanned_at": "2026-12-31T10:05:33.536000+08:00",
+  "generated_at": "2026-12-31T11:06:01.152657+08:00",
+  "scanned_at": "2026-12-31T11:02:24.037000+08:00",
   "totals": {
     "live": {
       "hit": 3,
@@ -505,6 +505,46 @@
       "scope": "replay",
       "change_pct": 3.73,
       "actual_direction": "up"
+    },
+    {
+      "id": "7725291040715023461:hw",
+      "kind": "watch",
+      "topic": "华为链",
+      "anchor": "华为链能不能走二波",
+      "statement": "超跌反弹后能否延续仍不确定",
+      "reason": "未明确方向和期限",
+      "source": {
+        "id": "7725291040715023461",
+        "title": "盯紧银行",
+        "published_at": "2026-12-31T10:34:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7725291040715023461"
+      },
+      "benchmark": null,
+      "board_label": "华为链",
+      "recorded_at": "2026-12-31T11:06:00.843526+08:00",
+      "status": "context",
+      "actual": ""
+    },
+    {
+      "id": "7725291040715023461:bank",
+      "kind": "watch",
+      "topic": "银行",
+      "anchor": "如果一会儿银行探底回升",
+      "statement": "关注银行回升后其他板块的风险",
+      "reason": "条件观察，未预测银行收盘方向",
+      "source": {
+        "id": "7725291040715023461",
+        "title": "盯紧银行",
+        "published_at": "2026-12-31T10:34:00+08:00",
+        "slot": "盘中",
+        "url": "https://www.douyin.com/video/7725291040715023461"
+      },
+      "benchmark": null,
+      "board_label": "银行",
+      "recorded_at": "2026-12-31T11:06:00.843526+08:00",
+      "status": "context",
+      "actual": ""
     },
     {
       "id": "7725109757875427727:semi",
@@ -10379,6 +10419,20 @@
   ],
   "works": [
     {
+      "id": "7725291040715023461",
+      "title": "盯紧银行",
+      "published_at": "2026-12-31T10:34:00+08:00",
+      "slot": "盘中",
+      "url": "https://www.douyin.com/video/7725291040715023461",
+      "points": [
+        "马总把盘中回暖归因于银行回落带来的资金分流，指出市场没有放量。",
+        "机器人减仓属于操作回顾，华为链能否走出第二波仍不确定。"
+      ],
+      "transcript_source": "audio_asr",
+      "reviewed_at": "2026-12-31 11:05:42",
+      "observed_at": "2026-12-31T11:02:24.037000+08:00"
+    },
+    {
       "id": "7725109757875427727",
       "title": "12.31盘前",
       "published_at": "2026-12-30T22:51:00+08:00",
@@ -10783,20 +10837,6 @@
       "transcript_source": "audio_asr",
       "reviewed_at": "2026-12-23 15:37:05",
       "observed_at": "2026-12-23T15:35:30.099000+08:00"
-    },
-    {
-      "id": "7722343691335853711",
-      "title": "12.23中午",
-      "published_at": "2026-12-23T11:57:00+08:00",
-      "slot": "午间",
-      "url": "https://www.douyin.com/video/7722343691335853711",
-      "points": [
-        "马总自述保留科技底仓，转向短线轮动，看好AI应用。",
-        "回顾零售百货操作，认为市场缺少主线，未给出午后板块涨跌判断。"
-      ],
-      "transcript_source": "audio_asr",
-      "reviewed_at": "2026-12-23 12:07:55",
-      "observed_at": "2026-12-23T12:05:58.986000+08:00"
     }
   ],
   "schedule_samples": [
